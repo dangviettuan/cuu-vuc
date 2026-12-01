@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { AIR_SLASH, ANH, AttackDef, BLOCK, DODGE, HEAVY, KIT, LIGHT, LIGHT_ANH, PARRY, PHA_THE, PHA_THE_COST, PLAYER, POISON, RIPOSTE, RIPOSTE_WINDOW } from "./tuning";
+import { AIR_SLASH, ANH, AttackDef, BLOCK, CO, DODGE, HEAVY, KIT, LIGHT, LIGHT_ANH, LIGHT_LINH, LINH, PARRY, PHA_THE, PHA_THE_COST, PLAYER, POISON, RIPOSTE, RIPOSTE_WINDOW } from "./tuning";
 import { EnemyHit, HitResult, PlayerHit, flash } from "./combat";
 import { Animator } from "./anim";
 import { PC, lightClip } from "./clips";
@@ -18,13 +18,17 @@ export interface Controls {
   herbPressed: boolean;
 }
 
-type State = "move" | "light" | "air" | "charge" | "heavy" | "riposte" | "phaThe" | "blink" | "dodge" | "parry" | "block" | "unguard" | "heal" | "hurt" | "snared" | "dead";
+type State = "move" | "light" | "air" | "charge" | "heavy" | "riposte" | "phaThe" | "blink" | "phong" | "summon" | "shoot" | "setTrap" | "dodge" | "parry" | "block" | "unguard" | "heal" | "hurt" | "snared" | "dead";
 export type PlayerEvent =
   | "parry" | "block" | "guardBreak" | "perfectDodge" | "hurt" | "riposte" | "phaThe" | "blink" | "anh" | "crit" | "heal" | "dead"
   | "poisoned" | "cured" | "snared"
+  // Ngự Linh: a perfect ward, the ward raised, Phong Linh, Mộc Linh (the spirit rises), Trả Nợ, nothing left to borrow
+  | "ward" | "wardUp" | "phongLinh" | "mocLinh" | "traNo" | "noLinh" | "overLinh"
+  // Cơ Sư: a bolt leaves the crossbow (data 1: a Nỏ Ba bolt), a trap is set, no parts left, Nỏ Ba
+  | "fire" | "trapSet" | "noParts" | "noBa" | "trap"
   | "jump" | "land" | "dodge" | "step" | "skid" | "swing" | "slam" | "ghost" | "thud";
 
-const ATTACKING: ReadonlySet<State> = new Set(["light", "air", "heavy", "riposte", "phaThe", "blink"]);
+const ATTACKING: ReadonlySet<State> = new Set(["light", "air", "heavy", "riposte", "phaThe", "blink", "phong"]);
 /** States in which stamina does not regenerate. */
 const NO_REGEN: ReadonlySet<State> = new Set(["dead", "charge", "dodge", "block"]);
 const clamp = Phaser.Math.Clamp;
@@ -48,6 +52,18 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   anh = 0;
   /** Ảnh Vệ: hits until this time crit (opened by a perfect dodge). */
   critUntil = 0;
+  /** Ngự Linh: the Linh debt (0–LINH.max), and when it was last borrowed against (repayment waits after that). */
+  linh = 0;
+  private linhAt = -1e9;
+  /** Cơ Sư: linh kiện parts (traps and Nỏ Ba spend them); the next bolt may leave no sooner than `nextShot`. */
+  parts: number = CO.partsMax;
+  private nextShot = 0;
+  /** Cơ Sư: bolts still to leave in this shot (Nỏ Ba fires three), whether they pierce, and when the next one goes. */
+  private volley = 0;
+  private volleyNoBa = false;
+  private volleyAt = 0;
+  /** A one-off poise for the current attack (Trả Nợ); null uses the attack's own. */
+  private attackPoise: number | null = null;
   /** Poison buildup (0–POISON.max); full, he is poisoned until `poisonedUntil`. */
   poison = 0;
   poisonedUntil = 0;
@@ -122,7 +138,19 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   riposteReady(now: number): boolean { return now < this.riposteUntil && !this.isDead(); }
   /** Picking up a field herb: a new pouch slot (up to the cap), filled. */
   addHerb(): void { if (this.herbCap < PLAYER.herbCapMax) this.herbCap++; this.herbs = Math.min(this.herbCap, this.herbs + 1); }
-  refillHerbs(): void { this.herbs = this.herbCap; this.antidotes = this.antidoteCap; }
+  refillHerbs(): void { this.herbs = this.herbCap; this.antidotes = this.antidoteCap; this.parts = CO.partsMax; }
+  /** Ngự Linh: over-borrowed (healing is reduced until the debt comes down). */
+  get overBorrowed(): boolean { return this.linh > LINH.overAt; }
+  /** Ngự Linh: borrow against the Linh debt; false (and nothing borrowed) if it would pass the max. */
+  private borrow(cost: number): boolean {
+    if (this.linh + cost > LINH.max) { this.onEvent("noLinh"); return false; }
+    const was = this.overBorrowed;
+    this.linh += cost; this.linhAt = this.now;
+    if (this.overBorrowed && !was) this.onEvent("overLinh");
+    return true;
+  }
+  /** Cơ Sư: a part from a beaten enemy. */
+  addPart(): boolean { if (this.parts >= CO.partsMax) return false; this.parts++; return true; }
   addAntidote(): void { if (this.antidoteCap < POISON.antidoteCapMax) this.antidoteCap++; this.antidotes = Math.min(this.antidoteCap, this.antidotes + 1); }
   get poisoned(): boolean { return this.now < this.poisonedUntil && !this.isDead(); }
   /** Poison exposure (a spore cloud, a vine): builds the meter; full, he is poisoned (a fresh dose restarts the clock). */
@@ -146,6 +174,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
 
   respawn(x: number, y: number): void {
     this.hp = PLAYER.maxHp; this.stamina = PLAYER.maxStamina; this.the = 0; this.anh = 0; this.critUntil = 0; this.herbs = this.herbCap;
+    this.linh = 0; this.parts = CO.partsMax; this.volley = 0;
     this.poison = 0; this.poisonedUntil = 0; this.antidotes = this.antidoteCap;
     this.setPosition(x, y); this.body2.setVelocity(0, 0);
     this.setAlpha(1); flash(this, false);
@@ -165,9 +194,9 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   }
 
   private startAttack(def: AttackDef, damage: number, s: State, slashLevel: number): void {
-    this.attack = def; this.attackDamage = damage; this.swingId++; this.slashLevel = slashLevel;
+    this.attack = def; this.attackDamage = damage; this.swingId++; this.slashLevel = slashLevel; this.attackPoise = null;
     this.enter(s);
-    const c = s === "heavy" ? PC.heavy : s === "riposte" ? PC.riposte : s === "phaThe" ? PC.phaThe : s === "air" ? PC.air : s === "blink" ? PC.anhKich : lightClip(this.combo);
+    const c = s === "heavy" ? PC.heavy : s === "riposte" ? PC.riposte : s === "phaThe" ? PC.phaThe : s === "air" ? PC.air : s === "blink" ? PC.anhKich : s === "phong" ? PC.phong : lightClip(this.combo);
     this.anim.play(c, true, true);
   }
 
@@ -190,6 +219,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     if (now > this.flashUntil) flash(this, false);
     const t = now - this.stateAt;
     const dir = (c.right ? 1 : 0) - (c.left ? 1 : 0);
+    // Ngự Linh: the debt repays itself once nothing has been borrowed for a while
+    if (this.linh > 0 && now - this.linhAt > LINH.repayDelay) this.linh = Math.max(0, this.linh - LINH.repayPerSec * sec);
     // poison: the meter drains when exposure stops; poisoned, health ebbs (never below 1)
     if (now - this.poisonAt > POISON.drainDelay) this.poison = Math.max(0, this.poison - POISON.drainPerSec * sec);
     if (this.poisoned && this.hp > 1) {
@@ -210,6 +241,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         if (KIT.classKit && light && grounded && now < this.riposteUntil) { // free after a parry (review D5)
           this.riposteUntil = 0; this.bufLight = NEVER;
           this.startAttack(RIPOSTE, RIPOSTE.damage, "riposte", 2); this.onEvent("riposte");
+        } else if (light && KIT.id === "co") { // Cơ Sư: J fires a bolt, on the ground or in the air
+          if (now >= this.nextShot) { this.bufLight = NEVER; this.startShot(1, false); }
         } else if (light && !grounded && !this.airSlashUsed && this.spend(AIR_SLASH.stamina)) { // the air slash (Phase 2)
           this.bufLight = NEVER; this.airSlashUsed = true;
           this.startAttack(AIR_SLASH, AIR_SLASH.damage, "air", 1);
@@ -221,9 +254,16 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         } else if (dodge && this.spend(DODGE.stamina)) {
           this.bufDodge = NEVER;
           this.startDodge(dir);
+        } else if (parry && KIT.id === "co") { // Cơ Sư: I kneels and sets a clamp trap (no parry, no block)
+          if (grounded) { // in the air the press waits in the buffer for the landing
+            this.bufParry = NEVER;
+            if (this.parts <= 0) this.onEvent("noParts");
+            else { this.enter("setTrap"); body.setVelocityX(0); this.anim.play(PC.setTrap, true, true); }
+          }
         } else if (parry && this.spend(PARRY.stamina)) {
           this.bufParry = NEVER;
           this.parryAt = now; this.enter("parry"); body.setVelocityX(0); this.anim.play(PC.guard, true, true);
+          if (KIT.id === "linh") this.onEvent("wardUp");
         } else if (c.herbPressed && grounded && ((this.poisoned && this.antidotes > 0) || (this.herbs > 0 && this.hp < PLAYER.maxHp))) {
           // while poisoned, the pouch gives an antidote first
           this.usingAntidote = this.poisoned && this.antidotes > 0;
@@ -270,7 +310,18 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         const level = held >= HEAVY.levelTimes[2] ? 2 : held >= HEAVY.levelTimes[1] ? 1 : 0;
         if (now > this.flashUntil && level > 0 && Math.floor(held / 120) % 2 === 0) { flash(this, true, level === 2 ? 0xf0e6c8 : 0x9fd0c0); this.flashUntil = now + 40; }
         if (!c.heavyHeld) {
+          if (level === 2 && KIT.id === "co" && this.parts > 0) { // Nỏ Ba: three piercing bolts for a part
+            this.parts--; this.spend(HEAVY.stamina[1]); this.onEvent("noBa"); this.startShot(CO.noBa.count, true);
+            break;
+          }
           this.spend(HEAVY.stamina[level]);
+          if (level === 2 && KIT.id === "linh" && this.linh >= LINH.traNoMin) { // Trả Nợ: the whole debt, spent as power
+            const owed = this.linh; this.linh = 0;
+            this.startAttack({ ...HEAVY.def }, Math.round(HEAVY.damage[2] + owed * LINH.traNoDamage), "heavy", 2);
+            this.attackPoise = Math.round(HEAVY.damage[2] + owed * LINH.traNoPoise);
+            this.onEvent("traNo", Math.round(owed));
+            break;
+          }
           this.startAttack({ ...HEAVY.def }, HEAVY.damage[level], "heavy", level);
         }
         break;
@@ -283,6 +334,30 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         if (this.anim.finished) { this.setAlpha(1); this.attack = null; this.facing = this.facing > 0 ? -1 : 1; this.enter("move"); }
         break;
       }
+      case "phong": { // Phong Linh: he plants the staff; the gust leaves on the active frames
+        body.setVelocityX(0);
+        if (this.anim.finished) { this.attack = null; this.enter("move"); }
+        break;
+      }
+      case "summon": // Mộc Linh: a short stillness, then the root spirit rises under the nearest enemy in front
+        body.setVelocityX(0);
+        if (t >= LINH.mocCast) { this.onEvent("mocLinh"); this.enter("move"); }
+        break;
+      case "shoot": { // Cơ Sư: aim, loose (one bolt, or Nỏ Ba's three), recoil
+        this.horizontal(grounded ? 0 : dir, sec, grounded ? 0.2 : 0.6, false);
+        if (this.volley > 0 && t >= CO.bolt.startup && now >= this.volleyAt) {
+          this.volley--; this.volleyAt = now + CO.noBa.gapMs;
+          this.onEvent("fire", this.volleyNoBa ? 1 : 0);
+          if (this.volley > 0) this.anim.play(PC.shoot, true, true);
+        }
+        if (this.volley === 0 && t >= CO.bolt.startup + CO.bolt.recovery) this.enter("move");
+        else if (this.volley === 0 && light && now >= this.nextShot && t >= CO.bolt.startup + CO.bolt.recovery * 0.5) { this.bufLight = NEVER; this.startShot(1, false); }
+        break;
+      }
+      case "setTrap":
+        body.setVelocityX(0);
+        if (t >= CO.setMs) { this.parts--; this.onEvent("trapSet"); this.enter("move"); }
+        break;
       case "dodge": {
         // Ảnh Vệ: J during a dodge, with Ảnh to spend, turns it into Ảnh Kích
         if (KIT.id === "anh" && light && this.anh >= 1) {
@@ -303,7 +378,12 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         break;
       case "block":
         this.horizontal(0, sec, 0.3);
-        if (KIT.classKit && c.heavyPressed && this.the >= PHA_THE_COST && grounded && this.spend(PHA_THE.stamina)) {
+        if (KIT.id === "linh" && light && grounded) { // Phong Linh
+          this.bufLight = NEVER;
+          if (this.borrow(LINH.phongCost)) { this.spend(LINH.phong.stamina); this.startAttack(LINH.phong, LINH.phong.damage, "phong", 2); this.onEvent("phongLinh"); }
+        } else if (KIT.id === "linh" && c.heavyPressed && grounded) { // Mộc Linh
+          if (this.borrow(LINH.mocCost)) { this.enter("summon"); this.anim.play(PC.summon, true, true); }
+        } else if (KIT.classKit && c.heavyPressed && this.the >= PHA_THE_COST && grounded && this.spend(PHA_THE.stamina)) {
           this.the -= PHA_THE_COST;
           this.startAttack(PHA_THE, PHA_THE.damage, "phaThe", 2); this.onEvent("phaThe");
         } else if (!c.parryHeld) { this.enter("unguard"); this.anim.play(PC.unguard, true, true); }
@@ -317,7 +397,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
           if (this.usingAntidote) {
             this.antidotes--; this.poisonedUntil = 0; this.poison = 0; this.hp = Math.min(PLAYER.maxHp, this.hp + POISON.antidoteHeal);
             this.onEvent("cured");
-          } else { this.herbs--; this.hp = Math.min(PLAYER.maxHp, this.hp + PLAYER.herbHeal); this.onEvent("heal"); }
+          } else { this.herbs--; this.hp = Math.min(PLAYER.maxHp, this.hp + this.herbHealAmount); this.onEvent("heal"); }
           this.usingAntidote = false; this.enter("move");
         }
         break;
@@ -371,7 +451,15 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   }
 
   /** The kit's light string. */
-  private get string(): AttackDef[] { return KIT.id === "anh" ? LIGHT_ANH : LIGHT; }
+  private get string(): AttackDef[] { return KIT.id === "anh" ? LIGHT_ANH : KIT.id === "linh" ? LIGHT_LINH : LIGHT; }
+  /** What a herb heals now: Ngự Linh over-borrowed heals less (Bible §3). */
+  get herbHealAmount(): number { return KIT.id === "linh" && this.overBorrowed ? Math.round(PLAYER.herbHeal * LINH.overHeal) : PLAYER.herbHeal; }
+
+  /** Cơ Sư: a shot of `n` bolts (Nỏ Ba's pierce). */
+  private startShot(n: number, noBa: boolean): void {
+    this.volley = n; this.volleyNoBa = noBa; this.volleyAt = 0; this.nextShot = this.now + CO.bolt.interval;
+    this.attack = null; this.enter("shoot"); this.anim.play(PC.shoot, true, true);
+  }
 
   /** Ảnh Vệ's crit window: damage this hit would deal, raised while it is open. */
   private critical(dmg: number): number { return this.now < this.critUntil ? Math.round(dmg * ANH.critMultiplier) : dmg; }
@@ -407,14 +495,15 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     const a = this.attack;
     if (!a || !ATTACKING.has(this.state) || this.anim.tag !== "active") return null;
     const b = this.body2;
-    const reach = a.reach + (this.state === "blink" ? 0 : KIT.reachDelta);
+    const reach = a.reach + (this.state === "blink" || this.state === "phong" ? 0 : KIT.reachDelta);
     const x = this.state === "blink" ? (this.facing > 0 ? b.x - 30 : b.right - reach + 30) : this.facing > 0 ? b.right : b.x - reach; // the blink cuts along its own path
     const h = this.hit;
     h.id = this.swingId; h.damage = this.state === "blink" || this.state === "light" ? this.critical(this.attackDamage) : this.attackDamage; h.guardBreak = a.guardBreak; h.direction = this.facing;
-    h.poise = a.poise ?? (a.guardBreak ? this.attackDamage : 0);
+    h.poise = this.attackPoise ?? a.poise ?? (a.guardBreak ? this.attackDamage : 0);
     // Cover chest to shins so low targets (brush, boars) are hittable; a.height sets a minimum.
     // The air slash reaches below the feet instead, so it can hit what the jump is clearing.
     if (this.state === "air") h.rect.setTo(x, b.y + 8, reach, b.height + 4);
+    else if (this.state === "phong") h.rect.setTo(x, b.y - 4, reach, b.height + 4); // the gust: a wide band of air
     else h.rect.setTo(x, b.y + 8, reach, Math.max(a.height, b.height - 10));
     return h;
   }
@@ -431,6 +520,18 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         this.onEvent("perfectDodge"); return "perfectDodge";
       }
       return "dodged";
+    }
+    // Ngự Linh's ward: timed, it cancels any hit (a charge, roots, a net, spores), but staggers nothing (Bible §3)
+    if (KIT.id === "linh" && this.state === "parry" && now - this.parryAt < KIT.parryWindow + this.windowBonus) {
+      this.hitIds.add(hit.id);
+      const toward = Math.sign(hit.rect.centerX - this.x);
+      if (toward !== 0) this.facing = toward > 0 ? 1 : -1;
+      this.linh = Math.max(0, this.linh - LINH.wardRepay);
+      this.stamina = Math.min(PLAYER.maxStamina, this.stamina + PARRY.stamina);
+      this.enter("move");
+      this.anim.play(PC.parry, true, true);
+      this.onEvent("ward");
+      return "warded";
     }
     if (this.state === "parry" && now - this.parryAt < KIT.parryWindow + this.windowBonus && hit.parryable) {
       this.hitIds.add(hit.id);

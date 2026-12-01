@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { ANH, KIT, PHA_THE_COST, PLAYER, POISON, VIEW } from "../tuning";
+import { ANH, CO, KIT, LINH, PHA_THE_COST, PLAYER, POISON, VIEW } from "../tuning";
 import { RE_GIU } from "../data/enemies";
 import { input } from "../core/input";
 import { music } from "../music";
@@ -87,8 +87,8 @@ export class UIScene extends Phaser.Scene {
 
   private refreshStrip(): void {
     if (!this.stripLines.length) return;
-    this.stripLines[0].setText(t("hud.strip1"));
-    this.stripLines[1].setText(t(KIT.id === "kiem" ? "hud.strip2.kiem" : KIT.id === "anh" ? "hud.strip2.anh" : "hud.strip2"));
+    this.stripLines[0].setText(t(KIT.id === "co" ? "hud.strip1.co" : "hud.strip1"));
+    this.stripLines[1].setText(t(KIT.id === "prologue" ? "hud.strip2" : `hud.strip2.${KIT.id}` as StringKey));
   }
 
   toast(s: string, ms = 1800): void { this.toastText.setText(s).setVisible(true); this.toastUntil = this.time.now + ms; }
@@ -209,6 +209,15 @@ export class UIScene extends Phaser.Scene {
       const crit = st.sim < p.critUntil && Math.floor(st.sim / 90) % 2 === 0;
       for (let i = 0; i < ANH.max; i++) g.fillStyle(i < p.anh ? (crit ? 0xffffff : 0xb8a0f0) : 0x3a3f48, 1).fillRect(136 + i * 8, 10, 6, 6);
     }
+    // Linh debt (Ngự Linh): a bar beside the health that fills as he borrows; past the over-borrowed tick it turns red
+    if (KIT.id === "linh") {
+      const w = 30, x = 136, over = p.overBorrowed;
+      g.fillStyle(0x24302a, 1).fillRect(x, 10, w, 6);
+      g.fillStyle(over ? 0xd0604a : 0x9fe0a0, 1).fillRect(x, 10, Math.round(w * p.linh / LINH.max), 6);
+      g.fillStyle(0xffc860, 1).fillRect(x + Math.round(w * LINH.overAt / LINH.max), 17, 1, 3);
+    }
+    // parts (Cơ Sư): brass pips
+    if (KIT.id === "co") for (let i = 0; i < CO.partsMax; i++) g.fillStyle(i < p.parts ? 0xd8c890 : 0x3a3f48, 1).fillRect(136 + i * 8, 10, 6, 6);
     // poison: the meter fills under the stamina bar; poisoned, the health bar's colour turns sickly
     if (p.poison > 0 && !p.poisoned) { g.fillStyle(0x2a3a20, 1).fillRect(10, 24, 120, 2); g.fillStyle(0x9ab84a, 1).fillRect(10, 24, Math.round(120 * p.poison / POISON.max), 2); }
     if (p.poisoned) g.fillStyle(0x8aa040, 1).fillRect(10, 10, Math.round(120 * (p.hp / PLAYER.maxHp)), 6);
@@ -217,7 +226,7 @@ export class UIScene extends Phaser.Scene {
     this.maIcon.setVisible(st.reGiu && this.hudOn);
     if (st.reGiu) {
       const left = Math.max(0, st.reGiuReady - st.sim);
-      this.maIcon.setAlpha(left > 0 ? 0.3 : 1).setX(KIT.id === "prologue" ? 142 : 170);
+      this.maIcon.setAlpha(left > 0 ? 0.3 : 1).setX(KIT.id === "prologue" ? 142 : KIT.id === "co" ? 178 : 174);
       if (left > 0) g.fillStyle(0x7ee08a, 1).fillRect(this.maIcon.x - 6, 23, Math.round(12 * (1 - left / RE_GIU.cooldownMs)), 1);
     }
     const boss = st.boss;

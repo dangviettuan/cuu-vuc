@@ -3,7 +3,9 @@
 // Notes against the prose (story/drafts/chapter-05-moc-giac.md, written on the Kiếm Khách branch):
 // - Lines that name the sword, a parry or Lão Trụ have an Ảnh Vệ twin (twin blades, dodging, Én's teaching from
 //   prose Ch. 4: "Sức mạnh là không ở chỗ đòn đánh rơi xuống." / "Thì đánh sau. Khi nó hụt."). The pair is gated on
-//   CH1_CLASS "kiem" / "anh"; with the class unset neither plays.
+//   CH1_CLASS "kiem" / "anh"; with the class unset neither plays. Ngự Linh ("linh") and Cơ Sư ("co") have twins too
+//   (new writing): the staff and Bà Rêu's ward ("Ấn là một lời xin."), the crossbow and Toản's trap ("Bẫy đặt vào chỗ
+//   người ta sẽ phải bước tới."), both from their i2.train days. "Anh không chém" (i5.absorb.n11) has twins for them.
 // - Làng Khê is optional (spec §4), so the two prose lines that assume it ("Lần đầu tiên từ Làng Khê", "trước bảy
 //   vạch khắc trên khung cửa") are gated on CH1_KHE_VISITED, with a new line for the unvisited branch.
 // - The prose says the roots parted "như đêm hôm ấy trên con đường tới trạm"; in prose Ch. 2 and the Prologue (S8)
@@ -15,10 +17,16 @@ export const STRINGS = {
   "i4.open.n3": "Họ đi trong lúc bớt tối. Diệp đi trước, giáo cầm ngang, mũi giáo thỉnh thoảng gạt một tấm màng nhện to bằng cái nong.",
   "i4.open.n4k": "Anh đi sau, tay đặt trên chuôi kiếm, cố nhớ Lão Trụ dặn gì.",
   "i4.open.n4a": "Anh đi sau, tay đặt trên hai chuôi dao, cố nhớ Én dặn gì.",
+  "i4.open.n4l": "Anh đi sau, tay nắm cây gậy, cố nhớ Bà Rêu dặn gì.",
+  "i4.open.n4c": "Anh đi sau, nỏ lên dây sẵn, cố nhớ Toản dặn gì.",
   "i4.open.n5k": "Đừng nắm chặt. Nắm chặt là đã quyết định trước rồi.",
   "i4.open.n5a": "Đừng đứng chờ. Đứng chờ là đã chọn chỗ cho đòn đánh rơi xuống rồi.",
+  "i4.open.n5l": "Đừng xin sớm. Xin sớm thì linh không biết mình xin gì.",
+  "i4.open.n5c": "Nhìn đất trước khi nhìn người.",
   "i4.open.n6k": "Anh nới tay ra. Rồi lại nắm chặt.",
   "i4.open.n6a": "Anh nhún gối. Rồi lại đứng thẳng đơ.",
+  "i4.open.n6l": "Anh hạ đầu gậy xuống. Rồi lại giơ lên trước ngực.",
+  "i4.open.n6c": "Anh cúi nhìn đất. Rồi lại ngẩng lên dò từng bụi cây.",
   "i4.open.n7": "Ở đây cây không còn xanh nữa. Lá vẫn còn trên cành, nhưng là thứ màu xám ngả nâu, như lá đã chết từ lâu mà quên rụng.",
   "i4.open.n8": "Thân cây chằng chịt những đường gân đen, nổi lên dưới lớp vỏ như mạch máu trên mu bàn tay người già.",
   "i4.open.n9": "Và có sương.",
@@ -63,6 +71,8 @@ export const STRINGS = {
   "i4.docDang.a1": "Hai người không cần nói với nhau một lời nào.",
   "i4.docDang.a2k": "Anh đỡ. Chị đâm. Anh đỡ. Chị đâm.",
   "i4.docDang.a2a": "Anh né. Chị đâm. Anh né. Chị đâm.",
+  "i4.docDang.a2l": "Anh kết ấn. Chị đâm. Anh kết ấn. Chị đâm.",
+  "i4.docDang.a2c": "Anh đặt bẫy. Chị đâm. Anh bắn. Chị đâm.",
   "i4.docDang.a3": "Như hồi nhỏ, ở bờ suối An Mộc. Anh kéo lưới, chị cầm xiên.",
   "i4.docDang.a4": "Khi khối dây leo cuối cùng cũng sụp xuống, cả hai đều thở dốc, mặt vàng khè bào tử.",
   "i4.docDang.a5": "Diệp lấy một nắm lá giải độc trong túi, nhét vào tay anh.",
@@ -76,11 +86,21 @@ export const STRINGS = {
   "i4.docDang.p2a": "Én nói đúng.",
   "i4.docDang.d4a": "Én nói gì?",
   "i4.docDang.p3a": "Không ở chỗ đòn đánh rơi xuống.",
+  "i4.docDang.p2l": "Bà Rêu nói đúng.",
+  "i4.docDang.d4l": "Bà Rêu nói gì?",
+  "i4.docDang.p3l": "Xin đúng lúc thì linh cho.",
+  "i4.docDang.p2c": "Toản nói đúng.",
+  "i4.docDang.d4c": "Toản nói gì?",
+  "i4.docDang.p3c": "Bẫy đặt vào chỗ người ta sẽ phải bước tới.",
   "i4.docDang.a7": "Diệp nhìn anh. Nhìn đống dây leo đang rỉ nhựa.",
   "i4.docDang.d5k": "Thế lần đầu em đỡ, đòn đánh kết thúc ở đâu?",
   "i4.docDang.p4k": "Ở cái cây sau lưng em.",
   "i4.docDang.d5a": "Thế lần đầu em né, đòn đánh rơi xuống đâu?",
   "i4.docDang.p4a": "Ngay chỗ em đứng.",
+  "i4.docDang.d5l": "Thế lần đầu em xin, linh cho em cái gì?",
+  "i4.docDang.p4l": "Cán giáo của chị. Vào bụng.",
+  "i4.docDang.d5c": "Thế cái bẫy đầu tiên của em kẹp được gì?",
+  "i4.docDang.p4c": "Ngón tay em.",
   "i4.docDang.a8": "Chị bật cười.",
   "i4.docDang.a9khe": "Lần đầu tiên từ Làng Khê.",
   "i4.docDang.a9": "Lần đầu tiên từ khi rời Mộc Thành.",
@@ -157,7 +177,11 @@ export const STRINGS = {
   "i5.absorb.n9": "Ra.",
   "i5.absorb.n10k": "Anh đứng trước nó, kiếm vẫn giơ lên.",
   "i5.absorb.n10a": "Anh đứng trước nó, hai con dao vẫn giơ lên.",
+  "i5.absorb.n10l": "Anh đứng trước nó, gậy vẫn giơ lên.",
+  "i5.absorb.n10c": "Anh đứng trước nó, nỏ vẫn lên dây.",
   "i5.absorb.n11": "Anh không chém. Anh không cần chém.",
+  "i5.absorb.n11l": "Anh không đánh. Anh không cần đánh.",
+  "i5.absorb.n11c": "Anh không bắn. Anh không cần bắn.",
   "i5.absorb.n12": "Nó đang chết. Không phải vì anh. Từ trước khi anh đến. Từ trước cả khi anh sinh ra, có lẽ.",
   "i5.absorb.n13": "Mắt nó vẫn mở. Vẫn nhìn anh.",
   "i5.absorb.n14": "Vẫn nhìn vào ngực anh.",
@@ -181,6 +205,8 @@ export const STRINGS = {
   "i5.absorb.n32": "Đau như bị lấp đầy. Như một cái giếng cạn bị đổ nước vào quá nhanh, và đáy giếng nứt ra vì không quen.",
   "i5.absorb.n33k": "Anh quỳ xuống. Kiếm rơi khỏi tay.",
   "i5.absorb.n33a": "Anh quỳ xuống. Hai con dao rơi khỏi tay.",
+  "i5.absorb.n33l": "Anh quỳ xuống. Cây gậy rơi khỏi tay.",
+  "i5.absorb.n33c": "Anh quỳ xuống. Cây nỏ rơi khỏi tay.",
   "i5.absorb.n34": "Trong áo, vật cháy đen nóng lên lần cuối cùng. Nóng đến mức anh ngửi thấy mùi vải cháy.",
   "i5.absorb.n35": "Rồi nó vỡ.",
   "i5.absorb.n36": "Không phải gãy. Không phải nứt.",
@@ -232,6 +258,8 @@ export const STRINGS = {
   "i5.after.n13": "Linh Suy không đi thành đường thẳng.",
   "i5.after.n14k": "Anh nhặt kiếm lên.",
   "i5.after.n14a": "Anh nhặt hai con dao lên.",
+  "i5.after.n14l": "Anh nhặt cây gậy lên.",
+  "i5.after.n14c": "Anh nhặt cây nỏ lên.",
   "i5.after.n15": "Lần đầu tiên kể từ khi rời An Mộc, anh không cảm thấy sợ.",
   "i5.after.n16": "Anh cảm thấy một thứ khác. Nóng hơn. Rõ ràng hơn.",
   "i5.after.n17": "Một thứ mà anh đã chờ đợi suốt từ buổi sáng cái giếng cạn.",
@@ -241,6 +269,7 @@ export const STRINGS = {
 
 const P = "who.player", D = "who.diep";
 const KIEM = { flag: "CH1_CLASS", is: "kiem" } as const, ANH = { flag: "CH1_CLASS", is: "anh" } as const;
+const LINH = { flag: "CH1_CLASS", is: "linh" } as const, CO = { flag: "CH1_CLASS", is: "co" } as const;
 const KHE = { flag: "CH1_KHE_VISITED", is: true } as const, NO_KHE = { flag: "CH1_KHE_VISITED", is: false } as const;
 
 /** Scenes: each is an ordered list of steps. */
@@ -255,8 +284,11 @@ export const SCENES: Record<string, object[]> = {
     { say: "i4.open.n1" }, { say: "i4.open.n2" },
     { say: "i4.open.n3" },
     { say: "i4.open.n4k", when: KIEM }, { say: "i4.open.n4a", when: ANH },
+    { say: "i4.open.n4l", when: LINH }, { say: "i4.open.n4c", when: CO },
     { say: "i4.open.n5k", when: KIEM }, { say: "i4.open.n5a", when: ANH },
+    { say: "i4.open.n5l", when: LINH }, { say: "i4.open.n5c", when: CO },
     { say: "i4.open.n6k", when: KIEM }, { say: "i4.open.n6a", when: ANH },
+    { say: "i4.open.n6l", when: LINH }, { say: "i4.open.n6c", when: CO },
     { say: "i4.open.n7" }, { say: "i4.open.n8" },
     { wait: 500 },
     { say: "i4.open.n9" }, { say: "i4.open.n10" }, { say: "i4.open.n11" },
@@ -322,6 +354,7 @@ export const SCENES: Record<string, object[]> = {
     // STAGING: the vine mass slumps and oozes; both breathing hard.
     { say: "i4.docDang.a1" },
     { say: "i4.docDang.a2k", when: KIEM }, { say: "i4.docDang.a2a", when: ANH },
+    { say: "i4.docDang.a2l", when: LINH }, { say: "i4.docDang.a2c", when: CO },
     { say: "i4.docDang.a3" },
     { say: "i4.docDang.a4" },
     { say: "i4.docDang.a5" },
@@ -334,9 +367,15 @@ export const SCENES: Record<string, object[]> = {
     { say: "i4.docDang.p3k", who: P, when: KIEM },
     { say: "i4.docDang.p2a", who: P, when: ANH }, { say: "i4.docDang.d4a", who: D, when: ANH },
     { say: "i4.docDang.p3a", who: P, when: ANH },
+    { say: "i4.docDang.p2l", who: P, when: LINH }, { say: "i4.docDang.d4l", who: D, when: LINH },
+    { say: "i4.docDang.p3l", who: P, when: LINH },
+    { say: "i4.docDang.p2c", who: P, when: CO }, { say: "i4.docDang.d4c", who: D, when: CO },
+    { say: "i4.docDang.p3c", who: P, when: CO },
     { say: "i4.docDang.a7" },
     { say: "i4.docDang.d5k", who: D, when: KIEM }, { say: "i4.docDang.p4k", who: P, when: KIEM },
     { say: "i4.docDang.d5a", who: D, when: ANH }, { say: "i4.docDang.p4a", who: P, when: ANH },
+    { say: "i4.docDang.d5l", who: D, when: LINH }, { say: "i4.docDang.p4l", who: P, when: LINH },
+    { say: "i4.docDang.d5c", who: D, when: CO }, { say: "i4.docDang.p4c", who: P, when: CO },
     { say: "i4.docDang.a8" },
     // Làng Khê is optional (spec §4): the prose's "since Làng Khê" only if they went.
     { say: "i4.docDang.a9khe", when: KHE }, { say: "i4.docDang.a9", when: NO_KHE },
@@ -451,7 +490,10 @@ export const SCENES: Record<string, object[]> = {
     { wait: 1200 },
     { say: "i5.absorb.n9" },
     { say: "i5.absorb.n10k", when: KIEM }, { say: "i5.absorb.n10a", when: ANH },
-    { say: "i5.absorb.n11" },
+    { say: "i5.absorb.n10l", when: LINH }, { say: "i5.absorb.n10c", when: CO },
+    // "chém" fits the sword and the twin blades; the staff and the crossbow get their own verb.
+    { say: "i5.absorb.n11", when: KIEM }, { say: "i5.absorb.n11", when: ANH },
+    { say: "i5.absorb.n11l", when: LINH }, { say: "i5.absorb.n11c", when: CO },
     { say: "i5.absorb.n12" },
     { say: "i5.absorb.n13" }, { say: "i5.absorb.n14" },
     { wait: 900 },
@@ -479,6 +521,7 @@ export const SCENES: Record<string, object[]> = {
     { say: "i5.absorb.n30" }, { say: "i5.absorb.n31" }, { say: "i5.absorb.n32" },
     { pose: "player", clip: "kneel" },
     { say: "i5.absorb.n33k", when: KIEM }, { say: "i5.absorb.n33a", when: ANH },
+    { say: "i5.absorb.n33l", when: LINH }, { say: "i5.absorb.n33c", when: CO },
     { pulse: 1 },
     { say: "i5.absorb.n34" },
     // STAGING: the half Mạch Ấn crumbles to ash inside his shirt (item removed in code).
@@ -543,6 +586,7 @@ export const SCENES: Record<string, object[]> = {
     { wait: 600 },
     { pose: "player", clip: "idle" },
     { say: "i5.after.n14k", when: KIEM }, { say: "i5.after.n14a", when: ANH },
+    { say: "i5.after.n14l", when: LINH }, { say: "i5.after.n14c", when: CO },
     { say: "i5.after.n15" }, { say: "i5.after.n16" }, { say: "i5.after.n17" },
     { wait: 700 },
     { say: "i5.after.n18" },

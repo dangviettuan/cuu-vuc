@@ -55,7 +55,7 @@ npm run build      # type-check + production build into dist/
 | **Seeded AI randomness:** `?seed=N` replays the boss's choices; the seed shows under F1 | `src/core/rng.ts` |
 | **Pixel font:** VT323 (OFL), full Vietnamese coverage | `public/fonts/`, `src/ui/text.ts` |
 
-URL options: `?quick=1` (straight into the stage with a throwaway save: used by the playtest tools), `?kit=kiem`, `?seed=N`, `?renderer=canvas|webgl`.
+URL options: `?quick=1` (straight into the stage with a throwaway save: used by the playtest tools), `?kit=kiem|anh|linh|co`, `?seed=N`, `?renderer=canvas|webgl`.
 
 ## Phase 2
 
@@ -80,13 +80,25 @@ URL options: `?quick=1` (straight into the stage with a throwaway save: used by 
 
 `?quick=1&stage=prologue-s4` (or `-s2` … `-s8`, `-s8-station`, or any `ch1-*`) starts a test run at that stage. `node playtest/ci-ch1.cjs` walks the whole of Chapter I (`CLASS=1|2`, `C1=1|2|3` pick the branch). Starting at S6 without having made C1 plays the prose branch (kept the Father's word).
 
+## Phase 4 (branch `phase-4`): the other two classes
+
+| Piece | Where |
+|---|---|
+| **Ngự Linh:** staff; **the ward** (I, 10 frames: cancels any hit, staggers nothing); **the Linh debt** (borrowed, repaid over time and by perfect wards; past 60 herbs heal half); from a held ward, **Phong Linh** (J: a gust that also blows spores and nets away) and **Mộc Linh** (K: a root spirit binds the nearest enemy in front); **Trả Nợ** (a full-charge heavy spends the whole debt) | `LIGHT_LINH`, `LINH` in `src/tuning.ts`; `src/player.ts`; `phongLinh`, `mocLinh` in `Stage.ts` |
+| **Cơ Sư:** crossbow **bolts** (J); **clamp traps** instead of a parry (I, one part each; primed, they clamp what steps on them or strikes where they lie); **linh kiện** parts (refilled at shrines, dropped by beaten enemies); **Nỏ Ba** (full-charge K: three piercing bolts) | `CO` in `src/tuning.ts`; `Bolt`, `Trap` in `src/kit.ts`; `tickKit` in `Stage.ts` |
+| **The perfect defence by class** (Rễ Giữ, the I-2 training): parry, perfect dodge, ward, trap sprung | `perfectDefence` in `Stage.ts` |
+| **Roots open armour:** an enemy held by roots (Mộc Linh, Rễ Giữ) is open; a clamped one is stunned as by a parry | `open`, `clamped` in `src/foe.ts` |
+| **Chapter I for both:** open at the choice; their mentor's choice, training, evening, Độc Đằng and absorption lines | `src/data/ch1/text-i2i3.ts`, `text-i4i5.ts` |
+| **Art:** the staff and crossbow in every pose, aiming and kneeling frames; bolts, traps, the gust and the ward ring; the HUD's debt bar and part pips | `src/art.ts`, `src/artFoes.ts`, `src/scenes/UI.ts` |
+| **Tests:** `node playtest/ci-classes.cjs` (both kits' rules); `CLASS=3` / `CLASS=4` for `ci-ch1.cjs` | `playtest/` |
+
 ## Phase 3 (merged, v0.7): Chapter I
 
 | Piece | Where |
 |---|---|
 | **Class from the save:** `CH1_CLASS` (Ch. I I-2) sets the kit when a stage starts; the hero is redrawn with that class's weapon | `setKit` in `src/tuning.ts`, `rebuildHero` in `src/art.ts`, `Stage.create` |
 | **Poison:** a meter fills in poison mist; full, he is poisoned (≈3 HP/s for 8 s, never below 1 HP). **Antidote herbs** (found, refilled at shrines); Q takes one first while poisoned | `POISON` in `src/tuning.ts`; `addPoison` in `src/player.ts`; `mists` in stage data |
-| **Rễ Giữ** (first Mạch Ấn): a perfect defence (Kiếm Khách parry, Ảnh Vệ perfect dodge) binds enemies within 90 px; saved as an absorbed Mạch Ấn | `rootsBind` in `Stage.ts`; `bind` in `src/enemies.ts`; `RE_GIU` in `src/data/enemies.ts`; `addMachAn` in `src/core/save.ts` |
+| **Rễ Giữ** (first Mạch Ấn): a perfect defence (Kiếm Khách parry, Ảnh Vệ perfect dodge, Ngự Linh ward, Cơ Sư trap sprung) binds enemies within 90 px; saved as an absorbed Mạch Ấn | `rootsBind` in `Stage.ts`; `bind` in `src/enemies.ts`; `RE_GIU` in `src/data/enemies.ts`; `addMachAn` in `src/core/save.ts` |
 | **Diệp, the AI ally:** follows a little behind; closes to spear's reach and thrusts or sweeps on a slow cadence (7/6 damage, 1.5 s apart); backs out of every tell (but not a root-bound enemy); knocked down, she gets up after 6 s; scripted in cutscenes (`walk`/`face`/`pose` with id `diep`). Enemies keep targeting him | `src/ally.ts`, `src/data/ally.ts`, `src/artDiep.ts`; `ally` in stage data |
 | **Data-driven fighters:** every Ch. I enemy is a table of moves (tell / active / recovery, hitbox, damage, parryable, poison, a net's snare, lunge or back-step, leap, thrown shot, roots, chained follow-up, a feint against a held guard) read by one AI; armour that opens on a stagger, a story beat at a phase change, anchored bosses, humans who run at low health. Any fighter can be an arena boss | `src/foe.ts`, `src/data/foes.ts` |
 | **Ch. I enemies:** rooted deer, great cat, spore pod, Cương's operatives (nets); mini-bosses **Độc Đằng** (armoured until a parried lash opens it; spores; a low lash to jump) and **Hùng** (reads parries, a kick through the block, a lunge, nets); the boss **Mộc Giác** (antler sweeps, a charge, roots; its veins burst into poison; a recognition beat at phase 3) | `src/data/foes.ts`, `src/artFoes.ts` |
@@ -100,7 +112,7 @@ URL options: `?quick=1` (straight into the stage with a throwaway save: used by 
 
 ## Kits (ADR-0010)
 
-The greybox defaults to the canon **Prologue kit**: brush-knife, 8-frame parry, block and herb pouch, with no class abilities. Add **`?kit=kiem`** to the URL to load the **Kiếm Khách** kit, which adds the 12-frame parry, Thế, Riposte, Phá Thế and the straight sword. **`?kit=anh`** loads **Ảnh Vệ**: twin blades, the quicker string, the 6-frame perfect dodge, Ảnh, and Ảnh Kích. Without an override, the kit comes from the save's class (`CH1_CLASS`).
+The greybox defaults to the canon **Prologue kit**: brush-knife, 8-frame parry, block and herb pouch, with no class abilities. Add **`?kit=kiem`** to the URL to load the **Kiếm Khách** kit, which adds the 12-frame parry, Thế, Riposte, Phá Thế and the straight sword. **`?kit=anh`** loads **Ảnh Vệ**: twin blades, the quicker string, the 6-frame perfect dodge, Ảnh, and Ảnh Kích. **`?kit=linh`** loads **Ngự Linh** and **`?kit=co`** **Cơ Sư** (Phase 4, below). Without an override, the kit comes from the save's class (`CH1_CLASS`).
 
 ## What is implemented
 

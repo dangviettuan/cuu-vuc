@@ -289,6 +289,50 @@ export function mocGiac(pose: MgPose): Px {
   return Q.outline();
 }
 
+/* ---- the hero's class kit (Phase 4): Cơ Sư's bolt and clamp trap, Ngự Linh's gust ---- */
+/** A crossbow bolt, flying right: iron head, shaft, two fletchings. Nỏ Ba's are banded red (they pierce). */
+export function bolt(noBa: boolean): Px {
+  const P = new Px(12, 4);
+  P.line(1, 2, 9, 2, "#8a6a45"); P.set(10, 2, "#c8d0d4"); P.set(11, 2, "#e3eaec"); P.set(10, 1, "#9aa4a8"); P.set(10, 3, "#9aa4a8");
+  P.set(1, 1, "#d8d0b8"); P.set(2, 1, "#d8d0b8"); P.set(1, 3, "#b8b098"); P.set(2, 3, "#b8b098");
+  if (noBa) { P.set(5, 2, "#c0392b"); P.set(6, 2, "#c0392b"); }
+  return P;
+}
+/** The clamp trap (Bẫy Kẹp): two toothed iron jaws on a wooden plate, open (set) or sprung shut. */
+export function trap(state: "open" | "shut" | "armed"): Px {
+  const P = new Px(22, 10), iron = "#6f7a7e", dark = "#3e4548", hi = "#aab4b8", wood = "#6b4a2f";
+  P.rect(3, 8, 16, 2, wood); P.rect(3, 8, 16, 1, shade(wood, 1.2));
+  P.rect(10, 6, 2, 2, dark); // the trigger plate's spring
+  if (state === "shut") {
+    P.rect(6, 3, 10, 5, iron); P.rect(6, 3, 10, 1, hi);
+    for (let x = 7; x < 16; x += 2) P.set(x, 5, dark); // teeth meshed
+  } else {
+    P.line(2, 7, 7, 2, iron); P.line(2, 8, 7, 3, dark); P.line(19, 7, 14, 2, iron); P.line(19, 8, 14, 3, dark);
+    for (const [x, y] of [[3, 5], [5, 3], [18, 5], [16, 3]]) P.set(x, y - 1, hi); // teeth
+    P.rect(8, 7, 6, 1, state === "armed" ? "#ffc860" : hi); // the trigger plate: gold once primed
+  }
+  return P;
+}
+/** Phong Linh: a gust, three pale swept strokes (two frames). */
+export function gust(f: number): Px {
+  const P = new Px(40, 30), c0 = "#e6f4ec", c1 = "#a8d8c0";
+  for (let i = 0; i < 3; i++) {
+    const y = 6 + i * 9 + (f ? 1 : 0), x0 = 4 + (i % 2) * 6 + f * 3;
+    P.line(x0, y, x0 + 22, y - 3, i === 1 ? c0 : c1); P.line(x0 + 22, y - 3, x0 + 30, y + 1, c1);
+  }
+  return P;
+}
+/** The spirit ward: a broken ring of pale green light. */
+export function wardRing(): Px {
+  const P = new Px(36, 44), c = "#b8f0c8", d = "#6fb07a";
+  for (let a = 0; a < Math.PI * 2; a += 0.09) {
+    if (Math.floor(a / 0.6) % 3 === 2) continue;
+    const x = 18 + Math.cos(a) * 15, y = 22 + Math.sin(a) * 20;
+    P.set(Math.round(x), Math.round(y), c); P.set(Math.round(18 + Math.cos(a) * 14), Math.round(22 + Math.sin(a) * 19), d);
+  }
+  return P;
+}
+
 export function registerFoeTextures(scene: Phaser.Scene): void {
   const add = (key: string, px: Px) => { if (!scene.textures.exists(key)) scene.textures.addCanvas(key, px.toCanvas()); };
   [0, 1].forEach((i) => add(`deer_idle${i}`, deer({ bob: i })));
@@ -304,6 +348,9 @@ export function registerFoeTextures(scene: Phaser.Scene): void {
   add("cat_hurt", cat({ recoil: 2, squint: true })); add("cat_stun", cat({ squint: true, crouch: true })); add("cat_down", cat({ down: true }));
 
   for (const st of ["idle0", "idle1", "swell", "burst", "spent", "hurt", "dead"] as const) add(`pod_${st}`, pod(st));
+  add("bolt", bolt(false)); add("boltNoBa", bolt(true));
+  add("trap_open", trap("open")); add("trap_armed", trap("armed")); add("trap_shut", trap("shut"));
+  add("gust0", gust(0)); add("gust1", gust(1)); add("ward", wardRing());
 
   [0, 1].forEach((i) => add(`op_idle${i}`, operative({ bob: i })));
   for (let i = 0; i < 4; i++) { const dx = [4, 0, -4, 0][i]; add(`op_walk${i}`, operative({ front: dx, back: -dx })); }

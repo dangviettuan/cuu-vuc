@@ -122,6 +122,35 @@ export const STRINGS = {
   "i2.anh.e1": "Chị bảo nó chạy nhanh hơn nói.",
   "i2.anh.e2": "Chọn còn nhanh hơn chạy.",
 
+  // i2.chose.linh: he chooses Bà Rêu (new writing, same shape; the memory is the root wall parting on the way to the
+  // station, Prologue S8: a passage he was lent and never asked about)
+  "i2.linh.n1": "Anh nhớ đến con đường tới trạm.",
+  "i2.linh.n2": "Bức tường rễ tách ra trước mặt anh. Chậm rãi. Lặng lẽ.",
+  "i2.linh.n3": "Anh đã không làm gì cả.",
+  "i2.linh.n4": "Thứ trong áo đã làm. Anh chỉ việc bước qua, và chưa từng hỏi mình nợ ai lối đi ấy.",
+  "i2.linh.n5": "Anh nhìn về phía vòng nấm trắng.",
+  "i2.linh.p1": "Cháu chọn bà.",
+  "i2.linh.n6": "Diệp quay sang nhìn anh.",
+  "i2.linh.d1": "Em mới đi được một vòng.",
+  "i2.linh.p2": "Em biết.",
+  "i2.linh.n7": "Bà Rêu vẫn không mở mắt. Những đốm sáng xanh quanh vai bà chao đi một vòng, rồi dạt về phía anh, gần hơn lần trước một chút.",
+  "i2.linh.r1": "Ừ. Người biết mình đang mượn thì mới tìm đến đây.",
+
+  // i2.chose.co: he chooses Toản (new writing, same shape; the memory is a fish trap in the An Mộc stream, the
+  // childhood stream of i4.docDang.a3)
+  "i2.co.n1": "Anh nhớ đến bờ suối An Mộc.",
+  "i2.co.n2": "Cái lờ tre anh đặt từ tối hôm trước, miệng quay ngược dòng, chặn ngang khe đá chỗ nước chảy xiết nhất.",
+  "i2.co.n3": "Sáng ra, cá đã nằm trong đó.",
+  "i2.co.n4": "Không cần đuổi. Chỉ cần biết trước cá sẽ đi đường nào.",
+  "i2.co.n5": "Anh nhìn cái bẫy kẹp trên bàn.",
+  "i2.co.p1": "Cháu chọn ông.",
+  "i2.co.n6": "Diệp quay sang nhìn anh.",
+  "i2.co.d1": "Em mới đi được một vòng.",
+  "i2.co.p2": "Em biết.",
+  "i2.co.n7": "Toản vẫn không ngẩng lên. Ông lắp thêm một cái chốt. Cái bẫy kêu tách.",
+  "i2.co.t1": "Cậu là đứa đầu tiên hỏi nếu kẻ địch không đi đường đó thì sao.",
+  "i2.co.t2": "Thế là đủ để dạy.",
+
   // i2.train (kiem): the prose
   "i2.train.k.n1": "Một ngày không đủ để học gì cả.",
   "i2.train.k.n2": "Lão Trụ nói vậy ngay từ đầu.",
@@ -180,10 +209,73 @@ export const STRINGS = {
   "i2.trained.a.n6": "Vẫn hai chữ ấy.",
   "i2.trained.a.n7": "Lần này anh biết đó không phải lời chê.",
 
+  // i2.train (linh): new writing, same shape as the kiem day. Bà Rêu teaches the ward (kết ấn); Diệp thrusts.
+  "i2.train.l.n1": "Bà Rêu không nói một ngày là nhiều hay ít.",
+  "i2.train.l.n2": "Bà vẫn ngồi giữa vòng nấm, mắt vẫn nhắm, và hỏi anh đêm qua ngủ có yên không. Rồi không đợi anh trả lời.",
+  "i2.train.l.r1": "Một ngày thì học được cách hỏi mượn. Còn cách trả thì cả đời chưa chắc đã xong.",
+  "i2.train.l.n3": "Bà đưa anh một cây gậy gỗ trơn, dài ngang vai. Đầu gậy buộc một lá bùa xanh nhỏ, bện bằng rễ cây. Không lưỡi, không mũi. Nhẹ hơn con dao phát.",
+  "i2.train.l.n4": "Anh cầm lên và lập tức thấy lá bùa ấm dần trong tay, như có thứ gì bên trong đang nghiêng đầu nhìn anh.",
+  "i2.train.l.p1": "Dao phát thì để đâu?",
+  "i2.train.l.r2": "Giữ lấy. Đó là thứ của cậu. Thứ của mình thì không phải trả.",
+  "i2.train.l.n5": "Anh giắt con dao phát vào thắt lưng.",
+  "i2.train.l.n6": "Bà Rêu dạy kết ấn.",
+  "i2.train.l.n7": "Không dạy gọi gió. Không dạy gọi rễ. Chỉ kết ấn.",
+  "i2.train.l.n8": "Bà bảo Diệp cầm giáo đâm vào anh, chậm. Anh giơ gậy lên thật sớm, giữ chặt trước ngực. Lá bùa tắt ngấm. Cán giáo thúc vào bụng anh.",
+  "i2.train.l.r3": "Sai.",
+  "i2.train.l.n9": "Diệp đâm lại. Lần này anh chờ. Chờ lâu quá. Cán giáo đến trước, đầu gậy đến sau, và anh ngồi bệt xuống giữa vòng nấm.",
+  "i2.train.l.n10": "Đến lần thứ ba mươi, bụng anh tím, khuỷu tay anh trầy, và anh bắt đầu ghét nấm.",
+  "i2.train.l.r4": "Cậu tưởng kết ấn là dựng tường. Giơ gậy lên thật sớm, giữ thật lâu, cho chắc ăn.",
+  "i2.train.l.p2": "Thế không phải à?",
+  "i2.train.l.r5": "Ấn là một lời xin. Xin đúng lúc thì linh cho. Xin sớm quá, linh không biết cậu xin cái gì.",
+  "i2.train.l.n11": "Bà gật đầu với Diệp. Chị đâm lần nữa.",
+  // i2.trained (linh): the ward does not stagger Diệp; the borrowing (gust, root) and the debt are named
+  "i2.trained.l.n1": "Lần này anh không giơ gậy lên trước. Anh nhìn mũi giáo. Đến khi nó gần chạm áo, anh mới ấn đầu gậy ra.",
+  "i2.trained.l.n2": "Lá bùa sáng lên. Cú đâm chạm vào khoảng không trước ngực anh và tan đi, như nước rót vào cát.",
+  "i2.trained.l.n3": "Diệp không loạng choạng. Chị chỉ đứng đó, giáo vẫn chĩa tới, như người vừa quên mất mình định làm gì.",
+  "i2.trained.l.n4": "Bà Rêu mở một mắt.",
+  "i2.trained.l.n5": "Nhìn lá bùa. Rồi nhìn anh.",
+  "i2.trained.l.r1": "Ừ. Linh nghe cậu rồi.",
+  "i2.trained.l.r2": "Từ giờ nó sẽ cho cậu mượn nhiều hơn. Gió để đẩy. Rễ để giữ.",
+  "i2.trained.l.r3": "Mượn bao nhiêu thì nợ bấy nhiêu. Nợ nhiều quá thì đến lá thuốc cũng chỉ chữa cho cậu được một nửa.",
+  "i2.trained.l.n6": "Rồi bà nhắm mắt lại.",
+  "i2.trained.l.n7": "Anh đứng đó, cây gậy trong tay, và lần đầu tiên nghĩ xem mình đang nợ những ai.",
+
+  // i2.train (co): new writing, same shape as the kiem day. Toản teaches the clamp trap; Diệp advances.
+  "i2.train.c.n1": "Toản bảo một ngày là thừa. Đủ để làm hỏng ba cái bẫy, và hiểu vì sao chúng hỏng.",
+  "i2.train.c.n2": "Ông nói thế mà vẫn không ngẩng lên khỏi cái bàn đầy chốt và lò xo.",
+  "i2.train.c.t1": "Một ngày thì học được một thứ. Là nhìn đất trước khi nhìn người.",
+  "i2.train.c.n3": "Ông đẩy sang cho anh một cây nỏ ngắn, báng gỗ sẫm, dây bện gân. Kèm theo một túi da nặng trĩu: chốt, lò xo, hàm kẹp gấp gọn, toàn những thứ anh không biết tên.",
+  "i2.train.c.n4": "Anh đeo túi lên vai và lập tức nghe mình kêu lách cách như một gánh đồng nát.",
+  "i2.train.c.p1": "Dao phát thì để đâu?",
+  "i2.train.c.t2": "Đeo bên hông. Nỏ đứt dây, bẫy kẹt chốt, thì cậu còn nó. Cái gì càng đơn giản thì càng ít hỏng.",
+  "i2.train.c.n5": "Anh đeo con dao phát bên hông, cạnh túi đồ nghề.",
+  "i2.train.c.n6": "Toản dạy đặt bẫy.",
+  "i2.train.c.n7": "Không dạy bắn. Không dạy ngắm. Chỉ đặt bẫy.",
+  "i2.train.c.n8": "Ông bảo Diệp cầm giáo tiến về phía anh. Anh quỳ xuống lắp bẫy ngay dưới chân mình. Chưa lắp xong, cán giáo đã gõ vào đầu.",
+  "i2.train.c.t3": "Sai.",
+  "i2.train.c.n9": "Lần sau anh đặt bẫy thật xa, giữa lối đi. Diệp nhìn cái bẫy, bước vòng qua nó, rồi gõ vào đầu anh lần nữa.",
+  "i2.train.c.n10": "Đến lần thứ ba mươi, đầu anh u, ngón tay anh tím vì chính hàm kẹp của mình, và anh bắt đầu ghét lò xo.",
+  "i2.train.c.t4": "Cậu tưởng đặt bẫy là đặt đâu đó rồi chờ người ta giẫm vào. Như rải thóc chờ gà.",
+  "i2.train.c.p2": "Thế không phải à?",
+  "i2.train.c.t5": "Bẫy đặt vào chỗ người ta sẽ phải bước tới. Cậu chọn trước. Rồi để họ tưởng là họ chọn.",
+  "i2.train.c.n11": "Diệp lùi về đầu lán, xoay giáo, tiến lần nữa.",
+  // i2.trained (co): the trap clamps the spear; parts and the lack of a block are named
+  "i2.trained.c.n1": "Lần này anh không nhìn cái bẫy. Anh nhìn chân Diệp, nhìn mũi giáo, nhìn chỗ chị buộc phải bước tới nếu muốn đâm trúng anh.",
+  "i2.trained.c.n2": "Anh quỳ xuống, đặt bẫy đúng chỗ ấy, rồi lùi một bước. Mũi giáo đâm xuống. Hàm kẹp sập lại, ngoạm chặt lấy cán giáo.",
+  "i2.trained.c.n3": "Diệp giật giáo. Không ra.",
+  "i2.trained.c.n4": "Toản ngẩng lên.",
+  "i2.trained.c.n5": "Nhìn cái bẫy. Rồi nhìn anh.",
+  "i2.trained.c.t1": "Bẫy tốt.",
+  "i2.trained.c.t2": "Mỗi cái bẫy tốn một bộ linh kiện. Hết thì về miếu Mạch mà lấy, hoặc gỡ của kẻ vừa ngã. Cậu không có khiên. Không chuẩn bị thì chạy.",
+  "i2.trained.c.n6": "Rồi ông lại cúi xuống bàn, như thể chuyện vừa rồi chẳng có gì đáng nói.",
+  "i2.trained.c.n7": "Diệp vẫn đang gỡ cán giáo khỏi hàm kẹp. Chị nhìn anh, không biết nên cười hay nên bực.",
+
   // i2.evening: the evening with Diệp
   "i2.evening.n1": "Tối hôm ấy, khi anh ngồi bóp vai trên sàn gỗ trước phòng Diệp, chị ngồi xuống cạnh anh.",
   "i2.evening.k.d1": "Lão Trụ.",
   "i2.evening.a.d1": "Én.",
+  "i2.evening.l.d1": "Bà Rêu.",
+  "i2.evening.c.d1": "Toản.",
   "i2.evening.p1": "Sao?",
   "i2.evening.k.d2": "Không sao. Chị tưởng em chọn Én.",
   "i2.evening.k.p2": "Én ném quả vào mặt em.",
@@ -191,6 +283,13 @@ export const STRINGS = {
   "i2.evening.a.d2": "Không sao. Chị tưởng em chọn Lão Trụ.",
   "i2.evening.a.p2": "Lão Trụ hỏi có ai sắp chết à.",
   "i2.evening.a.d3": "Lão Trụ hỏi câu đó với tất cả mọi người.",
+  // linh: a first crack (spec §1, Diệp's doubts); he answers it with "Chị chọn ai?"
+  "i2.evening.l.d2": "Không sao. Bà ấy hỏi em mang gì trong áo.",
+  "i2.evening.l.p2": "Bà ấy hỏi thế với tất cả mọi người.",
+  "i2.evening.l.d3": "Không. Chị dẫn bao nhiêu người xuống đó rồi. Bà ấy chưa hỏi ai câu ấy bao giờ.",
+  "i2.evening.c.d2": "Không sao. Chị tưởng em không chịu nổi ông ấy quá một buổi.",
+  "i2.evening.c.p2": "Ông ấy không nói nhiều.",
+  "i2.evening.c.d3": "Ông ấy không nói gì cả. Ông ấy chỉ sửa lời người khác.",
   "i2.evening.n2": "Anh im một lúc.",
   "i2.evening.p3": "Chị chọn ai?",
   "i2.evening.n3": "Diệp nhìn ra những ngọn đèn lồng.",
@@ -199,6 +298,8 @@ export const STRINGS = {
   "i2.evening.d5": "Mình không chắn giữa ai cả. Mình giữ cho không ai phải chắn.",
   "i2.evening.k.p4": "Nghe giống nhau.",
   "i2.evening.a.p4": "Nghe giống Én.",
+  "i2.evening.l.p4": "Nghe như không muốn nợ ai.",
+  "i2.evening.c.p4": "Nghe giống Toản.",
   "i2.evening.d6": "Không giống đâu. Rồi em sẽ thấy.",
 
   /* ---------------- I-3 "Dấu giày" ---------------- */
@@ -426,6 +527,7 @@ export const STRINGS = {
 const P = "who.player", D = "who.diep", EN = "who.en", RE = "who.baReu", TO = "who.toan", LT = "who.laoTru";
 const W = "who.warden", TW = "who.tuWife";
 const KIEM = { flag: "CH1_CLASS", is: "kiem" } as const, ANH = { flag: "CH1_CLASS", is: "anh" } as const;
+const LINH = { flag: "CH1_CLASS", is: "linh" } as const, CO = { flag: "CH1_CLASS", is: "co" } as const;
 const SPARED = { flag: "PRO_SOW_SPARED", is: true } as const, KILLED = { flag: "PRO_SOW_SPARED", is: false } as const;
 const TOLD = { flag: "PRO_VILLAGE_TOLD", is: true } as const;
 // CH1_KHE_VISITED is not in the brief's list of `when` flags, but `When` takes any FlagName: the night camp's thoughts
@@ -519,10 +621,10 @@ export const SCENES: Record<string, object[]> = {
   ],
   "i2.laoTru.again": [{ say: "i2.laoTru.l5", who: LT }],
 
-  /** The class choice. Wherever staging offers it (e.g. back at Diệp once the mentors have been met). Linh/co are
-   *  locked in this build, so only kiem/anh have outcome scenes. */
+  /** The class choice. Wherever staging offers it (e.g. back at Diệp once the mentors have been met). All four
+   *  classes are playable; each has an outcome scene. */
   "i2.choose": [
-    { choose: "ch1.class", then: { kiem: "i2.chose.kiem", anh: "i2.chose.anh" } },
+    { choose: "ch1.class", then: { kiem: "i2.chose.kiem", anh: "i2.chose.anh", linh: "i2.chose.linh", co: "i2.chose.co" } },
   ],
   /** He chooses Lão Trụ (the prose). At Lão Trụ's root; Diệp beside him.
    *  STAGING: if the choice was made elsewhere, walk hero and Diệp to Lão Trụ first. Give the straight sword in i2.train. */
@@ -551,12 +653,48 @@ export const SCENES: Record<string, object[]> = {
     { say: "i2.anh.n7" },
     { say: "i2.anh.e1", who: EN }, { say: "i2.anh.e2", who: EN },
   ],
+  /** He chooses Bà Rêu (new writing, same shape: the memory is the root wall parting for him on the way to the
+   *  station, a passage he never asked who lent). At her ring of white mushrooms; Diệp beside him.
+   *  STAGING: walk hero and Diệp to Bà Rêu first if needed. Give the staff in i2.train. */
+  "i2.chose.linh": [
+    { say: "i2.linh.n1" }, { say: "i2.linh.n2" },
+    { say: "i2.linh.n3" }, { say: "i2.linh.n4" },
+    { say: "i2.linh.n5" },
+    { say: "i2.linh.p1", who: P },
+    { face: "diep", dir: 1 }, // STAGING: Diệp turns to him (set dir to face the hero)
+    { say: "i2.linh.n6" },
+    { say: "i2.linh.d1", who: D },
+    { say: "i2.linh.p2", who: P },
+    // STAGING: the spirit lights round her shoulders drift toward him
+    { say: "i2.linh.n7" },
+    { say: "i2.linh.r1", who: RE },
+  ],
+  /** He chooses Toản (new writing, same shape: the memory is a fish trap set overnight in the An Mộc stream).
+   *  In Toản's shed; Diệp beside him. STAGING: walk hero and Diệp to Toản first if needed. Give the crossbow in
+   *  i2.train. */
+  "i2.chose.co": [
+    { say: "i2.co.n1" }, { say: "i2.co.n2" },
+    { say: "i2.co.n3" }, { say: "i2.co.n4" },
+    { say: "i2.co.n5" },
+    { say: "i2.co.p1", who: P },
+    { face: "diep", dir: 1 }, // STAGING: Diệp turns to him (set dir to face the hero)
+    { say: "i2.co.n6" },
+    { say: "i2.co.d1", who: D },
+    { say: "i2.co.p2", who: P },
+    { say: "i2.co.n7" },
+    { say: "i2.co.t1", who: TO }, { say: "i2.co.t2", who: TO },
+  ],
 
   /** The day of training (spec I-2: a short training stage teaching the class kit). Hero + the chosen mentor.
    *  kiem: Lão Trụ teaches the parry with a bamboo switch; prop: the straight practice sword (class starter weapon,
    *  spec §10), the brush-knife tied at his other hip as a keepsake.
    *  anh: Én teaches the dodge, throwing hard green fruit; prop: twin short curved blades, the brush-knife on his back.
-   *  STAGING: at the end, a drill: kiem = parry the bamboo; anh = perfect-dodge a thrown fruit. On success play i2.trained. */
+   *  linh: Bà Rêu teaches the ward (kết ấn) while Diệp thrusts with her spear butt; prop: a plain wooden staff with a
+   *  small green spirit charm bound to its head, the brush-knife tucked in his belt.
+   *  co: Toản teaches the clamp trap while Diệp advances with her spear; prop: a short crossbow and a leather toolkit
+   *  of pins, springs and folded clamp jaws, the brush-knife at his hip beside the kit.
+   *  STAGING: at the end, a drill: kiem = parry the bamboo; anh = perfect-dodge a thrown fruit; linh = ward three of
+   *  Diệp's thrusts; co = catch three of Diệp's advances in traps. On success play i2.trained. */
   "i2.train": [
     // kiem (prose)
     { say: "i2.train.k.n1", when: KIEM }, { say: "i2.train.k.n2", when: KIEM },
@@ -594,7 +732,45 @@ export const SCENES: Record<string, object[]> = {
     { say: "i2.train.a.p2", who: P, when: ANH },
     { say: "i2.train.a.e5", who: EN, when: ANH },
     { say: "i2.train.a.n11", when: ANH },
-    // STAGING: the drill (the player lands one parry / one perfect dodge), then i2.trained
+    // linh (new writing, same shape)
+    { say: "i2.train.l.n1", when: LINH }, { say: "i2.train.l.n2", when: LINH },
+    { say: "i2.train.l.r1", who: RE, when: LINH },
+    // STAGING (linh): Bà Rêu hands him the staff with the green charm
+    { say: "i2.train.l.n3", when: LINH }, { say: "i2.train.l.n4", when: LINH },
+    { say: "i2.train.l.p1", who: P, when: LINH },
+    { say: "i2.train.l.r2", who: RE, when: LINH },
+    { say: "i2.train.l.n5", when: LINH },
+    { say: "i2.train.l.n6", when: LINH }, { say: "i2.train.l.n7", when: LINH },
+    // STAGING (linh): Diệp steps in and thrusts with the spear butt
+    { say: "i2.train.l.n8", when: LINH },
+    { say: "i2.train.l.r3", who: RE, when: LINH },
+    { say: "i2.train.l.n9", when: LINH },
+    { say: "i2.train.l.r3", who: RE, when: LINH },
+    { say: "i2.train.l.n10", when: LINH },
+    { say: "i2.train.l.r4", who: RE, when: LINH },
+    { say: "i2.train.l.p2", who: P, when: LINH },
+    { say: "i2.train.l.r5", who: RE, when: LINH },
+    { say: "i2.train.l.n11", when: LINH },
+    // co (new writing, same shape)
+    { say: "i2.train.c.n1", when: CO }, { say: "i2.train.c.n2", when: CO },
+    { say: "i2.train.c.t1", who: TO, when: CO },
+    // STAGING (co): Toản pushes the crossbow and the toolkit across his bench to him
+    { say: "i2.train.c.n3", when: CO }, { say: "i2.train.c.n4", when: CO },
+    { say: "i2.train.c.p1", who: P, when: CO },
+    { say: "i2.train.c.t2", who: TO, when: CO },
+    { say: "i2.train.c.n5", when: CO },
+    { say: "i2.train.c.n6", when: CO }, { say: "i2.train.c.n7", when: CO },
+    // STAGING (co): Diệp advances on him with her spear; he kneels to set a trap
+    { say: "i2.train.c.n8", when: CO },
+    { say: "i2.train.c.t3", who: TO, when: CO },
+    { say: "i2.train.c.n9", when: CO },
+    { say: "i2.train.c.t3", who: TO, when: CO },
+    { say: "i2.train.c.n10", when: CO },
+    { say: "i2.train.c.t4", who: TO, when: CO },
+    { say: "i2.train.c.p2", who: P, when: CO },
+    { say: "i2.train.c.t5", who: TO, when: CO },
+    { say: "i2.train.c.n11", when: CO },
+    // STAGING: the drill (parries / perfect dodges / wards / trapped advances, as the class's hint says), then i2.trained
   ],
   /** After the drill succeeds. */
   "i2.trained": [
@@ -607,6 +783,17 @@ export const SCENES: Record<string, object[]> = {
     { say: "i2.trained.a.n3", when: ANH }, { say: "i2.trained.a.n4", when: ANH }, { say: "i2.trained.a.n5", when: ANH },
     { say: "i2.trained.a.e1", who: EN, when: ANH },
     { say: "i2.trained.a.n6", when: ANH }, { say: "i2.trained.a.n7", when: ANH },
+
+    { say: "i2.trained.l.n1", when: LINH }, { say: "i2.trained.l.n2", when: LINH },
+    { say: "i2.trained.l.n3", when: LINH }, { say: "i2.trained.l.n4", when: LINH }, { say: "i2.trained.l.n5", when: LINH },
+    { say: "i2.trained.l.r1", who: RE, when: LINH },
+    { say: "i2.trained.l.r2", who: RE, when: LINH }, { say: "i2.trained.l.r3", who: RE, when: LINH },
+    { say: "i2.trained.l.n6", when: LINH }, { say: "i2.trained.l.n7", when: LINH },
+
+    { say: "i2.trained.c.n1", when: CO }, { say: "i2.trained.c.n2", when: CO },
+    { say: "i2.trained.c.n3", when: CO }, { say: "i2.trained.c.n4", when: CO }, { say: "i2.trained.c.n5", when: CO },
+    { say: "i2.trained.c.t1", who: TO, when: CO }, { say: "i2.trained.c.t2", who: TO, when: CO },
+    { say: "i2.trained.c.n6", when: CO }, { say: "i2.trained.c.n7", when: CO },
     { mark: "i2.trained" },
   ],
 
@@ -615,6 +802,7 @@ export const SCENES: Record<string, object[]> = {
   "i2.evening": [
     { say: "i2.evening.n1" },
     { say: "i2.evening.k.d1", who: D, when: KIEM }, { say: "i2.evening.a.d1", who: D, when: ANH },
+    { say: "i2.evening.l.d1", who: D, when: LINH }, { say: "i2.evening.c.d1", who: D, when: CO },
     { say: "i2.evening.p1", who: P },
     { say: "i2.evening.k.d2", who: D, when: KIEM },
     { say: "i2.evening.k.p2", who: P, when: KIEM },
@@ -622,6 +810,12 @@ export const SCENES: Record<string, object[]> = {
     { say: "i2.evening.a.d2", who: D, when: ANH },
     { say: "i2.evening.a.p2", who: P, when: ANH },
     { say: "i2.evening.a.d3", who: D, when: ANH },
+    { say: "i2.evening.l.d2", who: D, when: LINH },
+    { say: "i2.evening.l.p2", who: P, when: LINH },
+    { say: "i2.evening.l.d3", who: D, when: LINH },
+    { say: "i2.evening.c.d2", who: D, when: CO },
+    { say: "i2.evening.c.p2", who: P, when: CO },
+    { say: "i2.evening.c.d3", who: D, when: CO },
     { say: "i2.evening.n2" }, { wait: 600 },
     { say: "i2.evening.p3", who: P },
     { say: "i2.evening.n3" },
@@ -629,6 +823,7 @@ export const SCENES: Record<string, object[]> = {
     { say: "i2.evening.n4" },
     { say: "i2.evening.d5", who: D },
     { say: "i2.evening.k.p4", who: P, when: KIEM }, { say: "i2.evening.a.p4", who: P, when: ANH },
+    { say: "i2.evening.l.p4", who: P, when: LINH }, { say: "i2.evening.c.p4", who: P, when: CO },
     { say: "i2.evening.d6", who: D },
   ],
 
@@ -906,15 +1101,15 @@ export const SCENES: Record<string, object[]> = {
 
 /** Choices. */
 export const SCRIPTS: Record<string, object> = {
-  /** I-2 class choice (spec §5, §14 CH1_CLASS). Only Kiếm Khách and Ảnh Vệ are playable in this build. */
+  /** I-2 class choice (spec §5, §14 CH1_CLASS). All four classes are playable. */
   "ch1.class": {
     id: "ch1.class",
     lines: [{ who: "who.diep", text: "i2.choose.d1" }, { text: "i2.choose.n1" }],
     options: [
       { text: "i2.choose.kiem", outcome: "kiem", flags: { CH1_CLASS: "kiem" } },
       { text: "i2.choose.anh", outcome: "anh", flags: { CH1_CLASS: "anh" } },
-      { text: "i2.choose.linh", outcome: "linh", flags: { CH1_CLASS: "linh" }, locked: true },
-      { text: "i2.choose.co", outcome: "co", flags: { CH1_CLASS: "co" }, locked: true },
+      { text: "i2.choose.linh", outcome: "linh", flags: { CH1_CLASS: "linh" } },
+      { text: "i2.choose.co", outcome: "co", flags: { CH1_CLASS: "co" } },
     ],
   },
 };

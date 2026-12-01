@@ -168,6 +168,32 @@ This maps the Gameplay README's prototype target **[GB]** to actual content:
 - **Ảnh Kích** (the Blink Strike): **J during a dodge** spends 1 Ảnh. He dashes on through, cutting everything along an ~80 px path (26 damage), and turns to face back. He cannot be hit during it.
 - **Not yet built:** Ảnh Phân and Cửu Liên.
 
+**Ngự Linh in the greybox** *(2026-12-01, Phase 4)*:
+- **Kit:** a wooden staff with a spirit charm. Its string is a little slower than the sword's (startup 6 frames; 9/9/14 damage) and reaches 8 px further.
+- **The ward** (the perfect defence): I opens a 10-frame ward. **A hit that lands in it comes to nothing, whatever it is**: a charge, roots, a net or spores, which no parry can stop. **It staggers nothing**, so there is no Riposte; that is the price of stopping everything. Holding I after the window still blocks (universal rules).
+- **Linh is a debt** (0–100). Abilities borrow against it, and nothing can be borrowed past 100.
+  - It repays itself at 7 per second, after 1.5 s without borrowing. **A perfect ward repays 25 at once.**
+  - **Over-borrowed** (above 60): herbs heal half. The HUD bar turns red past the gold tick.
+- **From a held ward:**
+  - **J, Phong Linh** (borrows 25): a gust about 110 px long. 6 damage, heavy knockback, poise 30. **It blows spores and nets out of the air.**
+  - **K, Mộc Linh** (borrows 35): a root spirit seizes the nearest enemy in front within 170 px. It is bound for 1.4 s (bosses 0.7 s) and takes 10.
+- **Trả Nợ:** a full-charge heavy with at least 30 owed spends **the whole debt** as power: +0.4 damage and +0.6 poise per point owed.
+- **Roots open armour:** an enemy held by roots (Mộc Linh, Rễ Giữ) is open. Độc Đằng takes full damage while bound.
+- **Not yet built:** skill-tree variations of the spirits.
+
+**Cơ Sư in the greybox** *(2026-12-01, Phase 4)*:
+- **Kit:** a crossbow and toolkit. **J fires a bolt**: 9 damage, 480 px/s, 280 px range, at most one every 0.36 s, on the ground or in the air. Its strike covers shoulder to knee, so low beasts are not shot over. **There is no parry and no block:** he dodges or he prepares.
+- **The clamp trap** (Bẫy Kẹp, the perfect defence):
+  - I kneels (0.3 s) and sets a trap at his feet for **one linh kiện**. At most two lie set; a third takes up the oldest.
+  - **It primes after 0.35 s.** An enemy that steps on it, **or strikes where it lies**, is clamped: bound for 1.6 s (bosses 0.8 s), wounded for 14, and opened as if parried.
+  - Bolts into a clamped enemy deal ×1.5.
+- **Linh kiện:** up to 4. They are refilled at checkpoints and on respawn (crafted there). Every beaten enemy drops one.
+- **K:** a short charge is a stock bash (the universal heavy, at a short reach). **A full charge is Nỏ Ba:** three piercing bolts, 14 each, for one part.
+- **Độc Đằng:** it never moves, so a trap catches it only through its **low sweep**, the strike other classes must jump. Its chest-high lash passes over.
+- **Not yet built:** Ròng Rọc and Chốt.
+
+**The perfect defence by class** (it triggers Rễ Giữ, and it is what the I-2 training counts): Kiếm Khách and the classless kit parry; Ảnh Vệ perfect-dodges; Ngự Linh wards; Cơ Sư springs a trap.
+
 **Poison and Rễ Giữ in the greybox** *(2026-11-26, Phase 3)*:
 - **Poison:**
   - Exposure (poison mist; later spores, vines and Độc Đằng) fills a 100-point meter, which drains once exposure stops.
@@ -181,7 +207,7 @@ This maps the Gameplay README's prototype target **[GB]** to actual content:
   - A perfect defence makes roots erupt and bind every enemy within 90 px: 1.2 s for beasts, 0.6 s for bosses.
   - A bound enemy is frozen mid-pose. Its attack clock pauses, so a windup resumes where it stopped rather than landing under the roots.
   - 4 s cooldown.
-  - **The trigger follows the class's own defence:** a parry for Kiếm Khách (and the classless kit), a perfect dodge for Ảnh Vệ.
+  - **The trigger follows the class's own perfect defence** (see "The perfect defence by class" above).
   - Its HUD icon dims while it recharges.
 
-**Greybox kits** *(amended, [ADR-0010](../decisions/ADR-0010-prologue-kit-and-class-kits.md))*: the greybox defaults to the canon **Prologue kit**: brush-knife, 8-frame parry, block and herb pouch, with no class ability. `?kit=kiem` loads the Kiếm Khách kit (12-frame parry, Thế, Riposte and Phá Thế) for testing, and `?kit=anh` loads Ảnh Vệ. In play, the kit comes from the save's `CH1_CLASS`, chosen in Ch. I.
+**Greybox kits** *(amended, [ADR-0010](../decisions/ADR-0010-prologue-kit-and-class-kits.md))*: the greybox defaults to the canon **Prologue kit**: brush-knife, 8-frame parry, block and herb pouch, with no class ability. `?kit=kiem` loads the Kiếm Khách kit (12-frame parry, Thế, Riposte and Phá Thế) for testing, `?kit=anh` loads Ảnh Vệ, `?kit=linh` Ngự Linh and `?kit=co` Cơ Sư. In play, the kit comes from the save's `CH1_CLASS`, chosen in Ch. I.

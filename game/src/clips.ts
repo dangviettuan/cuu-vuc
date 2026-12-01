@@ -3,7 +3,7 @@
  * Attack clips are *built from tuning.ts*: the windup/active/recovery frame runs sum exactly to the
  * AttackDef timings, and gameplay reads the frame tag to open the hitbox (animation-driven hitboxes).
  */
-import { AIR_SLASH, ANH, AttackDef, DODGE, HEAVY, KIT, LIGHT, LIGHT_ANH, PARRY, PHA_THE, PLAYER, RIPOSTE, f } from "./tuning";
+import { AIR_SLASH, ANH, AttackDef, CO, DODGE, HEAVY, KIT, LIGHT, LIGHT_ANH, LIGHT_LINH, LINH, PARRY, PHA_THE, PLAYER, RIPOSTE, f } from "./tuning";
 import { Clip, PRI, clip, loop, phase } from "./anim";
 
 type Set3 = { w: [string, number][]; a: [string, number, string?][]; r: [string, number][] };
@@ -40,6 +40,16 @@ export const PC = {
   light: [attack("light1", LIGHT[0], SWING_A), attack("light2", LIGHT[1], SWING_B), attack("light3", LIGHT[2], OVERHEAD)],
   /** Ảnh Vệ's quicker string (twin blades), same drawings, shorter holds. */
   lightAnh: [attack("anh1", LIGHT_ANH[0], SWING_A), attack("anh2", LIGHT_ANH[1], SWING_B), attack("anh3", LIGHT_ANH[2], OVERHEAD)],
+  /** Ngự Linh's staff string: the same drawings, the staff's timings. */
+  lightLinh: [attack("linh1", LIGHT_LINH[0], SWING_A), attack("linh2", LIGHT_LINH[1], SWING_B), attack("linh3", LIGHT_LINH[2], OVERHEAD)],
+  /** Phong Linh: from the ward, the staff thrust out flat; the gust leaves on the active frames. */
+  phong: attack("phong", LINH.phong, { w: [["p_g1", 1]], a: [["p_parry", 1, "swing"]], r: [["p_parry", 0.5], ["p_g1", 0.5]] }),
+  /** Mộc Linh: the staff planted, held still while the spirit rises. */
+  summon: clip("summon", phase(LINH.mocCast + 120, "summon", [["p_g1", 0.4], ["p_plant", 0.6]]), PRI.ACTION),
+  /** Cơ Sư: aim, then the recoil (replayed for each of Nỏ Ba's bolts). */
+  shoot: clip("shoot", [...phase(CO.bolt.startup, "windup", [["p_aim", 1]]), { key: "p_recoil", ms: 90, event: "swing" }, { key: "p_aim", ms: CO.bolt.recovery }], PRI.ACTION),
+  /** Cơ Sư: kneeling to set a trap. */
+  setTrap: clip("setTrap", phase(CO.setMs, "setTrap", [["p_heal0", 0.5], ["p_kneel", 0.5]]), PRI.ACTION),
   /** Ảnh Kích: the dodge carries on into a cut through, then a turn. */
   anhKich: clip("anhKich", [
     ...phase(ANH.blink.active, "active", [["p_d1", 0.3], ["p_aS", 0.35, "swing"], ["p_aH", 0.35]]),
@@ -62,7 +72,7 @@ export const PC = {
 };
 
 /** Light string: 1 down-diagonal, 2 rising, 3 overhead slam. */
-export const lightClip = (combo: number): Clip => (KIT.id === "anh" ? PC.lightAnh : PC.light)[Math.min(combo, 2)];
+export const lightClip = (combo: number): Clip => (KIT.id === "anh" ? PC.lightAnh : KIT.id === "linh" ? PC.lightLinh : PC.light)[Math.min(combo, 2)];
 
 /** Boar clips by texture prefix: "boar" (the startled boars) or "rboar" (the rooted boar in S6). */
 function boarClips(k: string) {

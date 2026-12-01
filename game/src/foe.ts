@@ -235,15 +235,19 @@ export class Fighter extends Enemy {
     return this.hitList;
   }
 
-  /** Armoured (Độc Đằng): only a fraction of a hit gets through unless it is open (stunned, staggered). */
+  /**
+   * Armoured (Độc Đằng): only a fraction of a hit gets through unless it is open: stunned, staggered, or held by roots
+   * (Ngự Linh's Mộc Linh, Rễ Giữ: the vines that armour it are seized).
+   */
   takeHit(hit: PlayerHit): void {
-    const a = this.def.armor;
-    super.takeHit(a && this.state !== "stun" && this.state !== "stagger" ? { ...hit, damage: Math.max(1, Math.round(hit.damage * a)) } : hit);
+    super.takeHit(this.def.armor && !this.open ? { ...hit, damage: Math.max(1, Math.round(hit.damage * this.def.armor)) } : hit);
   }
-  /** Open to full damage right now (for feedback). */
-  get open(): boolean { return !this.def.armor || this.state === "stun" || this.state === "stagger"; }
+  /** Open to full damage right now. */
+  get open(): boolean { return !this.def.armor || this.state === "stun" || this.state === "stagger" || this.bound; }
 
   private parried(): void { this.stunFor = this.def.parriedStunMs; this.enter("stun"); this.kb = -this.facing * 120 / this.kbResist; }
+  /** Cơ Sư's clamp trap caught it, or the strike it made: as a parry would, it is stunned (and so open). */
+  clamped(): void { if (this.isAlive() && !["down", "beat", "dormant", "leave", "flee"].includes(this.state)) this.parried(); }
 
   protected onDamaged(hit: PlayerHit): void {
     const d = this.def;
