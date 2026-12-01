@@ -60,11 +60,20 @@ export function loadSave(): SaveData | null {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const s = JSON.parse(raw) as SaveData;
-      if (s && s.v === 1 && typeof s.name === "string") { current = { ...s, taken: s.taken ?? [], done: s.done ?? [], flags: s.flags ?? {}, items: s.items ?? [] }; return current; }
+      if (s && s.v === 1 && typeof s.name === "string") { current = upgrade({ ...s, taken: s.taken ?? [], done: s.done ?? [], flags: s.flags ?? {}, items: s.items ?? [] }); return current; }
     }
   } catch { /* corrupt or unavailable: treated as no save */ }
   current = null;
   return null;
+}
+
+/**
+ * Saves from an older build. Up to v0.6 the Prologue ended at the station (`prologue-s8-station` done, no Continue);
+ * since v0.7 the rod scene leads into Chapter I, so a finished Prologue resumes at its start.
+ */
+function upgrade(s: SaveData): SaveData {
+  if (s.stage === "prologue-s8-station" && s.done.includes(s.stage)) { s.stage = "ch1-road"; s.checkpoint = null; }
+  return s;
 }
 
 export function save(): SaveData | null { return current; }

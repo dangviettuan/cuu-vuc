@@ -10,7 +10,7 @@ The log of real people playing the greybox, collected with the playtest guide an
   - Answers from v0.6 are read separately from T1's for boss difficulty. "Minutes played" now means the whole Prologue.
 - **v0.7** (Phase 3, merged 2026-12-01): the Prologue runs on into **Chapter I "Thanh Mộc"**, I-1 → I-7 (the class choice with Kiếm Khách or Ảnh Vệ, Diệp as an ally, Làng Khê, Độc Đằng, Mộc Giác, Hùng, C1: Sẻ). The Prologue is unchanged from v0.6.
   - Chapter I's fights are **greybox numbers, untuned by play**: log which fights felt unfair or trivial, and with which class.
-  - A tester who already finished the Prologue can skip to Chapter I with `?quick=1&stage=ch1-road` (a throwaway save; Prologue choices then count as their defaults).
+  - A tester who finished the Prologue on v0.6 picks **Tiếp tục** on the title: the save resumes at the start of Chapter I with their own Prologue choices (needs the `fix-v06-continue` fix). `?quick=1&stage=ch1-road` also skips there, with a throwaway save, default choices, and no resume after a reload.
 **Target** (REVIEW-2026-11-23 §1, PLAYTEST_REPORT I-01): a skilled first-time player dies **1–3 times** at Nanh Rễ. The boss should rate **about 3/5**, and no hit should feel unfair.
 
 ## What we are deciding

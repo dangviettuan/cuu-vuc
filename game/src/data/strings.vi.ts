@@ -16,7 +16,7 @@ import { STRINGS as CH1_I6I7 } from "./ch1/text-i6i7";
 const base = {
   // ---- title, onboarding
   "title.game": "CỬU VỰC",
-  "title.sub": "Bản thử nghiệm: Mở đầu · An Mộc",
+  "title.sub": "Bản thử nghiệm: Mở đầu và Chương I",
   "title.continue": "Tiếp tục",
   "title.new": "Bắt đầu mới",
   "title.options": "Tùy chỉnh",
