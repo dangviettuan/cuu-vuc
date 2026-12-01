@@ -72,7 +72,7 @@ export abstract class Enemy extends Phaser.Physics.Arcade.Sprite implements Hitt
     if (!this.isAlive() || !this.struck.first(hit.id)) return;
     this.hp = Math.max(0, this.hp - hit.damage);
     flash(this, true); this.flashUntil = this.now + ENEMY_FLASH;
-    this.kb = hit.direction * (hit.guardBreak ? 150 : 90) / this.kbResist;
+    this.kb = hit.direction * (hit.guardBreak ? 150 : 90) * (hit.push ?? 1) / this.kbResist;
     this.onDamaged(hit);
   }
   protected abstract onDamaged(hit: PlayerHit): void;

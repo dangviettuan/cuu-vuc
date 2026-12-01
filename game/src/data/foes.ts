@@ -185,7 +185,11 @@ export const HUNG: FoeDef = {
     { id: "lunge", range: [70, 170], weight: 0.8, tell: 520, active: 240, recovery: 520, box: [-4, 34, 12, 26], damage: 16, knockback: 220, parryable: true,
       motion: { during: "active", vx: 260 }, cue: "tellBlade", frames: fr("hung", "thrustW", "thrustA", "cutR") },
     { id: "net", range: [100, 240], weight: 0.5, tell: 520, active: 160, recovery: 600, damage: 0, knockback: 0, parryable: false, snare: 900,
-      shot: { kind: "net", speed: 250, y: 34, lift: 100, gravity: 420 }, cue: "tellThrow", frames: fr("hung", "throwW", "throwA", "cutR") },
+      chain: "rush", shot: { kind: "net", speed: 250, y: 34, lift: 100, gravity: 420 }, cue: "tellThrow", frames: fr("hung", "throwW", "throwA", "cutR") },
+    // the net is thrown to close in: he runs in behind it and cuts (M4: without it, a hero who kept his distance faced
+    // net after net and nothing else). A netted hero is untouchable until the net lets go, so this never lands on one.
+    { id: "rush", range: [0, 260], weight: 0, chainOnly: true, tell: 440, active: 300, recovery: 560, box: [-4, 34, 12, 26], damage: 14, knockback: 220, parryable: true,
+      motion: { during: "active", vx: 320 }, cue: "tellBlade", frames: fr("hung", "thrustW", "thrustA", "cutR") },
   ],
 };
 
