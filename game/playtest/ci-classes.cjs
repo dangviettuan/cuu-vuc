@@ -98,6 +98,16 @@ const BASE = process.env.GAME_URL || "http://localhost:5173/";
   });
   step("Ngự Linh: Độc Đằng held by roots is open (11 of 30 through the vines; all 30 while bound)", dd.closed === 11 && dd.bound === 30, dd);
 
+  // two swings overlapping one body (his and Diệp's) land once each, however they interleave (the M4 double-hit bug:
+  // a one-swing memory let them take turns and land again every frame)
+  const dh = await ev(() => {
+    const b = window.__cuuVuc.scene.getScene("Stage").boss, h0 = b.hp; b.bind(2000, window.__cuuVuc.scene.getScene("Stage").sim);
+    const a = { id: 92001, rect: null, damage: 5, guardBreak: false, poise: 0, direction: 1 }, c = { id: 92002, rect: null, damage: 5, guardBreak: false, poise: 0, direction: 1 };
+    for (let i = 0; i < 6; i++) { b.takeHit(a); b.takeHit(c); }
+    return { lost: h0 - b.hp };
+  });
+  step("two interleaved swings land once each (10, not 60)", dh.lost === 10, dh);
+
   /* ---------------- Cơ Sư ---------------- */
   await open("ch1-sandbox", "co");
   const c0 = await ev(() => ({ strip: window.__cuuVuc.scene.getScene("UI").stripLines[1].text, parts: window.__cuuVuc.scene.getScene("Stage").player.parts }));
