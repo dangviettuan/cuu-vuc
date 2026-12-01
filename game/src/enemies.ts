@@ -26,12 +26,28 @@ export const tell = (ms: number) => ms * ctx.diff.telegraph;
 export type EnemyEvent = "step" | "paw" | "stomp" | "thud" | "dead" | "skid" | "tellBoar" | "tellCharge" | "tellSwipe" | "tellStomp" | "glint"
   | "tellBlade" | "tellThrow" | "tellSpore" | "tellPounce" | "tellAntler" | "burst";
 
+/**
+ * The swings that have landed on something, so each lands once. It keeps the last few, not only the last: with Diệp
+ * fighting beside him (and bolts in the air), two swings overlap one body at once, and a one-slot memory let them take
+ * turns, landing again every frame (found by the M4 balance bot).
+ */
+export class SwingMemory {
+  private readonly ids: number[] = [];
+  /** True the first time this swing lands; false after. */
+  first(id: number): boolean {
+    if (this.ids.includes(id)) return false;
+    this.ids.push(id); if (this.ids.length > 12) this.ids.shift();
+    return true;
+  }
+}
+
 export abstract class Enemy extends Phaser.Physics.Arcade.Sprite implements Hittable {
   hp: number;
   facing: 1 | -1 = -1;
   readonly anim: Animator;
   protected now = 0;
-  protected lastSwing = -1;
+  /** Swings that have already landed (one hit per swing). Several at once (his, Diệp's, bolts), so not just the last. */
+  protected readonly struck = new SwingMemory();
   protected flashUntil = 0;
   protected stateAt = 0;
   /** Knockback velocity, eased out exponentially and added on top of AI movement. */
@@ -53,8 +69,7 @@ export abstract class Enemy extends Phaser.Physics.Arcade.Sprite implements Hitt
   hurtbox(): Phaser.Geom.Rectangle { const b = this.b; return this.hb.setTo(b.x, b.y, b.width, b.height); }
 
   takeHit(hit: PlayerHit): void {
-    if (!this.isAlive() || hit.id === this.lastSwing) return;
-    this.lastSwing = hit.id;
+    if (!this.isAlive() || !this.struck.first(hit.id)) return;
     this.hp = Math.max(0, this.hp - hit.damage);
     flash(this, true); this.flashUntil = this.now + ENEMY_FLASH;
     this.kb = hit.direction * (hit.guardBreak ? 150 : 90) / this.kbResist;
@@ -508,7 +523,7 @@ export class NanhRe extends Enemy {
 export class Bush implements Hittable {
   img: Phaser.Physics.Arcade.Image;
   hp = 3;
-  private lastSwing = -1;
+  private readonly struck = new SwingMemory();
   private shakeUntil = 0;
   private readonly hb = new Phaser.Geom.Rectangle();
   onCleared: () => void = () => {};
@@ -521,8 +536,8 @@ export class Bush implements Hittable {
   isAlive(): boolean { return this.hp > 0; }
   hurtbox(): Phaser.Geom.Rectangle { const b = this.img.body as Phaser.Physics.Arcade.StaticBody; return this.hb.setTo(b.x, b.y, b.width, b.height); }
   takeHit(hit: PlayerHit): void {
-    if (!this.isAlive() || hit.id === this.lastSwing) return;
-    this.lastSwing = hit.id; this.hp--;
+    if (!this.isAlive() || !this.struck.first(hit.id)) return;
+    this.hp--;
     this.shakeUntil = this.img.scene.time.now + 160;
     this.onHit(this.img.x, this.img.y - 12);
     if (this.hp <= 0) this.clear(true);
