@@ -202,8 +202,10 @@ export const CO = {
   clampMs: 1600,
   clampDamage: 14,
   clampBonus: 1.5,
-  bolt: { damage: 9, speed: 480, range: 280, startup: f(6), recovery: f(14), interval: 360, poise: 4 },
-  noBa: { damage: 14, count: 3, gapMs: 90, poise: 12 },
+  // M4: 9 every 360 ms matched a melee string's damage per second from safe range, all fight long (the bot beat Hùng in
+  // 11 s untouched); bolts now chip, and traps (bolts into a clamped enemy hit harder) and Nỏ Ba are the damage
+  bolt: { damage: 7, speed: 480, range: 280, startup: f(6), recovery: f(14), interval: 420, poise: 4, push: 0.2 },
+  noBa: { damage: 14, count: 3, gapMs: 90, poise: 12, push: 0.5 },
 } as const;
 
 /** Heavy attack: chargeable, 2 levels (Bible §2). */

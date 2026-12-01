@@ -18,7 +18,7 @@ export class Bolt {
   constructor(scene: Phaser.Scene, public x: number, readonly y: number, readonly dir: 1 | -1, readonly pierce: boolean) {
     this.img = scene.add.image(x, y, pierce ? "boltNoBa" : "bolt").setDepth(11).setFlipX(dir < 0);
     const d = pierce ? CO.noBa : CO.bolt;
-    this.hit = { id: nextBoltId++, rect: new Phaser.Geom.Rectangle(), damage: d.damage, guardBreak: false, poise: d.poise, direction: dir };
+    this.hit = { id: nextBoltId++, rect: new Phaser.Geom.Rectangle(), damage: d.damage, guardBreak: false, poise: d.poise, direction: dir, push: d.push };
   }
   tick(dt: number): void {
     if (this.done) return;

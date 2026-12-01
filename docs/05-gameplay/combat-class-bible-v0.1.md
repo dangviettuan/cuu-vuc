@@ -182,7 +182,7 @@ This maps the Gameplay README's prototype target **[GB]** to actual content:
 - **Not yet built:** skill-tree variations of the spirits.
 
 **Cơ Sư in the greybox** *(2026-12-01, Phase 4)*:
-- **Kit:** a crossbow and toolkit. **J fires a bolt**: 9 damage, 480 px/s, 280 px range, at most one every 0.36 s, on the ground or in the air. Its strike covers shoulder to knee, so low beasts are not shot over. **There is no parry and no block:** he dodges or he prepares.
+- **Kit:** a crossbow and toolkit. **J fires a bolt**: 7 damage, 480 px/s, 280 px range, at most one every 0.42 s, on the ground or in the air. A bolt pushes a fifth as hard as a blade (Nỏ Ba bolts half). *(M4: it was 9 every 0.36 s, a melee string's damage per second from safe range all fight long; bolts now chip, and the trap and Nỏ Ba are the damage.)* Its strike covers shoulder to knee, so low beasts are not shot over. **There is no parry and no block:** he dodges or he prepares.
 - **The clamp trap** (Bẫy Kẹp, the perfect defence):
   - I kneels (0.3 s) and sets a trap at his feet for **one linh kiện**. At most two lie set; a third takes up the oldest.
   - **It primes after 0.35 s.** An enemy that steps on it, **or strikes where it lies**, is clamped: bound for 1.6 s (bosses 0.8 s), wounded for 14, and opened as if parried.

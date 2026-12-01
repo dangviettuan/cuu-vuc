@@ -106,7 +106,7 @@ Each mentor briefly states a view on *what strength is for* **[PB L9]**, as a li
 - **Hùng** reads parries:
   - **Feint:** if the hero is already guarding at the end of the tell, the cut waits him out.
   - **Kick:** goes through a block.
-  - **At range:** a lunge and a net.
+  - **At range:** a lunge and a net. **The net is thrown to close in:** he rushes in behind it and cuts (M4). A netted hero is untouchable until the net lets go, so the rush only brings him close; a hero who dodged the net faces the cut. Without it, a hero who kept his distance (Cơ Sư) faced net after net and nothing else.
 
 ## 8. Main boss — Mộc Giác
 

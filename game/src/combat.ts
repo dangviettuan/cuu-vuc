@@ -25,6 +25,8 @@ export interface PlayerHit {
   /** Poise damage to bosses (AttackDef.poise, else `damage` for guard breaks, else 0). */
   poise: number;
   direction: 1 | -1;
+  /** Knockback scale (default 1). A bolt barely pushes, or a stream of them would hold a walking enemy off for good. */
+  push?: number;
 }
 
 export type HitResult = "hit" | "dodged" | "perfectDodge" | "parried" | "warded" | "blocked" | "ignored";

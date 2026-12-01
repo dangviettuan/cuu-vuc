@@ -99,7 +99,13 @@ Scope: the class choice shows all four mentors; Kiếm Khách and Ảnh Vệ wer
 1. **Ngự Linh** (done): staff; the spirit ward (a timed I cancels any hit, staggers nothing); the Linh debt (borrowed by Phong Linh and Mộc Linh, repaid over time and by perfect wards; over-borrowed, herbs heal half); Trả Nợ.
 2. **Cơ Sư** (done): crossbow bolts; clamp traps instead of a parry (the trap that clamps is the perfect defence, and opens Độc Đằng through its low sweep); linh kiện parts; Nỏ Ba.
 3. **Chapter I** (done): both classes open at the choice, with their mentor's choice, training, evening, Độc Đằng and absorption lines; the training counts wards and traps; full Chapter I runs for all four classes in CI.
-4. **Balance** (next): the Chapter I bosses against each class, from v0.8 playtests (the guide asks returning testers to try a new class). The numbers are first guesses (Combat Bible, greybox notes).
+4. **Balance** (in progress on `m4-balance`): the Chapter I bosses against each class.
+   - **The balance bot** (`game/playtest/balance.cjs`) fights each boss with each class many times, reacting to tells with a human delay and timing error. It is a yardstick for comparing classes and changes, not a human: absolute difficulty still comes from v0.8 playtests.
+   - **Found and fixed:**
+     - a swing landed again every frame when Diệp's overlapped it (hotfixed live, PR #6);
+     - Hùng had nothing but his net against a hero who kept his distance (he now rushes in behind it);
+     - Cơ Sư's bolts matched a melee string's damage per second from safe range (now 7 every 0.42 s, with a fifth of a blade's push).
+   - **First pass (steady bot, 6 runs, one attempt each):** every class wins Độc Đằng and Hùng in most runs. Each class has a fight that presses it: Ảnh Vệ and Cơ Sư against Mộc Giác (50–67%), Cơ Sư against Độc Đằng (83%, the most damage taken). Kiếm Khách is the strongest overall (its 12-frame parry and free Riposte).
 
 Next:
 - **a 3–5 person human playtest** (review §8; in progress, `game/playtest/HUMAN_PLAYTESTS.md`), then tune Nanh Rễ from it on the branch;
