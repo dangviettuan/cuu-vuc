@@ -86,10 +86,19 @@
   - S7: the shrine, Nanh Rễ and choice C2;
   - **S8 "Lối rễ"**: the aftermath (shaped by C1 and C2), the keeper's hint (optional), the spare satchel and red thread, the roots parting, the station and its clues; the end card.
 
+**Phase 3 is merged and live** (2026-12-01, v0.7): **Chapter I "Thanh Mộc"** (review §10), open to playtesters before its fights are tuned by play. Milestones:
+1. **Class system and Ảnh Vệ** (done): the class comes from the save (`CH1_CLASS`) and redraws the hero's weapon. Ảnh Vệ is the second class, which tests build identity against Kiếm Khách.
+2. **Poison and Rễ Giữ** (done): poison buildup, antidotes; the first Mạch Ấn, where a perfect defence (parry or perfect dodge) binds nearby enemies with roots.
+3. **Diệp as an AI ally** (done): she follows him, fights with the thrust and sweep her Ch. VIII duel will echo, gives way to tells, and gets up when knocked down.
+4. **Thanh Mộc enemies and bosses** (done; greybox balance, not yet tuned by play): root-corrupted beasts, spore pods, vines, regrowing roots, Cương's operatives; Độc Đằng, Hùng, Mộc Giác.
+5. **The stages I-1 to I-7** (done, greybox): from prose Chương 3–6, with the class choice, C1 (Sẻ), Làng Khê (optional) and every Prologue flag paid off. The Prologue now runs on into Chapter I, which ends on its own end card.
+
+Scope: the class choice shows all four mentors; **Kiếm Khách and Ảnh Vệ are playable**, Ngự Linh and Cơ Sư are present but not yet open.
+
 Next:
 - **a 3–5 person human playtest** (review §8; in progress, `game/playtest/HUMAN_PLAYTESTS.md`), then tune Nanh Rễ from it on the branch;
 - a human pass on the whole Prologue's pacing (it is now about 20–30 minutes, much of it reading);
-- then Ch. I (review §10 Phase 3).
+- tune Chapter I's fights (Độc Đằng, Mộc Giác, Hùng, the Cut gauntlet) and both classes from v0.7 playtests.
 
 Roadmap:
 

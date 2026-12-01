@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { AIR_SLASH, AttackDef, BLOCK, DODGE, HEAVY, KIT, LIGHT, PARRY, PHA_THE, PHA_THE_COST, PLAYER, RIPOSTE, RIPOSTE_WINDOW } from "./tuning";
+import { AIR_SLASH, ANH, AttackDef, BLOCK, DODGE, HEAVY, KIT, LIGHT, LIGHT_ANH, PARRY, PHA_THE, PHA_THE_COST, PLAYER, POISON, RIPOSTE, RIPOSTE_WINDOW } from "./tuning";
 import { EnemyHit, HitResult, PlayerHit, flash } from "./combat";
 import { Animator } from "./anim";
 import { PC, lightClip } from "./clips";
@@ -18,12 +18,13 @@ export interface Controls {
   herbPressed: boolean;
 }
 
-type State = "move" | "light" | "air" | "charge" | "heavy" | "riposte" | "phaThe" | "dodge" | "parry" | "block" | "unguard" | "heal" | "hurt" | "dead";
+type State = "move" | "light" | "air" | "charge" | "heavy" | "riposte" | "phaThe" | "blink" | "dodge" | "parry" | "block" | "unguard" | "heal" | "hurt" | "snared" | "dead";
 export type PlayerEvent =
-  | "parry" | "block" | "guardBreak" | "perfectDodge" | "hurt" | "riposte" | "phaThe" | "heal" | "dead"
+  | "parry" | "block" | "guardBreak" | "perfectDodge" | "hurt" | "riposte" | "phaThe" | "blink" | "anh" | "crit" | "heal" | "dead"
+  | "poisoned" | "cured" | "snared"
   | "jump" | "land" | "dodge" | "step" | "skid" | "swing" | "slam" | "ghost" | "thud";
 
-const ATTACKING: ReadonlySet<State> = new Set(["light", "air", "heavy", "riposte", "phaThe"]);
+const ATTACKING: ReadonlySet<State> = new Set(["light", "air", "heavy", "riposte", "phaThe", "blink"]);
 /** States in which stamina does not regenerate. */
 const NO_REGEN: ReadonlySet<State> = new Set(["dead", "charge", "dodge", "block"]);
 const clamp = Phaser.Math.Clamp;
@@ -32,8 +33,9 @@ const BUFFER_MS = 150;
 const NEVER = -1e9;
 
 /**
- * The protagonist. The kit (tuning.ts `KIT`, ADR-0010) is the canon Prologue kit by default: brush-knife, universal
- * 8-frame parry, block. `?kit=kiem` adds the Kiếm Khách class kit: 12-frame parry, Thế, Riposte, Phá Thế.
+ * The protagonist. The kit (tuning.ts `KIT`, ADR-0010) is the canon Prologue kit until the class is chosen in Ch. I:
+ * brush-knife, universal 8-frame parry, block. Kiếm Khách adds the 12-frame parry, Thế, Riposte and Phá Thế; Ảnh Vệ the
+ * quicker twin-blade string, the 6-frame perfect dodge, Ảnh and its crit window, and Ảnh Kích.
  * Gameplay state (`state`) and presentation (`present()` → Animator clips) are separate:
  * gameplay decides what is happening, presentation decides which frames show it.
  * Attack hit windows are read from the animation's frame tags (src/clips.ts).
@@ -42,6 +44,20 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   hp: number = PLAYER.maxHp;
   stamina: number = PLAYER.maxStamina;
   the = 0; // Thế: Kiếm Khách stance charge
+  /** Ảnh: Ảnh Vệ's charge (perfect dodges, a full string landed), spent on Ảnh Kích. */
+  anh = 0;
+  /** Ảnh Vệ: hits until this time crit (opened by a perfect dodge). */
+  critUntil = 0;
+  /** Poison buildup (0–POISON.max); full, he is poisoned until `poisonedUntil`. */
+  poison = 0;
+  poisonedUntil = 0;
+  private poisonAt = -1e9;
+  private poisonCarry = 0;
+  /** Antidote herbs carried, and the pouch's antidote slots (found like herbs, refilled at shrines). */
+  antidotes = 0;
+  antidoteCap = 0;
+  private usingAntidote = false;
+  private snareMs = 0;
   herbs = 0;
   /**
    * Herb pouch capacity (review D4): each herb found adds a slot, up to PLAYER.herbCapMax. Respawning and resting at a
@@ -106,7 +122,17 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   riposteReady(now: number): boolean { return now < this.riposteUntil && !this.isDead(); }
   /** Picking up a field herb: a new pouch slot (up to the cap), filled. */
   addHerb(): void { if (this.herbCap < PLAYER.herbCapMax) this.herbCap++; this.herbs = Math.min(this.herbCap, this.herbs + 1); }
-  refillHerbs(): void { this.herbs = this.herbCap; }
+  refillHerbs(): void { this.herbs = this.herbCap; this.antidotes = this.antidoteCap; }
+  addAntidote(): void { if (this.antidoteCap < POISON.antidoteCapMax) this.antidoteCap++; this.antidotes = Math.min(this.antidoteCap, this.antidotes + 1); }
+  get poisoned(): boolean { return this.now < this.poisonedUntil && !this.isDead(); }
+  /** Poison exposure (a spore cloud, a vine): builds the meter; full, he is poisoned (a fresh dose restarts the clock). */
+  addPoison(amount: number): void {
+    if (this.isDead() || amount <= 0) return;
+    this.poisonAt = this.now;
+    if (this.poisoned) { this.poisonedUntil = Math.max(this.poisonedUntil, this.now + POISON.durationMs * 0.5); return; }
+    this.poison = Math.min(POISON.max, this.poison + amount);
+    if (this.poison >= POISON.max) { this.poison = 0; this.poisonedUntil = this.now + POISON.durationMs; this.onEvent("poisoned"); }
+  }
   get body2(): Phaser.Physics.Arcade.Body { return this.body as Phaser.Physics.Arcade.Body; }
   get grounded(): boolean { return this.body2.blocked.down || this.body2.touching.down; }
   isDead(): boolean { return this.state === "dead"; }
@@ -119,7 +145,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   }
 
   respawn(x: number, y: number): void {
-    this.hp = PLAYER.maxHp; this.stamina = PLAYER.maxStamina; this.the = 0; this.herbs = this.herbCap;
+    this.hp = PLAYER.maxHp; this.stamina = PLAYER.maxStamina; this.the = 0; this.anh = 0; this.critUntil = 0; this.herbs = this.herbCap;
+    this.poison = 0; this.poisonedUntil = 0; this.antidotes = this.antidoteCap;
     this.setPosition(x, y); this.body2.setVelocity(0, 0);
     this.setAlpha(1); flash(this, false);
     this.attack = null;
@@ -140,7 +167,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   private startAttack(def: AttackDef, damage: number, s: State, slashLevel: number): void {
     this.attack = def; this.attackDamage = damage; this.swingId++; this.slashLevel = slashLevel;
     this.enter(s);
-    const c = s === "heavy" ? PC.heavy : s === "riposte" ? PC.riposte : s === "phaThe" ? PC.phaThe : s === "air" ? PC.air : lightClip(this.combo);
+    const c = s === "heavy" ? PC.heavy : s === "riposte" ? PC.riposte : s === "phaThe" ? PC.phaThe : s === "air" ? PC.air : s === "blink" ? PC.anhKich : lightClip(this.combo);
     this.anim.play(c, true, true);
   }
 
@@ -163,6 +190,13 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     if (now > this.flashUntil) flash(this, false);
     const t = now - this.stateAt;
     const dir = (c.right ? 1 : 0) - (c.left ? 1 : 0);
+    // poison: the meter drains when exposure stops; poisoned, health ebbs (never below 1)
+    if (now - this.poisonAt > POISON.drainDelay) this.poison = Math.max(0, this.poison - POISON.drainPerSec * sec);
+    if (this.poisoned && this.hp > 1) {
+      this.poisonCarry += POISON.dps * sec;
+      const d = Math.floor(this.poisonCarry);
+      if (d > 0) { this.poisonCarry -= d; this.hp = Math.max(1, this.hp - d); }
+    }
 
     switch (this.state) {
       case "move": {
@@ -179,9 +213,9 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         } else if (light && !grounded && !this.airSlashUsed && this.spend(AIR_SLASH.stamina)) { // the air slash (Phase 2)
           this.bufLight = NEVER; this.airSlashUsed = true;
           this.startAttack(AIR_SLASH, AIR_SLASH.damage, "air", 1);
-        } else if (light && grounded && this.spend(LIGHT[0].stamina)) {
+        } else if (light && grounded && this.spend(this.string[0].stamina)) {
           this.bufLight = NEVER;
-          this.combo = 0; this.comboQueued = false; this.startAttack(LIGHT[0], LIGHT[0].damage, "light", 0);
+          this.combo = 0; this.comboQueued = false; this.startAttack(this.string[0], this.string[0].damage, "light", 0);
         } else if (c.heavyHeld && grounded && this.stamina > HEAVY.stamina[0] * 0.5) {
           this.chargeAt = now; this.enter("charge"); this.anim.play(PC.charge, true, true);
         } else if (dodge && this.spend(DODGE.stamina)) {
@@ -190,7 +224,9 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         } else if (parry && this.spend(PARRY.stamina)) {
           this.bufParry = NEVER;
           this.parryAt = now; this.enter("parry"); body.setVelocityX(0); this.anim.play(PC.guard, true, true);
-        } else if (c.herbPressed && this.herbs > 0 && this.hp < PLAYER.maxHp && grounded) {
+        } else if (c.herbPressed && grounded && ((this.poisoned && this.antidotes > 0) || (this.herbs > 0 && this.hp < PLAYER.maxHp))) {
+          // while poisoned, the pouch gives an antidote first
+          this.usingAntidote = this.poisoned && this.antidotes > 0;
           this.enter("heal"); body.setVelocityX(0); this.anim.play(PC.heal, true, true);
         }
         break;
@@ -218,9 +254,9 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         if (tag === "recovery" && dodge && this.spend(DODGE.stamina)) { this.bufDodge = NEVER; this.attack = null; this.startDodge(dir); break; }
         const rp = this.anim.tagProgress();
         if (this.state === "light" && this.comboQueued && this.combo < 2 && tag === "recovery" && rp.t >= rp.len * 0.35) {
-          if (this.spend(LIGHT[this.combo + 1].stamina)) {
+          if (this.spend(this.string[this.combo + 1].stamina)) {
             this.combo++; this.comboQueued = false;
-            const next = LIGHT[this.combo];
+            const next = this.string[this.combo];
             this.startAttack(next, next.damage, "light", this.combo === 2 ? 1 : 0);
             break;
           }
@@ -239,7 +275,21 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         }
         break;
       }
+      case "blink": { // Ảnh Kích: on through at speed, cutting; then a turn to face what was passed
+        const a = this.anim.tag;
+        body.setVelocityX(a === "active" ? this.facing * ANH.blinkSpeed : 0);
+        this.setAlpha(a === "active" ? 0.55 : 1);
+        if (a === "active" && now - this.ghostAt > 30) { this.ghostAt = now; this.onEvent("ghost"); }
+        if (this.anim.finished) { this.setAlpha(1); this.attack = null; this.facing = this.facing > 0 ? -1 : 1; this.enter("move"); }
+        break;
+      }
       case "dodge": {
+        // Ảnh Vệ: J during a dodge, with Ảnh to spend, turns it into Ảnh Kích
+        if (KIT.id === "anh" && light && this.anh >= 1) {
+          this.bufLight = NEVER; this.anh--; this.setAlpha(1);
+          this.startAttack(ANH.blink, this.critical(ANH.blink.damage), "blink", 1); this.onEvent("blink");
+          break;
+        }
         body.setVelocityX(this.facing * DODGE.speed * (t < DODGE.duration * 0.7 ? 1 : 0.4));
         this.setAlpha(t < DODGE.iframes ? 0.6 : 1);
         if (now - this.ghostAt > 38 && t < DODGE.duration * 0.75) { this.ghostAt = now; this.onEvent("ghost"); }
@@ -248,8 +298,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       }
       case "parry":
         // still holding after the parry window: guard (review D6). Releasing early keeps the whiff recovery.
-        if (t >= PARRY.window + this.windowBonus && c.parryHeld) { this.enter("block"); this.anim.play(PC.block, true, true); }
-        else if (t >= PARRY.window + PARRY.recovery) this.enter("move");
+        if (t >= KIT.parryWindow + this.windowBonus && c.parryHeld) { this.enter("block"); this.anim.play(PC.block, true, true); }
+        else if (t >= KIT.parryWindow + PARRY.recovery) this.enter("move");
         break;
       case "block":
         this.horizontal(0, sec, 0.3);
@@ -264,13 +314,20 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         break;
       case "heal":
         if (t >= PLAYER.herbUseTime) {
-          this.herbs--; this.hp = Math.min(PLAYER.maxHp, this.hp + PLAYER.herbHeal);
-          this.onEvent("heal"); this.enter("move");
+          if (this.usingAntidote) {
+            this.antidotes--; this.poisonedUntil = 0; this.poison = 0; this.hp = Math.min(PLAYER.maxHp, this.hp + POISON.antidoteHeal);
+            this.onEvent("cured");
+          } else { this.herbs--; this.hp = Math.min(PLAYER.maxHp, this.hp + PLAYER.herbHeal); this.onEvent("heal"); }
+          this.usingAntidote = false; this.enter("move");
         }
         break;
       case "hurt":
         this.horizontal(0, sec, 0.3); // knockback eases out through deceleration
         if (t >= PLAYER.hurtStun) this.enter("move");
+        break;
+      case "snared": // a net or a vine holds him: he can only wait it out
+        this.horizontal(0, sec, 0.5);
+        if (t >= this.snareMs) this.enter("move");
         break;
       case "dead":
         body.setVelocityX(body.velocity.x * 0.85);
@@ -313,6 +370,22 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.setFlipX(a.name === "skid" ? b.velocity.x < 0 : this.facing < 0);
   }
 
+  /** The kit's light string. */
+  private get string(): AttackDef[] { return KIT.id === "anh" ? LIGHT_ANH : LIGHT; }
+
+  /** Ảnh Vệ's crit window: damage this hit would deal, raised while it is open. */
+  private critical(dmg: number): number { return this.now < this.critUntil ? Math.round(dmg * ANH.critMultiplier) : dmg; }
+
+  /**
+   * A hit of ours just dealt damage (the stage calls this). Ảnh Vệ: the third hit of the string builds Ảnh; a hit in
+   * the crit window is reported for its feedback.
+   */
+  landed(): void {
+    if (KIT.id !== "anh") return;
+    if (this.state === "light" && this.combo === 2 && this.anh < ANH.max) { this.anh++; this.onEvent("anh"); }
+    if (this.now < this.critUntil) this.onEvent("crit");
+  }
+
   private startDodge(dir: number): void {
     if (dir !== 0) this.facing = dir > 0 ? 1 : -1;
     this.dodgeAt = this.now; this.enter("dodge");
@@ -334,14 +407,15 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     const a = this.attack;
     if (!a || !ATTACKING.has(this.state) || this.anim.tag !== "active") return null;
     const b = this.body2;
-    const x = this.facing > 0 ? b.right : b.x - a.reach;
+    const reach = a.reach + (this.state === "blink" ? 0 : KIT.reachDelta);
+    const x = this.state === "blink" ? (this.facing > 0 ? b.x - 30 : b.right - reach + 30) : this.facing > 0 ? b.right : b.x - reach; // the blink cuts along its own path
     const h = this.hit;
-    h.id = this.swingId; h.damage = this.attackDamage; h.guardBreak = a.guardBreak; h.direction = this.facing;
+    h.id = this.swingId; h.damage = this.state === "blink" || this.state === "light" ? this.critical(this.attackDamage) : this.attackDamage; h.guardBreak = a.guardBreak; h.direction = this.facing;
     h.poise = a.poise ?? (a.guardBreak ? this.attackDamage : 0);
     // Cover chest to shins so low targets (brush, boars) are hittable; a.height sets a minimum.
     // The air slash reaches below the feet instead, so it can hit what the jump is clearing.
-    if (this.state === "air") h.rect.setTo(x, b.y + 8, a.reach, b.height + 4);
-    else h.rect.setTo(x, b.y + 8, a.reach, Math.max(a.height, b.height - 10));
+    if (this.state === "air") h.rect.setTo(x, b.y + 8, reach, b.height + 4);
+    else h.rect.setTo(x, b.y + 8, reach, Math.max(a.height, b.height - 10));
     return h;
   }
 
@@ -349,12 +423,16 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   receive(hit: EnemyHit): HitResult {
     const now = this.now;
     if (this.state === "dead" || this.hitIds.has(hit.id)) return "ignored";
+    if (this.state === "blink") { this.hitIds.add(hit.id); return "dodged"; } // Ảnh Kích is untouchable
     if (this.state === "dodge" && now - this.dodgeAt < DODGE.iframes + this.windowBonus) {
       this.hitIds.add(hit.id);
-      if (now - this.dodgeAt < DODGE.perfectWindow) { this.onEvent("perfectDodge"); return "perfectDodge"; }
+      if (now - this.dodgeAt < KIT.perfectDodge + this.windowBonus * 0.5) {
+        if (KIT.id === "anh") { this.anh = Math.min(ANH.max, this.anh + 1); this.critUntil = now + ANH.critWindow; }
+        this.onEvent("perfectDodge"); return "perfectDodge";
+      }
       return "dodged";
     }
-    if (this.state === "parry" && now - this.parryAt < PARRY.window + this.windowBonus && hit.parryable) {
+    if (this.state === "parry" && now - this.parryAt < KIT.parryWindow + this.windowBonus && hit.parryable) {
       this.hitIds.add(hit.id);
       // turn to face what was parried, so the riposte goes toward it (fix-pass finding: backwards parries whiffed the riposte)
       const toward = Math.sign(hit.rect.centerX - this.x);
@@ -370,6 +448,12 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     }
     if (now < this.invulnUntil) return "ignored";
     this.hitIds.add(hit.id);
+    if (hit.snare && hit.damage <= 0) { // a net: no wound, but it holds him
+      this.snareMs = hit.snare; this.attack = null; this.invulnUntil = now + hit.snare + 200;
+      this.body2.setVelocityX(0); this.enter("snared"); this.anim.play(PC.hurt, true, true); this.onEvent("snared");
+      return "hit";
+    }
+    if (hit.poison) this.addPoison(hit.poison);
     let damage = Math.max(1, Math.round(hit.damage * this.damageScale));
     // Block (review D6): only parryable hits, only from the front. Chip damage plus a stamina drain; a drain that
     // would empty stamina breaks the guard and the rest of the hit lands.

@@ -3,23 +3,29 @@ import { Player, Controls, PlayerEvent } from "../player";
 import { Boar, Bush, EnemyEvent, NanhRe, RootSpike, Runner, configureEnemies, setEnemyDifficulty } from "../enemies";
 import { EnemyHit, Hittable, PlayerHit, overlaps } from "../combat";
 import { Animator } from "../anim";
-import { HERB_GLINT, SHRINE_LIT } from "../clips";
+import { ANTIDOTE_GLINT, HERB_GLINT, SHRINE_LIT } from "../clips";
 import { Fx } from "../fx";
 import { sfx } from "../sfx";
 import { music } from "../music";
-import { KIT, PLAYER, VIEW, WORLD } from "../tuning";
+import { KIT, KitId, PLAYER, VIEW, WORLD, kitOverride, setKit } from "../tuning";
+import { rebuildHero } from "../art";
+import { buildOutlines } from "../outline";
 import { input } from "../core/input";
 import { t, StringKey } from "../core/i18n";
 import { Rng, runSeed } from "../core/rng";
 import { onSettings, settings } from "../core/settings";
-import { addItem, enterStage, getFlag, markDone, save, saveAtCheckpoint, setFlag } from "../core/save";
+import { addItem, addMachAn, enterStage, getFlag, hasMachAn, markDone, removeItem, save, saveAtCheckpoint, setFlag } from "../core/save";
 import { DIFFICULTY } from "../data/difficulty";
 import { FIRST_STAGE, STAGES } from "../data/stages";
 import type { StageDef, When } from "../data/stage";
-import { STAMPEDE } from "../data/enemies";
+import { RE_GIU, STAMPEDE } from "../data/enemies";
 import { SCRIPTS } from "../data/dialogue";
 import { CUTSCENES, CutSfx, Step } from "../data/cutscenes";
 import { Npc } from "../npc";
+import { Ally } from "../ally";
+import { Fighter, Shot } from "../foe";
+import { FOES } from "../data/foes";
+import type { DiepClip } from "../clips";
 import { text } from "../ui/text";
 import type { UIScene } from "./UI";
 
@@ -32,7 +38,8 @@ const EDGE = 12;
 export type StageMode = "new" | "continue" | "enter" | "quick";
 export interface StageInit { mode: StageMode }
 
-interface Herb { id: string; img: Phaser.GameObjects.Image; anim: Animator; baseY: number; phase: number; taken: boolean; }
+interface Herb { id: string; img: Phaser.GameObjects.Image; anim: Animator; baseY: number; phase: number; taken: boolean; kind: "herb" | "antidote"; }
+interface Mist { x: number; w: number; rate: number; puffs: { img: Phaser.GameObjects.Image; x: number; y: number; phase: number }[]; until: number; haze: Phaser.GameObjects.Rectangle[] }
 interface Drift { img: Phaser.GameObjects.Image; x: number; y: number; vx: number; vy: number; phase: number; }
 interface Sign { x: number; key: StringKey; label: Phaser.GameObjects.Text; }
 /** Something the interact key does when the hero stands near it: rest at a shrine, look at a thing, talk to someone. */
@@ -64,8 +71,11 @@ export class StageScene extends Phaser.Scene {
   private walls!: Phaser.Physics.Arcade.StaticGroup;
   private fx!: Fx;
   boars: Boar[] = [];
+  /** Ch. I enemies (the data-driven fighter, src/foe.ts). */
+  foes: Fighter[] = [];
+  private shots: Shot[] = [];
   bushes: Bush[] = [];
-  boss: NanhRe | null = null;
+  boss: NanhRe | Fighter | null = null;
   private roots: RootSpike[] = [];
   private herbs: Herb[] = [];
   private signs: Sign[] = [];
@@ -76,6 +86,8 @@ export class StageScene extends Phaser.Scene {
   private shrine: Phaser.GameObjects.Image | null = null;
   private shrineAnim: Animator | null = null;
   npcs = new Map<string, Npc>();
+  /** Diệp, when she fights beside him (Ch. I). */
+  ally: Ally | null = null;
   private props = new Map<string, Phaser.GameObjects.Image>();
   private interactables: Interactable[] = [];
   /** Story marks set in this visit to the stage (cutscenes, things used): they open `after` gates in the stage data. */
@@ -89,6 +101,12 @@ export class StageScene extends Phaser.Scene {
   private stampedeCue = 0;
   private birds: Bird[] = [];
   private stageRng = new Rng(1);
+  /** I-2 training: the defences counted so far. */
+  trained = 0;
+  private mists: Mist[] = [];
+  /** Rễ Giữ: the hero carries it, and when it can fire again (sim time). */
+  reGiu = false;
+  reGiuReady = 0;
   /** The cutscene playing, if any (gameplay input is locked; the pause menu can skip it). */
   cutscene: string | null = null;
   private skipping = false;
@@ -141,9 +159,14 @@ export class StageScene extends Phaser.Scene {
     this.boars = []; this.bushes = []; this.roots = []; this.herbs = []; this.signs = []; this.piglets = []; this.tufts = []; this.motes = []; this.leaves = [];
     this.gone = false;
     this.npcs = new Map(); this.props = new Map(); this.interactables = []; this.cutscene = null; this.skipping = false; this.heroWalk = null; this.leaving = false; this.boss = null;
+    this.mists = []; this.reGiuReady = 0; this.ally = null; this.foes = []; this.shots = []; this.trained = 0;
     this.marks = new Set(); this.played = new Set(); this.propAnims = []; this.blocks = []; this.runners = []; this.birds = []; this.stampedeAt = 0; this.stampedeCue = 0; this.inChoice = false;
     // what was used up and the pouch carry across stages (the save holds them; a fresh game starts empty)
     this.taken = new Set(sv?.taken ?? []);
+    // The class chosen in Ch. I (CH1_CLASS) sets the kit, and with it the weapon the hero is drawn with.
+    const cls = getFlag("CH1_CLASS");
+    setKit(kitOverride() ?? (cls === "kiem" || cls === "anh" ? (cls as KitId) : "prologue"));
+    if (rebuildHero(this, KIT.weapon)) buildOutlines(this, "p_");
     this.checkpoint = { x: def.start.x, y: def.groundY };
     this.seed = runSeed();
     configureEnemies(new Rng(this.seed), DIFFICULTY[settings().difficulty]);
@@ -172,6 +195,10 @@ export class StageScene extends Phaser.Scene {
       this.cameras.main.setBackgroundColor("#0a0e14");
     } else if (def.time === "noon") {
       this.add.rectangle(0, 0, VIEW.width, VIEW.height, 0xfff2c8, 0.08).setOrigin(0).setScrollFactor(0).setDepth(-4.5);
+    } else if (def.time === "deep") {
+      // Rừng Sâu (Ch. I): the canopy closes; green-black over the backdrop, the lane still lit enough to fight in
+      this.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0a1a10, 0.55).setOrigin(0).setScrollFactor(0).setDepth(-4.5);
+      this.cameras.main.setBackgroundColor("#0c160e");
     } else if (def.time === "dawn") {
       // S8: the cold grey before the sun, the sky paling (the lane keeps its colours)
       this.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x2a3a52, 0.42).setOrigin(0).setScrollFactor(0).setDepth(-4.5);
@@ -218,8 +245,12 @@ export class StageScene extends Phaser.Scene {
       if (this.taken.has(b.id)) bush.clear(false);
       this.bushes.push(bush);
     }
-    for (const h of def.herbs) if (!this.taken.has(h.id)) this.addHerb(h.id, h.x, h.y ?? def.groundY - 6);
+    for (const h of def.herbs) if (!this.taken.has(h.id)) this.addHerb(h.id, h.x, h.y ?? def.groundY - 6, h.kind ?? "herb");
+    for (const m of def.mists ?? []) this.addMist(m.x, m.w, m.rate ?? 40);
+    for (const id of def.grants ?? []) addMachAn(id);
+    this.reGiu = hasMachAn("reGiu") || (typeof location !== "undefined" && new URLSearchParams(location.search).get("ma") === "regiu");
     this.spawnBoars();
+    this.spawnFoes();
 
     // Shrine checkpoint (ADR-0006).
     const sh = def.shrines[0];
@@ -237,12 +268,25 @@ export class StageScene extends Phaser.Scene {
       }
     }
     this.player.herbCap = sv?.herbCap ?? 0;
+    this.player.antidoteCap = sv?.antidoteCap ?? 0;
     this.player.refillHerbs();
+
+    // Diệp, fighting beside him (Ch. I–IV).
+    if (def.ally) {
+      const a = new Ally(this, def.ally.x ?? this.player.x - 30, def.groundY);
+      this.physics.add.collider(a, this.solids);
+      a.onEvent = (e) => {
+        if (e === "down") { this.ui.toast(t("toast.diepDown"), 1600); sfx.hurt(); }
+        else if (e === "up") this.ui.toast(t("toast.diepUp"), 1200);
+        else if (e === "swing") sfx.swing(0);
+      };
+      this.ally = a;
+    }
 
     // People, and things to look at or use.
     for (const n of def.npcs ?? []) {
       if (!this.ok(n.when)) continue;
-      const npc = new Npc(this, n.x, def.groundY, n.id, n.clip, n.facing ?? 1, n.kind === "villager" ? n.look : undefined, n.rest);
+      const npc = new Npc(this, n.x, n.y ?? def.groundY, n.id, n.clip, n.facing ?? 1, n.kind === "villager" ? n.look : undefined, n.rest);
       if (n.bag) { npc.bag = true; npc.pose(n.clip); }
       if (n.hidden) npc.setVisible(false);
       this.npcs.set(n.id, npc);
@@ -255,10 +299,11 @@ export class StageScene extends Phaser.Scene {
           && !(ex.once && this.marks.has(ex.id)) && !this.cutscene });
     }
     for (const tk of def.talk ?? []) {
-      const npc = this.npcs.get(tk.npc);
+      const npc = this.npcs.get(tk.npc) ?? (tk.npc === "diep" ? this.ally : undefined);
       if (!npc || !this.ok(tk.when)) continue;
-      this.interactables.push({ x: npc.x, range: 30, y: def.groundY - 56, priority: 1, act: () => void this.runCutscene(tk.cutscene),
-        when: () => !this.cutscene && !this.leaving && this.has(tk.after) && !(tk.once && this.played.has(tk.cutscene)), at: () => npc.x });
+      // Diệp following keeps a step behind him (DIEP.followGap): her reach is wider, or she could never be talked to
+      this.interactables.push({ x: npc.x, range: npc === this.ally ? 52 : 30, y: def.groundY - 56, priority: 1, act: () => void this.runCutscene(tk.cutscene),
+        when: () => !this.cutscene && !this.leaving && this.has(tk.after) && !(tk.unless ?? []).some((m) => this.marks.has(m)) && !(tk.once && this.played.has(tk.cutscene)), at: () => npc.x });
     }
     // Ways shut until something happens.
     for (const bl of def.blocks ?? []) {
@@ -281,17 +326,29 @@ export class StageScene extends Phaser.Scene {
       }
       // at the entrance, so its dark roots frame the way in rather than sitting behind the fight
       if (ar.landmark) this.add.image(ar.landmark.x, def.groundY + 3, ar.landmark.key).setOrigin(0.5, 1).setDepth(-3);
-      const boss = new NanhRe(this, ar.boss.x, ar.min, ar.max);
+      const boss = ar.boss.kind === "nanhRe" ? new NanhRe(this, ar.boss.x, ar.min, ar.max) : new Fighter(this, ar.boss.x, FOES[ar.boss.kind], ar.min + 20, ar.max - 20);
       boss.facing = -1;
       this.boss = boss;
+      if (boss instanceof Fighter) {
+        boss.onShot = (kind, x, y, vx, vy, hit, g) => this.shots.push(new Shot(this, kind, x, y, vx, vy, hit, g));
+        boss.onDeath = () => {};
+      }
       this.physics.add.collider(boss, this.solids);
       // Registered once: the walls group is filled on engage and emptied on reset (review B1).
       this.physics.add.collider(this.player, this.walls);
+      if (this.ally) this.physics.add.collider(this.ally, this.walls);
       this.physics.add.collider(boss, this.walls);
       boss.onRoots = (xs, warn, dmg) => xs.forEach((x, i) => this.roots.push(new RootSpike(this, x, this.sim, warn + i * 40, dmg)));
       boss.onDown = () => this.bossDown();
-      boss.onPhase = (p) => { sfx.roar(); music.setIntensity(p); this.ui.toast(t(p === 2 ? "boss.nanhRe.p2" : "boss.nanhRe.p3")); this.cameras.main.shake(220, 0.006 * settings().shake); };
-      boss.onFx = (e, ex, ey) => this.onEnemyFx(e, ex, ey, boss.facing, 2.2);
+      boss.onPhase = (p) => {
+        sfx.roar(); music.setIntensity(p); this.cameras.main.shake(220, 0.006 * settings().shake);
+        const msg = ar.boss.kind === "nanhRe" ? (p === 2 ? "boss.nanhRe.p2" : "boss.nanhRe.p3") : ar.boss.phases?.[p - 2];
+        const scene = ar.phaseScenes?.[p - 2];
+        if (scene) void this.runCutscene(scene); else if (msg) this.ui.toast(t(msg), 2400);
+        // Mộc Giác's recognition: it lowers its head to his chest, and the half Mạch Ấn pulses wildly (spec §8)
+        if (boss instanceof Fighter && boss.def.phaseBeat?.[p]) { this.hitstop(120); void this.pulse(4); }
+      };
+      boss.onFx = (e, ex, ey) => { if (e === "burst" && boss instanceof Fighter) { sfx.stomp(); this.addMist(boss.x - boss.b.width / 2 - 50, boss.b.width + 100, 60, 3500); return; } this.onEnemyFx(e, ex, ey, boss.facing, 2.2); };
       if (ar.litter) {
         this.add.image(ar.litter.bushX, def.groundY, "bush0").setOrigin(0.5, 1).setDepth(7);
         for (let i = 0; i < ar.litter.n; i++) {
@@ -349,8 +406,40 @@ export class StageScene extends Phaser.Scene {
     }
   }
 
+  private foeDue(f: NonNullable<StageDef["foes"]>[number]): boolean {
+    return this.ok(f.when) && (!f.after || this.marks.has(f.after)) && !(f.id && this.marks.has(`${f.id}.down`));
+  }
+
+  /** Ch. I fighters from the stage data (`only`: one that arrives on a mark). */
+  private spawnFoes(only?: NonNullable<StageDef["foes"]>[number]): void {
+    for (const f of only ? [only] : this.def.foes ?? []) {
+      if (!this.foeDue(f) || (!only && f.after)) continue;
+      const foe = new Fighter(this, f.x, FOES[f.kind], f.min ?? f.x - 80, f.max ?? f.x + 80);
+      this.physics.add.collider(foe, this.solids);
+      foe.onFx = (e, ex, ey) => this.onEnemyFx(e, ex, ey, foe.facing, 1);
+      foe.onShot = (kind, x, y, vx, vy, hit, g) => this.shots.push(new Shot(this, kind, x, y, vx, vy, hit, g));
+      foe.onRoots = (xs, warn, dmg) => xs.forEach((x, i) => this.roots.push(new RootSpike(this, x, this.sim, warn + i * 40, dmg)));
+      if (f.id) foe.onDeath = () => { this.marks.add(`${f.id}.down`); };
+      foe.setData("spawn", f);
+      this.foes.push(foe);
+    }
+  }
+
+  /** Every living enemy body the hero, Diệp and Rễ Giữ deal with. */
+  private get fighters(): (Boar | NanhRe | Fighter)[] {
+    const out: (Boar | NanhRe | Fighter)[] = [...this.boars, ...this.foes];
+    if (this.boss) out.push(this.boss);
+    return out;
+  }
+
+  /** A scene that plays the first time something happens in a fight (stage `cues`), once. */
+  private cue(on: "reGiu" | "snared" | "poisoned"): void {
+    const c = this.def.cues?.find((x) => x.on === on);
+    if (c && !this.played.has(c.cutscene) && !this.cutscene) this.time.delayedCall(250, () => void this.runCutscene(c.cutscene));
+  }
+
   /** A flag condition from the stage data (C1 shapes S6). An unset flag counts as false: the prose branch. */
-  ok(w?: When): boolean { return !w || (getFlag(w.flag) ?? false) === w.is; }
+  ok(w?: When): boolean { return !w || (getFlag(w.flag) ?? (w.flag === "CH1_CLASS" ? "kiem" : false)) === w.is; } // unset: the prose's branch
   private has(marks?: string[]): boolean { return !marks || marks.every((m) => this.marks.has(m)); }
 
   private platform(x: number, y: number, w: number, h: number, oneWay = false, wood = false): void {
@@ -431,10 +520,46 @@ export class StageScene extends Phaser.Scene {
     this.jHint.setText(input.label("light"));
   }
 
-  private addHerb(id: string, x: number, y: number): void {
-    const img = this.add.image(x, y, "herb0").setOrigin(0.5, 1).setDepth(6);
-    const anim = new Animator(img); anim.play(HERB_GLINT); anim.update(Math.random() * 1500);
-    this.herbs.push({ id, img, anim, baseY: y, phase: Math.random() * 6, taken: false });
+  private addHerb(id: string, x: number, y: number, kind: "herb" | "antidote"): void {
+    const img = this.add.image(x, y, kind === "antidote" ? "antidote0" : "herb0").setOrigin(0.5, 1).setDepth(6);
+    const anim = new Animator(img); anim.play(kind === "antidote" ? ANTIDOTE_GLINT : HERB_GLINT); anim.update(Math.random() * 1500);
+    this.herbs.push({ id, img, anim, baseY: y, phase: Math.random() * 6, taken: false, kind });
+  }
+
+  /** Poison mist over ground (độc thảo): a low haze and drifting spore puffs, so the danger is visible before it is felt. */
+  private addMist(x: number, w: number, rate: number, lifeMs = 0): void {
+    const gy = this.def.groundY, haze: Phaser.GameObjects.Rectangle[] = [];
+    for (let i = 0; i < 4; i++) haze.push(this.add.rectangle(x + w / 2, gy - 6 - i * 7, w - i * 10, 8, 0x9ab84a, 0.17 - i * 0.035).setDepth(7));
+    const puffs: Mist["puffs"] = [];
+    for (let i = 0; i < Math.max(4, Math.round(w / 14)); i++) {
+      const img = this.add.image(0, 0, i % 3 ? "spore0" : "spore1").setDepth(7).setAlpha(0.7);
+      puffs.push({ img, x: x + Math.random() * w, y: gy - 4 - Math.random() * 30, phase: Math.random() * 6 });
+    }
+    // a cloud (a burst pod, a spore gob) thins out and is gone; a mist over ground stays
+    this.mists.push({ x, w, rate, puffs, until: lifeMs ? this.sim + lifeMs : 0, haze });
+  }
+
+  /**
+   * Rễ Giữ (Ch. I Mạch Ấn, Bible §5.2 #1): a perfect defence makes roots erupt and bind the enemies near him. Each class
+   * triggers it with its own defence: Kiếm Khách (and the classless kit) a parry, Ảnh Vệ a perfect dodge.
+   */
+  private rootsBind(): void {
+    const p = this.player;
+    if (!this.reGiu || this.sim < this.reGiuReady) return;
+    this.reGiuReady = this.sim + RE_GIU.cooldownMs;
+    const near = this.fighters.filter((e) => e.active && e.isAlive() && Math.abs(e.x - p.x) < RE_GIU.radius);
+    for (const e of near) {
+      e.bind(e instanceof NanhRe ? RE_GIU.bossMs : RE_GIU.bindMs, this.sim);
+      for (let i = -1; i <= 1; i++) {
+        const r = this.add.image(e.x + i * 10, this.def.groundY + 2, i ? "root0" : "root1").setOrigin(0.5, 1).setDepth(9).setScale(1, 0.1);
+        this.tweens.add({ targets: r, scaleY: i ? 0.6 : 0.9, duration: 120, ease: "Back.easeOut" });
+        this.time.delayedCall((e instanceof NanhRe ? RE_GIU.bossMs : RE_GIU.bindMs) - 150, () => this.tweens.add({ targets: r, scaleY: 0, alpha: 0, duration: 200, onComplete: () => r.destroy() }));
+      }
+      this.fx.sparkle(e.x, e.y - 14, 6, 0x7ee08a);
+    }
+    sfx.roots(); this.fx.ring(p.x, p.y - 20);
+    this.ui.toast(t(near.length ? "toast.reGiu" : "toast.reGiu.none"), 700);
+    if (near.length) this.cue("reGiu");
   }
 
   private float(x: number, y: number, s: string): void {
@@ -472,7 +597,10 @@ export class StageScene extends Phaser.Scene {
     if (!this.shrineLit) this.lightShrine(true);
     const missing = this.def.boars.filter((b) => this.boarDue(b) && !b.after).length - this.boars.filter((b) => b.active && b.isAlive()).length;
     if (missing > 0) { this.boars.forEach((b) => b.destroy()); this.boars = []; this.spawnBoars(); }
-    saveAtCheckpoint(this.def.id, sh.id, this.player.herbCap, this.taken);
+    // Ch. I enemies come back too (Bible §10), except humans who broke off and story enemies (`id`)
+    const foesMissing = (this.def.foes ?? []).filter((f) => this.foeDue(f) && !f.after && !f.id).length - this.foes.filter((f) => f.active && f.isAlive() && !(f.getData("spawn") as { id?: string }).id).length;
+    if (foesMissing > 0) { this.foes.filter((f) => !(f.getData("spawn") as { id?: string }).id).forEach((f) => f.destroy()); this.foes = this.foes.filter((f) => f.active); this.spawnFoes(); }
+    saveAtCheckpoint(this.def.id, sh.id, this.player.herbCap, this.taken, this.player.antidoteCap);
     this.ui.toast(t("toast.shrine"));
   }
 
@@ -485,7 +613,7 @@ export class StageScene extends Phaser.Scene {
   private leave(to: string, card?: StringKey[]): void {
     if (this.leaving) return;
     this.leaving = true;
-    enterStage(to, this.player.herbCap, this.taken);
+    enterStage(to, this.player.herbCap, this.taken, this.player.antidoteCap);
     music.stop(1.2);
     this.cameras.main.fadeOut(600, 0, 0, 0);
     this.time.delayedCall(650, () => this.ui.narrate(card ?? [], () => this.scene.restart({ mode: this.mode === "quick" ? "quick" : "enter" })));
@@ -518,6 +646,7 @@ export class StageScene extends Phaser.Scene {
     for (const st of steps) {
       if (this.gone) return false; // the stage was left (title, restart) mid-scene
       if ((st.when && !this.ok(st.when)) || (st.marks && !this.has(st.marks))) continue;
+      if ("play" in st) { const inner = CUTSCENES[st.play]; if (inner && !(await this.runSteps(inner))) return false; continue; }
       if ("choose" in st) {
         // A choice is never skipped: skipping stops here, and the branch after it plays normally.
         this.skipping = false; this.inChoice = true;
@@ -541,6 +670,7 @@ export class StageScene extends Phaser.Scene {
     this.skipping = true;
     this.ui.closeLine();
     for (const n of this.npcs.values()) n.finishWalk();
+    this.ally?.finishWalk();
     if (this.heroWalk) this.finishHeroWalk();
     for (const f of [...this.waits]) f();
   }
@@ -580,14 +710,25 @@ export class StageScene extends Phaser.Scene {
     if ("say" in st) return fast ? done : new Promise((res) => this.ui.line(st.who ?? null, st.say, res));
     if ("walk" in st) {
       if (st.walk === "player") return this.walkHero(st.to);
+      if (st.walk === "diep" && this.ally) {
+        if (fast) { this.ally.reset(st.to, this.def.groundY); this.ally.scripted = true; return done; }
+        const w = this.ally.walkTo(st.to);
+        return st.nowait ? done : w;
+      }
       const n = this.npcs.get(st.walk); if (!n) return done;
       if (fast) { n.x = st.to; n.pose("idle"); return done; }
       return n.walkTo(st.to);
     }
-    if ("face" in st) { if (st.face === "player") this.player.facing = st.dir; else { const n = this.npcs.get(st.face); if (n) n.facing = st.dir; } return done; }
-    if ("pose" in st) { this.npcs.get(st.pose)?.pose(st.clip); return done; }
+    if ("face" in st) {
+      if (st.face === "player") this.player.facing = st.dir;
+      else if (st.face === "diep" && this.ally) { this.ally.facing = st.dir; this.ally.setFlipX(st.dir < 0); }
+      else { const n = this.npcs.get(st.face); if (n) n.facing = st.dir; }
+      return done;
+    }
+    if ("pose" in st) { if (st.pose === "diep") this.ally?.pose(st.clip as unknown as DiepClip); else this.npcs.get(st.pose)?.pose(st.clip); return done; }
     if ("wait" in st) return fast ? done : this.delay(st.wait);
     if ("leaf" in st) return this.leafFall(st.leaf);
+    if ("hideProp" in st && st.hideProp === "boss") { this.boss?.setVisible(false); return done; }
     if ("hideProp" in st) { (this.props.get(st.hideProp) ?? this.npcs.get(st.hideProp))?.setVisible(false); return done; }
     if ("bag" in st) { const n = this.npcs.get(st.bag); if (n) { n.bag = true; n.pose(n.clip === "walk" ? "walk" : "idle"); } return done; }
     if ("camera" in st) {
@@ -602,7 +743,7 @@ export class StageScene extends Phaser.Scene {
     if ("mark" in st) { this.marks.add(st.mark); return done; }
     if ("sfx" in st) { if (!fast) sfx[st.sfx](); return done; }
     if ("shake" in st) { if (!fast) this.shake(st.shake); return done; }
-    if ("pulse" in st) return fast ? done : this.pulse(st.pulse);
+    if ("pulse" in st) return fast ? done : this.pulse(st.pulse, st.heart !== false);
     if ("tween" in st) {
       const tw = st.tween, o = this.props.get(tw.id) ?? this.npcs.get(tw.id);
       if (!o) return done;
@@ -638,6 +779,9 @@ export class StageScene extends Phaser.Scene {
       const x0 = img.x;
       return new Promise((res) => this.tweens.add({ targets: img, x: x0 + 1, duration: 45, yoyo: true, repeat: 4, onComplete: () => { img.x = x0; res(); } }));
     }
+    if ("machAn" in st) { addMachAn(st.machAn); if (st.machAn === "reGiu") this.reGiu = true; if (!fast) this.ui.toast(t("toast.machAn", { item: t(`ma.${st.machAn}` as StringKey) }), 3000); return done; }
+    if ("dropItem" in st) { removeItem(st.dropItem); return done; }
+    if ("antidotes" in st) { this.player.antidoteCap = Math.max(this.player.antidoteCap, st.antidotes); this.player.refillHerbs(); if (!fast) this.ui.toast(t("toast.antidotes", { n: st.antidotes }), 2400); return done; }
     if ("end" in st) {
       this.finished = true; markDone(this.def.id);
       this.ui.endCard(t(st.end));
@@ -647,13 +791,13 @@ export class StageScene extends Phaser.Scene {
   }
 
   /** The scar flares with the Mạch Ấn (S5): `n` beats, a warm ring at his chest and his heartbeat. */
-  private pulse(n: number): Promise<void> {
+  private pulse(n: number, heart = true): Promise<void> {
     return new Promise((res) => {
       let k = 0;
       const beat = () => {
         if (this.gone) { res(); return; }
         const p = this.player, x = p.x + p.facing * 1, y = p.y - 30;
-        sfx.heartbeat();
+        if (heart) sfx.heartbeat(); // not his heart: the glow only, its beat is the roar or the forest
         const ring = this.add.circle(x, y, 3, settings().reduceFlashes ? 0x8a3a20 : 0xff6a3a, 0.8).setDepth(12);
         this.tweens.add({ targets: ring, scale: 5, alpha: 0, duration: 600, ease: "Quad.easeOut", onComplete: () => ring.destroy() });
         const m = this.props.get("machAn"); if (m) { m.setTexture("mach_an1"); this.time.delayedCall(260, () => m.active && m.setTexture("mach_an0")); }
@@ -678,6 +822,13 @@ export class StageScene extends Phaser.Scene {
 
   private onPlayerEvent(k: PlayerEvent): void {
     const p = this.player, f = p.facing;
+    // I-2 training: the class's own defence, counted (Kiếm Khách parries; Ảnh Vệ perfect dodges)
+    const tr = this.def.training;
+    if (tr && !this.marks.has(tr.mark) && ((k === "parry" && KIT.id !== "anh") || (k === "perfectDodge" && KIT.id === "anh"))) {
+      this.trained++;
+      this.ui.toast(t("toast.trained", { n: this.trained, of: tr.count }), 900);
+      if (this.trained >= tr.count) this.marks.add(tr.mark);
+    }
     switch (k) {
       case "step": this.fx.dust(p.x - f * 4, p.y, 1, -f, 0.6); sfx.step(); break;
       case "skid": this.fx.dust(p.x + f * 6, p.y, 3, f, 0.8); sfx.step(); break;
@@ -689,6 +840,7 @@ export class StageScene extends Phaser.Scene {
       case "slam": this.fx.dust(p.x + f * 18, p.y, 3, f, 0.8); break;
       case "thud": this.fx.dust(p.x, p.y, 4, 0, 0.8); break;
       case "parry": {
+        if (KIT.id !== "anh") this.rootsBind();
         sfx.parry();
         this.ui.toast(t(KIT.classKit ? "toast.parry.kiem" : "toast.parry"), 900);
         // Compact, warm burst at the blade (cloud playtest: pale flashes were lost against the light shafts).
@@ -705,7 +857,17 @@ export class StageScene extends Phaser.Scene {
       }
       case "guardBreak": sfx.guardBreak(); this.ui.toast(t("toast.guardBreak"), 800); break;
       case "phaThe": sfx.phaThe(); this.ui.toast(t("toast.phaThe"), 700); this.fx.sparkle(p.x + f * 10, p.y - 34, 8, 0xffc860); break;
-      case "perfectDodge": if (KIT.classKit) { this.ui.toast(t("toast.perfectDodge"), 700); this.fx.sparkle(p.x, p.y - 24, 6, 0x9fd0c0); } break;
+      case "perfectDodge":
+        if (KIT.id === "anh") this.rootsBind();
+        if (KIT.id === "anh") { this.ui.toast(t("toast.perfectDodge.anh"), 800); this.fx.sparkle(p.x, p.y - 24, 8, 0xb8a0f0); sfx.parry(); this.hitstop(60); }
+        else if (KIT.classKit) { this.ui.toast(t("toast.perfectDodge"), 700); this.fx.sparkle(p.x, p.y - 24, 6, 0x9fd0c0); }
+        break;
+      case "blink": sfx.dodge(); sfx.swing(2); this.ui.toast(t("toast.anhKich"), 600); this.fx.dust(p.x, p.y, 4, -f, 1.2); break;
+      case "anh": this.float(p.x, p.y - 52, t("toast.anhGain")); this.fx.sparkle(p.x, p.y - 30, 5, 0xb8a0f0); break;
+      case "crit": this.float(p.x, p.y - 58, t("toast.crit")); break;
+      case "snared": this.cue("snared"); sfx.block(); this.ui.toast(t("toast.snared"), 1000); this.fx.dust(p.x, p.y, 4, 0, 0.8); break;
+      case "poisoned": this.cue("poisoned"); sfx.hurt(); this.ui.toast(t("toast.poisoned"), 1600); this.fx.sparkle(p.x, p.y - 30, 8, 0x9ab84a); break;
+      case "cured": sfx.heal(); this.ui.toast(t("toast.cured"), 1200); this.fx.sparkle(p.x, p.y - 30, 8, 0xb8a0f0); break;
       case "riposte": this.ui.toast(t("toast.riposte"), 600); break;
       case "heal": sfx.heal(); this.float(p.x, p.y - 50, `+${PLAYER.herbHeal}`); this.fx.sparkle(p.x, p.y - 30, 8, 0x9cf0a4); break;
       case "hurt": sfx.hurt(); this.shake(16); this.hitstop(70); this.fx.sparks(p.x, p.y - 26, -f as 1 | -1, 6, 0.8); break;
@@ -725,12 +887,20 @@ export class StageScene extends Phaser.Scene {
     if (e === "tellSwipe") sfx.tellSwipe();
     if (e === "glint") this.fx.sparkle(x, y, 6, 0xfff6d8);
     if (e === "tellStomp") { sfx.tellStomp(); for (let i = -2; i <= 2; i++) this.fx.dust(x + i * 14, y, 1, 0, 0.5); }
+    // Ch. I cues: each attack family sounds different (playtest I-03: a localised cue per attack)
+    if (e === "tellBlade") { sfx.tellSwipe(); this.fx.sparkle(x, y - 30, 3, 0xb8c4cc); }
+    if (e === "tellThrow") sfx.tellBoar();
+    if (e === "tellAntler") { sfx.tellBoar(); this.fx.dust(x, y, 2, -facing, 0.8); }
+    if (e === "tellPounce") { sfx.tellSwipe(); this.fx.dust(x - facing * 6, y, 3, -facing, 0.9); }
+    if (e === "tellSpore") { sfx.roots(); this.fx.sparkle(x - facing * 16, y - 14, 4, 0xc8d870); }
+    if (e === "burst") { sfx.stomp(); this.addMist(x - 40, 80, 70, 3000); }
   }
 
   private respawn(): void {
     this.cameras.main.fadeOut(250, 0, 0, 0);
     this.time.delayedCall(260, () => {
       this.player.respawn(this.checkpoint.x, this.checkpoint.y);
+      this.ally?.reset(this.checkpoint.x - 30, this.checkpoint.y);
       this.player.clearHitMemory();
       this.roots.forEach((r) => r.destroy()); this.roots = [];
       const ar = this.def.arena;
@@ -751,14 +921,18 @@ export class StageScene extends Phaser.Scene {
     this.engaged = true;
     for (const x of [ar.min + ARENA_WALL / 2, ar.max - ARENA_WALL / 2]) this.walls.add(this.add.rectangle(x, this.def.groundY / 2, 16, this.def.groundY + 200).setVisible(false));
     this.cameras.main.setBounds(ar.min, this.def.height - VIEW.height, ar.max - ar.min, VIEW.height);
+    // she comes in with him, never shut outside the arena
+    if (this.ally && this.ally.x < ar.min + ARENA_WALL + 8) this.ally.reset(ar.min + ARENA_WALL + 20, this.def.groundY);
     this.ui.showBoss(t(ar.boss.name));
     music.play("boss", 1);
-    this.ui.toast(t(ar.boss.intro), 2000);
-    this.time.delayedCall(900, () => { this.boss?.wake(); sfx.roar(); });
+    const wake = () => this.time.delayedCall(900, () => { this.boss?.wake(); sfx.roar(); });
+    if (ar.introScene) void this.runCutscene(ar.introScene).then(wake); // the boss waits the scene out
+    else { this.ui.toast(t(ar.boss.intro), 2000); wake(); }
   }
 
   private bossDown(): void {
     const ar = this.def.arena!, boss = this.boss!;
+    if (!SCRIPTS[ar.outcome]) { this.bossDefeated(); return; }
     this.choosing = true;
     this.shake(30); this.hitstop(160); sfx.bossDown();
     music.play("aftermath");
@@ -771,6 +945,24 @@ export class StageScene extends Phaser.Scene {
     this.ui.hideBoss();
     // The choice opens with the fall (the camera pans behind it), so `choosing` always means the choice is on screen.
     this.ui.runScript(SCRIPTS[ar.outcome], (outcome) => this.resolve(outcome));
+  }
+
+  /**
+   * A Ch. I boss beaten: the arena opens, the camera comes back to him, and its outcome cutscene plays (Mộc Giác's
+   * absorption, Hùng's escape). The mark `<kind>.down` opens anything waiting on it.
+   */
+  private bossDefeated(): void {
+    const ar = this.def.arena!, boss = this.boss!;
+    this.shake(30); this.hitstop(160); sfx.bossDown();
+    music.play("aftermath");
+    this.roots.forEach((r) => r.destroy()); this.roots = [];
+    this.shots.forEach((s) => s.spend()); this.shots = [];
+    this.ui.hideBoss();
+    this.engaged = false; this.walls.clear(true, true);
+    this.cameras.main.setBounds(0, this.def.height - VIEW.height, this.def.width, VIEW.height);
+    this.marks.add(`${ar.boss.kind}.down`);
+    boss.b.enable = false;
+    if (CUTSCENES[ar.outcome]) this.time.delayedCall(900, () => void this.runCutscene(ar.outcome));
   }
 
   /** Carry out the C2 outcome; its flags were saved by the dialogue runner. */
@@ -837,6 +1029,11 @@ export class StageScene extends Phaser.Scene {
     }
     this.player.update(now, dt, c);
     for (const n of this.npcs.values()) n.tick(dt);
+    if (this.ally) {
+      const waiting = !!this.def.ally?.waitFor && !this.marks.has(this.def.ally.waitFor);
+      this.ally.scripted = waiting || !!this.cutscene || this.leaving || this.choosing || this.finished;
+      this.ally.tick(now, dt, this.player.x, this.player.facing, this.boss && this.engaged ? [...this.boars, ...this.foes, this.boss] : [...this.boars, ...this.foes]);
+    }
     const exit = this.def.exit;
     if (exit && !this.leaving && !locked && this.player.x > exit.x) this.leave(exit.to, exit.card);
     this.updateStory(time, delta, locked);
@@ -849,8 +1046,9 @@ export class StageScene extends Phaser.Scene {
     // Pickups and interactions (with feedback).
     for (const h of this.herbs) {
       if (!h.taken && Math.abs(h.img.x - this.player.x) < 12 && Math.abs(h.img.y - this.player.y) < 30) {
-        h.taken = true; this.taken.add(h.id); h.img.destroy(); this.player.addHerb(); sfx.pickup();
-        this.fx.sparkle(h.img.x, h.baseY - 6, 8); this.float(h.img.x, h.baseY - 14, t("toast.herb"));
+        h.taken = true; this.taken.add(h.id); h.img.destroy(); sfx.pickup();
+        if (h.kind === "antidote") this.player.addAntidote(); else this.player.addHerb();
+        this.fx.sparkle(h.img.x, h.baseY - 6, 8); this.float(h.img.x, h.baseY - 14, t(h.kind === "antidote" ? "toast.antidote" : "toast.herb"));
       }
     }
     // The interact key acts on the nearest thing in reach: rest at a shrine, look at something, talk to someone.
@@ -873,14 +1071,26 @@ export class StageScene extends Phaser.Scene {
     // Enemies and hazards (simulation time).
     const px = this.player.x;
     this.boars = this.boars.filter((b) => b.active);
-    for (const b of this.boars) b.tick(now, dt, px);
-    if (this.boss?.active) {
+    // While a scene plays, the fight holds: enemies stand where they are and nothing strikes (Ch. I: a boss's phase
+    // scene must never cost him a hit he could not answer).
+    const frozen = !!this.cutscene;
+    this.foes = this.foes.filter((f) => f.active);
+    const view = { x: px, guarding: this.player.state === "parry" || this.player.state === "block" };
+    if (frozen) { for (const e of this.fighters) if (e.active && e.body) (e.body as Phaser.Physics.Arcade.Body).setVelocityX(0); }
+    else {
+      for (const b of this.boars) b.tick(now, dt, px);
+      for (const f of this.foes) f.tick(now, dt, px, view);
+      for (const s of this.shots) s.tick(dt, this.def.groundY, this.cameras.main.scrollX, this.cameras.main.scrollX + VIEW.width);
+      for (const s of this.shots) if (s.done && s.landedAt !== null && s.kind === "spore") this.addMist(s.landedAt - 24, 48, 60, 2400);
+      this.shots = this.shots.filter((s) => !s.done);
+    }
+    if (this.boss?.active && !frozen) {
       if (this.engaged && this.player.state === "heal") this.boss.punishHeal(Math.abs(px - this.boss.x));
-      this.boss.tick(now, dt, px);
+      if (this.boss instanceof Fighter) this.boss.tick(now, dt, px, view); else this.boss.tick(now, dt, px);
     }
     for (const b of this.bushes) b.tick(time);
     this.separate();
-    for (const r of this.roots) {
+    for (const r of frozen ? [] : this.roots) {
       if (r.tick(now)) { this.fx.dust(r.x, this.def.groundY, 2, 0, 0.8); sfx.roots(); }
       else if (r.warning(now) && Math.random() < dt / 110) this.fx.dust(r.x + (Math.random() - 0.5) * 10, this.def.groundY, 1, 0, 0.35); // low dirt specks: "this spot"
     }
@@ -890,7 +1100,7 @@ export class StageScene extends Phaser.Scene {
     const ph = this.player.currentHit();
     if (ph) {
       this.targets.length = 0;
-      this.targets.push(...this.bushes, ...this.boars);
+      this.targets.push(...this.bushes, ...this.boars, ...this.foes);
       if (this.boss) this.targets.push(this.boss);
       for (const tg of this.targets) {
         if (!tg.isAlive() || !overlaps(ph.rect, tg.hurtbox())) continue;
@@ -899,14 +1109,26 @@ export class StageScene extends Phaser.Scene {
         if (tg.hp !== before) this.onLanded(ph, tg);
       }
     }
+    // Diệp → enemies (never the brush: the chores are his).
+    const ah = this.ally?.currentHit();
+    if (ah) {
+      const foes: Hittable[] = [...this.boars, ...this.foes, ...(this.boss && this.engaged ? [this.boss] : [])];
+      for (const tg of foes) {
+        if (!tg.isAlive() || !overlaps(ah.rect, tg.hurtbox())) continue;
+        const before = tg.hp; tg.takeHit(ah);
+        if (tg.hp !== before) { const r = tg.hurtbox(); this.fx.sparks(ah.direction > 0 ? r.x + 2 : r.right - 2, ah.rect.centerY, ah.direction, 4, 0.7); sfx.hit(ah.damage * 0.6); }
+      }
+    }
     // Enemies → player.
     const inc = this.incoming; inc.length = 0;
-    for (const b of this.boars) for (const h of b.hits()) inc.push(h);
+    if (!frozen) for (const b of this.boars) for (const h of b.hits()) inc.push(h);
     if (!this.cutscene) for (const r of this.runners) for (const h of r.hits()) inc.push(h);
-    if (this.boss?.active) for (const h of this.boss.hits()) inc.push(h);
-    for (const r of this.roots) { const h = r.hitbox(now); if (h) inc.push(h); }
+    if (!frozen) { for (const f of this.foes) if (f.active) for (const h of f.hits()) inc.push(h); for (const s of this.shots) inc.push(s.hits()); }
+    if (this.boss?.active && !frozen) for (const h of this.boss.hits()) inc.push(h);
+    if (!frozen) for (const r of this.roots) { const h = r.hitbox(now); if (h) inc.push(h); }
     const hb = this.player.hurtbox();
-    for (const h of inc) if (overlaps(h.rect, hb)) this.player.receive(h);
+    for (const h of inc) if (overlaps(h.rect, hb)) { const r = this.player.receive(h); if (r !== "ignored") this.shots.find((s) => s.hit === h)?.spend(); }
+    if (this.ally) { const abx = this.ally.hurtbox(); for (const h of inc) if (overlaps(h.rect, abx)) this.ally.receive(h); }
 
     this.syncOutline();
     const rip = this.player.riposteReady(now) && !locked;
@@ -943,6 +1165,10 @@ export class StageScene extends Phaser.Scene {
     for (const b of this.def.boars) {
       if (b.after && this.boarDue(b) && this.marks.has(b.after) && !this.marks.has(`spawned.${b.after}`)) { this.marks.add(`spawned.${b.after}`); this.spawnBoars(b); }
     }
+    for (const f of this.def.foes ?? []) {
+      const key = `spawned.foe.${f.after}.${f.x}`;
+      if (f.after && this.foeDue(f) && this.marks.has(f.after) && !this.marks.has(key)) { this.marks.add(key); this.spawnFoes(f); }
+    }
     if (!this.cutscene && !this.leaving && !this.ui.busy) {
       for (const tr of this.def.triggers ?? []) {
         if (this.played.has(tr.cutscene) || !this.ok(tr.when) || !this.has(tr.after)) continue;
@@ -965,6 +1191,19 @@ export class StageScene extends Phaser.Scene {
         this.stampedeAt = sec + STAMPEDE.every[0] + this.stageRng.next() * (STAMPEDE.every[1] - STAMPEDE.every[0]);
       }
     }
+    // poison mist: the puffs drift; standing in it builds poison (gameplay time, and not while dodging through)
+    const p = this.player;
+    for (const m of this.mists) if (m.until && this.sim > m.until) { m.puffs.forEach((pf) => pf.img.destroy()); m.haze.forEach((r) => r.destroy()); m.until = -1; }
+    this.mists = this.mists.filter((m) => m.until !== -1);
+    for (const m of this.mists) {
+      for (const pf of m.puffs) {
+        pf.x += Math.sin(time / 800 + pf.phase) * 0.15; pf.y -= delta * 0.006;
+        if (pf.y < this.def.groundY - 40) { pf.y = this.def.groundY - 3; pf.x = m.x + Math.random() * m.w; }
+        pf.img.setPosition(pf.x, pf.y).setAlpha(0.35 + 0.35 * Math.sin(time / 600 + pf.phase));
+      }
+      if (!locked && p.x > m.x && p.x < m.x + m.w && p.state !== "dodge") p.addPoison(m.rate * delta / 1000);
+    }
+    if (p.poisoned && Math.random() < delta / 300) this.fx.motes(p.x, p.y - 24, 1);
     for (const r of this.runners) r.tick(delta, cam.scrollX, cam.scrollX + VIEW.width);
     this.runners = this.runners.filter((r) => !r.done);
   }
@@ -990,7 +1229,7 @@ export class StageScene extends Phaser.Scene {
     const p = this.player, ar = this.def.arena;
     if (p.state === "dodge" || p.isDead()) return;
     const pb = p.body2;
-    const bodies: (Boar | NanhRe)[] = this.boss ? [...this.boars, this.boss] : this.boars;
+    const bodies = this.fighters;
     for (const e of bodies) {
       if (!e.active || !e.isAlive() || !(e.body as Phaser.Physics.Arcade.Body).enable) continue;
       const eb = e.body as Phaser.Physics.Arcade.Body;
@@ -1018,6 +1257,7 @@ export class StageScene extends Phaser.Scene {
     const x = ph.direction > 0 ? Math.max(r.x, ph.rect.x) + 2 : Math.min(r.right, ph.rect.right) - 2;
     const y = Math.max(r.y + 6, Math.min(r.bottom - 6, ph.rect.centerY));
     if (tg instanceof Bush) { this.fx.sparks(x, y, ph.direction, 3, 0.6); this.hitstop(30); sfx.roots(); return; }
+    this.player.landed();
     const big = ph.guardBreak;
     sfx.hit(ph.damage);
     this.fx.sparks(x, y, ph.direction, big ? 12 : 6, big ? 1.3 : 1);
@@ -1034,7 +1274,7 @@ export class StageScene extends Phaser.Scene {
     const hb = this.player.hurtbox();
     g.lineStyle(1, 0x62d3c3, 1).strokeRect(hb.x, hb.y, hb.width, hb.height);
     if (ph) g.lineStyle(1, 0xf6e7a0, 1).strokeRect(ph.x, ph.y, ph.width, ph.height);
-    const bodies: (Boar | NanhRe)[] = this.boss ? [...this.boars, this.boss] : this.boars;
+    const bodies = this.fighters;
     for (const e of bodies) if (e.isAlive()) { const r = e.hurtbox(); g.lineStyle(1, 0x9aa1ad, 1).strokeRect(r.x, r.y, r.width, r.height); }
     for (const h of incoming) g.lineStyle(1, h.parryable ? 0xe8b04a : 0xff5050, 1).strokeRect(h.rect.x, h.rect.y, h.rect.width, h.rect.height);
   }

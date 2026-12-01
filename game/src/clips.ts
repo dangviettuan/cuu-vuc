@@ -3,7 +3,7 @@
  * Attack clips are *built from tuning.ts*: the windup/active/recovery frame runs sum exactly to the
  * AttackDef timings, and gameplay reads the frame tag to open the hitbox (animation-driven hitboxes).
  */
-import { AIR_SLASH, AttackDef, DODGE, HEAVY, LIGHT, PARRY, PHA_THE, PLAYER, RIPOSTE } from "./tuning";
+import { AIR_SLASH, ANH, AttackDef, DODGE, HEAVY, KIT, LIGHT, LIGHT_ANH, PARRY, PHA_THE, PLAYER, RIPOSTE, f } from "./tuning";
 import { Clip, PRI, clip, loop, phase } from "./anim";
 
 type Set3 = { w: [string, number][]; a: [string, number, string?][]; r: [string, number][] };
@@ -38,13 +38,20 @@ export const PC = {
   fall: loop("fall", ["p_fall0", "p_fall1"], 90),
   land: clip("land", [{ key: "p_land0", ms: 60 }, { key: "p_land1", ms: 70 }], PRI.SETTLE),
   light: [attack("light1", LIGHT[0], SWING_A), attack("light2", LIGHT[1], SWING_B), attack("light3", LIGHT[2], OVERHEAD)],
+  /** Ảnh Vệ's quicker string (twin blades), same drawings, shorter holds. */
+  lightAnh: [attack("anh1", LIGHT_ANH[0], SWING_A), attack("anh2", LIGHT_ANH[1], SWING_B), attack("anh3", LIGHT_ANH[2], OVERHEAD)],
+  /** Ảnh Kích: the dodge carries on into a cut through, then a turn. */
+  anhKich: clip("anhKich", [
+    ...phase(ANH.blink.active, "active", [["p_d1", 0.3], ["p_aS", 0.35, "swing"], ["p_aH", 0.35]]),
+    ...phase(ANH.blink.recovery, "recovery", [["p_aF", 0.6], ["p_aR", 0.4]]),
+  ], PRI.ACTION),
   heavy: attack("heavy", HEAVY.def, HEAVY_REL),
   riposte: attack("riposte", RIPOSTE, OVERHEAD),
   phaThe: attack("phaThe", PHA_THE, HEAVY_REL),
   air: attack("air", AIR_SLASH, AIR),
   charge: loop("charge", ["p_charge0", "p_charge1"], 70, PRI.ACTION),
   dodge: clip("dodge", phase(DODGE.duration, "dodge", [["p_d0", 0.14], ["p_d1", 0.3], ["p_d2", 0.3], ["p_d3", 0.26]]), PRI.ACTION),
-  guard: clip("guard", phase(PARRY.window + PARRY.recovery, "guard", [["p_g0", 0.1], ["p_g1", 0.9]]), PRI.ACTION),
+  guard: clip("guard", phase(f(12) + PARRY.recovery, "guard", [["p_g0", 0.1], ["p_g1", 0.9]]), PRI.ACTION),
   parry: clip("parry", [{ key: "p_parry", ms: 100 }, { key: "p_g1", ms: 110 }], PRI.ACTION),
   /** Held guard (review D6). SETTLE, so a blocked hit's brace (the ACTION `parry` clip) plays over it, then it resumes. */
   block: loop("block", ["p_g1"], 1000, PRI.SETTLE),
@@ -55,7 +62,7 @@ export const PC = {
 };
 
 /** Light string: 1 down-diagonal, 2 rising, 3 overhead slam. */
-export const lightClip = (combo: number): Clip => PC.light[Math.min(combo, 2)];
+export const lightClip = (combo: number): Clip => (KIT.id === "anh" ? PC.lightAnh : PC.light)[Math.min(combo, 2)];
 
 /** Boar clips by texture prefix: "boar" (the startled boars) or "rboar" (the rooted boar in S6). */
 function boarClips(k: string) {
@@ -122,6 +129,30 @@ export type VillagerClip = keyof ReturnType<typeof villagerClips>;
 /** Any NPC pose a stage or cutscene can name. An NPC without that clip holds its idle. */
 export type NpcClip = FatherClip | VillagerClip;
 
+/** Diệp (Ch. I ally): her thrust and sweep are timed in src/data/ally.ts; the clips carry the frame tags. */
+export function diepClips(t: { thrust: [number, number, number]; sweep: [number, number, number] }) {
+  return {
+    idle: loop("idle", ["d_idle0", "d_idle1"], 420),
+    run: loop("run", ["d_run0", "d_run1", "d_run2", "d_run3"], 95, PRI.LOCO, { 0: "step", 2: "step" }),
+    walk: loop("walk", ["d_walk0", "d_walk1", "d_walk2", "d_walk3"], 150, PRI.LOCO, { 0: "step", 2: "step" }),
+    guard: loop("guard", ["d_guard"], 99999),
+    thrust: clip("thrust", [
+      ...phase(t.thrust[0], "windup", [["d_thrustW", 1]]),
+      ...phase(t.thrust[1], "active", [["d_thrustA", 1, "swing"]]),
+      ...phase(t.thrust[2], "recovery", [["d_thrustR", 0.6], ["d_guard", 0.4]]),
+    ], PRI.ACTION),
+    sweep: clip("sweep", [
+      ...phase(t.sweep[0], "windup", [["d_sweepW", 1]]),
+      ...phase(t.sweep[1], "active", [["d_sweepA", 1, "swing"]]),
+      ...phase(t.sweep[2], "recovery", [["d_thrustR", 0.5], ["d_guard", 0.5]]),
+    ], PRI.ACTION),
+    hurt: clip("hurt", [{ key: "d_hurt", ms: 260 }], PRI.HURT),
+    down: clip("down", [{ key: "d_hurt", ms: 160 }, { key: "d_down", ms: 99999 }], PRI.DEAD),
+  };
+}
+export type DiepClip = keyof ReturnType<typeof diepClips>;
+
 export const ROOT = ["root0", "root1", "root2"] as const;
 export const SHRINE_LIT = loop("lit", ["shrine_on0", "shrine_on1", "shrine_on2", "shrine_on1"], 110);
 export const HERB_GLINT = clip("glint", [{ key: "herb0", ms: 1400 }, { key: "herb1", ms: 90 }, { key: "herb2", ms: 90 }, { key: "herb0", ms: 600 }], 0, true);
+export const ANTIDOTE_GLINT = clip("glint", [{ key: "antidote0", ms: 1400 }, { key: "antidote1", ms: 90 }, { key: "antidote2", ms: 90 }, { key: "antidote0", ms: 600 }], 0, true);

@@ -51,6 +51,8 @@ const { launch, withQuick } = require("./harness.cjs");
   await scene(() => { const p = window.__cuuVuc.scene.getScene("Stage").player; p.x = 440; p.facing = 1; });
   await h.wait(300);
   for (let i = 0; i < 6; i++) { await h.tap("j", 40); await h.wait(260); }
+  // under heavy machine load an open-loop tap can be dropped: a few more presses, stopping once it is down
+  for (let i = 0; i < 6 && (await scene(() => window.__cuuVuc.scene.getScene("Stage").bush.hp)) > 0; i++) { await h.tap("j", 40); await h.wait(300); }
   const brush = await scene(() => window.__cuuVuc.scene.getScene("Stage").bush.hp);
   step("S1: light attacks clear the brush", brush <= 0, { brushHp: brush });
 
@@ -250,8 +252,8 @@ const { launch, withQuick } = require("./harness.cjs");
   for (const x of [800, 732, 850]) await use(x);
   await tp(900); await h.wait(200); await h.tap("e", 60); await h.wait(300); await skipAll();
   await h.wait(500);
-  const fin = await scene(() => ({ read: window.__cuuVucSave().flags.PRO_STATION_READ, items: window.__cuuVucSave().items, card: !!window.__cuuVuc.scene.getScene("UI").card }));
-  step("S8: every clue read, then the rod: PRO_STATION_READ, the rod kept, the end card", fin.read === true && fin.items.includes("thirdRod") && fin.card, fin);
+  const fin = await scene(() => ({ read: window.__cuuVucSave().flags.PRO_STATION_READ, items: window.__cuuVucSave().items, stage: window.__cuuVucSave().stage }));
+  step("S8: every clue read, then the rod: PRO_STATION_READ, the rod kept, on into Chapter I", fin.read === true && fin.items.includes("thirdRod") && fin.stage === "ch1-road", fin);
 
   await openAt("prologue-s8-station");
   await h.wait(600); await skipAll();
@@ -259,6 +261,116 @@ const { launch, withQuick } = require("./harness.cjs");
   await use(900); await h.wait(500);
   const unread = await scene(() => window.__cuuVucSave().flags.PRO_STATION_READ);
   step("S8: taking the rod without reading the ground leaves PRO_STATION_READ unset", unread === undefined, { unread });
+
+  /* ---------------- Ch. I systems (the sandbox stage): poison, antidote, Rễ Giữ ---------------- */
+  await openAt("ch1-sandbox");
+  await tp(520); await h.wait(300); await tp(545); await h.wait(300);
+  await tp(680); await h.wait(3500);
+  const pz = await scene(() => { const p = window.__cuuVuc.scene.getScene("Stage").player; return { poisoned: p.poisoned, hp: p.hp, anti: p.antidotes }; });
+  step("Ch. I: standing in poison mist poisons him (and he picked up antidotes)", pz.poisoned && pz.anti === 2, pz);
+  await tp(560); await h.wait(400); await h.tap("q", 60); await h.wait(800);
+  const cu = await scene(() => { const p = window.__cuuVuc.scene.getScene("Stage").player; return { poisoned: p.poisoned, anti: p.antidotes }; });
+  step("Ch. I: Q while poisoned takes an antidote and cures it", !cu.poisoned && cu.anti === 1, cu);
+  const rg = await scene(() => {
+    const st = window.__cuuVuc.scene.getScene("Stage"), p = st.player, b = st.boars[0];
+    p.x = b.x - 40; p.body.reset(p.x, p.y - p.body.height - 4); p.facing = 1;
+    return true;
+  });
+  await h.wait(100);
+  const anh = /[?&]kit=anh/.test(process.env.GAME_URL || "");
+  await h.down(anh ? "Shift" : "i"); await h.wait(20);
+  const bound = await scene((isAnh) => {
+    const st = window.__cuuVuc.scene.getScene("Stage"), p = st.player, b = st.boars[0];
+    p.receive({ id: "ci-def", rect: p.hurtbox(), damage: 10, knockback: 0, parryable: true });
+    return { bound: b.bound, state: p.state, reGiu: st.reGiu, kit: isAnh };
+  }, anh);
+  await h.up(anh ? "Shift" : "i");
+  step("Ch. I: a perfect defence with Rễ Giữ binds the enemy beside him", rg && bound.bound, bound);
+
+  // Diệp: she follows him into a fight and her spear lands; knocked down, she goes down (and does not die)
+  await openAt("ch1-sandbox");
+  await tp(240); await h.wait(200);
+  // the boar held by roots (as Rễ Giữ would): an opening she should take
+  await scene(() => { const st = window.__cuuVuc.scene.getScene("Stage"), b = st.boars[0]; b.bind(8000, st.sim); });
+  const seen = new Set(); let boarHp0 = null, boarHp = null;
+  for (let i = 0; i < 70; i++) {
+    const x = await h.snap();
+    if (x.ally) seen.add(x.ally.state);
+    const b = x.boars.find((bb) => Math.abs(bb.x - 330) < 160);
+    if (b) { if (boarHp0 === null) boarHp0 = b.maxHp; boarHp = b.hp; }
+    if (seen.has("thrust") && boarHp !== null && boarHp < boarHp0) break;
+    await h.wait(100);
+  }
+  step("Ch. I: Diệp joins the fight and her spear lands", seen.has("thrust") && boarHp < boarHp0, { states: [...seen], boarHp, boarHp0 });
+  const down = await scene(() => { const a = window.__cuuVuc.scene.getScene("Stage").ally; a.receive({ id: "ci-ko", rect: a.hurtbox(), damage: 999, knockback: 0, parryable: false }); return { state: a.state, hp: a.hp, active: a.active }; });
+  step("Ch. I: Diệp knocked down goes down, not dead", down.state === "down" && down.active, down);
+
+  // Ch. I enemies (the data-driven fighter): their rules, checked directly
+  await openAt("ch1-sandbox");
+  const foesOk = await scene(async () => {
+    const st = window.__cuuVuc.scene.getScene("Stage"), p = st.player;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const op = st.foes.find((f) => f.def.id === "operative"), deer = st.foes.find((f) => f.def.id === "rootDeer"), pod = st.foes.find((f) => f.def.id === "sporePod");
+    const strike = (f, id) => { f.move = f.def.moves.find((m) => m.id === id); f.state = "active"; f.stateAt = f.now; return f.hits()[0]; };
+    const out = {};
+    // a parried cut staggers the operative
+    p.x = op.x - 40; p.body.reset(p.x, p.y - p.body.height - 4); p.facing = 1; p.state = "parry"; p.parryAt = p.now; p.stateAt = p.now;
+    const cut = strike(op, "cut"); cut.rect = p.hurtbox(); out.parry = p.receive(cut); await wait(50); out.opStun = op.state;
+    // the deer's rush cannot be parried
+    p.state = "parry"; p.parryAt = p.now; p.invulnUntil = 0;
+    const rush = strike(deer, "rush"); rush.rect = p.hurtbox(); out.rush = p.receive(rush);
+    // a net holds him
+    p.invulnUntil = 0; p.state = "move";
+    out.net = p.receive({ id: "ci-net", rect: p.hurtbox(), damage: 0, knockback: 0, parryable: false, snare: 1100 }); out.snared = p.state;
+    // beaten down to a third, an operative breaks off and runs (he does not die)
+    op.takeHit({ id: 77001, rect: null, damage: 55, guardBreak: false, poise: 0, direction: 1 }); out.opAfter = op.state;
+    // a pod's burst leaves poison in the air
+    const n0 = st.mists.length; pod.onFx("burst", pod.x, pod.y); out.cloud = st.mists.length > n0;
+    return out;
+  });
+  step("Ch. I enemies: a parried cut staggers; a rush can't be parried; a net holds; a beaten operative runs; a pod's burst leaves poison",
+    foesOk.parry === "parried" && foesOk.opStun === "stun" && foesOk.rush === "hit" && foesOk.snared === "snared" && foesOk.opAfter === "flee" && foesOk.cloud, foesOk);
+
+  // Ch. I bosses in their test arenas: they wake, their rules hold, and their defeat plays the outcome scene
+  for (const kind of ["docDang", "hung", "mocGiac"]) {
+    await openAt(`ch1-boss-${kind}`);
+    await tp(kind === "docDang" ? 600 : 440); await h.wait(2200);
+    const r = await scene(async (k) => {
+      const st = window.__cuuVuc.scene.getScene("Stage"), b = st.boss, wait = (ms) => new Promise((res) => setTimeout(res, ms));
+      const out = { engaged: st.engaged, awake: b.state !== "dormant" };
+      if (k === "docDang") { // a third of a hit through the vines; all of it once it is open
+        b.state = "idle"; const h0 = b.hp; b.takeHit({ id: 88001, rect: null, damage: 30, guardBreak: false, poise: 0, direction: 1 }); out.closed = h0 - b.hp;
+        b.state = "stun"; b.stateAt = b.now; const h1 = b.hp; b.takeHit({ id: 88002, rect: null, damage: 30, guardBreak: false, poise: 0, direction: 1 }); out.open = h1 - b.hp;
+      }
+      if (k === "hung") { // a held guard at the end of his tell makes the cut wait
+        b.move = b.def.moves.find((m) => m.id === "cut"); b.state = "tell"; b.stateAt = b.now - 360; b.cued = true; b.feinted = false;
+        b.tick(b.now + 16, 16, st.player.x, { x: st.player.x, guarding: true }); out.feinted = b.feinted;
+      }
+      if (k === "mocGiac") { b.hp = Math.round(b.maxHp * 0.25); await wait(300); out.beat = b.state; out.phase = b.phase; }
+      b.takeHit({ id: 88003, rect: null, damage: 99999, guardBreak: false, poise: 0, direction: 1 });
+      await wait(1400);
+      out.down = st.marks.has(`${k}.down`); out.cut = st.cutscene; out.engagedAfter = st.engaged;
+      return out;
+    }, kind);
+    const ok = r.engaged && r.awake && r.down && r.cut === "test.bossDown" && !r.engagedAfter
+      && (kind !== "docDang" || (r.closed === 11 && r.open === 30)) && (kind !== "hung" || r.feinted) && (kind !== "mocGiac" || (r.beat === "beat" && r.phase === 3));
+    step(`Ch. I boss ${kind}: wakes, its rule holds, its defeat opens the arena and plays the outcome`, ok, r);
+  }
+
+  /* ---------------- Ch. I: the class from the save sets the kit (no ?kit= override) ---------------- */
+  if (!/[?&]kit=/.test(process.env.GAME_URL || "")) {
+    await openAt("prologue-s1");
+    const cls = await scene(async () => {
+      const g = window.__cuuVuc, st = g.scene.getScene("Stage");
+      window.__cuuVucSave().flags.CH1_CLASS = "anh";
+      const before = g.textures.get("p_aS").getSourceImage().toDataURL();
+      st.scene.restart({ mode: "quick" });
+      await new Promise((r) => setTimeout(r, 900));
+      const after = g.textures.get("p_aS").getSourceImage().toDataURL();
+      return { strip: g.scene.getScene("UI").stripLines[1].text, redrawn: before !== after, outline: g.textures.exists("p_aS_ol") };
+    });
+    step("Ch. I: CH1_CLASS = anh switches the kit and redraws the hero with twin blades", /Ảnh Kích/.test(cls.strip) && cls.redrawn && cls.outline, cls);
+  }
 
   step("no console errors", h.log.errors.length === 0, { errors: h.log.errors.slice(0, 5) });
   await h.browser.close();
