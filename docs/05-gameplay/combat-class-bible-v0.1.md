@@ -189,7 +189,7 @@ This maps the Gameplay README's prototype target **[GB]** to actual content:
   - Bolts into a clamped enemy deal ×1.5.
 - **Linh kiện:** up to 4. They are refilled at checkpoints and on respawn (crafted there). Every beaten enemy drops one.
 - **K:** a short charge is a stock bash (the universal heavy, at a short reach). **A full charge is Nỏ Ba:** three piercing bolts, 14 each, for one part.
-- **Độc Đằng:** it never moves, so a trap catches it only through its **low sweep**, the strike other classes must jump. Its chest-high lash passes over.
+- **Độc Đằng:** it never moves, so a trap catches it only through its **low sweep**, the strike other classes must jump. Its chest-high lash passes over. **A clamp keeps it open for 3 s** (a parried lash, 1.9 s): bolts barely scratch the vines, so the trap is how this class opens it. *(M4: with 1.9 s the bot won about half its runs; with 3 s, 50% steady and 83% skilled, like the other classes' hardest fights.)*
 - **Not yet built:** Ròng Rọc and Chốt.
 
 **The perfect defence by class** (it triggers Rễ Giữ, and it is what the I-2 training counts): Kiếm Khách and the classless kit parry; Ảnh Vệ perfect-dodges; Ngự Linh wards; Cơ Sư springs a trap.

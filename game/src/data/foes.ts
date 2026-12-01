@@ -53,6 +53,8 @@ export interface FoeDef {
   kbResist?: number;
   stunMs: number;
   parriedStunMs: number;
+  /** How long a Cơ Sư clamp trap stuns it (default: as a parry). */
+  clampedStunMs?: number;
   poiseMax?: number;
   staggerMs?: number;
   phaseAt?: number[];
@@ -147,7 +149,9 @@ export const OPERATIVE: FoeDef = {
 export const DOC_DANG: FoeDef = {
   id: "docDang", hp: 200, body: [60, 110, 130, 50], boss: true, anchored: true, armor: 0.35, kbResist: 99,
   frames: { idle: ["dd_idle0", "dd_idle1"], walk: ["dd_idle0", "dd_idle1"], hurt: "dd_hurt", stun: "dd_open", down: "dd_down" },
-  walkSpeed: 0, keepDist: 0, sight: 700, idleMs: 900, stunMs: 1500, parriedStunMs: 1900, poiseMax: 90, staggerMs: 1500,
+  // a trap that catches its low sweep keeps it open longer than a parried lash (M4: Cơ Sư's bolts barely scratch the
+  // vines, so the trap is how that class opens it; the bot won about half its runs with the parry's 1.9 s)
+  walkSpeed: 0, keepDist: 0, sight: 700, idleMs: 900, stunMs: 1500, parriedStunMs: 1900, clampedStunMs: 3000, poiseMax: 90, staggerMs: 1500,
   phaseAt: [0.5], phaseSpeed: [1, 0.8], wakeHoldMs: 700, maxRepeat: 2,
   moves: [
     { id: "lash", range: [0, 160], weight: 1, tell: 650, active: 220, recovery: 600, box: [-20, 132, 18, 16], damage: 16, knockback: 230, parryable: true,

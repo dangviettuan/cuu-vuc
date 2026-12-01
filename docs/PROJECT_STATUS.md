@@ -104,7 +104,8 @@ Scope: the class choice shows all four mentors; Kiếm Khách and Ảnh Vệ wer
    - **Found and fixed:**
      - a swing landed again every frame when Diệp's overlapped it (hotfixed live, PR #6);
      - Hùng had nothing but his net against a hero who kept his distance (he now rushes in behind it);
-     - Cơ Sư's bolts matched a melee string's damage per second from safe range (now 7 every 0.42 s, with a fifth of a blade's push).
+     - Cơ Sư's bolts matched a melee string's damage per second from safe range (now 7 every 0.42 s, with a fifth of a blade's push);
+     - Cơ Sư against Độc Đằng was the weakest pairing (17–67%): a trap that catches its low sweep now keeps it open 3 s, not the parry's 1.9 s (50% steady, 83% skilled).
    - **First pass (steady bot, 6 runs, one attempt each):** every class wins Độc Đằng and Hùng in most runs. Each class has a fight that presses it: Ảnh Vệ and Cơ Sư against Mộc Giác (50–67%), Cơ Sư against Độc Đằng (83%, the most damage taken). Kiếm Khách is the strongest overall (its 12-frame parry and free Riposte).
 
 Next:
