@@ -14,6 +14,8 @@ The log of real people playing the greybox, collected with the playtest guide an
 - **v0.8** (Phase 4, merged 2026-12-01): all four classes open at the Chapter I choice. **Ngự Linh** (Bà Rêu: spirit ward, Linh debt, Phong Linh, Mộc Linh, Trả Nợ) and **Cơ Sư** (Toản: crossbow, clamp traps, linh kiện parts, Nỏ Ba) are new; everything else is unchanged from v0.7.
   - Both new classes' numbers are **first guesses**: log each tester's class with their boss deaths and ratings. Ngự Linh against Độc Đằng is the fight to watch.
   - The guide sends returning testers to `?quick=1&stage=ch1-mocthanh` (a throwaway save that doesn't touch their own) to meet the mentors again and pick a new class. The form adds: first time through Chapter I or not, when the class's own defence made sense, and free text on the debt or the traps.
+- **v0.8.1** (M4 balance, merged 2026-12-01): **Hùng rushes in behind his net** (before, a hero who kept his distance faced only nets), and **Cơ Sư's bolts are weaker** (7 every 0.42 s, was 9 every 0.36 s; the traps and Nỏ Ba carry its damage). The double-hit hotfix (a swing landed again every frame when Diệp's overlapped it) was live from 2026-12-01, before v0.8.1.
+  - Read Hùng and Cơ Sư answers from v0.8 and v0.8.1 separately. The guide's answers are tagged with the build.
 **Target** (REVIEW-2026-11-23 §1, PLAYTEST_REPORT I-01): a skilled first-time player dies **1–3 times** at Nanh Rễ. The boss should rate **about 3/5**, and no hit should feel unfair.
 
 ## What we are deciding
