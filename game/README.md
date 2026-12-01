@@ -80,7 +80,7 @@ URL options: `?quick=1` (straight into the stage with a throwaway save: used by 
 
 `?quick=1&stage=prologue-s4` (or `-s2` … `-s8`, `-s8-station`, or any `ch1-*`) starts a test run at that stage. `node playtest/ci-ch1.cjs` walks the whole of Chapter I (`CLASS=1|2`, `C1=1|2|3` pick the branch). Starting at S6 without having made C1 plays the prose branch (kept the Father's word).
 
-## Phase 4 (branch `phase-4`): the other two classes
+## Phase 4 (merged, v0.8): the other two classes
 
 | Piece | Where |
 |---|---|

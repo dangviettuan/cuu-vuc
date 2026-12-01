@@ -95,16 +95,16 @@
 
 Scope: the class choice shows all four mentors; Kiếm Khách and Ảnh Vệ were playable at v0.7.
 
-**Phase 4 is in progress on the `phase-4` branch: the other two classes** (chosen 2026-12-01 over Chapter II and a polish pass: every later chapter has to be balanced against all four classes). Milestones:
+**Phase 4 is merged and live** (2026-12-01, v0.8): **the other two classes** (chosen 2026-12-01 over Chapter II and a polish pass: every later chapter has to be balanced against all four classes). Milestones:
 1. **Ngự Linh** (done): staff; the spirit ward (a timed I cancels any hit, staggers nothing); the Linh debt (borrowed by Phong Linh and Mộc Linh, repaid over time and by perfect wards; over-borrowed, herbs heal half); Trả Nợ.
 2. **Cơ Sư** (done): crossbow bolts; clamp traps instead of a parry (the trap that clamps is the perfect defence, and opens Độc Đằng through its low sweep); linh kiện parts; Nỏ Ba.
 3. **Chapter I** (done): both classes open at the choice, with their mentor's choice, training, evening, Độc Đằng and absorption lines; the training counts wards and traps; full Chapter I runs for all four classes in CI.
-4. **Balance** (next): the Chapter I bosses against each class, by play. The numbers are first guesses (Combat Bible, greybox notes).
+4. **Balance** (next): the Chapter I bosses against each class, from v0.8 playtests (the guide asks returning testers to try a new class). The numbers are first guesses (Combat Bible, greybox notes).
 
 Next:
 - **a 3–5 person human playtest** (review §8; in progress, `game/playtest/HUMAN_PLAYTESTS.md`), then tune Nanh Rễ from it on the branch;
 - a human pass on the whole Prologue's pacing (it is now about 20–30 minutes, much of it reading);
-- tune Chapter I's fights (Độc Đằng, Mộc Giác, Hùng, the Cut gauntlet) and both classes from v0.7 playtests.
+- tune Chapter I's fights (Độc Đằng, Mộc Giác, Hùng, the Cut gauntlet) and all four classes from v0.7 and v0.8 playtests.
 
 Roadmap:
 

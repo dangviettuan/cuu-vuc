@@ -11,6 +11,9 @@ The log of real people playing the greybox, collected with the playtest guide an
 - **v0.7** (Phase 3, merged 2026-12-01): the Prologue runs on into **Chapter I "Thanh Mộc"**, I-1 → I-7 (the class choice with Kiếm Khách or Ảnh Vệ, Diệp as an ally, Làng Khê, Độc Đằng, Mộc Giác, Hùng, C1: Sẻ). The Prologue is unchanged from v0.6.
   - Chapter I's fights are **greybox numbers, untuned by play**: log which fights felt unfair or trivial, and with which class.
   - A tester who finished the Prologue on v0.6 picks **Tiếp tục** on the title: the save resumes at the start of Chapter I with their own Prologue choices. `?quick=1&stage=ch1-road` also skips there, with a throwaway save, default choices, and no resume after a reload.
+- **v0.8** (Phase 4, merged 2026-12-01): all four classes open at the Chapter I choice. **Ngự Linh** (Bà Rêu: spirit ward, Linh debt, Phong Linh, Mộc Linh, Trả Nợ) and **Cơ Sư** (Toản: crossbow, clamp traps, linh kiện parts, Nỏ Ba) are new; everything else is unchanged from v0.7.
+  - Both new classes' numbers are **first guesses**: log each tester's class with their boss deaths and ratings. Ngự Linh against Độc Đằng is the fight to watch.
+  - The guide sends returning testers to `?quick=1&stage=ch1-mocthanh` (a throwaway save that doesn't touch their own) to meet the mentors again and pick a new class. The form adds: first time through Chapter I or not, when the class's own defence made sense, and free text on the debt or the traps.
 **Target** (REVIEW-2026-11-23 §1, PLAYTEST_REPORT I-01): a skilled first-time player dies **1–3 times** at Nanh Rễ. The boss should rate **about 3/5**, and no hit should feel unfair.
 
 ## What we are deciding
