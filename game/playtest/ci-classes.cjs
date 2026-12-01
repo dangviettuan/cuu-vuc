@@ -83,7 +83,7 @@ const BASE = process.env.GAME_URL || "http://localhost:5173/";
   });
   await h.wait(100);
   const t0 = await boar(330);
-  await hold("k", 750); await h.wait(500);
+  await hold("k", 1100); await h.wait(500); // level 2 needs 600 ms of sim time; a slow runner gets less sim time per real second
   const t1 = await P(), tb = await boar(330);
   step("Ngự Linh: Trả Nợ spends the whole debt on one heavy blow (more than a full heavy's 44)", t1.linh === 0 && t0.hp - tb.hp > 44, { linh: t1.linh, dealt: t0.hp - tb.hp });
 
@@ -132,7 +132,7 @@ const BASE = process.env.GAME_URL || "http://localhost:5173/";
   // Nỏ Ba: K charged to the full fires three piercing bolts for a part
   await h.wait(400);
   const n0 = await P();
-  await hold("k", 750); await h.wait(260); // the bolts leave after the aim
+  await hold("k", 1100); await h.wait(260); // the bolts leave after the aim
   const nb = await ev(() => window.__cuuVuc.scene.getScene("Stage").bolts.filter((b) => b.pierce).length);
   await h.wait(300);
   const n1 = await P(), nBolts = await ev(() => window.__cuuVuc.scene.getScene("Stage").player.state);
