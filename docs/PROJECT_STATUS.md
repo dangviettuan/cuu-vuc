@@ -99,7 +99,7 @@ Scope: the class choice shows all four mentors; Kiếm Khách and Ảnh Vệ wer
 1. **Ngự Linh** (done): staff; the spirit ward (a timed I cancels any hit, staggers nothing); the Linh debt (borrowed by Phong Linh and Mộc Linh, repaid over time and by perfect wards; over-borrowed, herbs heal half); Trả Nợ.
 2. **Cơ Sư** (done): crossbow bolts; clamp traps instead of a parry (the trap that clamps is the perfect defence, and opens Độc Đằng through its low sweep); linh kiện parts; Nỏ Ba.
 3. **Chapter I** (done): both classes open at the choice, with their mentor's choice, training, evening, Độc Đằng and absorption lines; the training counts wards and traps; full Chapter I runs for all four classes in CI.
-4. **Balance** (first pass merged and live as **v0.8.1**, 2026-12-01; tuning from playtests next): the Chapter I bosses against each class.
+4. **Balance** (first pass live as **v0.8.1**, the Độc Đằng trap change as **v0.8.2**, 2026-12-01; tuning from playtests next): the Chapter I bosses against each class.
    - **The balance bot** (`game/playtest/balance.cjs`) fights each boss with each class many times, reacting to tells with a human delay and timing error. It is a yardstick for comparing classes and changes, not a human: absolute difficulty still comes from v0.8 playtests.
    - **Found and fixed:**
      - a swing landed again every frame when Diệp's overlapped it (hotfixed live, PR #6);
