@@ -112,6 +112,15 @@ const { launch } = require("./harness.cjs");
   const padSwing = await until(() => page.evaluate(() => window.__cuuVuc.scene.getScene("Stage").player.state === "light"), 600);
   step("gamepad X swings", !!padSwing, {});
 
+  // A v0.6 save that finished the Prologue at the station: Continue now opens Chapter I.
+  await page.evaluate(() => { const s = window.__cuuVucSave(); localStorage.setItem("cuu-vuc-save", JSON.stringify({ ...s, stage: "prologue-s8-station", checkpoint: null, done: [...s.done, "prologue-s8-station"] })); });
+  await page.reload(); await page.waitForTimeout(1500);
+  scenes = await until(async () => { const a = await active(); return a.includes("Title") ? a : null; });
+  await key("Enter");
+  scenes = await until(async () => { const a = await active(); return a.includes("Stage") ? a : null; });
+  const ch1 = await page.evaluate(() => window.__cuuVuc.scene.getScene("Stage").def.id);
+  step("a finished v0.6 Prologue save continues into Chapter I", ch1 === "ch1-road", { stage: ch1 });
+
   step("no console errors", ctx.log.errors.length === 0, { errors: ctx.log.errors.slice(0, 5) });
   await ctx.browser.close();
   console.log(fails.length ? `\n${fails.length} step(s) failed` : "\nall steps passed");
