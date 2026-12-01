@@ -247,7 +247,11 @@ export class Fighter extends Enemy {
 
   private parried(): void { this.stunFor = this.def.parriedStunMs; this.enter("stun"); this.kb = -this.facing * 120 / this.kbResist; }
   /** Cơ Sư's clamp trap caught it, or the strike it made: as a parry would, it is stunned (and so open). */
-  clamped(): void { if (this.isAlive() && !["down", "beat", "dormant", "leave", "flee"].includes(this.state)) this.parried(); }
+  clamped(): void {
+    if (!this.isAlive() || ["down", "beat", "dormant", "leave", "flee"].includes(this.state)) return;
+    this.parried();
+    if (this.def.clampedStunMs) this.stunFor = this.def.clampedStunMs;
+  }
 
   protected onDamaged(hit: PlayerHit): void {
     const d = this.def;
