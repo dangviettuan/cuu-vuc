@@ -7,7 +7,8 @@ import { ANTIDOTE_GLINT, HERB_GLINT, SHRINE_LIT } from "../clips";
 import { Fx } from "../fx";
 import { sfx } from "../sfx";
 import { music } from "../music";
-import { KIT, KitId, PLAYER, VIEW, WORLD, kitOverride, setKit } from "../tuning";
+import { CO, KIT, KIT_IDS, KitId, LINH, PLAYER, VIEW, WORLD, kitOverride, setKit } from "../tuning";
+import { Bolt, Trap } from "../kit";
 import { rebuildHero } from "../art";
 import { buildOutlines } from "../outline";
 import { input } from "../core/input";
@@ -60,6 +61,16 @@ interface Bird { img: Phaser.GameObjects.Image; vx: number; vy: number; phase: n
  * - **UI** (HUD, toasts, dialogue, pause) is the parallel `UI` scene, so it is unaffected by the world camera.
  * - **Saving** happens at shrines and on choices (src/core/save.ts, ADR-0006).
  */
+/** The class's own perfect defence (Rễ Giữ fires on it; the I-2 training counts it). */
+function perfectDefence(k: PlayerEvent): boolean {
+  switch (KIT.id) {
+    case "anh": return k === "perfectDodge";
+    case "linh": return k === "ward";
+    case "co": return k === "trap";
+    default: return k === "parry";
+  }
+}
+
 export class StageScene extends Phaser.Scene {
   def!: StageDef;
   mode: StageMode = "new";
@@ -103,6 +114,9 @@ export class StageScene extends Phaser.Scene {
   private stageRng = new Rng(1);
   /** I-2 training: the defences counted so far. */
   trained = 0;
+  /** Cơ Sư's bolts in flight and traps on the ground (Phase 4). */
+  bolts: Bolt[] = [];
+  traps: Trap[] = [];
   private mists: Mist[] = [];
   /** Rễ Giữ: the hero carries it, and when it can fire again (sim time). */
   reGiu = false;
@@ -159,13 +173,13 @@ export class StageScene extends Phaser.Scene {
     this.boars = []; this.bushes = []; this.roots = []; this.herbs = []; this.signs = []; this.piglets = []; this.tufts = []; this.motes = []; this.leaves = [];
     this.gone = false;
     this.npcs = new Map(); this.props = new Map(); this.interactables = []; this.cutscene = null; this.skipping = false; this.heroWalk = null; this.leaving = false; this.boss = null;
-    this.mists = []; this.reGiuReady = 0; this.ally = null; this.foes = []; this.shots = []; this.trained = 0;
+    this.mists = []; this.reGiuReady = 0; this.ally = null; this.foes = []; this.shots = []; this.trained = 0; this.bolts = []; this.traps = [];
     this.marks = new Set(); this.played = new Set(); this.propAnims = []; this.blocks = []; this.runners = []; this.birds = []; this.stampedeAt = 0; this.stampedeCue = 0; this.inChoice = false;
     // what was used up and the pouch carry across stages (the save holds them; a fresh game starts empty)
     this.taken = new Set(sv?.taken ?? []);
     // The class chosen in Ch. I (CH1_CLASS) sets the kit, and with it the weapon the hero is drawn with.
     const cls = getFlag("CH1_CLASS");
-    setKit(kitOverride() ?? (cls === "kiem" || cls === "anh" ? (cls as KitId) : "prologue"));
+    setKit(kitOverride() ?? (cls && cls !== "prologue" && KIT_IDS.includes(cls as KitId) ? (cls as KitId) : "prologue"));
     if (rebuildHero(this, KIT.weapon)) buildOutlines(this, "p_");
     this.checkpoint = { x: def.start.x, y: def.groundY };
     this.seed = runSeed();
@@ -232,7 +246,7 @@ export class StageScene extends Phaser.Scene {
     this.playerOutline = this.add.image(0, 0, "p_idle0_ol").setOrigin(0.5, 1).setDepth(9.5);
     this.player.body2.setCollideWorldBounds(true);
     this.physics.add.collider(this.player, this.solids);
-    this.player.onEvent = (k) => this.onPlayerEvent(k);
+    this.player.onEvent = (k, d) => this.onPlayerEvent(k, d);
     this.applyDifficulty();
 
     // Tutorial signs (string keys: their key labels follow rebinding and the device in use).
@@ -401,7 +415,7 @@ export class StageScene extends Phaser.Scene {
       const boar = new Boar(this, b.x, b.min, b.max, { tellMs: b.tellMs, rooted: b.rooted });
       this.physics.add.collider(boar, this.solids);
       boar.onFx = (e, ex, ey) => this.onEnemyFx(e, ex, ey, boar.facing, 1);
-      if (b.id) boar.onDeath = () => { this.marks.add(`${b.id}.down`); };
+      boar.onDeath = (x) => { if (b.id) this.marks.add(`${b.id}.down`); this.dropPart(x, boar.y); };
       this.boars.push(boar);
     }
   }
@@ -419,7 +433,7 @@ export class StageScene extends Phaser.Scene {
       foe.onFx = (e, ex, ey) => this.onEnemyFx(e, ex, ey, foe.facing, 1);
       foe.onShot = (kind, x, y, vx, vy, hit, g) => this.shots.push(new Shot(this, kind, x, y, vx, vy, hit, g));
       foe.onRoots = (xs, warn, dmg) => xs.forEach((x, i) => this.roots.push(new RootSpike(this, x, this.sim, warn + i * 40, dmg)));
-      if (f.id) foe.onDeath = () => { this.marks.add(`${f.id}.down`); };
+      foe.onDeath = (x) => { if (f.id) this.marks.add(`${f.id}.down`); this.dropPart(x, foe.y); };
       foe.setData("spawn", f);
       this.foes.push(foe);
     }
@@ -541,7 +555,7 @@ export class StageScene extends Phaser.Scene {
 
   /**
    * Rễ Giữ (Ch. I Mạch Ấn, Bible §5.2 #1): a perfect defence makes roots erupt and bind the enemies near him. Each class
-   * triggers it with its own defence: Kiếm Khách (and the classless kit) a parry, Ảnh Vệ a perfect dodge.
+   * triggers it with its own defence (`perfectDefence`).
    */
   private rootsBind(): void {
     const p = this.player;
@@ -820,11 +834,87 @@ export class StageScene extends Phaser.Scene {
 
   /* ------------------------------------------------------------ events */
 
-  private onPlayerEvent(k: PlayerEvent): void {
+  /** Phong Linh: the gust leaves the staff. It blows spores and nets out of the air in front (the hit is the attack's). */
+  private phongLinh(): void {
     const p = this.player, f = p.facing;
-    // I-2 training: the class's own defence, counted (Kiếm Khách parries; Ảnh Vệ perfect dodges)
+    const g = this.add.image(p.x + f * 30, p.y - 26, "gust0").setDepth(12).setFlipX(f < 0);
+    this.tweens.add({ targets: g, x: p.x + f * 110, alpha: 0, duration: 320, onUpdate: () => g.setTexture(Math.floor(this.sim / 60) % 2 ? "gust1" : "gust0"), onComplete: () => g.destroy() });
+    for (const s of this.shots) {
+      const d = (s.x - p.x) * f;
+      if (d > -10 && d < LINH.phong.reach + 20 && Math.abs(s.y - (p.y - 24)) < 60) { this.fx.dust(s.x, s.y, 2, f, 0.6); s.spend(); }
+    }
+    sfx.dodge(); this.ui.toast(t("toast.phongLinh"), 600);
+  }
+
+  /** Mộc Linh: a root spirit rises under the nearest enemy in front and seizes it. */
+  private mocLinh(): void {
+    const p = this.player, f = p.facing;
+    const front = this.fighters.filter((e) => e.active && e.isAlive() && (e.x - p.x) * f > -8 && (e.x - p.x) * f < LINH.mocRange && (!(e === this.boss) || this.engaged));
+    const e = front.sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+    if (!e) { this.ui.toast(t("toast.mocLinh.none"), 800); this.fx.sparkle(p.x + f * 40, this.def.groundY - 6, 5, 0x7ee08a); return; }
+    const big = e === this.boss, ms = big ? LINH.mocBindMs / 2 : LINH.mocBindMs;
+    e.bind(ms, this.sim);
+    e.takeHit({ id: Math.floor(Math.random() * 1e9), rect: new Phaser.Geom.Rectangle(), damage: LINH.mocDamage, guardBreak: false, poise: 0, direction: f });
+    this.rootsAround(e.x, ms);
+    sfx.roots(); this.ui.toast(t("toast.mocLinh"), 700); this.fx.sparkle(e.x, e.y - 14, 8, 0x7ee08a);
+  }
+
+  /** Three roots erupting around x and sinking back after `ms` (Rễ Giữ, Mộc Linh, a trap's clamp has its own). */
+  private rootsAround(x: number, ms: number): void {
+    for (let i = -1; i <= 1; i++) {
+      const r = this.add.image(x + i * 10, this.def.groundY + 2, i ? "root0" : "root1").setOrigin(0.5, 1).setDepth(9).setScale(1, 0.1);
+      this.tweens.add({ targets: r, scaleY: i ? 0.6 : 0.9, duration: 120, ease: "Back.easeOut" });
+      this.time.delayedCall(ms - 150, () => this.tweens.add({ targets: r, scaleY: 0, alpha: 0, duration: 200, onComplete: () => r.destroy() }));
+    }
+  }
+
+  /** Cơ Sư: a beaten enemy leaves a part (linh kiện). */
+  private dropPart(x: number, y: number): void {
+    if (KIT.id !== "co" || !this.player.addPart()) return;
+    this.float(x, y - 40, t("toast.part")); this.fx.sparkle(x, y - 20, 5, 0xc8c0a8);
+  }
+
+  /** Cơ Sư: bolts fly and strike; primed traps spring on what steps on them or strikes where they lie. */
+  private tickKit(dt: number, incoming: EnemyHit[]): void {
+    if (!this.bolts.length && !this.traps.length) return;
+    const now = this.sim;
+    for (const b of this.bolts) {
+      b.tick(dt);
+      for (const tg of this.fighters) {
+        if (b.done || !tg.active || !tg.isAlive() || !b.canStrike(tg) || !overlaps(b.hit.rect, tg.hurtbox())) continue;
+        if (tg === this.boss && !this.engaged) continue;
+        const dmg = tg.bound ? Math.round(b.hit.damage * CO.clampBonus) : b.hit.damage;
+        const hit = { ...b.hit, damage: dmg, id: b.hit.id + (b.pierce ? Math.floor(Math.random() * 1000) : 0) };
+        const before = tg.hp; tg.takeHit(hit); b.struckBody(tg);
+        if (tg.hp !== before) this.onLanded(hit, tg);
+      }
+    }
+    this.bolts = this.bolts.filter((b) => !b.done);
+    for (const tr of this.traps) {
+      tr.tick(now);
+      if (!tr.armed(now)) continue;
+      const victim = this.fighters.find((e) => e.active && e.isAlive() && (e !== this.boss || this.engaged)
+        && (overlaps(tr.rect, e.hurtbox()) || e.hits().some((h) => overlaps(h.rect, tr.rect))));
+      if (!victim) continue;
+      tr.spring(now);
+      const big = victim === this.boss;
+      victim.bind(big ? CO.clampMs / 2 : CO.clampMs, now);
+      if (victim instanceof Fighter) victim.clamped();
+      victim.takeHit({ id: Math.floor(Math.random() * 1e9), rect: new Phaser.Geom.Rectangle(), damage: CO.clampDamage, guardBreak: false, poise: 0, direction: victim.x > tr.x ? 1 : -1 });
+      this.fx.sparks(tr.x, this.def.groundY - 6, 1, 8, 1); this.fx.sparkle(tr.x, this.def.groundY - 8, 6, 0xffc860);
+      this.onPlayerEvent("trap");
+    }
+    this.traps = this.traps.filter((tr) => !tr.gone || tr.sprungAt! > 0 && now - tr.sprungAt! < 1500);
+    void incoming;
+  }
+
+  private onPlayerEvent(k: PlayerEvent, data?: number): void {
+    const p = this.player, f = p.facing;
+    // I-2 training: the class's own defence, counted
     const tr = this.def.training;
-    if (tr && !this.marks.has(tr.mark) && ((k === "parry" && KIT.id !== "anh") || (k === "perfectDodge" && KIT.id === "anh"))) {
+    const perfect = perfectDefence(k);
+    if (perfect) this.rootsBind();
+    if (tr && !this.marks.has(tr.mark) && perfect) {
       this.trained++;
       this.ui.toast(t("toast.trained", { n: this.trained, of: tr.count }), 900);
       if (this.trained >= tr.count) this.marks.add(tr.mark);
@@ -840,7 +930,6 @@ export class StageScene extends Phaser.Scene {
       case "slam": this.fx.dust(p.x + f * 18, p.y, 3, f, 0.8); break;
       case "thud": this.fx.dust(p.x, p.y, 4, 0, 0.8); break;
       case "parry": {
-        if (KIT.id !== "anh") this.rootsBind();
         sfx.parry();
         this.ui.toast(t(KIT.classKit ? "toast.parry.kiem" : "toast.parry"), 900);
         // Compact, warm burst at the blade (cloud playtest: pale flashes were lost against the light shafts).
@@ -858,10 +947,37 @@ export class StageScene extends Phaser.Scene {
       case "guardBreak": sfx.guardBreak(); this.ui.toast(t("toast.guardBreak"), 800); break;
       case "phaThe": sfx.phaThe(); this.ui.toast(t("toast.phaThe"), 700); this.fx.sparkle(p.x + f * 10, p.y - 34, 8, 0xffc860); break;
       case "perfectDodge":
-        if (KIT.id === "anh") this.rootsBind();
         if (KIT.id === "anh") { this.ui.toast(t("toast.perfectDodge.anh"), 800); this.fx.sparkle(p.x, p.y - 24, 8, 0xb8a0f0); sfx.parry(); this.hitstop(60); }
         else if (KIT.classKit) { this.ui.toast(t("toast.perfectDodge"), 700); this.fx.sparkle(p.x, p.y - 24, 6, 0x9fd0c0); }
         break;
+      // Ngự Linh
+      case "wardUp": { const w = this.add.image(p.x, p.y - 24, "ward").setDepth(12).setAlpha(0.7); this.tweens.add({ targets: w, alpha: 0, scale: 1.15, duration: 260, onComplete: () => w.destroy() }); break; }
+      case "ward":
+        sfx.parry(); this.ui.toast(t("toast.ward"), 800);
+        this.fx.ring(p.x, p.y - 22); this.fx.sparkle(p.x + f * 10, p.y - 30, 8, 0xb8f0c8);
+        this.float(p.x, p.y - 56, t("toast.repay", { n: LINH.wardRepay }));
+        this.shake(12); this.hitstop(90);
+        break;
+      case "phongLinh": this.phongLinh(); break;
+      case "mocLinh": this.mocLinh(); break;
+      case "traNo": sfx.phaThe(); this.ui.toast(t("toast.traNo"), 900); this.fx.sparkle(p.x + f * 10, p.y - 34, 10, 0x9fe0a0); break;
+      case "noLinh": this.ui.toast(t("toast.noLinh"), 900); break;
+      case "overLinh": this.ui.toast(t("toast.overLinh"), 1400); break;
+      // Cơ Sư
+      case "fire": {
+        this.bolts.push(new Bolt(this, p.x + f * 18, p.y - 30, f, data === 1));
+        sfx.swing(0); break;
+      }
+      case "trapSet": {
+        if (this.traps.filter((tr2) => !tr2.gone).length >= CO.maxTraps) this.traps.find((tr2) => !tr2.gone)?.remove();
+        this.traps = this.traps.filter((tr2) => !tr2.gone);
+        this.traps.push(new Trap(this, p.x + f * 16, this.def.groundY, this.sim));
+        sfx.block(); this.fx.dust(p.x + f * 16, p.y, 2, 0, 0.6);
+        break;
+      }
+      case "noParts": this.ui.toast(t("toast.noParts"), 900); break;
+      case "noBa": this.ui.toast(t("toast.noBa"), 600); break;
+      case "trap": sfx.parry(); this.ui.toast(t("toast.trap"), 800); this.hitstop(80); this.shake(14); break;
       case "blink": sfx.dodge(); sfx.swing(2); this.ui.toast(t("toast.anhKich"), 600); this.fx.dust(p.x, p.y, 4, -f, 1.2); break;
       case "anh": this.float(p.x, p.y - 52, t("toast.anhGain")); this.fx.sparkle(p.x, p.y - 30, 5, 0xb8a0f0); break;
       case "crit": this.float(p.x, p.y - 58, t("toast.crit")); break;
@@ -903,6 +1019,7 @@ export class StageScene extends Phaser.Scene {
       this.ally?.reset(this.checkpoint.x - 30, this.checkpoint.y);
       this.player.clearHitMemory();
       this.roots.forEach((r) => r.destroy()); this.roots = [];
+      this.bolts.forEach((b) => b.end()); this.bolts = []; this.traps.forEach((tr) => tr.remove()); this.traps = [];
       const ar = this.def.arena;
       if (ar && this.boss && this.engaged && this.boss.isAlive()) {
         this.engaged = false; this.walls.clear(true, true);
@@ -1109,6 +1226,7 @@ export class StageScene extends Phaser.Scene {
         if (tg.hp !== before) this.onLanded(ph, tg);
       }
     }
+    if (!frozen) this.tickKit(dt, this.incoming);
     // Diệp → enemies (never the brush: the chores are his).
     const ah = this.ally?.currentHit();
     if (ah) {

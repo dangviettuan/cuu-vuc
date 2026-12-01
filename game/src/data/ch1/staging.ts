@@ -29,6 +29,8 @@ export const STAGING: Record<string, object[]> = {
     { wait: 300 },
     { toast: "ch1.train.hint.kiem", when: { flag: "CH1_CLASS", is: "kiem" } },
     { toast: "ch1.train.hint.anh", when: { flag: "CH1_CLASS", is: "anh" } },
+    { toast: "ch1.train.hint.linh", when: { flag: "CH1_CLASS", is: "linh" } },
+    { toast: "ch1.train.hint.co", when: { flag: "CH1_CLASS", is: "co" } },
   ],
   "ch1.train.done": [{ wait: 300 }, { play: "i2.trained" }, { play: "i2.evening" }, { goto: "ch1-trail", card: ["card.ch1.trail"] }],
 

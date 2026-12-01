@@ -25,15 +25,18 @@ export const WORLD = {
  * - **Kiếm Khách** (Lão Trụ): straight sword, 12-frame parry, Thế from parries, the Riposte and Phá Thế.
  * - **Ảnh Vệ** (Én): twin short blades, a quicker string, a 6-frame perfect dodge that builds Ảnh and opens a crit
  *   window, and Ảnh Kích (the Bible's Blink Strike): J during a dodge cuts through and turns behind, for 1 Ảnh.
- * Ngự Linh and Cơ Sư are not in the greybox yet (Phase 3 scope: two classes test build identity).
+ * - **Ngự Linh** (Bà Rêu, Phase 4): a staff, the spirit ward (I timed just before impact cancels any hit, even one no
+ *   parry can stop, but staggers nothing), and the Linh debt its spirits are borrowed against (`LINH`).
+ * - **Cơ Sư** (Toản, Phase 4): a crossbow (J fires bolts), clamp traps instead of a parry (I sets one for a part), and
+ *   linh kiện parts; a full-charge K is Nỏ Ba (`CO`).
  *
- * `KIT` is one mutable object: the stage applies the save's class with `setKit` (src/scenes/Stage.ts). `?kit=kiem` or
- * `?kit=anh` overrides it for testing.
+ * `KIT` is one mutable object: the stage applies the save's class with `setKit` (src/scenes/Stage.ts).
+ * `?kit=kiem|anh|linh|co` overrides it for testing.
  */
-export type KitId = "prologue" | "kiem" | "anh";
+export type KitId = "prologue" | "kiem" | "anh" | "linh" | "co";
 export interface Kit {
   id: KitId;
-  weapon: "knife" | "sword" | "twin";
+  weapon: "knife" | "sword" | "twin" | "staff" | "crossbow";
   parryWindow: number;
   /** A dodge whose first frames meet a hit is perfect (Bible §2: 4 frames; Ảnh Vệ 6). */
   perfectDodge: number;
@@ -46,11 +49,16 @@ export const KITS: Record<KitId, Kit> = {
   prologue: { id: "prologue", weapon: "knife", parryWindow: f(8), perfectDodge: f(4), reachDelta: -8, classKit: false },
   kiem: { id: "kiem", weapon: "sword", parryWindow: f(12), perfectDodge: f(4), reachDelta: 0, classKit: true },
   anh: { id: "anh", weapon: "twin", parryWindow: f(8), perfectDodge: f(6), reachDelta: -6, classKit: false },
+  // the ward's timing is the parry window; the staff reaches further than the sword
+  linh: { id: "linh", weapon: "staff", parryWindow: f(10), perfectDodge: f(4), reachDelta: 8, classKit: false },
+  // no parry: I sets a trap. Melee (the stock bash) is short.
+  co: { id: "co", weapon: "crossbow", parryWindow: 0, perfectDodge: f(4), reachDelta: -10, classKit: false },
 };
-/** A test override from the URL (`?kit=kiem|anh|prologue`), or null. */
+export const KIT_IDS: readonly KitId[] = ["prologue", "kiem", "anh", "linh", "co"];
+/** A test override from the URL (`?kit=kiem|anh|linh|co|prologue`), or null. */
 export function kitOverride(): KitId | null {
   const q = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("kit");
-  return q === "kiem" || q === "anh" || q === "prologue" ? q : null;
+  return KIT_IDS.includes(q as KitId) ? (q as KitId) : null;
 }
 export const KIT: Kit = { ...KITS[kitOverride() ?? "prologue"] };
 /** Switch the kit in place (everything holds this one object). Returns true if it changed. */
@@ -140,6 +148,62 @@ export const ANH = {
   critMultiplier: 1.5,
   blink: { name: "blink", startup: 0, active: 160, recovery: 140, damage: 26, stamina: 0, reach: 70, height: 28, guardBreak: false, lunge: 0, poise: 20 } as AttackDef,
   blinkSpeed: 460,
+} as const;
+
+/** Ngự Linh's staff string: a little slower than the sword, longer (the kit's reachDelta), the third a sweeping blow. */
+export const LIGHT_LINH: AttackDef[] = [
+  { name: "linh1", startup: f(6), active: f(4), recovery: f(11), damage: 9, stamina: 6, reach: 36, height: 20, guardBreak: false, lunge: 24 },
+  { name: "linh2", startup: f(6), active: f(4), recovery: f(11), damage: 9, stamina: 6, reach: 36, height: 20, guardBreak: false, lunge: 24 },
+  { name: "linh3", startup: f(8), active: f(6), recovery: f(16), damage: 14, stamina: 8, reach: 40, height: 26, guardBreak: false, lunge: 40, poise: 10 },
+];
+
+/**
+ * Ngự Linh (Bible §3; Phase 4). **Linh is a debt**, 0–`max`: each spirit borrows against it and nothing can be borrowed
+ * past the max. It repays itself (`repayPerSec`, after `repayDelay` without borrowing), and a perfect ward repays
+ * `wardRepay` at once. While the debt is above `overAt` he is over-borrowed: herbs heal `overHeal` of their amount.
+ * From a held ward: **J** is Phong Linh (a gust: knockback and poise, and it blows spores and nets out of the air),
+ * **K** is Mộc Linh (a root spirit seizes the nearest enemy in front: bound, and an armoured one is open while bound).
+ * **Trả Nợ:** a full-charge heavy with debt owed spends all of it as power (`traNoDamage` and `traNoPoise` per point).
+ */
+export const LINH = {
+  max: 100,
+  overAt: 60,
+  overHeal: 0.5,
+  repayDelay: 1500,
+  repayPerSec: 7,
+  wardRepay: 25,
+  phongCost: 25,
+  mocCost: 35,
+  traNoMin: 30,
+  traNoDamage: 0.4,
+  traNoPoise: 0.6,
+  /** Mộc Linh's reach in front of him, and its hold (bosses half) */
+  mocRange: 170,
+  mocBindMs: 1400,
+  mocDamage: 10,
+  phong: { name: "phong", startup: f(8), active: f(6), recovery: f(16), damage: 6, stamina: 10, reach: 110, height: 40, guardBreak: true, lunge: 0, poise: 30 } as AttackDef,
+  /** the cast: a short stillness, the spirit rises at its end */
+  mocCast: 260,
+} as const;
+
+/**
+ * Cơ Sư (Bible §3; Phase 4). **J** fires a bolt (no string; `bolt.interval` between shots). **I** kneels and sets a
+ * clamp trap at his feet for one part; at most `maxTraps` lie set (the oldest is taken up). A trap primes after
+ * `primeMs`; an enemy that steps on it, or strikes where it lies, is clamped: bound (`clampMs`, bosses half), wounded,
+ * and an armoured one opened as by a parry. That is his perfect defence (Rễ Giữ, the training). Bolts into a clamped
+ * enemy hit harder. **Parts** (linh kiện): shrines and respawns refill them (crafted at checkpoints); a beaten enemy
+ * drops one. **K** charged to the full is **Nỏ Ba** (three piercing bolts, one part); a shorter K is a stock bash.
+ */
+export const CO = {
+  partsMax: 4,
+  maxTraps: 2,
+  setMs: 300,
+  primeMs: 350,
+  clampMs: 1600,
+  clampDamage: 14,
+  clampBonus: 1.5,
+  bolt: { damage: 9, speed: 480, range: 280, startup: f(6), recovery: f(14), interval: 360, poise: 4 },
+  noBa: { damage: 14, count: 3, gapMs: 90, poise: 12 },
 } as const;
 
 /** Heavy attack: chargeable, 2 levels (Bible §2). */

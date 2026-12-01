@@ -93,7 +93,13 @@
 4. **Thanh Mộc enemies and bosses** (done; greybox balance, not yet tuned by play): root-corrupted beasts, spore pods, vines, regrowing roots, Cương's operatives; Độc Đằng, Hùng, Mộc Giác.
 5. **The stages I-1 to I-7** (done, greybox): from prose Chương 3–6, with the class choice, C1 (Sẻ), Làng Khê (optional) and every Prologue flag paid off. The Prologue now runs on into Chapter I, which ends on its own end card.
 
-Scope: the class choice shows all four mentors; **Kiếm Khách and Ảnh Vệ are playable**, Ngự Linh and Cơ Sư are present but not yet open.
+Scope: the class choice shows all four mentors; Kiếm Khách and Ảnh Vệ were playable at v0.7.
+
+**Phase 4 is in progress on the `phase-4` branch: the other two classes** (chosen 2026-12-01 over Chapter II and a polish pass: every later chapter has to be balanced against all four classes). Milestones:
+1. **Ngự Linh** (done): staff; the spirit ward (a timed I cancels any hit, staggers nothing); the Linh debt (borrowed by Phong Linh and Mộc Linh, repaid over time and by perfect wards; over-borrowed, herbs heal half); Trả Nợ.
+2. **Cơ Sư** (done): crossbow bolts; clamp traps instead of a parry (the trap that clamps is the perfect defence, and opens Độc Đằng through its low sweep); linh kiện parts; Nỏ Ba.
+3. **Chapter I** (done): both classes open at the choice, with their mentor's choice, training, evening, Độc Đằng and absorption lines; the training counts wards and traps; full Chapter I runs for all four classes in CI.
+4. **Balance** (next): the Chapter I bosses against each class, by play. The numbers are first guesses (Combat Bible, greybox notes).
 
 Next:
 - **a 3–5 person human playtest** (review §8; in progress, `game/playtest/HUMAN_PLAYTESTS.md`), then tune Nanh Rễ from it on the branch;

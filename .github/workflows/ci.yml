@@ -2,7 +2,8 @@
 # The smoke test (game/playtest/ci-smoke.cjs) drives the real build in headless Chromium and fails on any broken step
 # or console error. It runs for the canon Prologue kit, the Kiếm Khách and Ảnh Vệ kits, and the Canvas renderer fallback.
 # The shell test (game/playtest/ci-shell.cjs) walks the real boot flow: title, name entry, pause, options, Continue.
-# The Chapter I test (game/playtest/ci-ch1.cjs) walks I-1 → I-7 on two branches (class, and choice C1).
+# The class test (game/playtest/ci-classes.cjs) checks the Ngự Linh and Cơ Sư kits' rules.
+# The Chapter I test (game/playtest/ci-ch1.cjs) walks I-1 → I-7 once per class, across the three C1 outcomes.
 name: CI
 
 on:
@@ -69,6 +70,22 @@ jobs:
           GAME_URL: http://localhost:4173/
           CLASS: "2"
           C1: "2"
+      - name: Chapter I end to end — Ngự Linh, Sẻ made to talk
+        run: node playtest/ci-ch1.cjs
+        env:
+          GAME_URL: http://localhost:4173/
+          CLASS: "3"
+          C1: "3"
+      - name: Chapter I end to end — Cơ Sư, Sẻ handed over
+        run: node playtest/ci-ch1.cjs
+        env:
+          GAME_URL: http://localhost:4173/
+          CLASS: "4"
+          C1: "1"
+      - name: Classes — Ngự Linh and Cơ Sư kits
+        run: node playtest/ci-classes.cjs
+        env:
+          GAME_URL: http://localhost:4173/
       - name: Shell — title, name entry, pause, options, rebinding, Continue
         run: node playtest/ci-shell.cjs
         env:

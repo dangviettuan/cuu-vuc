@@ -93,7 +93,7 @@ export interface StageDef {
    */
   foes?: { kind: FoeId; x: number; min?: number; max?: number; id?: string; after?: string; when?: When }[];
   /**
-   * A training ground (Ch. I I-2): count the chosen class's own defence (Kiếm Khách parries, Ảnh Vệ perfect dodges);
+   * A training ground (Ch. I I-2): count the chosen class's own perfect defence (StageScene `perfectDefence`);
    * at `count` the mark is set.
    */
   training?: { count: number; mark: string };

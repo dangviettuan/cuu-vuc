@@ -152,6 +152,10 @@ const ARMS = {
   slam: { e: [5, 3], h: [10, 7], blade: [19, 15] },
   // defence
   guard: { e: [3, 4], h: [6, 3], blade: [7, -9] },
+  // Cơ Sư: the crossbow levelled at the shoulder, and its kick; Ngự Linh: the staff planted upright
+  aim: { e: [5, 0], h: [10, 0], blade: [20, 0] },
+  recoil: { e: [4, 0], h: [8, -1], blade: [18, -2] },
+  plant: { e: [4, 3], h: [7, 2], blade: [7, 12] },
   guardPush: { e: [4, 3], h: [8, 2], blade: [10, -10] },
 } satisfies Record<string, ArmPose>;
 type ArmKey = keyof typeof ARMS;
@@ -183,10 +187,10 @@ const PRO = {
  *   reverse-grip along the forearm. Sheathed crossed at the small of the back.
  * `heroWeapon()` tells which weapon the hero frames are drawn with; `rebuildHero` redraws them for another.
  */
-export type Weapon = "knife" | "sword" | "twin";
+export type Weapon = "knife" | "sword" | "twin" | "staff" | "crossbow";
 let WEAPON: Weapon = "sword";
 let BLADE = 24;
-export function setWeapon(w: Weapon): void { WEAPON = w; BLADE = w === "sword" ? 24 : w === "twin" ? 13 : 15; }
+export function setWeapon(w: Weapon): void { WEAPON = w; BLADE = w === "sword" ? 24 : w === "twin" ? 13 : w === "staff" ? 26 : w === "crossbow" ? 12 : 15; }
 export function heroWeapon(): Weapon { return WEAPON; }
 
 export function protagonist(p: Pose): Px {
@@ -214,7 +218,19 @@ export function protagonist(p: Pose): Px {
       // ARMS give the blade *direction*; length is fixed so the sword reads the same in every pose
       const dx0 = a.blade[0] - a.h[0], dy0 = a.blade[1] - a.h[1], L = Math.hypot(dx0, dy0) || 1;
       const ux = dx0 / L, uy = dy0 / L, bx = hx2 + ux * BLADE, by = hy + uy * BLADE;
-      if (WEAPON === "twin") { // a short straight blade, small guard
+      if (WEAPON === "staff") { // Ngự Linh: a plain wooden staff held a third along, its head bound with a green spirit charm
+        P.line(hx2 - ux * 9, hy - uy * 9, bx, by, PRO.grip, 1);
+        P.line(hx2 - ux * 9 - uy, hy - uy * 9 + ux, hx2 + ux * (BLADE - 2) - uy, hy + uy * (BLADE - 2) + ux, shade(PRO.grip, 0.8), 1);
+        P.set(bx, by, "#9fe0a0"); P.set(bx - ux, by - uy, "#6fb070"); P.set(bx - ux * 2 + uy, by - uy * 2 - ux, RED); // charm + thread
+        P.set(hx2 - ux * 9, hy - uy * 9, shade(PRO.grip, 0.6));
+      } else if (WEAPON === "crossbow") { // Cơ Sư: a stock along the forearm, the bow across its front, the string drawn
+        P.line(hx2 - ux * 4, hy - uy * 4, bx, by, PRO.grip, 2);
+        const lx = -uy * 5, ly = ux * 5; // the limbs, square to the stock
+        P.line(bx - ux * 2 + lx, by - uy * 2 + ly, bx - ux * 2 - lx, by - uy * 2 - ly, shade(PRO.guard, 0.85), 1);
+        P.line(bx - ux * 2 + lx, by - uy * 2 + ly, hx2 + ux * 3, hy + uy * 3, "#c8c0a8", 1);
+        P.line(bx - ux * 2 - lx, by - uy * 2 - ly, hx2 + ux * 3, hy + uy * 3, "#c8c0a8", 1);
+        P.set(bx + ux, by + uy, PRO.blade); // the loaded bolt's head
+      } else if (WEAPON === "twin") { // a short straight blade, small guard
         P.line(hx2 - ux * 2, hy - uy * 2, hx2, hy, PRO.grip, 1);
         P.set(hx2 + ux - uy, hy + uy + ux, PRO.guard); P.set(hx2 + ux + uy, hy + uy - ux, PRO.guard);
         P.line(hx2 + ux * 2, hy + uy * 2, bx, by, PRO.blade, 1);
@@ -294,7 +310,14 @@ export function protagonist(p: Pose): Px {
   else P.set(X(2) + hx0, Y(5) + b, "#1b1714");
 
   const arm = ARMS[p.arm ?? "rest"] as ArmPose;
-  if (!arm.blade && WEAPON === "twin") { // two short sheaths crossed at the small of the back
+  if (!arm.blade && WEAPON === "staff") { // the staff slung across the back, charm up behind the shoulder
+    P.line(X(-9) + ln, Y(30) + b, X(4) + ln, Y(1) + b, PRO.grip, 1);
+    P.set(X(4) + ln, Y(1) + b, "#9fe0a0");
+  } else if (!arm.blade && WEAPON === "crossbow") { // the crossbow on its sling at the hip, a bolt case on the belt
+    P.line(X(-8) + ln, Y(24) + b, X(-1) + ln, Y(19) + b, PRO.grip, 2);
+    P.line(X(-9) + ln, Y(18) + b, X(-7) + ln, Y(28) + b, shade(PRO.guard, 0.85), 1);
+    P.rect(X(3) + ln, Y(21) + b, 2, 5, PRO.sheath);
+  } else if (!arm.blade && WEAPON === "twin") { // two short sheaths crossed at the small of the back
     P.line(X(-2) + ln, Y(18) + b, X(-9) + ln, Y(27) + b, PRO.sheath, 2); P.line(X(-8) + ln, Y(18) + b, X(-1) + ln, Y(26) + b, shade(PRO.sheath, 0.85), 2);
     P.set(X(-2) + ln, Y(17) + b, PRO.grip); P.set(X(-8) + ln, Y(17) + b, PRO.grip);
   } else if (!arm.blade && WEAPON === "sword") { // sheathed sword at the hip: grip forward-up, scabbard trailing back-down
@@ -762,6 +785,11 @@ function registerHero(scene: Phaser.Scene): void {
   pose("p_g0", { bob: 1, front: { dx: 3 }, back: { dx: -3 }, arm: "guard", backArm: "tuck" });
   pose("p_g1", { bob: 1, front: { dx: 3 }, back: { dx: -3 }, arm: "guard", backArm: "tuck", coat: 1 });
   pose("p_parry", { lean: -2, bob: 2, front: { dx: 3 }, back: { dx: -4 }, arm: "guardPush", backArm: "tuck", coat: 2, hair: 2 });
+  // Cơ Sư (Phase 4): aiming and the kick; kneeling to set a trap. Ngự Linh: the staff planted for Mộc Linh
+  pose("p_aim", { lean: 1, front: { dx: 4 }, back: { dx: -4 }, arm: "aim", backArm: "tuck" });
+  pose("p_recoil", { lean: -1, front: { dx: 4 }, back: { dx: -4 }, arm: "recoil", backArm: "tuck", coat: 1, hair: 1 });
+  pose("p_kneel", { bob: 6, front: { dx: 4, lift: 1 }, back: { dx: -5 }, arm: "fall", backArm: "tuck" });
+  pose("p_plant", { bob: 1, lean: 1, front: { dx: 3 }, back: { dx: -3 }, arm: "plant", backArm: "reach", coat: 1, hair: 1 });
   pose("p_charge0", { lean: -3, bob: 2, front: { dx: 3 }, back: { dx: -5 }, arm: "over2", backArm: "reach", coat: 1 });
   pose("p_charge1", { lean: -3, bob: 3, front: { dx: 3 }, back: { dx: -5 }, arm: "over2", backArm: "reach", coat: 2, hair: 1 });
   // hurt / death / heal

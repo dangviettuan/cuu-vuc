@@ -176,8 +176,15 @@ Sẻ is wounded, frightened and silent about his organization.
   - **The spared sow fled south**, as the Prologue and prose Ch. 2 have it; prose Ch. 3's "bắc" is changed in the game text, and the prose draft should be amended to match.
   - **If Nanh Rễ was finished,** the warden on the trail was hurt by a rooted stag. If she was spared, the herd gored him, as in the prose.
   - **Làng Khê is offered as a choice** at the overlook: go down, or walk on.
-  - **The class choice lists all four mentors,** but only Kiếm Khách and Ảnh Vệ can be taken in this build. Ngự Linh and Cơ Sư show as "not yet open".
-  - **Training** counts the chosen class's own defence: three parries for Kiếm Khách, three perfect dodges for Ảnh Vệ.
+  - **The class choice lists all four mentors, and all four can be taken** (Ngự Linh and Cơ Sư since Phase 4, 2026-12-01; kits in the Combat Bible's greybox notes).
+  - **Training** counts the chosen class's own perfect defence: three parries for Kiếm Khách, three perfect dodges for Ảnh Vệ, three wards for Ngự Linh, three traps sprung for Cơ Sư.
+  - **The Ngự Linh and Cơ Sư branches** (choice, training, evening, Độc Đằng, the absorption):
+    - **In training, the mentor teaches and Diệp attacks** at the mentor's word.
+    - **The memory behind each choice:**
+      - Ngự Linh: the root wall at S8 that parted for him. A power lent to him, and he never asked by whom.
+      - Cơ Sư: a bamboo fish trap (lờ) set overnight in the An Mộc stream.
+    - **Toản says nothing about the alloy or the grapple** before I-7.
+    - **Diệp's first unease about what he carries** is planted at the Ngự Linh evening: Bà Rêu has never asked anyone else what they keep in their shirt. Nothing about the half Mạch Ấn is revealed before I-5.
   - **Rừng Sâu:** Diệp's antidote leaves after Độc Đằng give two antidote slots.
   - **The absorption** grants Rễ Giữ and removes the half Mạch Ấn.
   - **Hùng** escapes during Cương's scene, after "Hùng biết đường về", as in the prose.

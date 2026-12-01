@@ -27,7 +27,7 @@ export interface PlayerHit {
   direction: 1 | -1;
 }
 
-export type HitResult = "hit" | "dodged" | "perfectDodge" | "parried" | "blocked" | "ignored";
+export type HitResult = "hit" | "dodged" | "perfectDodge" | "parried" | "warded" | "blocked" | "ignored";
 
 /** Anything the player can strike. */
 export interface Hittable {

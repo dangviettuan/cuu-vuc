@@ -5,7 +5,7 @@
  * the trail and the optional Làng Khê; Rừng Sâu (the roots part, Độc Đằng, the antidotes); the grove (Mộc Giác, the
  * absorption grants Rễ Giữ); the Cut (the gauntlet, Hùng, Cương, C1); the return and the end card.
  *
- * Usage: GAME_URL=http://localhost:4173/ node playtest/ci-ch1.cjs   (CLASS=1 Kiếm Khách | 2 Ảnh Vệ; C1=1 | 2 | 3)
+ * Usage: GAME_URL=http://localhost:4173/ node playtest/ci-ch1.cjs   (CLASS=1 Kiếm Khách | 2 Ảnh Vệ | 3 Ngự Linh | 4 Cơ Sư; C1=1 | 2 | 3)
  * Exit code 1 on any failed step or console error.
  */
 const { launch, withQuick } = require("./harness.cjs");
@@ -70,10 +70,13 @@ const BASE = process.env.GAME_URL || "http://localhost:5173/", CLASS = process.e
   check("I-2: all four mentors met", ["met.en", "met.baReu", "met.toan", "met.laoTru"].every((m) => s.marks.includes(m)), { marks: s.marks });
   await use(s.ally); s = await skipAll(CLASS);
   const cls = (await save()).flags.CH1_CLASS;
-  check("I-2: the class is chosen and saved", cls === (CLASS === "2" ? "anh" : "kiem"), { cls });
+  const KITS = ["kiem", "anh", "linh", "co"], kit = KITS[Number(CLASS) - 1];
+  check("I-2: the class is chosen and saved", cls === kit, { cls });
   s = await waitStage("ch1-training"); check("I-2: on to training", s.id === "ch1-training");
   await h.wait(600); s = await skipAll();
-  for (let i = 0; i < 3; i++) await ev((e) => { window.__cuuVuc.scene.getScene("Stage").player.onEvent(e); }, CLASS === "2" ? "perfectDodge" : "parry");
+  // the class's own perfect defence (a trap's clamp reaches the stage through the same event)
+  const defence = { kiem: "parry", anh: "perfectDodge", linh: "ward", co: "trap" }[kit];
+  for (let i = 0; i < 3; i++) await ev((e) => { window.__cuuVuc.scene.getScene("Stage").player.onEvent(e); }, defence);
   await h.wait(800); s = await st(); check("I-2: three of the class's own defences complete the training", s.marks.includes("i2.trained"), { marks: s.marks });
   s = await skipAll(); s = await waitStage("ch1-trail"); check("I-3: on to the trail", s.id === "ch1-trail");
   // I-3: the trail, then Làng Khê

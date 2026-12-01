@@ -71,7 +71,10 @@ export const CH1_MOCTHANH: StageDef = {
   opening: "ch1.mt.arrive",
 };
 
-/** I-2: the day of training. Diệp spars; the class's own defence is counted (Kiếm Khách parries, Ảnh Vệ perfect dodges). */
+/**
+ * I-2: the day of training. Diệp spars; the class's own perfect defence is counted (Kiếm Khách parries, Ảnh Vệ perfect
+ * dodges, Ngự Linh wards, Cơ Sư traps sprung: her thrust and sweep both reach the ground where a trap lies).
+ */
 export const CH1_TRAINING: StageDef = {
   ...base, id: "ch1-training", width: 700, start: { x: 120 }, music: "home", time: "morning", leaves: "none", floor: "wood",
   props: [{ key: "giant_trunk1", x: 90, depth: -5 }, { key: "practice_post", x: 600, depth: -2 }, { key: "lantern", x: 300, y: G - 70, depth: -2 }],
