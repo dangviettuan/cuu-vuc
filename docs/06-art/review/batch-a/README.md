@@ -114,6 +114,7 @@ These are the backlog the trial leaves. None is done by this branch.
 6. **Hero costume departures from pick B:**
    - The trousers are light beige; the pick is `#3f3a33`, dark.
    - The coat and satchel don't read at 1×.
+   - The face is about 3×3 skin pixels under the hair, with no readable eye. A blink frame can't be derived; it has to be drawn (`p_blink` stands in with the idle).
 7. **Shared character palette:** reduce Hero + Diệp from 44 colours to the 24-colour shared palette.
 
 **P1**
