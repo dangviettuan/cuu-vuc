@@ -91,6 +91,7 @@ URL options: `?quick=1` (straight into the stage with a throwaway save: used by 
 | **Chapter I for both:** open at the choice; their mentor's choice, training, evening, Độc Đằng and absorption lines | `src/data/ch1/text-i2i3.ts`, `text-i4i5.ts` |
 | **Art:** the staff and crossbow in every pose, aiming and kneeling frames; bolts, traps, the gust and the ward ring; the HUD's debt bar and part pips | `src/art.ts`, `src/artFoes.ts`, `src/scenes/UI.ts` |
 | **Tests:** `node playtest/ci-classes.cjs` (both kits' rules); `CLASS=3` / `CLASS=4` for `ci-ch1.cjs` | `playtest/` |
+| **Balance bot** (M4): `node playtest/balance.cjs` fights each Chapter I boss with each class; results in [BALANCE_BOT.md](playtest/BALANCE_BOT.md) | `playtest/balance.cjs` |
 
 ## Phase 3 (merged, v0.7): Chapter I
 
