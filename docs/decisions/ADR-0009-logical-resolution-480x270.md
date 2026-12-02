@@ -22,3 +22,16 @@ The game renders at a **480×270** logical resolution (16:9). Sprite and tile si
 - **Text gets less room.** Labels must stay short; this matters for the pixel font choice, which must include full Vietnamese diacritics.
 - **Levels show about 30 tiles across instead of 40.** Encounter spacing (telegraph distances, root-spike spreads, charge lengths) is tuned for what the player can see, so new encounters must be checked at this view width.
 - **Implementation:** `VIEW` in `game/src/tuning.ts`; world-space sizes use `WORLD`, never `VIEW`.
+
+## Addendum: render resolution (2026-12-02)
+
+**Problem.** The canvas was 480×270 and the browser scaled it up. VT323 is an outline font that never lands on the pixel grid at small sizes, so every glyph was drawn with soft grey edges at 480×270, then blown up 3–4×. Text and its diacritics were blurry and hard to read (reported on v0.8.2).
+
+**Decision.** The game is still **laid out** at 480×270, but the canvas is **drawn** at 480×270 × *zoom* device pixels:
+
+- *Zoom* is the largest whole number that fits the window, counting the screen's pixel ratio (×6 on a 1440×900 Retina window). Fit-to-window mode uses the next zoom up.
+- Every camera zooms by it, so each art pixel is still a whole block of device pixels and the art looks the same.
+- Text is rasterised at the full resolution, so it is sharp. Text without a panel has a one-pixel dark shadow for contrast over the forest.
+- All game code keeps 480×270 coordinates. Phaser zooms around the camera centre; `game/src/core/view.ts` gives every camera origin (0, 0) and patches follow, deadzone, bounds, pan and shake to match.
+
+**Cost.** The canvas has zoom² times the pixels. Sprites may now sit between art pixels while they move (a smoother scroll, at a fraction of an art pixel).

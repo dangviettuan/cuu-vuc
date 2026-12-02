@@ -53,7 +53,7 @@ npm run build      # type-check + production build into dist/
 | **Dialogue and choices:** scripts with options that set flags (C2 runs through it) | `src/data/dialogue.ts` |
 | **Enemy tuning tables** and **difficulty modes** (Story / Standard / Hard) | `src/data/enemies.ts`, `src/data/difficulty.ts` |
 | **Seeded AI randomness:** `?seed=N` replays the boss's choices; the seed shows under F1 | `src/core/rng.ts` |
-| **Pixel font:** VT323 (OFL), full Vietnamese coverage | `public/fonts/`, `src/ui/text.ts` |
+| **Pixel font:** VT323 (OFL), full Vietnamese coverage; drawn at full screen resolution (ADR-0009 addendum) | `public/fonts/`, `src/ui/text.ts`, `src/core/view.ts` |
 
 URL options: `?quick=1` (straight into the stage with a throwaway save: used by the playtest tools), `?kit=kiem|anh|linh|co`, `?seed=N`, `?renderer=canvas|webgl`.
 
