@@ -1,0 +1,593 @@
+{
+  "checks": "bounds, nonempty frames, binary alpha, atlas sizes, hit spark bounds, layer edge columns",
+  "runtime_tested": false,
+  "assets": {
+    "hero": {
+      "frame_count": 12,
+      "atlas_size": [
+        256,
+        192
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_colors": 24,
+      "frames": [
+        {
+          "frame": "idle",
+          "bounds": [
+            17,
+            8,
+            46,
+            56
+          ]
+        },
+        {
+          "frame": "ready",
+          "bounds": [
+            9,
+            18,
+            54,
+            56
+          ]
+        },
+        {
+          "frame": "run_0",
+          "bounds": [
+            12,
+            14,
+            51,
+            56
+          ]
+        },
+        {
+          "frame": "run_1",
+          "bounds": [
+            12,
+            14,
+            51,
+            56
+          ]
+        },
+        {
+          "frame": "run_2",
+          "bounds": [
+            12,
+            10,
+            52,
+            50
+          ]
+        },
+        {
+          "frame": "run_3",
+          "bounds": [
+            11,
+            15,
+            52,
+            56
+          ]
+        },
+        {
+          "frame": "attack_windup",
+          "bounds": [
+            13,
+            12,
+            50,
+            56
+          ]
+        },
+        {
+          "frame": "attack_strike",
+          "bounds": [
+            4,
+            16,
+            60,
+            56
+          ]
+        },
+        {
+          "frame": "attack_recovery",
+          "bounds": [
+            10,
+            13,
+            54,
+            56
+          ]
+        },
+        {
+          "frame": "jump",
+          "bounds": [
+            15,
+            6,
+            48,
+            45
+          ]
+        },
+        {
+          "frame": "dodge",
+          "bounds": [
+            4,
+            24,
+            60,
+            56
+          ]
+        },
+        {
+          "frame": "hurt",
+          "bounds": [
+            9,
+            13,
+            55,
+            56
+          ]
+        }
+      ]
+    },
+    "diep": {
+      "frame_count": 12,
+      "atlas_size": [
+        384,
+        240
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_colors": 23,
+      "frames": [
+        {
+          "frame": "idle",
+          "bounds": [
+            32,
+            12,
+            63,
+            72
+          ]
+        },
+        {
+          "frame": "ready",
+          "bounds": [
+            23,
+            22,
+            73,
+            72
+          ]
+        },
+        {
+          "frame": "run_0",
+          "bounds": [
+            26,
+            25,
+            70,
+            72
+          ]
+        },
+        {
+          "frame": "run_1",
+          "bounds": [
+            26,
+            23,
+            70,
+            72
+          ]
+        },
+        {
+          "frame": "run_2",
+          "bounds": [
+            26,
+            23,
+            69,
+            72
+          ]
+        },
+        {
+          "frame": "run_3",
+          "bounds": [
+            27,
+            24,
+            69,
+            70
+          ]
+        },
+        {
+          "frame": "sweep_windup",
+          "bounds": [
+            27,
+            23,
+            68,
+            70
+          ]
+        },
+        {
+          "frame": "thrust",
+          "bounds": [
+            15,
+            27,
+            81,
+            70
+          ]
+        },
+        {
+          "frame": "recovery",
+          "bounds": [
+            25,
+            28,
+            70,
+            72
+          ]
+        },
+        {
+          "frame": "jump",
+          "bounds": [
+            31,
+            20,
+            64,
+            60
+          ]
+        },
+        {
+          "frame": "crouch",
+          "bounds": [
+            21,
+            38,
+            74,
+            72
+          ]
+        },
+        {
+          "frame": "hurt",
+          "bounds": [
+            26,
+            26,
+            69,
+            72
+          ]
+        }
+      ]
+    },
+    "moc-giac": {
+      "frame_count": 1,
+      "atlas_size": [
+        256,
+        224
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_colors": 22,
+      "frames": [
+        {
+          "frame": "idle_candidate",
+          "bounds": [
+            34,
+            16,
+            222,
+            208
+          ]
+        }
+      ]
+    },
+    "terrain": {
+      "frame_count": 4,
+      "atlas_size": [
+        64,
+        16
+      ],
+      "alpha_values": [
+        255
+      ],
+      "opaque_colors": 23,
+      "frames": [
+        {
+          "frame": "moss_stone",
+          "bounds": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "frame": "stone",
+          "bounds": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "frame": "root_moss",
+          "bounds": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        {
+          "frame": "stone_dark",
+          "bounds": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    "props": {
+      "frame_count": 10,
+      "atlas_size": [
+        320,
+        128
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_colors": 31,
+      "frames": [
+        {
+          "frame": "bridge",
+          "bounds": [
+            2,
+            38,
+            62,
+            62
+          ]
+        },
+        {
+          "frame": "ladder",
+          "bounds": [
+            16,
+            8,
+            47,
+            62
+          ]
+        },
+        {
+          "frame": "house",
+          "bounds": [
+            2,
+            27,
+            62,
+            62
+          ]
+        },
+        {
+          "frame": "gate",
+          "bounds": [
+            2,
+            11,
+            62,
+            62
+          ]
+        },
+        {
+          "frame": "shrine",
+          "bounds": [
+            2,
+            18,
+            62,
+            62
+          ]
+        },
+        {
+          "frame": "lantern",
+          "bounds": [
+            13,
+            7,
+            50,
+            62
+          ]
+        },
+        {
+          "frame": "fence",
+          "bounds": [
+            2,
+            44,
+            62,
+            62
+          ]
+        },
+        {
+          "frame": "tree",
+          "bounds": [
+            3,
+            2,
+            60,
+            62
+          ]
+        },
+        {
+          "frame": "rock",
+          "bounds": [
+            16,
+            20,
+            47,
+            62
+          ]
+        },
+        {
+          "frame": "crate",
+          "bounds": [
+            13,
+            13,
+            51,
+            62
+          ]
+        }
+      ]
+    },
+    "vfx": {
+      "frame_count": 11,
+      "atlas_size": [
+        128,
+        96
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_colors": 15,
+      "frames": [
+        {
+          "frame": "slash_0",
+          "bounds": [
+            1,
+            8,
+            31,
+            23
+          ]
+        },
+        {
+          "frame": "slash_1",
+          "bounds": [
+            1,
+            7,
+            31,
+            24
+          ]
+        },
+        {
+          "frame": "slash_2",
+          "bounds": [
+            1,
+            7,
+            31,
+            24
+          ]
+        },
+        {
+          "frame": "slash_3",
+          "bounds": [
+            1,
+            7,
+            31,
+            24
+          ]
+        },
+        {
+          "frame": "slash_4",
+          "bounds": [
+            2,
+            9,
+            31,
+            23
+          ]
+        },
+        {
+          "frame": "impact_0",
+          "bounds": [
+            8,
+            10,
+            24,
+            22
+          ]
+        },
+        {
+          "frame": "impact_1",
+          "bounds": [
+            8,
+            9,
+            24,
+            23
+          ]
+        },
+        {
+          "frame": "impact_2",
+          "bounds": [
+            8,
+            9,
+            24,
+            23
+          ]
+        },
+        {
+          "frame": "impact_3",
+          "bounds": [
+            8,
+            9,
+            24,
+            23
+          ]
+        },
+        {
+          "frame": "impact_4",
+          "bounds": [
+            10,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "frame": "impact_5",
+          "bounds": [
+            10,
+            12,
+            23,
+            20
+          ]
+        }
+      ]
+    },
+    "thanhmoc_far": {
+      "size": [
+        960,
+        270
+      ],
+      "edge_columns_equal": true,
+      "alpha_values": [
+        255
+      ]
+    },
+    "thanhmoc_front": {
+      "size": [
+        960,
+        270
+      ],
+      "edge_columns_equal": true,
+      "alpha_values": [
+        0,
+        255
+      ]
+    },
+    "thanhmoc_mid": {
+      "size": [
+        960,
+        270
+      ],
+      "edge_columns_equal": true,
+      "alpha_values": [
+        0,
+        255
+      ]
+    },
+    "thanhmoc_near": {
+      "size": [
+        960,
+        270
+      ],
+      "edge_columns_equal": true,
+      "alpha_values": [
+        0,
+        255
+      ]
+    },
+    "thanhmoc_shafts": {
+      "size": [
+        960,
+        270
+      ],
+      "edge_columns_equal": true,
+      "alpha_values": [
+        0,
+        255
+      ]
+    }
+  }
+}

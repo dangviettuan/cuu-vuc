@@ -1,0 +1,127 @@
+{
+  "frame_count": 12,
+  "size": [
+    384,
+    240
+  ],
+  "cell": [
+    96,
+    80
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "opaque_colors": 23,
+  "frames": [
+    {
+      "name": "idle",
+      "bounds": [
+        32,
+        12,
+        63,
+        72
+      ]
+    },
+    {
+      "name": "ready",
+      "bounds": [
+        23,
+        22,
+        73,
+        72
+      ]
+    },
+    {
+      "name": "run_0",
+      "bounds": [
+        26,
+        25,
+        70,
+        72
+      ]
+    },
+    {
+      "name": "run_1",
+      "bounds": [
+        26,
+        23,
+        70,
+        72
+      ]
+    },
+    {
+      "name": "run_2",
+      "bounds": [
+        26,
+        23,
+        69,
+        72
+      ]
+    },
+    {
+      "name": "run_3",
+      "bounds": [
+        27,
+        24,
+        69,
+        70
+      ]
+    },
+    {
+      "name": "sweep_windup",
+      "bounds": [
+        27,
+        23,
+        68,
+        70
+      ]
+    },
+    {
+      "name": "thrust",
+      "bounds": [
+        15,
+        27,
+        81,
+        70
+      ]
+    },
+    {
+      "name": "recovery",
+      "bounds": [
+        25,
+        28,
+        70,
+        72
+      ]
+    },
+    {
+      "name": "jump",
+      "bounds": [
+        31,
+        20,
+        64,
+        60
+      ]
+    },
+    {
+      "name": "crouch",
+      "bounds": [
+        21,
+        38,
+        74,
+        72
+      ]
+    },
+    {
+      "name": "hurt",
+      "bounds": [
+        26,
+        26,
+        69,
+        72
+      ]
+    }
+  ],
+  "runtime_tested": false
+}

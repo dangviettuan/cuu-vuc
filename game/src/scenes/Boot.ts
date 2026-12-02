@@ -9,6 +9,7 @@ import { loadSave, migrateLegacy, newSave } from "../core/save";
 import { isQuick, quickStage } from "../core/mode";
 import { FIRST_STAGE, STAGES } from "../data/stages";
 import { loadFont } from "../ui/text";
+import { artTrialScene, backdropUrl, installTrial, preloadTrial, queueTrial } from "../core/artTrial";
 
 /**
  * Boot: everything the session needs once, before the first screen.
@@ -19,23 +20,26 @@ import { loadFont } from "../ui/text";
  * 2. **Generated greybox art** and the hero's outline textures.
  * 3. **The pixel font** (VT323, Vietnamese glyphs), so no text is drawn in a fallback font.
  * 4. **The save** (and the one-time import of pre-save flags).
+ * Art trials (`?art=trial`, src/core/artTrial.ts) load candidate atlases on top, before the generators; without the
+ * flag nothing extra is fetched.
  * Then it launches the UI layer and opens the title screen, or the stage directly in quick mode (`?quick=1`, used by
  * the playtest tools: a throwaway save, no title).
  */
 export class BootScene extends Phaser.Scene {
   constructor() { super("Boot"); }
 
-  preload(): void { this.load.json("artManifest", "art/manifest.json"); }
+  preload(): void { this.load.json("artManifest", "art/manifest.json"); preloadTrial(this); }
 
   create(): void {
     const manifest = this.cache.json.get("artManifest") as { atlases?: string[]; backdrops?: string[] } | undefined;
     const atlases = manifest?.atlases ?? [], backdrops = manifest?.backdrops ?? [];
     const go = () => void this.finish();
-    if (!atlases.length && !backdrops.length) { go(); return; }
+    const trial = queueTrial(this);
+    if (!atlases.length && !backdrops.length && !trial) { go(); return; }
     for (const a of atlases) this.load.atlas(`atlas:${a}`, `art/${a}.png`, `art/${a}.json`);
     // Parallax backdrop layers baked from vector drafts (game/art/bake.cjs), each its own texture: `bg:<name>`
-    for (const b of backdrops) this.load.image(`bg:${b}`, `art/bg/${b}.png`);
-    this.load.once(Phaser.Loader.Events.COMPLETE, () => { for (const a of atlases) this.split(`atlas:${a}`); go(); });
+    for (const b of backdrops) this.load.image(`bg:${b}`, backdropUrl(b));
+    this.load.once(Phaser.Loader.Events.COMPLETE, () => { for (const a of atlases) this.split(`atlas:${a}`); installTrial(this); go(); });
     this.load.start();
   }
 
@@ -54,6 +58,7 @@ export class BootScene extends Phaser.Scene {
       if (stage !== FIRST_STAGE) { sv.herbCap = 2; } // arriving later in the Prologue: the two S1 herbs are in the pouch
     }
     else { loadSave(); migrateLegacy(); }
+    if (artTrialScene()) { this.scene.start("ArtTrial"); return; }
     this.scene.launch("UI");
     if (isQuick()) this.scene.start("Stage", { mode: "quick" });
     else this.scene.start("Title");

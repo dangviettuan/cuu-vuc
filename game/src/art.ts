@@ -5,6 +5,7 @@
  * Replace with authored pixel art frame-by-frame later (ADR-0008).
  */
 import Phaser from "phaser";
+import { trialFrame } from "./core/artTrial";
 
 type Color = string;
 export const RED = "#c8323c"; // reserved: red thread only (Art Bible §3)
@@ -718,8 +719,20 @@ const generatedHero = new Set<string>();
 
 /** The hero's frames, drawn with the current weapon. Keys that already exist (authored art) are left alone. */
 function registerHero(scene: Phaser.Scene): void {
-  const add = (key: string, px: Px) => { if (!scene.textures.exists(key)) { scene.textures.addCanvas(key, px.toCanvas()); generatedHero.add(key); } };
-  const pose = (key: string, p: Pose) => add(key, protagonist(p));
+  // an art-trial candidate (?art=trial) stands in for the generated frame while he carries the weapon it was drawn with
+  heroPoses((key, px) => { if (!scene.textures.exists(key)) { scene.textures.addCanvas(key, trialFrame(key, WEAPON) ?? px().toCanvas()); generatedHero.add(key); } });
+}
+
+/** His generated frames for the current weapon as canvases, whatever is registered (the art-trial review). */
+export function generatedHeroFrames(): Map<string, HTMLCanvasElement> {
+  const m = new Map<string, HTMLCanvasElement>();
+  heroPoses((key, px) => m.set(key, px().toCanvas()));
+  return m;
+}
+
+/** Every hero frame: `add(key, draw)`, drawn only if the caller needs it. */
+function heroPoses(add: (key: string, px: () => Px) => void): void {
+  const pose = (key: string, p: Pose) => add(key, () => protagonist(p));
 
   // idle: breathing (bob), coat and hair settle; plus a blink frame
   [[0, 0, 0], [0, 0, 1], [1, 1, 1], [1, 1, 0], [1, 0, 0], [0, 0, 0]].forEach(([bob, coat, hair], i) => pose(`p_idle${i}`, { bob, coat, hair }));
@@ -798,7 +811,7 @@ function registerHero(scene: Phaser.Scene): void {
   pose("p_death0", { lean: -3, bob: 2, front: { dx: -1 }, back: { dx: -3 }, arm: "hurt", backArm: "swingB", eyes: "closed" });
   pose("p_death1", { lean: 2, bob: 7, front: { dx: 4, lift: 4 }, back: { dx: -3 }, arm: "fall", backArm: "rest", eyes: "closed" });
   pose("p_death2", { lean: 5, bob: 11, front: { dx: 5, lift: 6 }, back: { dx: -4, lift: 2 }, arm: "fall", backArm: "fall", eyes: "closed" });
-  add("p_death3", protagonistLying());
+  add("p_death3", () => protagonistLying());
   pose("p_heal0", { bob: 4, front: { dx: 3, lift: 1 }, back: { dx: -4 }, arm: "reach", backArm: "tuck" });
   pose("p_heal1", { bob: 4, front: { dx: 3, lift: 1 }, back: { dx: -4 }, arm: "mouth", backArm: "tuck", eyes: "closed" });
 

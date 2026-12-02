@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { BootScene } from "./scenes/Boot";
 import { TitleScene } from "./scenes/Title";
+import { ArtTrialScene } from "./scenes/ArtTrial";
 import { NameEntryScene } from "./scenes/NameEntry";
 import { StageScene } from "./scenes/Stage";
 import { UIScene } from "./scenes/UI";
@@ -35,7 +36,7 @@ const game = new Phaser.Game({
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: "arcade", arcade: { gravity: { x: 0, y: WORLD.gravity }, debug: false } },
   // UI last: it updates after the stage and draws on top of every scene.
-  scene: [BootScene, TitleScene, NameEntryScene, StageScene, UIScene],
+  scene: [BootScene, TitleScene, NameEntryScene, StageScene, UIScene, ArtTrialScene],
 });
 
 // Input: gamepads are polled before any scene updates; presses are cleared after all of them (src/core/input.ts).

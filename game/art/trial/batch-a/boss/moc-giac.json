@@ -1,0 +1,39 @@
+{
+  "frames": {
+    "idle_candidate": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 224
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 224
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 224
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.9285714285714286
+      }
+    }
+  },
+  "meta": {
+    "app": "Cuu Vuc prototype",
+    "version": "0.1",
+    "image": "moc-giac.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 256,
+      "h": 224
+    },
+    "scale": "1"
+  }
+}

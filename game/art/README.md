@@ -49,3 +49,15 @@ The layers, from back to front:
 - a dark foreground frame.
 
 The palette is concept pick A (`docs/06-art/concept-v0.1/picks.md`). The reserved red is never used.
+
+## Art trials (candidate art, not production)
+
+Candidate art from outside the pipeline (issue #12's Batch A) is tried **in the real game behind a flag** before anything reaches the runtime manifest:
+
+- `art/trial/batch-a/`: the handoff pack's candidates, unchanged.
+- `node art/trial/build.cjs`: registers them into the generated frames' cells and writes `public/art/trial/batch-a/` with `trial.json`, the map from clip keys to candidate frames. Keys without a candidate stay generated.
+- `node art/trial/audit.cjs`: the mechanical audit (bounds, feet, colours, reserved red, outlines, layer seams).
+- `?art=trial` loads them (`src/core/artTrial.ts`); `?arttrial=1` opens the side-by-side review scene.
+- `node art/trial/capture.cjs` writes the before/after evidence, and `node art/trial/texture-diff.cjs` checks that the default game is unchanged.
+
+The report, with per-asset verdicts and the defect backlog, is `docs/06-art/review/batch-a/README.md`.
