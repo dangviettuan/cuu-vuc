@@ -63,7 +63,7 @@ URL options: `?quick=1` (straight into the stage with a throwaway save: used by 
 |---|---|
 | **Air slash:** one overhead chop per jump, reaching below the feet | `src/player.ts`, `AIR_SLASH` in `src/tuning.ts` |
 | **Heal punish:** healing within reach of an idle Nanh Rễ draws an immediate, telegraphed attack | `punishHeal` in `src/enemies.ts`, `healPunish` in `src/data/enemies.ts` |
-| **Music** in ngũ cung (Bắc for day, Oán for night and the fight), synthesised; its own volume setting | `src/music.ts` |
+| **Music** in ngũ cung, synthesised: a main theme that turns from Bắc (day, home) to Oán (dusk, night, after a fight); đàn tranh, đàn bầu, sáo trúc, trống, mõ, phách and cồng in a reverb room; a boss ostinato that builds by phase; its own volume setting. `node playtest/music-preview.cjs` renders every track to WAV | `src/music.ts`, `playtest/music-preview.cjs` |
 | **Stages chain:** exits, narration cards, the save moving on, time of day (night darkens only the backdrop), story-bound drifting leaves | `src/data/stages/`, `src/scenes/Stage.ts` |
 | **Cutscenes:** lines, walks, poses, the falling leaf, camera; skippable from the pause menu | `src/data/cutscenes.ts`, `runCutscene` in `Stage.ts` |
 | **Interaction:** the interact key acts on the nearest thing in reach (talking beats looking) | `Stage.ts` |

@@ -75,7 +75,7 @@
 
 **Phase 2 is merged and live** (2026-11-25, v0.6; the playtest continues on it, see `game/playtest/HUMAN_PLAYTESTS.md`). Built:
 - the air slash and the boss's heal punish;
-- placeholder music in ngũ cung;
+- synthesised music in ngũ cung: a main theme in Bắc and Oán, Vietnamese instruments (tranh, bầu, sáo, trống, mõ, cồng), a boss track that builds by phase;
 - **the whole Prologue, S1 to S8, playable in story order** (greybox fidelity):
   - S1 morning chores;
   - **S2 "Cái giếng cạn"**: the dry well, the Father's rods, the third one trembles: "Không.";
