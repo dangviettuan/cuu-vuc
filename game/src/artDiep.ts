@@ -91,7 +91,17 @@ export function diep(p: DiepPose): Px {
 
 /** Diệp's frames, keyed `d_*` (authored frames replace them by key, ADR-0011). */
 export function registerDiepTextures(scene: Phaser.Scene): void {
-  const add = (key: string, p: DiepPose) => { if (!scene.textures.exists(key)) scene.textures.addCanvas(key, diep(p).toCanvas()); };
+  diepPoses((key, p) => { if (!scene.textures.exists(key)) scene.textures.addCanvas(key, diep(p).toCanvas()); });
+}
+
+/** Her generated frames as canvases, whatever is registered (the art-trial review compares them with candidates). */
+export function generatedDiepFrames(): Map<string, HTMLCanvasElement> {
+  const m = new Map<string, HTMLCanvasElement>();
+  diepPoses((key, p) => m.set(key, diep(p).toCanvas()));
+  return m;
+}
+
+function diepPoses(add: (key: string, p: DiepPose) => void): void {
   [0, 1].forEach((i) => add(`d_idle${i}`, { bob: i, spear: { angle: -84 } }));
   for (let i = 0; i < 4; i++) { // running, the spear carried low and level
     const dx = [5, 0, -5, 0][i], lift = [0, 2, 0, 2][i];

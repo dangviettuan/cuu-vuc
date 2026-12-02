@@ -1,0 +1,28 @@
+{
+  "frame_count": 1,
+  "size": [
+    256,
+    224
+  ],
+  "cell": [
+    256,
+    224
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "opaque_colors": 22,
+  "frames": [
+    {
+      "name": "idle_candidate",
+      "bounds": [
+        34,
+        16,
+        222,
+        208
+      ]
+    }
+  ],
+  "runtime_tested": false
+}

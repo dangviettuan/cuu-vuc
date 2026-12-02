@@ -1,0 +1,118 @@
+{
+  "frame_count": 11,
+  "size": [
+    128,
+    96
+  ],
+  "cell": [
+    32,
+    32
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "opaque_colors": 15,
+  "frames": [
+    {
+      "name": "slash_0",
+      "bounds": [
+        1,
+        8,
+        31,
+        23
+      ]
+    },
+    {
+      "name": "slash_1",
+      "bounds": [
+        1,
+        7,
+        31,
+        24
+      ]
+    },
+    {
+      "name": "slash_2",
+      "bounds": [
+        1,
+        7,
+        31,
+        24
+      ]
+    },
+    {
+      "name": "slash_3",
+      "bounds": [
+        1,
+        7,
+        31,
+        24
+      ]
+    },
+    {
+      "name": "slash_4",
+      "bounds": [
+        2,
+        9,
+        31,
+        23
+      ]
+    },
+    {
+      "name": "impact_0",
+      "bounds": [
+        8,
+        10,
+        24,
+        22
+      ]
+    },
+    {
+      "name": "impact_1",
+      "bounds": [
+        8,
+        9,
+        24,
+        23
+      ]
+    },
+    {
+      "name": "impact_2",
+      "bounds": [
+        8,
+        9,
+        24,
+        23
+      ]
+    },
+    {
+      "name": "impact_3",
+      "bounds": [
+        8,
+        9,
+        24,
+        23
+      ]
+    },
+    {
+      "name": "impact_4",
+      "bounds": [
+        10,
+        11,
+        24,
+        21
+      ]
+    },
+    {
+      "name": "impact_5",
+      "bounds": [
+        10,
+        12,
+        23,
+        20
+      ]
+    }
+  ],
+  "runtime_tested": false
+}

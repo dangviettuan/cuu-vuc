@@ -1,0 +1,54 @@
+{
+  "frame_count": 4,
+  "size": [
+    64,
+    16
+  ],
+  "cell": [
+    16,
+    16
+  ],
+  "alpha_values": [
+    255
+  ],
+  "opaque_colors": 23,
+  "frames": [
+    {
+      "name": "moss_stone",
+      "bounds": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "stone",
+      "bounds": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "root_moss",
+      "bounds": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "stone_dark",
+      "bounds": [
+        0,
+        0,
+        16,
+        16
+      ]
+    }
+  ],
+  "runtime_tested": false
+}

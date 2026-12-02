@@ -1,0 +1,366 @@
+{
+ "id": "batch-a",
+ "status": "trial: candidates under review (issue #12), not production art",
+ "source": "cuuvuc-art-handoff-batch-a.zip, SHA-256 9cea709718fa95619604ccfc51ca189bfd846b95c766c4324de3449f20d32945",
+ "atlases": [
+  "hero",
+  "diep",
+  "mocgiac",
+  "vfx",
+  "terrain",
+  "props"
+ ],
+ "backdrops": [
+  "thanhmoc_far",
+  "thanhmoc_shafts",
+  "thanhmoc_mid",
+  "thanhmoc_near",
+  "thanhmoc_front"
+ ],
+ "frames": {
+  "p_idle0": {
+   "atlas": "hero",
+   "frame": "idle",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_idle1": {
+   "atlas": "hero",
+   "frame": "idle",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_idle2": {
+   "atlas": "hero",
+   "frame": "idle_breath",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_idle3": {
+   "atlas": "hero",
+   "frame": "idle_breath",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_idle4": {
+   "atlas": "hero",
+   "frame": "idle",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_idle5": {
+   "atlas": "hero",
+   "frame": "idle",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_blink": {
+   "atlas": "hero",
+   "frame": "idle",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run0": {
+   "atlas": "hero",
+   "frame": "run_3",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run1": {
+   "atlas": "hero",
+   "frame": "run_0",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run2": {
+   "atlas": "hero",
+   "frame": "run_1",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run3": {
+   "atlas": "hero",
+   "frame": "run_2",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run4": {
+   "atlas": "hero",
+   "frame": "run_3",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run5": {
+   "atlas": "hero",
+   "frame": "run_0",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run6": {
+   "atlas": "hero",
+   "frame": "run_1",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run7": {
+   "atlas": "hero",
+   "frame": "run_2",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_runStart": {
+   "atlas": "hero",
+   "frame": "run_3",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_skid": {
+   "atlas": "hero",
+   "frame": "ready",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_stop": {
+   "atlas": "hero",
+   "frame": "ready",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_takeoff": {
+   "atlas": "hero",
+   "frame": "ready",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_rise": {
+   "atlas": "hero",
+   "frame": "jump",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_apex": {
+   "atlas": "hero",
+   "frame": "jump",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_fall0": {
+   "atlas": "hero",
+   "frame": "jump",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_fall1": {
+   "atlas": "hero",
+   "frame": "jump",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_land0": {
+   "atlas": "hero",
+   "frame": "ready",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_land1": {
+   "atlas": "hero",
+   "frame": "idle",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_aW1": {
+   "atlas": "hero",
+   "frame": "attack_windup",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_aW2": {
+   "atlas": "hero",
+   "frame": "attack_windup",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_aS": {
+   "atlas": "hero",
+   "frame": "attack_strike",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_aH": {
+   "atlas": "hero",
+   "frame": "attack_strike",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_aF": {
+   "atlas": "hero",
+   "frame": "attack_recovery",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_aR": {
+   "atlas": "hero",
+   "frame": "attack_recovery",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_d0": {
+   "atlas": "hero",
+   "frame": "dodge",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_d1": {
+   "atlas": "hero",
+   "frame": "dodge",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_d2": {
+   "atlas": "hero",
+   "frame": "dodge",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_d3": {
+   "atlas": "hero",
+   "frame": "dodge",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_hurt0": {
+   "atlas": "hero",
+   "frame": "hurt",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_hurt1": {
+   "atlas": "hero",
+   "frame": "hurt",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "d_idle0": {
+   "atlas": "diep",
+   "frame": "idle"
+  },
+  "d_idle1": {
+   "atlas": "diep",
+   "frame": "idle_breath"
+  },
+  "d_run0": {
+   "atlas": "diep",
+   "frame": "run_0"
+  },
+  "d_run1": {
+   "atlas": "diep",
+   "frame": "run_1"
+  },
+  "d_run2": {
+   "atlas": "diep",
+   "frame": "run_2"
+  },
+  "d_run3": {
+   "atlas": "diep",
+   "frame": "run_3"
+  },
+  "d_guard": {
+   "atlas": "diep",
+   "frame": "ready"
+  },
+  "d_thrustW": {
+   "atlas": "diep",
+   "frame": "crouch"
+  },
+  "d_thrustA": {
+   "atlas": "diep",
+   "frame": "thrust"
+  },
+  "d_thrustR": {
+   "atlas": "diep",
+   "frame": "recovery"
+  },
+  "d_sweepW": {
+   "atlas": "diep",
+   "frame": "sweep_windup"
+  },
+  "d_hurt": {
+   "atlas": "diep",
+   "frame": "hurt"
+  },
+  "mg_idle0": {
+   "atlas": "mocgiac",
+   "frame": "idle"
+  },
+  "mg_idle1": {
+   "atlas": "mocgiac",
+   "frame": "idle_breath"
+  },
+  "impact0": {
+   "atlas": "vfx",
+   "frame": "impact_1"
+  },
+  "impact1": {
+   "atlas": "vfx",
+   "frame": "impact_3"
+  },
+  "impact2": {
+   "atlas": "vfx",
+   "frame": "impact_5"
+  },
+  "ground": {
+   "atlas": "terrain",
+   "frame": "moss_stone"
+  },
+  "dirt": {
+   "atlas": "terrain",
+   "frame": "stone"
+  }
+ },
+ "derived": {
+  "hero/*": "registered into 72×76 (+4, +17); reserved red removed from the head (the streamer becomes hair, the rest refilled from neighbours) and redrawn on the left wrist (2 px, found from the sword hand)",
+  "hero/idle_breath": "derived from idle: above the hips lowered 1 px",
+  "diep/*": "registered into 96×80 (0, +5)",
+  "diep/idle_breath": "derived from idle: above the hips lowered 1 px",
+  "mocgiac/idle": "mirrored to face right, placed at (34, 62) in 400×270",
+  "mocgiac/idle_breath": "derived from idle: above the legs lowered 1 px"
+ },
+ "repeats": "Approximations for the trial only (handoff §3): the same candidate stands in for several keys, e.g. one jump pose for rise/apex/fall, one dodge pose for d0–d3. Not a production mapping."
+}

@@ -1,0 +1,120 @@
+{
+  "frame_count": 12,
+  "idle_height_px": 48,
+  "alpha_values": [
+    0,
+    255
+  ],
+  "opaque_colors": 24,
+  "frames": [
+    {
+      "name": "idle",
+      "bounds": [
+        17,
+        8,
+        46,
+        56
+      ]
+    },
+    {
+      "name": "ready",
+      "bounds": [
+        9,
+        18,
+        54,
+        56
+      ]
+    },
+    {
+      "name": "run_0",
+      "bounds": [
+        12,
+        14,
+        51,
+        56
+      ]
+    },
+    {
+      "name": "run_1",
+      "bounds": [
+        12,
+        14,
+        51,
+        56
+      ]
+    },
+    {
+      "name": "run_2",
+      "bounds": [
+        12,
+        10,
+        52,
+        50
+      ]
+    },
+    {
+      "name": "run_3",
+      "bounds": [
+        11,
+        15,
+        52,
+        56
+      ]
+    },
+    {
+      "name": "attack_windup",
+      "bounds": [
+        13,
+        12,
+        50,
+        56
+      ]
+    },
+    {
+      "name": "attack_strike",
+      "bounds": [
+        4,
+        16,
+        60,
+        56
+      ]
+    },
+    {
+      "name": "attack_recovery",
+      "bounds": [
+        10,
+        13,
+        54,
+        56
+      ]
+    },
+    {
+      "name": "jump",
+      "bounds": [
+        15,
+        6,
+        48,
+        45
+      ]
+    },
+    {
+      "name": "dodge",
+      "bounds": [
+        4,
+        24,
+        60,
+        56
+      ]
+    },
+    {
+      "name": "hurt",
+      "bounds": [
+        9,
+        13,
+        55,
+        56
+      ]
+    }
+  ],
+  "runtime_tested": false
+}

@@ -1,0 +1,22 @@
+{
+  "backdrops": [
+    "thanhmoc_far",
+    "thanhmoc_shafts",
+    "thanhmoc_mid",
+    "thanhmoc_near",
+    "thanhmoc_front"
+  ],
+  "parallax_rates": {
+    "far": 0.12,
+    "shafts": 0.2,
+    "mid": 0.4,
+    "near": 0.7,
+    "front": 1.15
+  },
+  "shaft_runtime_alpha": 0.3,
+  "ground_line_y": 214,
+  "width": 960,
+  "height": 270,
+  "method": "flat-concept masking + inpainting + mirror-repeat; experimental only",
+  "seam_test": "first and last column equal; visual repeating-pattern and scrolling QA pending"
+}

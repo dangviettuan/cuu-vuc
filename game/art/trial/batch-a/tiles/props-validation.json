@@ -1,0 +1,109 @@
+{
+  "frame_count": 10,
+  "size": [
+    320,
+    128
+  ],
+  "cell": [
+    64,
+    64
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "opaque_colors": 31,
+  "frames": [
+    {
+      "name": "bridge",
+      "bounds": [
+        2,
+        38,
+        62,
+        62
+      ]
+    },
+    {
+      "name": "ladder",
+      "bounds": [
+        16,
+        8,
+        47,
+        62
+      ]
+    },
+    {
+      "name": "house",
+      "bounds": [
+        2,
+        27,
+        62,
+        62
+      ]
+    },
+    {
+      "name": "gate",
+      "bounds": [
+        2,
+        11,
+        62,
+        62
+      ]
+    },
+    {
+      "name": "shrine",
+      "bounds": [
+        2,
+        18,
+        62,
+        62
+      ]
+    },
+    {
+      "name": "lantern",
+      "bounds": [
+        13,
+        7,
+        50,
+        62
+      ]
+    },
+    {
+      "name": "fence",
+      "bounds": [
+        2,
+        44,
+        62,
+        62
+      ]
+    },
+    {
+      "name": "tree",
+      "bounds": [
+        3,
+        2,
+        60,
+        62
+      ]
+    },
+    {
+      "name": "rock",
+      "bounds": [
+        16,
+        20,
+        47,
+        62
+      ]
+    },
+    {
+      "name": "crate",
+      "bounds": [
+        13,
+        13,
+        51,
+        62
+      ]
+    }
+  ],
+  "runtime_tested": false
+}
