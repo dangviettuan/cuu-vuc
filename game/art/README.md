@@ -1,6 +1,6 @@
 # Art sources
 
-Two ways art gets into the game:
+Two ways art gets into the game (and `node art/export.cjs` exports all of it for review, to `docs/06-art/review/`):
 
 - **Authored sprites** (ADR-0011): Aseprite files in `art/src/`, exported as atlases to `public/art/`.
 - **Backdrops drawn as vector drafts, then mapped back to pixel art** (below).
