@@ -15,6 +15,7 @@ import { loadFont } from "../ui/text";
  * 1. **Authored art** (ADR-0011): `public/art/manifest.json` lists atlases exported from Aseprite. Each frame becomes
  *    its own texture under its frame name (a clip key such as `p_run3`); `registerTextures()` skips keys that already
  *    exist, so an authored frame replaces its generated one and anything not yet drawn stays generated.
+ *    It also lists `backdrops`: parallax layers baked from vector drafts (game/art/bake.cjs) into `art/bg/`.
  * 2. **Generated greybox art** and the hero's outline textures.
  * 3. **The pixel font** (VT323, Vietnamese glyphs), so no text is drawn in a fallback font.
  * 4. **The save** (and the one-time import of pre-save flags).
@@ -27,11 +28,13 @@ export class BootScene extends Phaser.Scene {
   preload(): void { this.load.json("artManifest", "art/manifest.json"); }
 
   create(): void {
-    const manifest = this.cache.json.get("artManifest") as { atlases?: string[] } | undefined;
-    const atlases = manifest?.atlases ?? [];
+    const manifest = this.cache.json.get("artManifest") as { atlases?: string[]; backdrops?: string[] } | undefined;
+    const atlases = manifest?.atlases ?? [], backdrops = manifest?.backdrops ?? [];
     const go = () => void this.finish();
-    if (!atlases.length) { go(); return; }
+    if (!atlases.length && !backdrops.length) { go(); return; }
     for (const a of atlases) this.load.atlas(`atlas:${a}`, `art/${a}.png`, `art/${a}.json`);
+    // Parallax backdrop layers baked from vector drafts (game/art/bake.cjs), each its own texture: `bg:<name>`
+    for (const b of backdrops) this.load.image(`bg:${b}`, `art/bg/${b}.png`);
     this.load.once(Phaser.Loader.Events.COMPLETE, () => { for (const a of atlases) this.split(`atlas:${a}`); go(); });
     this.load.start();
   }

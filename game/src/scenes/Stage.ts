@@ -78,6 +78,8 @@ export class StageScene extends Phaser.Scene {
   /** Dark 1 px outline drawn just under the hero, above enemies (outline.ts). */
   private playerOutline!: Phaser.GameObjects.Image;
   private bg!: Phaser.GameObjects.TileSprite;
+  /** Parallax layers and how fast each scrolls against the camera. */
+  private backdrop: { ts: Phaser.GameObjects.TileSprite; k: number }[] = [];
   private solids!: Phaser.Physics.Arcade.StaticGroup;
   private walls!: Phaser.Physics.Arcade.StaticGroup;
   private fx!: Fx;
@@ -190,17 +192,30 @@ export class StageScene extends Phaser.Scene {
     this.physics.world.setBounds(EDGE, -200, def.width - EDGE * 2, def.height + 200);
     this.cameras.main.setBounds(0, camY, def.width, VIEW.height).setRoundPixels(true).setBackgroundColor("#1b2a1e");
 
-    // Parallax: Thanh Mộc mood A (concept pick), drawn at ×4.
-    this.bg = this.add.tileSprite(0, 0, VIEW.width, VIEW.height, "bg_thanhmoc").setOrigin(0).setScrollFactor(0).setTileScale(4, 4).setDepth(-10);
-    this.bg.tilePositionY = Math.round(camY / 4); // keep the backdrop aligned with the world as it was at 640×360
-    const mid = this.add.graphics().setScrollFactor(0.5).setDepth(-5);
+    // Parallax: Thanh Mộc mood A (concept pick). The baked layers (game/art/draft/thanhmoc.mjs → art/bake.cjs) are drawn
+    // for the view with the ground line at y = 214, i.e. the camera pinned to the ground lane; the time-of-day washes
+    // below (depth −4.5) cover the far, mid and near layers, and the foreground leaves stay dark above them.
+    // Without the baked layers, the old generated backdrop is used.
     const night = def.time === "night", indoor = def.time === "indoor";
-    if (indoor) { this.bg.setVisible(false); this.cameras.main.setBackgroundColor("#120d09"); }
-    for (let i = 0; i < (indoor ? 0 : 18); i++) {
-      const x = i * 90 + (i % 3) * 23, w = 18 + (i % 4) * 6;
-      mid.fillStyle(night ? 0x141a1c : 0x2c3a26, 1).fillRect(x, 0, w, def.groundY);
-      mid.fillStyle(night ? 0x1c2426 : 0x354630, 1).fillRect(x + 3, 0, 2, def.groundY);
+    const baked = this.textures.exists("bg:thanhmoc_far");
+    this.bg = this.add.tileSprite(0, 0, VIEW.width, VIEW.height, baked ? "bg:thanhmoc_far" : "bg_thanhmoc").setOrigin(0).setScrollFactor(0).setDepth(-10);
+    if (baked) {
+      this.backdrop = [{ ts: this.bg, k: 0.12 }];
+      for (const [name, k, depth, alpha] of [["shafts", 0.2, -9.5, 0.3], ["mid", 0.4, -8, 1], ["near", 0.7, -4.7, 1], ["front", 1.15, 5, 1]] as const) {
+        this.backdrop.push({ ts: this.add.tileSprite(0, 0, VIEW.width, VIEW.height, `bg:thanhmoc_${name}`).setOrigin(0).setScrollFactor(0).setDepth(depth).setAlpha(alpha).setVisible(!indoor), k });
+      }
+    } else {
+      this.bg.setTileScale(4, 4);
+      this.bg.tilePositionY = Math.round(camY / 4); // keep the backdrop aligned with the world as it was at 640×360
+      this.backdrop = [{ ts: this.bg, k: 0.15 / 4 }];
+      const mid = this.add.graphics().setScrollFactor(0.5).setDepth(-5);
+      for (let i = 0; i < (indoor ? 0 : 18); i++) {
+        const x = i * 90 + (i % 3) * 23, w = 18 + (i % 4) * 6;
+        mid.fillStyle(night ? 0x141a1c : 0x2c3a26, 1).fillRect(x, 0, w, def.groundY);
+        mid.fillStyle(night ? 0x1c2426 : 0x354630, 1).fillRect(x + 3, 0, 2, def.groundY);
+      }
     }
+    if (indoor) { this.bg.setVisible(false); this.cameras.main.setBackgroundColor("#120d09"); }
     if (night) {
       // Night (S7): only the backdrop darkens; the ground lane, characters and tells keep their colours, so combat
       // stays as readable as by day. A cold wash over the sky and trunks, and a faint moon glow high up.
@@ -1154,7 +1169,7 @@ export class StageScene extends Phaser.Scene {
     const exit = this.def.exit;
     if (exit && !this.leaving && !locked && this.player.x > exit.x) this.leave(exit.to, exit.card);
     this.updateStory(time, delta, locked);
-    this.bg.tilePositionX = this.cameras.main.scrollX * 0.15 / 4;
+    for (const l of this.backdrop) l.ts.tilePositionX = this.cameras.main.scrollX * l.k;
 
     // Camera look-ahead: lean ~32 px toward the facing direction, eased.
     this.lookAhead += (-this.player.facing * 32 - this.lookAhead) * Math.min(1, dt / 400);

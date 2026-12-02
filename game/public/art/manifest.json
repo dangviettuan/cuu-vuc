@@ -1,3 +1,4 @@
 {
-  "atlases": []
+  "atlases": [],
+  "backdrops": ["thanhmoc_far", "thanhmoc_shafts", "thanhmoc_mid", "thanhmoc_near", "thanhmoc_front"]
 }
