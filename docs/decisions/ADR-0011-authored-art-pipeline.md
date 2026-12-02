@@ -33,3 +33,13 @@ Authored pixel art is drawn in **Aseprite** and replaces the generated greybox f
 
 - **Who draws.** The project is public; a call for pixel artists goes into the README and the art docs. Until then, generated frames remain.
 - **The art must follow the locked silhouettes and palettes:** concept picks v0.1, Art Bible §2–§5, and the reserved red.
+
+## Addendum: backdrops from vector drafts (2026-12-02)
+
+Backdrops have a second route. They are drawn as a **vector draft** (SVG, at 4× the game's resolution), then **baked** to pixel art on the realm's palette:
+
+- each depth layer gets its own band of the palette;
+- edges are dithered;
+- stray pixels are cleaned up.
+
+The baked layers are listed under `backdrops` in `public/art/manifest.json`. See `game/art/README.md`. Thanh Mộc's forest is the first (five parallax layers). Without the baked files, the old generated backdrop is still drawn.
