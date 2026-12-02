@@ -10,6 +10,7 @@ import { music, setMusicVolume } from "./music";
 import { input } from "./core/input";
 import { onSettings, settings } from "./core/settings";
 import { save } from "./core/save";
+import { patchCameras, setViewZoom } from "./core/view";
 import { KIT, VIEW, WORLD } from "./tuning";
 
 // ADR-0008 / ADR-0009: Phaser 4, 480×270 logical resolution, pixel art.
@@ -22,6 +23,7 @@ input.setBindings(settings().bindings);
 setVolume(settings().volume);
 setMusicVolume(settings().music);
 
+patchCameras();
 const game = new Phaser.Game({
   type: forced === "canvas" ? Phaser.CANVAS : forced === "webgl" ? Phaser.WEBGL : Phaser.AUTO,
   parent: "game",
@@ -44,19 +46,22 @@ game.events.on(Phaser.Core.Events.POST_STEP, () => input.endStep());
 for (const ev of ["keydown", "pointerdown", "touchstart"]) window.addEventListener(ev, () => unlockAudio(), { capture: true });
 
 /**
- * Scaling. "Pixel-perfect" (default): the largest whole-number zoom that fits the window, letterboxed, so every game
- * pixel is the same size on screen. Otherwise: fit the window (any scale; pixels may shimmer as the camera moves).
+ * Scaling. The canvas is drawn at VIEW × zoom device pixels and every camera zooms by `zoom` (core/view.ts), so text is
+ * rasterised at full resolution while each art pixel stays a whole number of device pixels.
+ * "Pixel-perfect" (default): the largest whole-number zoom that fits the window, letterboxed, shown 1:1 on the
+ * screen's device pixels. Otherwise: the next zoom up, fitted to the window (pixels may shimmer as the camera moves).
  */
 function applyScale(): void {
-  const sm = game.scale;
-  if (settings().pixelPerfect) {
-    const z = Math.max(1, Math.floor(Math.min(window.innerWidth / VIEW.width, window.innerHeight / VIEW.height)));
-    if (sm.scaleMode !== Phaser.Scale.NONE) sm.scaleMode = Phaser.Scale.NONE;
-    sm.setZoom(z);
-  } else {
-    if (sm.scaleMode !== Phaser.Scale.FIT) { sm.scaleMode = Phaser.Scale.FIT; sm.setZoom(1); }
-    sm.refresh();
-  }
+  const sm = game.scale, dpr = window.devicePixelRatio || 1;
+  const fit = Math.min(window.innerWidth / VIEW.width, window.innerHeight / VIEW.height) * dpr; // device px per art px
+  const perfect = settings().pixelPerfect;
+  const z = Math.max(1, perfect ? Math.floor(fit + 1e-6) : Math.ceil(fit - 1e-6));
+  const mode = perfect ? Phaser.Scale.NONE : Phaser.Scale.FIT;
+  if (sm.scaleMode !== mode) sm.scaleMode = mode;
+  if (sm.width !== VIEW.width * z || sm.height !== VIEW.height * z) sm.setGameSize(VIEW.width * z, VIEW.height * z);
+  setViewZoom(z);
+  if (perfect) sm.setZoom(1 / dpr);
+  else { sm.setZoom(1); sm.refresh(); }
 }
 game.events.once(Phaser.Core.Events.READY, applyScale);
 window.addEventListener("resize", applyScale);

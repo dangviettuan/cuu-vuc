@@ -1,11 +1,12 @@
 import Phaser from "phaser";
+import { trackText } from "../core/view";
 
 /**
  * Text in the game's pixel font: VT323 (SIL OFL 1.1, public/fonts/), chosen for its full Vietnamese coverage
  * (stacked diacritics: ặ, ẩ, ữ…). Loaded in Boot before any text is drawn.
  *
- * VT323 is drawn on a pixel grid; at `size` 16 (and multiples) its pixels land on screen pixels, so text stays crisp
- * at the 480×270 view with nearest-neighbour scaling. Sizes: 16 for body text and the HUD, 32 for titles.
+ * Text is laid out at the 480×270 view but rasterised at the render resolution (core/view.ts), so it is sharp at any
+ * window size. Sizes: 16 for body text and the HUD, 32 for titles.
  */
 export const FONT = "VT323";
 export const PALETTE = {
@@ -46,10 +47,14 @@ export function text(scene: Phaser.Scene, x: number, y: number, s: string, o: Te
     testString: "|MÉqgyỄẶỮ",
   };
   if (o.bg) { style.backgroundColor = o.bg; style.padding = { x: o.pad ?? 4, y: Math.max(1, (o.pad ?? 4) - 2) }; }
+  // Without a panel, a one-pixel dark shadow keeps it readable over the busy forest backdrop.
+  // (trackText sizes the offset: canvas shadows ignore the text's resolution scale.)
+  else { style.shadow = { offsetX: 1, offsetY: 1, color: PALETTE.dark, blur: 0, fill: true }; style.padding = { right: 1, bottom: 1 }; }
   if (o.wrap) style.wordWrap = { width: o.wrap, useAdvancedWrap: true };
   const t = scene.add.text(Math.round(x), Math.round(y), s, style).setOrigin(o.ox ?? 0, o.oy ?? 0);
   if (o.depth !== undefined) t.setDepth(o.depth);
   if (o.fixed) t.setScrollFactor(0);
+  trackText(t);
   return t;
 }
 
