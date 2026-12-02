@@ -51,11 +51,13 @@ for (const ev of ["keydown", "pointerdown", "touchstart"]) window.addEventListen
  * "Pixel-perfect" (default): the largest whole-number zoom that fits the window, letterboxed, shown 1:1 on the
  * screen's device pixels. Otherwise: the next zoom up, fitted to the window (pixels may shimmer as the camera moves).
  */
+/** `?zoom=N` caps the render zoom (the playtest harness runs at 1: software rendering in CI can't keep 60 fps at more). */
+const maxZoom = Number(new URLSearchParams(location.search).get("zoom")) || Infinity;
 function applyScale(): void {
   const sm = game.scale, dpr = window.devicePixelRatio || 1;
   const fit = Math.min(window.innerWidth / VIEW.width, window.innerHeight / VIEW.height) * dpr; // device px per art px
   const perfect = settings().pixelPerfect;
-  const z = Math.max(1, perfect ? Math.floor(fit + 1e-6) : Math.ceil(fit - 1e-6));
+  const z = Math.max(1, Math.min(maxZoom, perfect ? Math.floor(fit + 1e-6) : Math.ceil(fit - 1e-6)));
   const mode = perfect ? Phaser.Scale.NONE : Phaser.Scale.FIT;
   if (sm.scaleMode !== mode) sm.scaleMode = mode;
   if (sm.width !== VIEW.width * z || sm.height !== VIEW.height * z) sm.setGameSize(VIEW.width * z, VIEW.height * z);

@@ -8,7 +8,7 @@
  *          [--runs 6] [--profile steady|skilled] [--workers 4] [--cap 240] [--out file.json]
  * Prints a table: win rate, median fight time (wins), boss HP left (losses), damage taken, defences landed.
  */
-const { launch } = require("./harness.cjs");
+const { launch, withQuick } = require("./harness.cjs");
 const fs = require("fs");
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
@@ -288,8 +288,8 @@ const ARENA_MIN = { docDang: 480, mocGiac: 300, hung: 300 };
 
 async function runOne(h, job) {
   const { page } = h;
-  const u = new URL(BASE);
-  u.searchParams.set("quick", "1"); u.searchParams.set("stage", `ch1-boss-${job.boss}`); u.searchParams.set("kit", job.cls); u.searchParams.set("seed", String(job.seed));
+  const u = new URL(withQuick(BASE));
+  u.searchParams.set("stage", `ch1-boss-${job.boss}`); u.searchParams.set("kit", job.cls); u.searchParams.set("seed", String(job.seed));
   await page.goto(u.toString());
   await page.waitForFunction(() => window.__snap && window.__snap() !== null, null, { timeout: 20000 });
   await page.waitForTimeout(600);

@@ -6,7 +6,7 @@
  * Usage: GAME_URL=http://localhost:4173/ node playtest/ci-classes.cjs
  * Exit code 1 on any failed step or console error.
  */
-const { launch } = require("./harness.cjs");
+const { launch, withQuick } = require("./harness.cjs");
 const BASE = process.env.GAME_URL || "http://localhost:5173/";
 
 (async () => {
@@ -15,7 +15,7 @@ const BASE = process.env.GAME_URL || "http://localhost:5173/";
   const step = (name, ok, info = {}) => { console.log(`${ok ? "PASS" : "FAIL"} ${name} ${JSON.stringify(info)}`); if (!ok) fails.push(name); };
   const ev = (f, a) => page.evaluate(f, a);
   const open = async (stage, kit) => {
-    const u = new URL(BASE); u.searchParams.set("quick", "1"); u.searchParams.set("stage", stage); u.searchParams.set("kit", kit);
+    const u = new URL(withQuick(BASE)); u.searchParams.set("stage", stage); u.searchParams.set("kit", kit);
     await page.goto(u.toString()); await page.waitForFunction(() => window.__snap && window.__snap() !== null, null, { timeout: 15000 }); await h.wait(700);
   };
   const tp = (x) => ev((xx) => { const p = window.__cuuVuc.scene.getScene("Stage").player; p.x = xx; p.body.reset(xx, p.y - p.body.height - 4); p.facing = 1; }, x);

@@ -19,9 +19,11 @@ catch { ({ chromium } = require(process.env.PW_CORE || "playwright-core")); }
  * keeps the real boot flow (title, name entry) for tests of the shell itself.
  */
 function withQuick(u) {
-  if (process.env.TITLE) return u;
   const url = new globalThis.URL(u);
-  url.searchParams.set("quick", "1");
+  // Render at 480×270 (zoom 1) unless ZOOM is set: tests read state, not pixels, and CI's software renderer can't
+  // hold 60 fps on a larger canvas (core/view.ts).
+  url.searchParams.set("zoom", process.env.ZOOM || "1");
+  if (!process.env.TITLE) url.searchParams.set("quick", "1");
   return url.toString();
 }
 const URL = withQuick(process.env.GAME_URL || "http://localhost:5173/");
