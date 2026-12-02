@@ -108,6 +108,12 @@ Scope: the class choice shows all four mentors; Kiếm Khách and Ảnh Vệ wer
      - Cơ Sư against Độc Đằng was the weakest pairing (17–67%): a trap that catches its low sweep now keeps it open 3 s, not the parry's 1.9 s (50% steady, 83% skilled).
    - **First pass (steady bot, 6 runs, one attempt each):** every class wins Độc Đằng and Hùng in most runs. Each class has a fight that presses it: Ảnh Vệ and Cơ Sư against Mộc Giác (50–67%), Cơ Sư against Độc Đằng (83%, the most damage taken). Kiếm Khách is the strongest overall (its 12-frame parry and free Riposte).
 
+**v0.9 is live** (2026-12-03): presentation, with no gameplay changes.
+- **Sharp text** (#9): the canvas is drawn at the screen's full resolution, so text and diacritics are crisp (ADR-0009 addendum).
+- **A composed score** (#10): a main theme in Bắc and Oán, Vietnamese instruments, and a boss track that builds by phase.
+- **The Thanh Mộc forest backdrop** (#11): drawn as a vector draft, then baked to pixel art (ADR-0011 addendum, `game/art/README.md`).
+- **Art review open** (issue #12): the current art is exported to `docs/06-art/review/`. Characters, foes, bosses and props are still generated placeholders.
+
 Next:
 - **a 3–5 person human playtest** (review §8; in progress, `game/playtest/HUMAN_PLAYTESTS.md`), then tune Nanh Rễ from it on the branch;
 - a human pass on the whole Prologue's pacing (it is now about 20–30 minutes, much of it reading);

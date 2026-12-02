@@ -17,6 +17,11 @@ The log of real people playing the greybox, collected with the playtest guide an
 - **v0.8.1** (M4 balance, merged 2026-12-01): **Hùng rushes in behind his net** (before, a hero who kept his distance faced only nets), and **Cơ Sư's bolts are weaker** (7 every 0.42 s, was 9 every 0.36 s; the traps and Nỏ Ba carry its damage). The double-hit hotfix (a swing landed again every frame when Diệp's overlapped it) was live from 2026-12-01, before v0.8.1.
   - Read Hùng and Cơ Sư answers from v0.8 and v0.8.1 separately. The guide's answers are tagged with the build.
 - **v0.8.2** (merged 2026-12-01): a Cơ Sư trap that catches Độc Đằng's low sweep keeps the vine open for **3 s** (it was 1.9 s, as long as a parried lash). Read Cơ Sư answers about Độc Đằng from v0.8.2 separately.
+- **v0.9** (merged 2026-12-03): presentation only, with the same fights and numbers as v0.8.2.
+  - **Text** is drawn at full resolution, sharp at any window size.
+  - **New music:** a composed score on Vietnamese instruments.
+  - **A redrawn forest backdrop**, with five parallax layers.
+  - Read balance answers from v0.8.2 and v0.9 together. Read answers about readability, music and look from v0.9 separately.
 **Target** (REVIEW-2026-11-23 §1, PLAYTEST_REPORT I-01): a skilled first-time player dies **1–3 times** at Nanh Rễ. The boss should rate **about 3/5**, and no hit should feel unfair.
 
 ## What we are deciding
