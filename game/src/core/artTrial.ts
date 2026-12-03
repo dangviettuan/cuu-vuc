@@ -18,6 +18,9 @@ import { TrialSet, artTrialSet, isArtTrialScene } from "./mode";
  *   screen-space Reset C plate is loaded in its place.
  *   `&boss=d` adds the Batch D Mộc Giác on top, `&boss=d2` the Batch D2 one (kept side by side for comparison): all 16
  *   `mg_*` frames together, or none (the v0.9 boss stays). Any other `boss` value is no boss trial.
+ *   `&hero=<id>` and `&diep=<id>` put a complete authored Hero or Diệp set on: every key the game shows for that
+ *   character (the hero: per declared weapon), or none (src/core/characterSets.ts; format:
+ *   game/art/trial/CHARACTER-SETS.md). Unknown ids: no set.
  *
  * Only whitelisted values count (src/core/mode.ts): `?art=foo` or `?arttrial=` is no trial at all.
  *
@@ -91,6 +94,40 @@ export function bossSet(): { id: string; dir: string } | null {
   const b = q().get("boss");
   return trialSet() === "reset-c" && b && Object.hasOwn(BOSS_SETS, b) ? BOSS_SETS[b] : null;
 }
+/**
+ * Complete character sets (`&hero=<id>`, `&diep=<id>`, Reset C only; src/core/characterSets.ts): their folders under
+ * public/, by whitelisted id. `c1` is reserved for the first complete delivery and ships with no files: until its
+ * `trial.json` exists the flag loads nothing and the generated character stays (with a console warning).
+ */
+export interface CharacterSetEntry { id: string; dir: string }
+const HERO_SETS: Record<string, CharacterSetEntry> = { c1: { id: "Hero C1", dir: "art/trial/hero-c1" } };
+const DIEP_SETS: Record<string, CharacterSetEntry> = { c1: { id: "Diệp C1", dir: "art/trial/diep-c1" } };
+const pick = (sets: Record<string, CharacterSetEntry>, v: string | null): CharacterSetEntry | null =>
+  trialSet() === "reset-c" && v && Object.hasOwn(sets, v) ? sets[v] : null;
+/** Reset C with `&hero=<id>` (whitelisted): that complete hero set (null: none, or an unknown value). */
+export const heroSetEntry = (): CharacterSetEntry | null => pick(HERO_SETS, q().get("hero"));
+/** Reset C with `&diep=<id>` (whitelisted): that complete Diệp set (null: none, or an unknown value). */
+export const diepSetEntry = (): CharacterSetEntry | null => pick(DIEP_SETS, q().get("diep"));
+
+/**
+ * A complete hero set's frames, per weapon it covers (src/core/characterSets.ts): for those weapons they stand in for
+ * every generated frame, ahead of any `&chars=b` candidate; the other weapons keep their generated (or `chars=b`) frames.
+ */
+let heroSetFrames: Map<string, Map<string, Placed>> | null = null;
+export function setHeroSetFrames(m: Map<string, Map<string, Placed>> | null): void { heroSetFrames = m; }
+
+/**
+ * A candidate frame and, for a cell other than the generated one, its placement: `trim` = [logical width, logical
+ * height, x, y] gives the texture frame the generated cell as its size and draws the pixels at (x, y) within it (Phaser
+ * trim offsets, may be negative), so the sprite's size, origin and body stay the generated frame's.
+ */
+export interface Placed { canvas: HTMLCanvasElement; trim?: [number, number, number, number] }
+/** Add a placed frame as the texture `key`. */
+export function addPlaced(scene: Phaser.Scene, key: string, p: Placed): void {
+  const tex = scene.textures.addCanvas(key, p.canvas);
+  if (tex && p.trim) tex.get().setTrim(p.trim[0], p.trim[1], p.trim[2], p.trim[3], p.canvas.width, p.canvas.height);
+}
+
 export const artTrialBackdrop = (): boolean => trialSet() === "batch-a" && q().get("artbg") === "1";
 /** Reset C: the retained Batch B characters on their provisional keys. */
 const resetCChars = (): boolean => q().get("chars") === "b";
@@ -190,14 +227,18 @@ function mirrored(src: HTMLCanvasElement | null): HTMLCanvasElement | null {
   return c;
 }
 
-/** A fresh copy of the trial frame for `key` while the hero carries `weapon`, or null (draw the generated one). */
-export function trialFrame(key: string, weapon: string): HTMLCanvasElement | null {
-  const f = frames.get(key);
-  if (!f || (f.weapons && !f.weapons.includes(weapon))) return null;
+/**
+ * A fresh copy of the trial frame for `key` while the hero carries `weapon` (a complete set's first, then `&chars=b`),
+ * with its placement, or null (draw the generated one).
+ */
+export function trialFrame(key: string, weapon: string): Placed | null {
+  const set = heroSetFrames?.get(weapon)?.get(key), f = frames.get(key);
+  const src = set ?? (f && (!f.weapons || f.weapons.includes(weapon)) ? { canvas: f.canvas } : null);
+  if (!src) return null;
   const c = document.createElement("canvas");
-  c.width = f.canvas.width; c.height = f.canvas.height;
-  c.getContext("2d")!.drawImage(f.canvas, 0, 0);
-  return c;
+  c.width = src.canvas.width; c.height = src.canvas.height;
+  c.getContext("2d")!.drawImage(src.canvas, 0, 0);
+  return { canvas: c, trim: src.trim };
 }
 
 /** The URL for a backdrop layer: the trial's experimental layer with `&artbg=1`, else the baked one. */

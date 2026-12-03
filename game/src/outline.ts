@@ -25,6 +25,8 @@ export function buildOutlines(scene: Phaser.Scene, prefix: string, rgba: [number
       }
     g.clearRect(0, 0, w, h);
     g.putImageData(out, 0, 0);
-    scene.textures.addCanvas(key + "_ol", c);
+    const ol = scene.textures.addCanvas(key + "_ol", c), fr = scene.textures.getFrame(key);
+    // a frame placed in a larger cell (an art-trial character set, src/core/characterSets.ts): its outline goes where it is
+    if (ol && (fr.x || fr.y || fr.cutWidth !== fr.realWidth || fr.cutHeight !== fr.realHeight)) ol.get().setTrim(fr.realWidth, fr.realHeight, fr.x, fr.y, fr.cutWidth, fr.cutHeight);
   }
 }
