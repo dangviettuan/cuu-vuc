@@ -34,9 +34,28 @@ The durable record of Claude-owned production (`.claude/skills/cuuvuc-production
 |---|---|---|---|---|---|---|---|---|---|
 | W0-0 | Image-backend capability gate | lead | — | `6644aab` | env, local tools | active | — | this file, capability gate | download Qwen-Image-Edit-2511, probe one reference-conditioned edit, inspect |
 | W0-1 | Shared style card and design packets: D3 repaint briefs per key, Hero and Diệp complete-set briefs, E1 approach-transition brief | `cuuvuc-art-director` (re-run; the first run produced nothing before the session ended) | — | `e061704` | art bible, picks, D2/E1 reports and images, packs | active | — | `docs/06-art/production/packets/` | — |
-| W0-2 | Exact runtime contracts: every clip key, frame, cell, anchor and weapon variant for Hero (5 kits), Diệp, Mộc Giác; machine-readable | `cuuvuc-runtime-engineer`, read-only (re-run) | — | `e061704` | `game/src`, ADR-0011 | active | — | `docs/06-art/production/contracts/` | — |
+| W0-2 | Exact runtime contracts: every clip key, frame, cell, anchor and weapon variant for Hero (5 kits), Diệp, Mộc Giác; machine-readable | `cuuvuc-runtime-engineer`, read-only (re-run) | — | `5461191` (game source = `e061704`) | `game/src`, ADR-0011, running build | **done** | lead sanity check: counts match | `docs/06-art/production/contracts/` (`hero.json` 69 keys / 38 clips, `diep.json` 18 / 8, `mocgiac.json` 16; `derive/` regenerates them; two runs byte-identical) | decisions D-1, D-2 below |
 | W0-3 | Atlas contract validator and atomic complete-set trial install for Hero/Diệp (`&hero=`, `&diep=`), with tests | runtime-engineer agent (worktree `agent-ab99fe955760f2500`; resumed with its uncommitted work) | W0-2 (keys from code) | worktree branch | `game/src/core/artTrial.ts`, Boot, art.ts, artDiep.ts | active | — | worktree | QA review after |
 | W1-1 | D3 Mộc Giác repaint: `mg_stomp`, `mg_bleed`, `mg_charge`, `mg_rear`, antler asymmetry across all 16 | asset artist | W0-1, **B-1** | — | D2 pack, D master | todo (waits for the backend probe) | — | — | — |
 | W1-2 | Hero complete set (all clip keys, sword kit first; then 4 kits) | asset artist | W0-1, W0-2, W0-3, **B-1** | — | approved hero design | todo (waits for the backend probe) | — | — | — |
 | W1-3 | Diệp complete set | asset artist | W0-1, W0-2, W0-3, **B-1** | — | approved Diệp design | todo (waits for the backend probe) | — | — | — |
 | W1-4 | E1 approach transition, x 0–300 (authored, no stretching or mirroring) | environment artist | W0-1, **B-1** | — | E1 master | todo (waits for the backend probe) | — | — | — |
+
+## Lead decisions (engineering, within delegated authority)
+
+- **D-1: per-weapon hero art.** All 69 hero keys change with the weapon: 5 drawings per key (`p_death3` has 4), 308 drawings for all five kits. The production loader (ADR-0011) would apply one authored `p_*` frame to every kit, so hero sets are produced **per weapon** and integrated through the weapon-aware trial path (`weapons`, `trialFrame`). Promotion to production needs a weapon-qualified loader. That's a runtime change, made with regression proof before any promotion; not now. Production order: **kiem (sword) first**, then prologue (knife), anh (twin), linh (staff), co (crossbow; 47 keys).
+- **D-2: hero cell.** The 72×76 cell already clips the sword and staff at x 71 (`p_aS`, `p_bS`, `p_oS`, `p_airS`, `p_aim`, `p_death3`; `p_death2` at the bottom for kiem). Authored hero frames get a wider cell with the **same foot anchor** (sole row 72, body 10×44 at the same position relative to the feet). Supporting that is a presentation-only loader change (W0-3 follow-up), with texture-diff and foe-frame regression proof.
+
+## Pre-existing engine findings (backlog: logged, not fixed; none blocks art)
+
+From the W0-2 inventory (`docs/06-art/production/contracts/README.md`). Gameplay-affecting items need an owner decision before any change.
+
+| ID | Finding | Area | Gameplay effect? |
+|---|---|---|---|
+| E-1 | The sparring Diệp's hit boxes sit 4 px low relative to her feet: the foe code measures from the cell bottom, 4 px below her sole row | combat geometry | yes, minor (needs a decision) |
+| E-2 | `AttackDef.height` has no effect on ground hits: the 34 px minimum always wins (cell rows 36–69) | combat geometry | yes (needs a decision) |
+| E-3 | Diệp's `d_*_ol` outline textures are built at boot but never drawn | presentation | no |
+| E-4 | The hero gets two outline rings (the frame's own coloured outline, then a dark `_ol` ring outside) | presentation | no; art bible wants one coloured outline |
+| E-5 | `trialCanvas()` ignores atlas trim offsets; trial atlases must be untrimmed (the production `Boot.split` handles trim) | loader | no, while atlases stay untrimmed |
+| E-6 | Comments give stale sizes (`art.ts` hero 48×56; `mocGiac` doc 300×170) | docs | no |
+| E-7 | The v0.9 generated Mộc Giác antlers touch cell row 0 (cut at the top) | generated fallback art | no |

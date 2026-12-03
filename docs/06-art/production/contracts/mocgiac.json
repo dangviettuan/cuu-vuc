@@ -1,0 +1,1068 @@
+{
+ "schema": "cuuvuc.art-contract/v1",
+ "character": "mocGiac",
+ "keyPrefix": "mg_",
+ "derivedFrom": {
+  "gitCommit": "5461191bc5ea93132fd1e799bfc8f571bdaf9000",
+  "branch": "art/claude-production-pipeline",
+  "note": "game/ source identical to e061704 (5461191 touched docs only)",
+  "files": [
+   "game/src/artFoes.ts (mocGiac, registerFoeTextures)",
+   "game/src/data/foes.ts (MOC_GIAC)",
+   "game/src/foe.ts (Fighter)",
+   "game/src/enemies.ts (Enemy)",
+   "game/src/data/difficulty.ts",
+   "game/src/data/stages/ch1-bosses.ts",
+   "game/src/core/artTrial.ts (boss trial: requireAll, mirror)"
+  ],
+  "runtime": {
+   "build": "cd game && npm run build && npx vite preview --port 4190 --strictPort",
+   "url": "http://localhost:4190/?quick=1&stage=ch1-boss-mocGiac&zoom=1&kit=<kit>",
+   "renderer": "WEBGL",
+   "phaser": "4.2.1"
+  },
+  "generatedOn": "2026-12-03"
+ },
+ "cell": [
+  400,
+  270
+ ],
+ "anchor": {
+  "feetRow": 269,
+  "meaning": "the cell's bottom edge is the ground: generated hooves paint rows up to 268 and their 1 px coloured outline is row 269. Body (hurtbox) bottom = 170 + 100 = 270 = cell height.",
+  "worldMapping": "sprite.y = groundY (measured 304); cell row 269 is world row groundY - 1",
+  "measured": {
+   "idle0OpaqueBBox": [
+    85,
+    0,
+    347,
+    269
+   ],
+   "unionBBox": [
+    83,
+    0,
+    384,
+    269
+   ],
+   "note": "upright poses touch y=0: the generated antler crowns are clipped by the top of the cell"
+  }
+ },
+ "placement": {
+  "origin": [
+   0.5,
+   1
+  ],
+  "displayOrigin": [
+   200,
+   270
+  ],
+  "depth": 8,
+  "body": {
+   "size": [
+    150,
+    100
+   ],
+   "offset": [
+    107,
+    170
+   ],
+   "cellRect": [
+    107,
+    170,
+    257,
+    270
+   ],
+   "code": "data/foes.ts MOC_GIAC.body [w,h,ox,oy] = [150,100,107,170]"
+  },
+  "bodyCentreX": 182,
+  "cellCentreX": 200,
+  "runtimeSample": {
+   "tex": "mg_idle1",
+   "x": 780,
+   "y": 304,
+   "originX": 0.5,
+   "originY": 1,
+   "displayOriginX": 200,
+   "displayOriginY": 270,
+   "flipX": true,
+   "depth": 8,
+   "body": {
+    "x": 687,
+    "y": 204,
+    "w": 150,
+    "h": 100,
+    "offsetX": 107,
+    "offsetY": 170,
+    "bottom": 304
+   }
+  },
+  "arena": {
+   "stage": "ch1-boss-mocGiac",
+   "spawnX": 780,
+   "groundY": 304
+  }
+ },
+ "facing": {
+  "drawn": "right",
+  "runtime": "Enemy.finish: setFlipX(facing < 0); boss starts facing -1 (left, toward the hero)",
+  "bodySymmetric": false,
+  "flipNote": "Arcade body offset is NOT mirrored by flipX (measured: flipX true, body.x = sprite.x - 200 + 107). The hurtbox (cell x 107..257, centre 182) is 18 px left of the cell centre, so when flipped (the usual fight facing) it covers displayed columns 107..257 = SOURCE columns 143..292 (the head/neck side), not the barrel's source columns 107..256. Existing gameplay; art must not change it.",
+  "trialMirror": "core/artTrial.ts: a trial manifest with mirror:true flips left-facing source once at load (Batch D, D2)"
+ },
+ "outlineTextures": {
+  "keys": "none (no buildOutlines('mg_')); generated frames carry their own 1 px coloured outline only",
+  "display": "n/a"
+ },
+ "difficulty": {
+  "telegraphMultiplier": {
+   "story": 1.15,
+   "standard": 1,
+   "hard": 1
+  },
+  "rule": "tell duration = tell(m.tell * phaseSpeed) where tell(ms) = ms * difficulty.telegraph; active is unscaled; recovery = m.recovery * phaseSpeed"
+ },
+ "phases": {
+  "phaseAt": [
+   0.6,
+   0.3
+  ],
+  "phaseSpeed": [
+   1,
+   0.85,
+   0.7
+  ],
+  "phaseBeat": {
+   "3": {
+    "ms": 3200,
+    "frame": "mg_bow"
+   }
+  },
+  "wakeHoldMs": 900,
+  "hp": 420,
+  "poiseMax": 120,
+  "kbResist": 8,
+  "punishHeal": "sweep"
+ },
+ "clips": {
+  "idle": {
+   "loop": true,
+   "frames": [
+    {
+     "key": "mg_idle0",
+     "ms": 320
+    },
+    {
+     "key": "mg_idle1",
+     "ms": 320
+    }
+   ]
+  },
+  "walk": {
+   "loop": true,
+   "frames": [
+    {
+     "key": "mg_walk0",
+     "ms": 130,
+     "event": "step"
+    },
+    {
+     "key": "mg_walk1",
+     "ms": 130
+    },
+    {
+     "key": "mg_walk2",
+     "ms": 130
+    },
+    {
+     "key": "mg_walk3",
+     "ms": 130
+    }
+   ]
+  },
+  "hurt": {
+   "frames": [
+    {
+     "key": "mg_hurt",
+     "ms": 140
+    }
+   ]
+  },
+  "stun": {
+   "frames": [
+    {
+     "key": "mg_stun",
+     "ms": "held"
+    }
+   ]
+  },
+  "down": {
+   "frames": [
+    {
+     "key": "mg_hurt",
+     "ms": 140
+    },
+    {
+     "key": "mg_down",
+     "ms": 99999,
+     "event": "thud"
+    }
+   ]
+  },
+  "heldPoses": "move tell/active/recovery, stun/stagger and the phase-3 beat each hold ONE drawing (Fighter.pose: a one-frame clip 'hold:<key>')"
+ },
+ "moves": [
+  {
+   "id": "sweep",
+   "range": [
+    0,
+    180
+   ],
+   "weight": 1,
+   "minPhase": 1,
+   "tellMs": 720,
+   "activeMs": 240,
+   "recoveryMs": 700,
+   "tellMsByBossPhase": [
+    720,
+    612,
+    504
+   ],
+   "recoveryMsByBossPhase": [
+    700,
+    595,
+    490
+   ],
+   "frames": {
+    "tell": "mg_low",
+    "active": "mg_sweep",
+    "recovery": "mg_low"
+   },
+   "damage": 20,
+   "knockback": 240,
+   "parryable": true,
+   "cue": "tellAntler",
+   "box": [
+    -60,
+    150,
+    0,
+    44
+   ],
+   "hitRectCellFacingRight": [
+    197,
+    226,
+    150,
+    44
+   ],
+   "hitRectCellFacingLeftDisplayed": [
+    17,
+    226,
+    150,
+    44
+   ],
+   "hitRectFacingLeftInSourceColumns": [
+    233,
+    226,
+    150,
+    44
+   ]
+  },
+  {
+   "id": "charge",
+   "range": [
+    150,
+    520
+   ],
+   "weight": 0.8,
+   "minPhase": 1,
+   "tellMs": 850,
+   "activeMs": 900,
+   "recoveryMs": 900,
+   "tellMsByBossPhase": [
+    850,
+    723,
+    595
+   ],
+   "recoveryMsByBossPhase": [
+    900,
+    765,
+    630
+   ],
+   "frames": {
+    "tell": "mg_low",
+    "active": "mg_charge",
+    "recovery": "mg_idle1"
+   },
+   "damage": 22,
+   "knockback": 280,
+   "parryable": false,
+   "cue": "tellCharge",
+   "motion": {
+    "during": "active",
+    "vx": 260
+   },
+   "box": [
+    -20,
+    60,
+    0,
+    70
+   ],
+   "hitRectCellFacingRight": [
+    237,
+    200,
+    60,
+    70
+   ],
+   "hitRectCellFacingLeftDisplayed": [
+    67,
+    200,
+    60,
+    70
+   ],
+   "hitRectFacingLeftInSourceColumns": [
+    273,
+    200,
+    60,
+    70
+   ]
+  },
+  {
+   "id": "roots",
+   "range": [
+    0,
+    620
+   ],
+   "weight": 0.8,
+   "minPhase": 1,
+   "tellMs": 650,
+   "activeMs": 200,
+   "recoveryMs": 700,
+   "tellMsByBossPhase": [
+    650,
+    553,
+    455
+   ],
+   "recoveryMsByBossPhase": [
+    700,
+    595,
+    490
+   ],
+   "frames": {
+    "tell": "mg_rear",
+    "active": "mg_stomp",
+    "recovery": "mg_idle0"
+   },
+   "damage": 0,
+   "knockback": 0,
+   "parryable": false,
+   "cue": "tellStomp",
+   "roots": {
+    "n": 3,
+    "spread": 46,
+    "warn": 560,
+    "damage": 14
+   }
+  },
+  {
+   "id": "bleed",
+   "range": [
+    0,
+    620
+   ],
+   "weight": 0.6,
+   "minPhase": 2,
+   "tellMs": 900,
+   "activeMs": 200,
+   "recoveryMs": 900,
+   "tellMsByBossPhase": [
+    900,
+    765,
+    630
+   ],
+   "recoveryMsByBossPhase": [
+    900,
+    765,
+    630
+   ],
+   "frames": {
+    "tell": "mg_bleed",
+    "active": "mg_bleed",
+    "recovery": "mg_idle0"
+   },
+   "damage": 0,
+   "knockback": 0,
+   "parryable": false,
+   "cue": "tellSpore",
+   "burst": true
+  },
+  {
+   "id": "roots2",
+   "range": [
+    0,
+    620
+   ],
+   "weight": 0.7,
+   "minPhase": 2,
+   "tellMs": 600,
+   "activeMs": 200,
+   "recoveryMs": 650,
+   "tellMsByBossPhase": [
+    600,
+    510,
+    420
+   ],
+   "recoveryMsByBossPhase": [
+    650,
+    553,
+    455
+   ],
+   "frames": {
+    "tell": "mg_rear",
+    "active": "mg_stomp",
+    "recovery": "mg_idle0"
+   },
+   "damage": 0,
+   "knockback": 0,
+   "parryable": false,
+   "cue": "tellStomp",
+   "roots": {
+    "n": 5,
+    "spread": 38,
+    "warn": 500,
+    "damage": 14
+   }
+  },
+  {
+   "id": "fury",
+   "range": [
+    0,
+    200
+   ],
+   "weight": 1,
+   "minPhase": 3,
+   "chain": "furyRoots",
+   "tellMs": 520,
+   "activeMs": 240,
+   "recoveryMs": 240,
+   "tellMsByBossPhase": [
+    520,
+    442,
+    364
+   ],
+   "recoveryMsByBossPhase": [
+    240,
+    204,
+    168
+   ],
+   "frames": {
+    "tell": "mg_low",
+    "active": "mg_sweep",
+    "recovery": "mg_low"
+   },
+   "damage": 20,
+   "knockback": 240,
+   "parryable": true,
+   "cue": "tellAntler",
+   "box": [
+    -60,
+    150,
+    0,
+    44
+   ],
+   "hitRectCellFacingRight": [
+    197,
+    226,
+    150,
+    44
+   ],
+   "hitRectCellFacingLeftDisplayed": [
+    17,
+    226,
+    150,
+    44
+   ],
+   "hitRectFacingLeftInSourceColumns": [
+    233,
+    226,
+    150,
+    44
+   ]
+  },
+  {
+   "id": "furyRoots",
+   "range": [
+    0,
+    620
+   ],
+   "weight": 0,
+   "minPhase": 1,
+   "chainOnly": true,
+   "tellMs": 380,
+   "activeMs": 200,
+   "recoveryMs": 760,
+   "tellMsByBossPhase": [
+    380,
+    323,
+    266
+   ],
+   "recoveryMsByBossPhase": [
+    760,
+    646,
+    532
+   ],
+   "frames": {
+    "tell": "mg_rear",
+    "active": "mg_stomp",
+    "recovery": "mg_idle0"
+   },
+   "damage": 0,
+   "knockback": 0,
+   "parryable": false,
+   "cue": null,
+   "roots": {
+    "n": 3,
+    "spread": 40,
+    "warn": 460,
+    "damage": 14
+   }
+  }
+ ],
+ "keys": {
+  "mg_idle0": {
+   "uses": [
+    {
+     "clip": "idle",
+     "index": 0,
+     "ms": 320,
+     "loop": true,
+     "states": [
+      "dormant",
+      "idle"
+     ]
+    },
+    {
+     "move": "roots",
+     "phase": "recovery",
+     "ms": 700,
+     "msByBossPhase": {
+      "phase1": 700,
+      "phase2": 595,
+      "phase3": 490
+     },
+     "minPhase": 1
+    },
+    {
+     "move": "bleed",
+     "phase": "recovery",
+     "ms": 900,
+     "msByBossPhase": {
+      "phase1": 900,
+      "phase2": 765,
+      "phase3": 630
+     },
+     "minPhase": 2
+    },
+    {
+     "move": "roots2",
+     "phase": "recovery",
+     "ms": 650,
+     "msByBossPhase": {
+      "phase1": 650,
+      "phase2": 553,
+      "phase3": 455
+     },
+     "minPhase": 2
+    },
+    {
+     "move": "furyRoots",
+     "phase": "recovery",
+     "ms": 760,
+     "msByBossPhase": {
+      "phase1": 760,
+      "phase2": 646,
+      "phase3": 532
+     },
+     "minPhase": 1,
+     "chainOnly": true
+    }
+   ],
+   "generated": {
+    "sha256": "472059a5c665cd72df00c3b05adb3fb973d7f23dc3c978c087d75238a38f54cb",
+    "bbox": [
+     85,
+     0,
+     347,
+     269
+    ],
+    "opaquePx": 21309
+   }
+  },
+  "mg_idle1": {
+   "uses": [
+    {
+     "clip": "idle",
+     "index": 1,
+     "ms": 320,
+     "loop": true,
+     "states": [
+      "dormant",
+      "idle"
+     ]
+    },
+    {
+     "move": "charge",
+     "phase": "recovery",
+     "ms": 900,
+     "msByBossPhase": {
+      "phase1": 900,
+      "phase2": 765,
+      "phase3": 630
+     },
+     "minPhase": 1
+    }
+   ],
+   "generated": {
+    "sha256": "a7d5d182ad0c86fd3b83c91c2f8636e4914275bffbfd98768c6031c29b6ebeca",
+    "bbox": [
+     85,
+     0,
+     347,
+     269
+    ],
+    "opaquePx": 21284
+   }
+  },
+  "mg_walk0": {
+   "uses": [
+    {
+     "clip": "walk",
+     "index": 0,
+     "ms": 130,
+     "loop": true,
+     "event": "step",
+     "states": [
+      "idle (closing to keepDist)",
+      "leave"
+     ]
+    }
+   ],
+   "generated": {
+    "sha256": "472059a5c665cd72df00c3b05adb3fb973d7f23dc3c978c087d75238a38f54cb",
+    "bbox": [
+     85,
+     0,
+     347,
+     269
+    ],
+    "opaquePx": 21309
+   }
+  },
+  "mg_walk1": {
+   "uses": [
+    {
+     "clip": "walk",
+     "index": 1,
+     "ms": 130,
+     "loop": true,
+     "states": [
+      "idle (closing to keepDist)",
+      "leave"
+     ]
+    }
+   ],
+   "generated": {
+    "sha256": "e9c564842495b247c54511622efe5a481f3710411940cd3e810deb9242766dfb",
+    "bbox": [
+     85,
+     0,
+     347,
+     269
+    ],
+    "opaquePx": 21306
+   }
+  },
+  "mg_walk2": {
+   "uses": [
+    {
+     "clip": "walk",
+     "index": 2,
+     "ms": 130,
+     "loop": true,
+     "states": [
+      "idle (closing to keepDist)",
+      "leave"
+     ]
+    }
+   ],
+   "generated": {
+    "sha256": "a26469ec68f036f59beec43304b0db87ebc43c49a543a925aa5f584023360b3a",
+    "bbox": [
+     85,
+     0,
+     347,
+     269
+    ],
+    "opaquePx": 21363
+   }
+  },
+  "mg_walk3": {
+   "uses": [
+    {
+     "clip": "walk",
+     "index": 3,
+     "ms": 130,
+     "loop": true,
+     "states": [
+      "idle (closing to keepDist)",
+      "leave"
+     ]
+    }
+   ],
+   "generated": {
+    "sha256": "0c48f28087a00ec9a4e21ab8c05d0567eec5f81c179b7f6e8343d66cf27b1b0c",
+    "bbox": [
+     85,
+     0,
+     347,
+     269
+    ],
+    "opaquePx": 21376
+   }
+  },
+  "mg_hurt": {
+   "uses": [
+    {
+     "clip": "hurt",
+     "ms": 140,
+     "states": [
+      "hit while idle/recover"
+     ]
+    },
+    {
+     "clip": "down",
+     "index": 0,
+     "ms": 140
+    }
+   ],
+   "generated": {
+    "sha256": "1291a958c0931778c2e81d692031f96a729945c19a734f890d778252a6e0e74b",
+    "bbox": [
+     85,
+     0,
+     347,
+     269
+    ],
+    "opaquePx": 21309
+   }
+  },
+  "mg_stun": {
+   "uses": [
+    {
+     "clip": "stun/stagger (held pose)",
+     "ms": {
+      "stun": 900,
+      "parried": 950,
+      "clampedDefault": 950,
+      "stagger": 1600
+     }
+    }
+   ],
+   "generated": {
+    "sha256": "885902f614d3f48e088f7852246f303d1305453d86e847fcc99c25394ce15d78",
+    "bbox": [
+     85,
+     0,
+     347,
+     269
+    ],
+    "opaquePx": 21126
+   }
+  },
+  "mg_down": {
+   "uses": [
+    {
+     "clip": "down",
+     "index": 1,
+     "ms": 99999,
+     "event": "thud",
+     "states": [
+      "down (defeat)"
+     ]
+    }
+   ],
+   "generated": {
+    "sha256": "f16bb8e9000c6258c33947bd345850405386915d217d7d8899fc70c7ab2691cd",
+    "bbox": [
+     83,
+     209,
+     334,
+     269
+    ],
+    "opaquePx": 8960
+   }
+  },
+  "mg_bow": {
+   "uses": [
+    {
+     "clip": "beat (held pose)",
+     "ms": 3200,
+     "phase": 3,
+     "note": "recognition: head lowered to his chest; faces the hero"
+    }
+   ],
+   "generated": {
+    "sha256": "9e76a7a85b23f773732d73eb97cb22878304e3a6323e7e85452f8a4b0f05666e",
+    "bbox": [
+     85,
+     142,
+     380,
+     269
+    ],
+    "opaquePx": 18568
+   }
+  },
+  "mg_low": {
+   "uses": [
+    {
+     "move": "sweep",
+     "phase": "tell",
+     "ms": 720,
+     "msByBossPhase": {
+      "phase1": 720,
+      "phase2": 612,
+      "phase3": 504
+     },
+     "minPhase": 1
+    },
+    {
+     "move": "sweep",
+     "phase": "recovery",
+     "ms": 700,
+     "msByBossPhase": {
+      "phase1": 700,
+      "phase2": 595,
+      "phase3": 490
+     },
+     "minPhase": 1
+    },
+    {
+     "move": "charge",
+     "phase": "tell",
+     "ms": 850,
+     "msByBossPhase": {
+      "phase1": 850,
+      "phase2": 723,
+      "phase3": 595
+     },
+     "minPhase": 1
+    },
+    {
+     "move": "fury",
+     "phase": "tell",
+     "ms": 520,
+     "msByBossPhase": {
+      "phase1": 520,
+      "phase2": 442,
+      "phase3": 364
+     },
+     "minPhase": 3
+    },
+    {
+     "move": "fury",
+     "phase": "recovery",
+     "ms": 240,
+     "msByBossPhase": {
+      "phase1": 240,
+      "phase2": 204,
+      "phase3": 168
+     },
+     "minPhase": 3
+    }
+   ],
+   "generated": {
+    "sha256": "c8c6ea1675f7482a500dda8845136a0946e11982c012c41d352fd5cef210bf5c",
+    "bbox": [
+     85,
+     116,
+     384,
+     269
+    ],
+    "opaquePx": 18196
+   }
+  },
+  "mg_sweep": {
+   "uses": [
+    {
+     "move": "sweep",
+     "phase": "active",
+     "ms": 240,
+     "minPhase": 1
+    },
+    {
+     "move": "fury",
+     "phase": "active",
+     "ms": 240,
+     "minPhase": 3
+    }
+   ],
+   "generated": {
+    "sha256": "0704dcc0c26829d1655fdfeb8d73452110bc6be6aef79e48b2ea9b2cbed5d3f5",
+    "bbox": [
+     85,
+     116,
+     384,
+     269
+    ],
+    "opaquePx": 18237
+   }
+  },
+  "mg_charge": {
+   "uses": [
+    {
+     "move": "charge",
+     "phase": "active",
+     "ms": 900,
+     "minPhase": 1
+    }
+   ],
+   "generated": {
+    "sha256": "ce7f351fc45c7e582f084ef96f3cd39b4f916d532c17d668a95ad699bcac9f23",
+    "bbox": [
+     85,
+     116,
+     384,
+     269
+    ],
+    "opaquePx": 18193
+   }
+  },
+  "mg_rear": {
+   "uses": [
+    {
+     "move": "roots",
+     "phase": "tell",
+     "ms": 650,
+     "msByBossPhase": {
+      "phase1": 650,
+      "phase2": 553,
+      "phase3": 455
+     },
+     "minPhase": 1
+    },
+    {
+     "move": "roots2",
+     "phase": "tell",
+     "ms": 600,
+     "msByBossPhase": {
+      "phase1": 600,
+      "phase2": 510,
+      "phase3": 420
+     },
+     "minPhase": 2
+    },
+    {
+     "move": "furyRoots",
+     "phase": "tell",
+     "ms": 380,
+     "msByBossPhase": {
+      "phase1": 380,
+      "phase2": 323,
+      "phase3": 266
+     },
+     "minPhase": 1,
+     "chainOnly": true
+    }
+   ],
+   "generated": {
+    "sha256": "b17d7fe81773b7e601baa8d08f9e1e6f83a82df5bbdef2f8e2b906cd1a1ff6ee",
+    "bbox": [
+     85,
+     0,
+     351,
+     269
+    ],
+    "opaquePx": 19125
+   }
+  },
+  "mg_stomp": {
+   "uses": [
+    {
+     "move": "roots",
+     "phase": "active",
+     "ms": 200,
+     "minPhase": 1
+    },
+    {
+     "move": "roots2",
+     "phase": "active",
+     "ms": 200,
+     "minPhase": 2
+    },
+    {
+     "move": "furyRoots",
+     "phase": "active",
+     "ms": 200,
+     "minPhase": 1,
+     "chainOnly": true
+    }
+   ],
+   "generated": {
+    "sha256": "4599afac59a8d3d5297cb4c13586c4d4d0510ee100ae4633b98977bbd8226615",
+    "bbox": [
+     85,
+     0,
+     347,
+     269
+    ],
+    "opaquePx": 21210
+   }
+  },
+  "mg_bleed": {
+   "uses": [
+    {
+     "move": "bleed",
+     "phase": "tell",
+     "ms": 900,
+     "msByBossPhase": {
+      "phase1": 900,
+      "phase2": 765,
+      "phase3": 630
+     },
+     "minPhase": 2
+    },
+    {
+     "move": "bleed",
+     "phase": "active",
+     "ms": 200,
+     "minPhase": 2
+    }
+   ],
+   "generated": {
+    "sha256": "bbae757719cabd6c0eed6bed8e829bee07de2da09f9f85a7d2fa1e7b7637583e",
+    "bbox": [
+     85,
+     0,
+     363,
+     269
+    ],
+    "opaquePx": 21700
+   }
+  }
+ },
+ "trialRule": "A boss candidate is installed all-or-nothing (trial.json requireAll: true): all 16 mg_* keys or the generated boss stays.",
+ "counts": {
+  "keys": 16,
+  "outlineKeys": 0,
+  "moves": 7,
+  "keysInNoUse": [],
+  "distinctDrawingsReferencedByMoves": [
+   "mg_bleed",
+   "mg_charge",
+   "mg_idle0",
+   "mg_idle1",
+   "mg_low",
+   "mg_rear",
+   "mg_stomp",
+   "mg_sweep"
+  ]
+ }
+}

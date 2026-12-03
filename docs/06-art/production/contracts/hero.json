@@ -1,0 +1,8427 @@
+{
+ "schema": "cuuvuc.art-contract/v1",
+ "character": "hero",
+ "keyPrefix": "p_",
+ "derivedFrom": {
+  "gitCommit": "5461191bc5ea93132fd1e799bfc8f571bdaf9000",
+  "branch": "art/claude-production-pipeline",
+  "note": "game/ source identical to e061704 (5461191 touched docs only)",
+  "files": [
+   "game/src/art.ts (protagonist, heroPoses, registerHero, rebuildHero, setWeapon)",
+   "game/src/clips.ts (PC, lightClip)",
+   "game/src/player.ts",
+   "game/src/tuning.ts",
+   "game/src/outline.ts",
+   "game/src/scenes/Boot.ts",
+   "game/src/scenes/Stage.ts (setKit/rebuildHero/syncOutline/fire/phongLinh)",
+   "game/src/core/artTrial.ts (trialFrame)"
+  ],
+  "runtime": {
+   "build": "cd game && npm run build && npx vite preview --port 4190 --strictPort",
+   "url": "http://localhost:4190/?quick=1&stage=ch1-boss-mocGiac&zoom=1&kit=<kit>",
+   "renderer": "WEBGL",
+   "phaser": "4.2.1"
+  },
+  "generatedOn": "2026-12-03"
+ },
+ "cell": [
+  72,
+  76
+ ],
+ "anchor": {
+  "feetRow": 72,
+  "centreX": 36,
+  "meaning": "lowest sole row of the standing figure is y=72; body centred on x=36 (body columns 31..40). Generated frames add their own 1 px coloured outline (Px.outline, neighbour shade x0.42) so opaque bounds reach y=73.",
+  "worldMapping": "cell row y is drawn at world row (groundY - 72 + y): sprite.y = groundY + 4 (measured 308 with groundY 304); row 72 lands on world row groundY.",
+  "measured": {
+   "idle0OpaqueBBox": [
+    26,
+    25,
+    41,
+    73
+   ],
+   "standingFigureRows": "hair top y=26 .. sole y=72 = 47 px (49 incl. outline rows 25 and 73)"
+  }
+ },
+ "placement": {
+  "origin": [
+   0.5,
+   1
+  ],
+  "displayOrigin": [
+   36,
+   76
+  ],
+  "depth": 10,
+  "body": {
+   "size": [
+    10,
+    44
+   ],
+   "offset": [
+    31,
+    28
+   ],
+   "cellRect": [
+    31,
+    28,
+    41,
+    72
+   ],
+   "code": "player.ts: body.setSize(10, 44).setOffset(31, 28)"
+  },
+  "runtimeSample": {
+   "tex": "p_idle2",
+   "x": 60,
+   "y": 308,
+   "originX": 0.5,
+   "originY": 1,
+   "displayOriginX": 36,
+   "displayOriginY": 76,
+   "flipX": false,
+   "depth": 10,
+   "body": {
+    "x": 55,
+    "y": 260,
+    "w": 10,
+    "h": 44,
+    "offsetX": 31,
+    "offsetY": 28,
+    "bottom": 304
+   }
+  }
+ },
+ "facing": {
+  "drawn": "right",
+  "runtime": "setFlipX(facing < 0); skid flips by velocity (plays still facing the old direction)",
+  "bodySymmetric": true,
+  "note": "body x 31..41 is centred on the cell, so flipping keeps the hurtbox aligned"
+ },
+ "outlineTextures": {
+  "keys": "<key>_ol for every p_* key (69)",
+  "builtBy": [
+   "scenes/Boot.ts buildOutlines(this, 'p_')",
+   "scenes/Stage.ts create: if (rebuildHero(...)) buildOutlines(this, 'p_')"
+  ],
+  "rgba": [
+   8,
+   10,
+   14,
+   235
+  ],
+  "rule": "4-neighbour ring outside the frame's opaque pixels (alpha > 0)",
+  "display": "separate Image at depth 9.5 (under the hero at 10), origin (0.5,1), synced each frame by Stage.syncOutline (texture key + '_ol', position, flipX, alpha)",
+  "authoring": "derived automatically from the frame: do not author _ol keys. An authored frame that keeps a 1 px coloured outline gets this dark ring outside it as well. Opaque pixels must reach no closer than 1 px to the cell edge or the ring is cut."
+ },
+ "weapons": {
+  "mechanism": "art.ts setWeapon(w) + rebuildHero(scene, KIT.weapon): every *generated* p_* frame is removed (with its _ol) and redrawn for the kit's weapon. Keys that existed before generation (authored atlas frames, Boot.split) are NOT in generatedHero and are never redrawn.",
+  "weaponVaryingKeys": 69,
+  "weaponInvariantKeys": [],
+  "note": "All 69 keys differ per weapon at runtime (pixel SHA-256 over 5 kits): every pose shows the weapon in hand or stowed (sheath/sling/back). p_death3 has 4 distinct drawings: sword and staff blades both run off the 72 px cell and clip identically.",
+  "productionPathLimitation": "ADR-0011 manifest atlases have no weapon filter: an authored p_* frame replaces that key for ALL five kits. Only the trial path (trial.json frames[key].weapons + trialFrame) is weapon-aware. Shipping per-kit hero art through the production manifest needs a runtime change (lead decision)."
+ },
+ "kits": {
+  "prologue": {
+   "weapon": "knife",
+   "generatedBladeLengthPx": 15,
+   "parryWindowMs": 133,
+   "perfectDodgeMs": 67,
+   "reachDelta": -8,
+   "classKit": false,
+   "clips": [
+    "idle",
+    "blink",
+    "run",
+    "runStart",
+    "skid",
+    "stop",
+    "takeoff",
+    "rise",
+    "apex",
+    "fall",
+    "land",
+    "charge",
+    "heavy",
+    "dodge",
+    "heal",
+    "hurt",
+    "death",
+    "guard",
+    "parry",
+    "block",
+    "unguard",
+    "air",
+    "light1",
+    "light2",
+    "light3"
+   ],
+   "keysUsed": [
+    "p_aF",
+    "p_aH",
+    "p_aR",
+    "p_aS",
+    "p_aW1",
+    "p_aW2",
+    "p_airF",
+    "p_airH",
+    "p_airS",
+    "p_airW",
+    "p_apex",
+    "p_bF",
+    "p_bH",
+    "p_bR",
+    "p_bS",
+    "p_bW1",
+    "p_bW2",
+    "p_blink",
+    "p_charge0",
+    "p_charge1",
+    "p_d0",
+    "p_d1",
+    "p_d2",
+    "p_d3",
+    "p_death0",
+    "p_death1",
+    "p_death2",
+    "p_death3",
+    "p_fall0",
+    "p_fall1",
+    "p_g0",
+    "p_g1",
+    "p_heal0",
+    "p_heal1",
+    "p_hurt0",
+    "p_hurt1",
+    "p_idle0",
+    "p_idle1",
+    "p_idle2",
+    "p_idle3",
+    "p_idle4",
+    "p_idle5",
+    "p_land0",
+    "p_land1",
+    "p_oF",
+    "p_oH",
+    "p_oR",
+    "p_oS",
+    "p_oW1",
+    "p_oW2",
+    "p_oW3",
+    "p_parry",
+    "p_rise",
+    "p_run0",
+    "p_run1",
+    "p_run2",
+    "p_run3",
+    "p_run4",
+    "p_run5",
+    "p_run6",
+    "p_run7",
+    "p_runStart",
+    "p_skid",
+    "p_stop",
+    "p_takeoff"
+   ],
+   "attacks": {
+    "light1": {
+     "clip": "light1",
+     "startupMs": 83,
+     "activeMs": 67,
+     "recoveryMs": 167,
+     "totalMs": 317,
+     "damage": 10,
+     "stamina": 6,
+     "guardBreak": false,
+     "lunge": 30,
+     "baseReach": 36,
+     "reachDelta": -8,
+     "effectiveReach": 28,
+     "defHeight": 20,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      28,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 28,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_aS",
+      "p_aH"
+     ],
+     "clipFramesTagged": [
+      "p_aW1:37:windup",
+      "p_aW2:46:windup",
+      "p_aS:34:active",
+      "p_aH:33:active",
+      "p_aF:75:recovery",
+      "p_aR:58:recovery",
+      "p_idle0:34:recovery"
+     ]
+    },
+    "light2": {
+     "clip": "light2",
+     "startupMs": 83,
+     "activeMs": 67,
+     "recoveryMs": 167,
+     "totalMs": 317,
+     "damage": 10,
+     "stamina": 6,
+     "guardBreak": false,
+     "lunge": 30,
+     "baseReach": 36,
+     "reachDelta": -8,
+     "effectiveReach": 28,
+     "defHeight": 20,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      28,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 28,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_bS",
+      "p_bH"
+     ],
+     "clipFramesTagged": [
+      "p_bW1:37:windup",
+      "p_bW2:46:windup",
+      "p_bS:34:active",
+      "p_bH:33:active",
+      "p_bF:75:recovery",
+      "p_bR:58:recovery",
+      "p_idle0:34:recovery"
+     ]
+    },
+    "light3": {
+     "clip": "light3",
+     "startupMs": 117,
+     "activeMs": 83,
+     "recoveryMs": 267,
+     "totalMs": 467,
+     "damage": 16,
+     "stamina": 8,
+     "guardBreak": false,
+     "lunge": 60,
+     "baseReach": 40,
+     "reachDelta": -8,
+     "effectiveReach": 32,
+     "defHeight": 24,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      32,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 32,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW1:47:windup",
+      "p_oW2:70:windup",
+      "p_oS:37:active",
+      "p_oH:46:active",
+      "p_oF:134:recovery",
+      "p_oR:133:recovery"
+     ]
+    },
+    "air": {
+     "clip": "air",
+     "startupMs": 67,
+     "activeMs": 83,
+     "recoveryMs": 200,
+     "totalMs": 350,
+     "damage": 10,
+     "stamina": 8,
+     "guardBreak": false,
+     "lunge": 0,
+     "baseReach": 30,
+     "reachDelta": -8,
+     "effectiveReach": 22,
+     "defHeight": 34,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      22,
+      48
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 22,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": -12
+     },
+     "activeFrames": [
+      "p_airS",
+      "p_airH"
+     ],
+     "clipFramesTagged": [
+      "p_airW:67:windup",
+      "p_airS:42:active",
+      "p_airH:41:active",
+      "p_airF:200:recovery"
+     ]
+    },
+    "heavy": {
+     "clip": "heavy",
+     "startupMs": 167,
+     "activeMs": 83,
+     "recoveryMs": 300,
+     "totalMs": 550,
+     "damage": 0,
+     "stamina": 0,
+     "guardBreak": true,
+     "lunge": 80,
+     "baseReach": 44,
+     "reachDelta": -8,
+     "effectiveReach": 36,
+     "defHeight": 28,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      36,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 36,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "damageByLevel": [
+      22,
+      32,
+      44
+     ],
+     "staminaByLevel": [
+      18,
+      24,
+      30
+     ],
+     "chargeLevelMs": [
+      0,
+      300,
+      600
+     ],
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW3:167:windup",
+      "p_oS:37:active",
+      "p_oH:46:active",
+      "p_oF:150:recovery",
+      "p_oR:150:recovery"
+     ]
+    }
+   },
+   "runtime": {
+    "namedTextures": 739,
+    "allTextures": 748,
+    "heroFrames": 69,
+    "heroOutlines": 69
+   },
+   "keysUsedCount": 65
+  },
+  "kiem": {
+   "weapon": "sword",
+   "generatedBladeLengthPx": 24,
+   "parryWindowMs": 200,
+   "perfectDodgeMs": 67,
+   "reachDelta": 0,
+   "classKit": true,
+   "clips": [
+    "idle",
+    "blink",
+    "run",
+    "runStart",
+    "skid",
+    "stop",
+    "takeoff",
+    "rise",
+    "apex",
+    "fall",
+    "land",
+    "charge",
+    "heavy",
+    "dodge",
+    "heal",
+    "hurt",
+    "death",
+    "guard",
+    "parry",
+    "block",
+    "unguard",
+    "air",
+    "light1",
+    "light2",
+    "light3",
+    "riposte",
+    "phaThe"
+   ],
+   "keysUsed": [
+    "p_aF",
+    "p_aH",
+    "p_aR",
+    "p_aS",
+    "p_aW1",
+    "p_aW2",
+    "p_airF",
+    "p_airH",
+    "p_airS",
+    "p_airW",
+    "p_apex",
+    "p_bF",
+    "p_bH",
+    "p_bR",
+    "p_bS",
+    "p_bW1",
+    "p_bW2",
+    "p_blink",
+    "p_charge0",
+    "p_charge1",
+    "p_d0",
+    "p_d1",
+    "p_d2",
+    "p_d3",
+    "p_death0",
+    "p_death1",
+    "p_death2",
+    "p_death3",
+    "p_fall0",
+    "p_fall1",
+    "p_g0",
+    "p_g1",
+    "p_heal0",
+    "p_heal1",
+    "p_hurt0",
+    "p_hurt1",
+    "p_idle0",
+    "p_idle1",
+    "p_idle2",
+    "p_idle3",
+    "p_idle4",
+    "p_idle5",
+    "p_land0",
+    "p_land1",
+    "p_oF",
+    "p_oH",
+    "p_oR",
+    "p_oS",
+    "p_oW1",
+    "p_oW2",
+    "p_oW3",
+    "p_parry",
+    "p_rise",
+    "p_run0",
+    "p_run1",
+    "p_run2",
+    "p_run3",
+    "p_run4",
+    "p_run5",
+    "p_run6",
+    "p_run7",
+    "p_runStart",
+    "p_skid",
+    "p_stop",
+    "p_takeoff"
+   ],
+   "attacks": {
+    "light1": {
+     "clip": "light1",
+     "startupMs": 83,
+     "activeMs": 67,
+     "recoveryMs": 167,
+     "totalMs": 317,
+     "damage": 10,
+     "stamina": 6,
+     "guardBreak": false,
+     "lunge": 30,
+     "baseReach": 36,
+     "reachDelta": 0,
+     "effectiveReach": 36,
+     "defHeight": 20,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      36,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 36,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_aS",
+      "p_aH"
+     ],
+     "clipFramesTagged": [
+      "p_aW1:37:windup",
+      "p_aW2:46:windup",
+      "p_aS:34:active",
+      "p_aH:33:active",
+      "p_aF:75:recovery",
+      "p_aR:58:recovery",
+      "p_idle0:34:recovery"
+     ]
+    },
+    "light2": {
+     "clip": "light2",
+     "startupMs": 83,
+     "activeMs": 67,
+     "recoveryMs": 167,
+     "totalMs": 317,
+     "damage": 10,
+     "stamina": 6,
+     "guardBreak": false,
+     "lunge": 30,
+     "baseReach": 36,
+     "reachDelta": 0,
+     "effectiveReach": 36,
+     "defHeight": 20,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      36,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 36,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_bS",
+      "p_bH"
+     ],
+     "clipFramesTagged": [
+      "p_bW1:37:windup",
+      "p_bW2:46:windup",
+      "p_bS:34:active",
+      "p_bH:33:active",
+      "p_bF:75:recovery",
+      "p_bR:58:recovery",
+      "p_idle0:34:recovery"
+     ]
+    },
+    "light3": {
+     "clip": "light3",
+     "startupMs": 117,
+     "activeMs": 83,
+     "recoveryMs": 267,
+     "totalMs": 467,
+     "damage": 16,
+     "stamina": 8,
+     "guardBreak": false,
+     "lunge": 60,
+     "baseReach": 40,
+     "reachDelta": 0,
+     "effectiveReach": 40,
+     "defHeight": 24,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      40,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 40,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW1:47:windup",
+      "p_oW2:70:windup",
+      "p_oS:37:active",
+      "p_oH:46:active",
+      "p_oF:134:recovery",
+      "p_oR:133:recovery"
+     ]
+    },
+    "air": {
+     "clip": "air",
+     "startupMs": 67,
+     "activeMs": 83,
+     "recoveryMs": 200,
+     "totalMs": 350,
+     "damage": 10,
+     "stamina": 8,
+     "guardBreak": false,
+     "lunge": 0,
+     "baseReach": 30,
+     "reachDelta": 0,
+     "effectiveReach": 30,
+     "defHeight": 34,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      30,
+      48
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 30,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": -12
+     },
+     "activeFrames": [
+      "p_airS",
+      "p_airH"
+     ],
+     "clipFramesTagged": [
+      "p_airW:67:windup",
+      "p_airS:42:active",
+      "p_airH:41:active",
+      "p_airF:200:recovery"
+     ]
+    },
+    "heavy": {
+     "clip": "heavy",
+     "startupMs": 167,
+     "activeMs": 83,
+     "recoveryMs": 300,
+     "totalMs": 550,
+     "damage": 0,
+     "stamina": 0,
+     "guardBreak": true,
+     "lunge": 80,
+     "baseReach": 44,
+     "reachDelta": 0,
+     "effectiveReach": 44,
+     "defHeight": 28,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      44,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 44,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "damageByLevel": [
+      22,
+      32,
+      44
+     ],
+     "staminaByLevel": [
+      18,
+      24,
+      30
+     ],
+     "chargeLevelMs": [
+      0,
+      300,
+      600
+     ],
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW3:167:windup",
+      "p_oS:37:active",
+      "p_oH:46:active",
+      "p_oF:150:recovery",
+      "p_oR:150:recovery"
+     ]
+    },
+    "riposte": {
+     "clip": "riposte",
+     "startupMs": 67,
+     "activeMs": 83,
+     "recoveryMs": 233,
+     "totalMs": 383,
+     "damage": 40,
+     "stamina": 0,
+     "guardBreak": true,
+     "lunge": 120,
+     "baseReach": 44,
+     "reachDelta": 0,
+     "effectiveReach": 44,
+     "defHeight": 28,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      44,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 44,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW1:27:windup",
+      "p_oW2:40:windup",
+      "p_oS:37:active",
+      "p_oH:46:active",
+      "p_oF:117:recovery",
+      "p_oR:116:recovery"
+     ]
+    },
+    "phaThe": {
+     "clip": "phaThe",
+     "startupMs": 133,
+     "activeMs": 83,
+     "recoveryMs": 333,
+     "totalMs": 549,
+     "damage": 30,
+     "stamina": 10,
+     "guardBreak": true,
+     "lunge": 100,
+     "poise": 60,
+     "baseReach": 44,
+     "reachDelta": 0,
+     "effectiveReach": 44,
+     "defHeight": 28,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      44,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 44,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW3:133:windup",
+      "p_oS:37:active",
+      "p_oH:46:active",
+      "p_oF:167:recovery",
+      "p_oR:166:recovery"
+     ]
+    }
+   },
+   "runtime": {
+    "namedTextures": 739,
+    "allTextures": 748,
+    "heroFrames": 69,
+    "heroOutlines": 69
+   },
+   "keysUsedCount": 65
+  },
+  "anh": {
+   "weapon": "twin",
+   "generatedBladeLengthPx": 13,
+   "parryWindowMs": 133,
+   "perfectDodgeMs": 100,
+   "reachDelta": -6,
+   "classKit": false,
+   "clips": [
+    "idle",
+    "blink",
+    "run",
+    "runStart",
+    "skid",
+    "stop",
+    "takeoff",
+    "rise",
+    "apex",
+    "fall",
+    "land",
+    "charge",
+    "heavy",
+    "dodge",
+    "heal",
+    "hurt",
+    "death",
+    "guard",
+    "parry",
+    "block",
+    "unguard",
+    "air",
+    "anh1",
+    "anh2",
+    "anh3",
+    "anhKich"
+   ],
+   "keysUsed": [
+    "p_aF",
+    "p_aH",
+    "p_aR",
+    "p_aS",
+    "p_aW1",
+    "p_aW2",
+    "p_airF",
+    "p_airH",
+    "p_airS",
+    "p_airW",
+    "p_apex",
+    "p_bF",
+    "p_bH",
+    "p_bR",
+    "p_bS",
+    "p_bW1",
+    "p_bW2",
+    "p_blink",
+    "p_charge0",
+    "p_charge1",
+    "p_d0",
+    "p_d1",
+    "p_d2",
+    "p_d3",
+    "p_death0",
+    "p_death1",
+    "p_death2",
+    "p_death3",
+    "p_fall0",
+    "p_fall1",
+    "p_g0",
+    "p_g1",
+    "p_heal0",
+    "p_heal1",
+    "p_hurt0",
+    "p_hurt1",
+    "p_idle0",
+    "p_idle1",
+    "p_idle2",
+    "p_idle3",
+    "p_idle4",
+    "p_idle5",
+    "p_land0",
+    "p_land1",
+    "p_oF",
+    "p_oH",
+    "p_oR",
+    "p_oS",
+    "p_oW1",
+    "p_oW2",
+    "p_oW3",
+    "p_parry",
+    "p_rise",
+    "p_run0",
+    "p_run1",
+    "p_run2",
+    "p_run3",
+    "p_run4",
+    "p_run5",
+    "p_run6",
+    "p_run7",
+    "p_runStart",
+    "p_skid",
+    "p_stop",
+    "p_takeoff"
+   ],
+   "attacks": {
+    "anh1": {
+     "clip": "anh1",
+     "startupMs": 67,
+     "activeMs": 50,
+     "recoveryMs": 133,
+     "totalMs": 250,
+     "damage": 8,
+     "stamina": 5,
+     "guardBreak": false,
+     "lunge": 40,
+     "baseReach": 36,
+     "reachDelta": -6,
+     "effectiveReach": 30,
+     "defHeight": 20,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      30,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 30,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_aS",
+      "p_aH"
+     ],
+     "clipFramesTagged": [
+      "p_aW1:30:windup",
+      "p_aW2:37:windup",
+      "p_aS:25:active",
+      "p_aH:25:active",
+      "p_aF:60:recovery",
+      "p_aR:47:recovery",
+      "p_idle0:26:recovery"
+     ]
+    },
+    "anh2": {
+     "clip": "anh2",
+     "startupMs": 67,
+     "activeMs": 50,
+     "recoveryMs": 133,
+     "totalMs": 250,
+     "damage": 8,
+     "stamina": 5,
+     "guardBreak": false,
+     "lunge": 40,
+     "baseReach": 36,
+     "reachDelta": -6,
+     "effectiveReach": 30,
+     "defHeight": 20,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      30,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 30,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_bS",
+      "p_bH"
+     ],
+     "clipFramesTagged": [
+      "p_bW1:30:windup",
+      "p_bW2:37:windup",
+      "p_bS:25:active",
+      "p_bH:25:active",
+      "p_bF:60:recovery",
+      "p_bR:47:recovery",
+      "p_idle0:26:recovery"
+     ]
+    },
+    "anh3": {
+     "clip": "anh3",
+     "startupMs": 83,
+     "activeMs": 67,
+     "recoveryMs": 200,
+     "totalMs": 350,
+     "damage": 12,
+     "stamina": 6,
+     "guardBreak": false,
+     "lunge": 70,
+     "baseReach": 38,
+     "reachDelta": -6,
+     "effectiveReach": 32,
+     "defHeight": 24,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      32,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 32,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW1:33:windup",
+      "p_oW2:50:windup",
+      "p_oS:30:active",
+      "p_oH:37:active",
+      "p_oF:100:recovery",
+      "p_oR:100:recovery"
+     ]
+    },
+    "air": {
+     "clip": "air",
+     "startupMs": 67,
+     "activeMs": 83,
+     "recoveryMs": 200,
+     "totalMs": 350,
+     "damage": 10,
+     "stamina": 8,
+     "guardBreak": false,
+     "lunge": 0,
+     "baseReach": 30,
+     "reachDelta": -6,
+     "effectiveReach": 24,
+     "defHeight": 34,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      24,
+      48
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 24,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": -12
+     },
+     "activeFrames": [
+      "p_airS",
+      "p_airH"
+     ],
+     "clipFramesTagged": [
+      "p_airW:67:windup",
+      "p_airS:42:active",
+      "p_airH:41:active",
+      "p_airF:200:recovery"
+     ]
+    },
+    "heavy": {
+     "clip": "heavy",
+     "startupMs": 167,
+     "activeMs": 83,
+     "recoveryMs": 300,
+     "totalMs": 550,
+     "damage": 0,
+     "stamina": 0,
+     "guardBreak": true,
+     "lunge": 80,
+     "baseReach": 44,
+     "reachDelta": -6,
+     "effectiveReach": 38,
+     "defHeight": 28,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      38,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 38,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "damageByLevel": [
+      22,
+      32,
+      44
+     ],
+     "staminaByLevel": [
+      18,
+      24,
+      30
+     ],
+     "chargeLevelMs": [
+      0,
+      300,
+      600
+     ],
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW3:167:windup",
+      "p_oS:37:active",
+      "p_oH:46:active",
+      "p_oF:150:recovery",
+      "p_oR:150:recovery"
+     ]
+    },
+    "blink": {
+     "clip": "anhKich",
+     "startupMs": 0,
+     "activeMs": 160,
+     "recoveryMs": 140,
+     "totalMs": 300,
+     "damage": 26,
+     "stamina": 0,
+     "guardBreak": false,
+     "lunge": 0,
+     "poise": 20,
+     "baseReach": 70,
+     "reachDelta": 0,
+     "effectiveReach": 70,
+     "defHeight": 28,
+     "hitRectCellFacingRight": [
+      1,
+      36,
+      70,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": "x from body.left-30, along the dash path",
+      "width": 70,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "dashSpeed": 460,
+     "activeFrames": [
+      "p_d1",
+      "p_aS",
+      "p_aH"
+     ],
+     "clipFramesTagged": [
+      "p_d1:48:active",
+      "p_aS:56:active",
+      "p_aH:56:active",
+      "p_aF:84:recovery",
+      "p_aR:56:recovery"
+     ]
+    }
+   },
+   "runtime": {
+    "namedTextures": 739,
+    "allTextures": 748,
+    "heroFrames": 69,
+    "heroOutlines": 69
+   },
+   "keysUsedCount": 65
+  },
+  "linh": {
+   "weapon": "staff",
+   "generatedBladeLengthPx": 26,
+   "parryWindowMs": 167,
+   "perfectDodgeMs": 67,
+   "reachDelta": 8,
+   "classKit": false,
+   "clips": [
+    "idle",
+    "blink",
+    "run",
+    "runStart",
+    "skid",
+    "stop",
+    "takeoff",
+    "rise",
+    "apex",
+    "fall",
+    "land",
+    "charge",
+    "heavy",
+    "dodge",
+    "heal",
+    "hurt",
+    "death",
+    "guard",
+    "parry",
+    "block",
+    "unguard",
+    "air",
+    "linh1",
+    "linh2",
+    "linh3",
+    "phong",
+    "summon"
+   ],
+   "keysUsed": [
+    "p_aF",
+    "p_aH",
+    "p_aR",
+    "p_aS",
+    "p_aW1",
+    "p_aW2",
+    "p_airF",
+    "p_airH",
+    "p_airS",
+    "p_airW",
+    "p_apex",
+    "p_bF",
+    "p_bH",
+    "p_bR",
+    "p_bS",
+    "p_bW1",
+    "p_bW2",
+    "p_blink",
+    "p_charge0",
+    "p_charge1",
+    "p_d0",
+    "p_d1",
+    "p_d2",
+    "p_d3",
+    "p_death0",
+    "p_death1",
+    "p_death2",
+    "p_death3",
+    "p_fall0",
+    "p_fall1",
+    "p_g0",
+    "p_g1",
+    "p_heal0",
+    "p_heal1",
+    "p_hurt0",
+    "p_hurt1",
+    "p_idle0",
+    "p_idle1",
+    "p_idle2",
+    "p_idle3",
+    "p_idle4",
+    "p_idle5",
+    "p_land0",
+    "p_land1",
+    "p_oF",
+    "p_oH",
+    "p_oR",
+    "p_oS",
+    "p_oW1",
+    "p_oW2",
+    "p_oW3",
+    "p_parry",
+    "p_plant",
+    "p_rise",
+    "p_run0",
+    "p_run1",
+    "p_run2",
+    "p_run3",
+    "p_run4",
+    "p_run5",
+    "p_run6",
+    "p_run7",
+    "p_runStart",
+    "p_skid",
+    "p_stop",
+    "p_takeoff"
+   ],
+   "attacks": {
+    "linh1": {
+     "clip": "linh1",
+     "startupMs": 100,
+     "activeMs": 67,
+     "recoveryMs": 183,
+     "totalMs": 350,
+     "damage": 9,
+     "stamina": 6,
+     "guardBreak": false,
+     "lunge": 24,
+     "baseReach": 36,
+     "reachDelta": 8,
+     "effectiveReach": 44,
+     "defHeight": 20,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      44,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 44,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_aS",
+      "p_aH"
+     ],
+     "clipFramesTagged": [
+      "p_aW1:45:windup",
+      "p_aW2:55:windup",
+      "p_aS:34:active",
+      "p_aH:33:active",
+      "p_aF:82:recovery",
+      "p_aR:64:recovery",
+      "p_idle0:37:recovery"
+     ]
+    },
+    "linh2": {
+     "clip": "linh2",
+     "startupMs": 100,
+     "activeMs": 67,
+     "recoveryMs": 183,
+     "totalMs": 350,
+     "damage": 9,
+     "stamina": 6,
+     "guardBreak": false,
+     "lunge": 24,
+     "baseReach": 36,
+     "reachDelta": 8,
+     "effectiveReach": 44,
+     "defHeight": 20,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      44,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 44,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_bS",
+      "p_bH"
+     ],
+     "clipFramesTagged": [
+      "p_bW1:45:windup",
+      "p_bW2:55:windup",
+      "p_bS:34:active",
+      "p_bH:33:active",
+      "p_bF:82:recovery",
+      "p_bR:64:recovery",
+      "p_idle0:37:recovery"
+     ]
+    },
+    "linh3": {
+     "clip": "linh3",
+     "startupMs": 133,
+     "activeMs": 100,
+     "recoveryMs": 267,
+     "totalMs": 500,
+     "damage": 14,
+     "stamina": 8,
+     "guardBreak": false,
+     "lunge": 40,
+     "poise": 10,
+     "baseReach": 40,
+     "reachDelta": 8,
+     "effectiveReach": 48,
+     "defHeight": 26,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      48,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 48,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW1:53:windup",
+      "p_oW2:80:windup",
+      "p_oS:45:active",
+      "p_oH:55:active",
+      "p_oF:134:recovery",
+      "p_oR:133:recovery"
+     ]
+    },
+    "air": {
+     "clip": "air",
+     "startupMs": 67,
+     "activeMs": 83,
+     "recoveryMs": 200,
+     "totalMs": 350,
+     "damage": 10,
+     "stamina": 8,
+     "guardBreak": false,
+     "lunge": 0,
+     "baseReach": 30,
+     "reachDelta": 8,
+     "effectiveReach": 38,
+     "defHeight": 34,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      38,
+      48
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 38,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": -12
+     },
+     "activeFrames": [
+      "p_airS",
+      "p_airH"
+     ],
+     "clipFramesTagged": [
+      "p_airW:67:windup",
+      "p_airS:42:active",
+      "p_airH:41:active",
+      "p_airF:200:recovery"
+     ]
+    },
+    "heavy": {
+     "clip": "heavy",
+     "startupMs": 167,
+     "activeMs": 83,
+     "recoveryMs": 300,
+     "totalMs": 550,
+     "damage": 0,
+     "stamina": 0,
+     "guardBreak": true,
+     "lunge": 80,
+     "baseReach": 44,
+     "reachDelta": 8,
+     "effectiveReach": 52,
+     "defHeight": 28,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      52,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 52,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "damageByLevel": [
+      22,
+      32,
+      44
+     ],
+     "staminaByLevel": [
+      18,
+      24,
+      30
+     ],
+     "chargeLevelMs": [
+      0,
+      300,
+      600
+     ],
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW3:167:windup",
+      "p_oS:37:active",
+      "p_oH:46:active",
+      "p_oF:150:recovery",
+      "p_oR:150:recovery"
+     ]
+    },
+    "phong": {
+     "clip": "phong",
+     "startupMs": 133,
+     "activeMs": 100,
+     "recoveryMs": 267,
+     "totalMs": 500,
+     "damage": 6,
+     "stamina": 10,
+     "guardBreak": true,
+     "lunge": 0,
+     "poise": 30,
+     "baseReach": 110,
+     "reachDelta": 0,
+     "effectiveReach": 110,
+     "defHeight": 40,
+     "hitRectCellFacingRight": [
+      41,
+      24,
+      110,
+      48
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 110,
+      "topAboveFeet": 48,
+      "bottomAboveFeet": 0
+     },
+     "fx": "gust0/gust1 spawned at cell (66,50) facing right, tweened to +110 px",
+     "activeFrames": [
+      "p_parry"
+     ],
+     "clipFramesTagged": [
+      "p_g1:133:windup",
+      "p_parry:100:active",
+      "p_parry:134:recovery",
+      "p_g1:133:recovery"
+     ]
+    }
+   },
+   "runtime": {
+    "namedTextures": 739,
+    "allTextures": 748,
+    "heroFrames": 69,
+    "heroOutlines": 69
+   },
+   "keysUsedCount": 66
+  },
+  "co": {
+   "weapon": "crossbow",
+   "generatedBladeLengthPx": 12,
+   "parryWindowMs": 0,
+   "perfectDodgeMs": 67,
+   "reachDelta": -10,
+   "classKit": false,
+   "clips": [
+    "idle",
+    "blink",
+    "run",
+    "runStart",
+    "skid",
+    "stop",
+    "takeoff",
+    "rise",
+    "apex",
+    "fall",
+    "land",
+    "charge",
+    "heavy",
+    "dodge",
+    "heal",
+    "hurt",
+    "death",
+    "shoot",
+    "setTrap"
+   ],
+   "keysUsed": [
+    "p_aim",
+    "p_apex",
+    "p_blink",
+    "p_charge0",
+    "p_charge1",
+    "p_d0",
+    "p_d1",
+    "p_d2",
+    "p_d3",
+    "p_death0",
+    "p_death1",
+    "p_death2",
+    "p_death3",
+    "p_fall0",
+    "p_fall1",
+    "p_heal0",
+    "p_heal1",
+    "p_hurt0",
+    "p_hurt1",
+    "p_idle0",
+    "p_idle1",
+    "p_idle2",
+    "p_idle3",
+    "p_idle4",
+    "p_idle5",
+    "p_kneel",
+    "p_land0",
+    "p_land1",
+    "p_oF",
+    "p_oH",
+    "p_oR",
+    "p_oS",
+    "p_oW3",
+    "p_recoil",
+    "p_rise",
+    "p_run0",
+    "p_run1",
+    "p_run2",
+    "p_run3",
+    "p_run4",
+    "p_run5",
+    "p_run6",
+    "p_run7",
+    "p_runStart",
+    "p_skid",
+    "p_stop",
+    "p_takeoff"
+   ],
+   "attacks": {
+    "heavy": {
+     "clip": "heavy",
+     "startupMs": 167,
+     "activeMs": 83,
+     "recoveryMs": 300,
+     "totalMs": 550,
+     "damage": 0,
+     "stamina": 0,
+     "guardBreak": true,
+     "lunge": 80,
+     "baseReach": 44,
+     "reachDelta": -10,
+     "effectiveReach": 34,
+     "defHeight": 28,
+     "hitRectCellFacingRight": [
+      41,
+      36,
+      34,
+      34
+     ],
+     "hitRectFeetRelative": {
+      "fromBodyFront": 0,
+      "width": 34,
+      "topAboveFeet": 36,
+      "bottomAboveFeet": 2
+     },
+     "damageByLevel": [
+      22,
+      32,
+      44
+     ],
+     "staminaByLevel": [
+      18,
+      24,
+      30
+     ],
+     "chargeLevelMs": [
+      0,
+      300,
+      600
+     ],
+     "activeFrames": [
+      "p_oS",
+      "p_oH"
+     ],
+     "clipFramesTagged": [
+      "p_oW3:167:windup",
+      "p_oS:37:active",
+      "p_oH:46:active",
+      "p_oF:150:recovery",
+      "p_oR:150:recovery"
+     ]
+    }
+   },
+   "ranged": {
+    "boltSpawnCellFacingRight": [
+     54,
+     46
+    ],
+    "boltSpawnCode": "Stage 'fire': (p.x + f*18, p.y - 30)",
+    "trapSpawn": "p.x + f*16 on groundY",
+    "bolt": {
+     "damage": 7,
+     "speed": 480,
+     "range": 280,
+     "startup": 100,
+     "recovery": 233,
+     "interval": 420,
+     "poise": 4,
+     "push": 0.2
+    },
+    "noBa": {
+     "damage": 14,
+     "count": 3,
+     "gapMs": 90,
+     "poise": 12,
+     "push": 0.5
+    }
+   },
+   "runtime": {
+    "namedTextures": 739,
+    "allTextures": 748,
+    "heroFrames": 69,
+    "heroOutlines": 69
+   },
+   "keysUsedCount": 47
+  }
+ },
+ "clips": {
+  "idle": {
+   "name": "idle",
+   "loop": true,
+   "priority": 0,
+   "totalMs": 1200,
+   "frames": [
+    {
+     "key": "p_idle0",
+     "ms": 200
+    },
+    {
+     "key": "p_idle1",
+     "ms": 160
+    },
+    {
+     "key": "p_idle2",
+     "ms": 240
+    },
+    {
+     "key": "p_idle3",
+     "ms": 240
+    },
+    {
+     "key": "p_idle4",
+     "ms": 160
+    },
+    {
+     "key": "p_idle5",
+     "ms": 200
+    }
+   ],
+   "pcPath": "PC.idle",
+   "trigger": "state move, grounded, no input (loop)",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "blink": {
+   "name": "blink",
+   "loop": false,
+   "priority": 0,
+   "totalMs": 270,
+   "frames": [
+    {
+     "key": "p_idle0",
+     "ms": 90
+    },
+    {
+     "key": "p_blink",
+     "ms": 90
+    },
+    {
+     "key": "p_idle0",
+     "ms": 90
+    }
+   ],
+   "pcPath": "PC.blink",
+   "trigger": "idle every 2.5-5.5 s",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "run": {
+   "name": "run",
+   "loop": true,
+   "priority": 0,
+   "totalMs": 480,
+   "frames": [
+    {
+     "key": "p_run0",
+     "ms": 60,
+     "event": "step"
+    },
+    {
+     "key": "p_run1",
+     "ms": 60
+    },
+    {
+     "key": "p_run2",
+     "ms": 60
+    },
+    {
+     "key": "p_run3",
+     "ms": 60
+    },
+    {
+     "key": "p_run4",
+     "ms": 60,
+     "event": "step"
+    },
+    {
+     "key": "p_run5",
+     "ms": 60
+    },
+    {
+     "key": "p_run6",
+     "ms": 60
+    },
+    {
+     "key": "p_run7",
+     "ms": 60
+    }
+   ],
+   "pcPath": "PC.run",
+   "trigger": "grounded move; timeScale = clamp(speed/96, 0.45, 1.25)",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "runStart": {
+   "name": "runStart",
+   "loop": false,
+   "priority": 1,
+   "totalMs": 70,
+   "frames": [
+    {
+     "key": "p_runStart",
+     "ms": 70
+    }
+   ],
+   "pcPath": "PC.runStart",
+   "trigger": "first frame of moving from idle/blink/stop/land",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "skid": {
+   "name": "skid",
+   "loop": false,
+   "priority": 1,
+   "totalMs": 110,
+   "frames": [
+    {
+     "key": "p_skid",
+     "ms": 110,
+     "event": "skid"
+    }
+   ],
+   "pcPath": "PC.skid",
+   "trigger": "input against velocity > 50 px/s (plays flipped by velocity, not facing)",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "stop": {
+   "name": "stop",
+   "loop": false,
+   "priority": 1,
+   "totalMs": 90,
+   "frames": [
+    {
+     "key": "p_stop",
+     "ms": 90
+    }
+   ],
+   "pcPath": "PC.stop",
+   "trigger": "release after run",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "takeoff": {
+   "name": "takeoff",
+   "loop": false,
+   "priority": 1,
+   "totalMs": 80,
+   "frames": [
+    {
+     "key": "p_takeoff",
+     "ms": 80
+    }
+   ],
+   "pcPath": "PC.takeoff",
+   "trigger": "< 80 ms after jump",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "rise": {
+   "name": "rise",
+   "loop": true,
+   "priority": 0,
+   "totalMs": 1000,
+   "frames": [
+    {
+     "key": "p_rise",
+     "ms": 1000
+    }
+   ],
+   "pcPath": "PC.rise",
+   "trigger": "vy < -110",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "apex": {
+   "name": "apex",
+   "loop": true,
+   "priority": 0,
+   "totalMs": 1000,
+   "frames": [
+    {
+     "key": "p_apex",
+     "ms": 1000
+    }
+   ],
+   "pcPath": "PC.apex",
+   "trigger": "-110 <= vy < 110",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "fall": {
+   "name": "fall",
+   "loop": true,
+   "priority": 0,
+   "totalMs": 180,
+   "frames": [
+    {
+     "key": "p_fall0",
+     "ms": 90
+    },
+    {
+     "key": "p_fall1",
+     "ms": 90
+    }
+   ],
+   "pcPath": "PC.fall",
+   "trigger": "vy >= 110",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "land": {
+   "name": "land",
+   "loop": false,
+   "priority": 1,
+   "totalMs": 130,
+   "frames": [
+    {
+     "key": "p_land0",
+     "ms": 60
+    },
+    {
+     "key": "p_land1",
+     "ms": 70
+    }
+   ],
+   "pcPath": "PC.land",
+   "trigger": "130 ms after a landing faster than 160 px/s",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "light1": {
+   "name": "light1",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 317,
+   "frames": [
+    {
+     "key": "p_aW1",
+     "ms": 37,
+     "tag": "windup"
+    },
+    {
+     "key": "p_aW2",
+     "ms": 46,
+     "tag": "windup"
+    },
+    {
+     "key": "p_aS",
+     "ms": 34,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_aH",
+     "ms": 33,
+     "tag": "active"
+    },
+    {
+     "key": "p_aF",
+     "ms": 75,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_aR",
+     "ms": 58,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_idle0",
+     "ms": 34,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.light[0]",
+   "trigger": "J grounded (prologue/kiem string)",
+   "kits": [
+    "prologue",
+    "kiem"
+   ]
+  },
+  "light2": {
+   "name": "light2",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 317,
+   "frames": [
+    {
+     "key": "p_bW1",
+     "ms": 37,
+     "tag": "windup"
+    },
+    {
+     "key": "p_bW2",
+     "ms": 46,
+     "tag": "windup"
+    },
+    {
+     "key": "p_bS",
+     "ms": 34,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_bH",
+     "ms": 33,
+     "tag": "active"
+    },
+    {
+     "key": "p_bF",
+     "ms": 75,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_bR",
+     "ms": 58,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_idle0",
+     "ms": 34,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.light[1]",
+   "trigger": "queued J",
+   "kits": [
+    "prologue",
+    "kiem"
+   ]
+  },
+  "light3": {
+   "name": "light3",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 467,
+   "frames": [
+    {
+     "key": "p_oW1",
+     "ms": 47,
+     "tag": "windup"
+    },
+    {
+     "key": "p_oW2",
+     "ms": 70,
+     "tag": "windup"
+    },
+    {
+     "key": "p_oS",
+     "ms": 37,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_oH",
+     "ms": 46,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "key": "p_oF",
+     "ms": 134,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_oR",
+     "ms": 133,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.light[2]",
+   "trigger": "queued J (overhead)",
+   "kits": [
+    "prologue",
+    "kiem"
+   ]
+  },
+  "anh1": {
+   "name": "anh1",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 250,
+   "frames": [
+    {
+     "key": "p_aW1",
+     "ms": 30,
+     "tag": "windup"
+    },
+    {
+     "key": "p_aW2",
+     "ms": 37,
+     "tag": "windup"
+    },
+    {
+     "key": "p_aS",
+     "ms": 25,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_aH",
+     "ms": 25,
+     "tag": "active"
+    },
+    {
+     "key": "p_aF",
+     "ms": 60,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_aR",
+     "ms": 47,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_idle0",
+     "ms": 26,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.lightAnh[0]",
+   "trigger": "J grounded (anh)",
+   "kits": [
+    "anh"
+   ]
+  },
+  "anh2": {
+   "name": "anh2",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 250,
+   "frames": [
+    {
+     "key": "p_bW1",
+     "ms": 30,
+     "tag": "windup"
+    },
+    {
+     "key": "p_bW2",
+     "ms": 37,
+     "tag": "windup"
+    },
+    {
+     "key": "p_bS",
+     "ms": 25,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_bH",
+     "ms": 25,
+     "tag": "active"
+    },
+    {
+     "key": "p_bF",
+     "ms": 60,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_bR",
+     "ms": 47,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_idle0",
+     "ms": 26,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.lightAnh[1]",
+   "trigger": "queued J",
+   "kits": [
+    "anh"
+   ]
+  },
+  "anh3": {
+   "name": "anh3",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 350,
+   "frames": [
+    {
+     "key": "p_oW1",
+     "ms": 33,
+     "tag": "windup"
+    },
+    {
+     "key": "p_oW2",
+     "ms": 50,
+     "tag": "windup"
+    },
+    {
+     "key": "p_oS",
+     "ms": 30,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_oH",
+     "ms": 37,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "key": "p_oF",
+     "ms": 100,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_oR",
+     "ms": 100,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.lightAnh[2]",
+   "trigger": "queued J",
+   "kits": [
+    "anh"
+   ]
+  },
+  "linh1": {
+   "name": "linh1",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 350,
+   "frames": [
+    {
+     "key": "p_aW1",
+     "ms": 45,
+     "tag": "windup"
+    },
+    {
+     "key": "p_aW2",
+     "ms": 55,
+     "tag": "windup"
+    },
+    {
+     "key": "p_aS",
+     "ms": 34,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_aH",
+     "ms": 33,
+     "tag": "active"
+    },
+    {
+     "key": "p_aF",
+     "ms": 82,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_aR",
+     "ms": 64,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_idle0",
+     "ms": 37,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.lightLinh[0]",
+   "trigger": "J grounded (linh)",
+   "kits": [
+    "linh"
+   ]
+  },
+  "linh2": {
+   "name": "linh2",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 350,
+   "frames": [
+    {
+     "key": "p_bW1",
+     "ms": 45,
+     "tag": "windup"
+    },
+    {
+     "key": "p_bW2",
+     "ms": 55,
+     "tag": "windup"
+    },
+    {
+     "key": "p_bS",
+     "ms": 34,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_bH",
+     "ms": 33,
+     "tag": "active"
+    },
+    {
+     "key": "p_bF",
+     "ms": 82,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_bR",
+     "ms": 64,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_idle0",
+     "ms": 37,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.lightLinh[1]",
+   "trigger": "queued J",
+   "kits": [
+    "linh"
+   ]
+  },
+  "linh3": {
+   "name": "linh3",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 500,
+   "frames": [
+    {
+     "key": "p_oW1",
+     "ms": 53,
+     "tag": "windup"
+    },
+    {
+     "key": "p_oW2",
+     "ms": 80,
+     "tag": "windup"
+    },
+    {
+     "key": "p_oS",
+     "ms": 45,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_oH",
+     "ms": 55,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "key": "p_oF",
+     "ms": 134,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_oR",
+     "ms": 133,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.lightLinh[2]",
+   "trigger": "queued J",
+   "kits": [
+    "linh"
+   ]
+  },
+  "phong": {
+   "name": "phong",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 500,
+   "frames": [
+    {
+     "key": "p_g1",
+     "ms": 133,
+     "tag": "windup"
+    },
+    {
+     "key": "p_parry",
+     "ms": 100,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_parry",
+     "ms": 134,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_g1",
+     "ms": 133,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.phong",
+   "trigger": "J from held ward (linh)",
+   "kits": [
+    "linh"
+   ]
+  },
+  "summon": {
+   "name": "summon",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 380,
+   "frames": [
+    {
+     "key": "p_g1",
+     "ms": 152,
+     "tag": "summon"
+    },
+    {
+     "key": "p_plant",
+     "ms": 228,
+     "tag": "summon"
+    }
+   ],
+   "pcPath": "PC.summon",
+   "trigger": "K from held ward (linh); state lasts LINH.mocCast=260 ms",
+   "kits": [
+    "linh"
+   ]
+  },
+  "shoot": {
+   "name": "shoot",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 423,
+   "frames": [
+    {
+     "key": "p_aim",
+     "ms": 100,
+     "tag": "windup"
+    },
+    {
+     "key": "p_recoil",
+     "ms": 90,
+     "event": "swing"
+    },
+    {
+     "key": "p_aim",
+     "ms": 233
+    }
+   ],
+   "pcPath": "PC.shoot",
+   "trigger": "J (co): one bolt; replayed per Nỏ Ba bolt",
+   "kits": [
+    "co"
+   ]
+  },
+  "setTrap": {
+   "name": "setTrap",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 300,
+   "frames": [
+    {
+     "key": "p_heal0",
+     "ms": 150,
+     "tag": "setTrap"
+    },
+    {
+     "key": "p_kneel",
+     "ms": 150,
+     "tag": "setTrap"
+    }
+   ],
+   "pcPath": "PC.setTrap",
+   "trigger": "I (co): kneel and set a trap",
+   "kits": [
+    "co"
+   ]
+  },
+  "anhKich": {
+   "name": "anhKich",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 300,
+   "frames": [
+    {
+     "key": "p_d1",
+     "ms": 48,
+     "tag": "active"
+    },
+    {
+     "key": "p_aS",
+     "ms": 56,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_aH",
+     "ms": 56,
+     "tag": "active"
+    },
+    {
+     "key": "p_aF",
+     "ms": 84,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_aR",
+     "ms": 56,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.anhKich",
+   "trigger": "J during dodge with 1 Anh (anh)",
+   "kits": [
+    "anh"
+   ]
+  },
+  "heavy": {
+   "name": "heavy",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 550,
+   "frames": [
+    {
+     "key": "p_oW3",
+     "ms": 167,
+     "tag": "windup"
+    },
+    {
+     "key": "p_oS",
+     "ms": 37,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_oH",
+     "ms": 46,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "key": "p_oF",
+     "ms": 150,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_oR",
+     "ms": 150,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.heavy",
+   "trigger": "K released (levels 0-2; linh Tra No uses the same clip; co stock bash)",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "riposte": {
+   "name": "riposte",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 383,
+   "frames": [
+    {
+     "key": "p_oW1",
+     "ms": 27,
+     "tag": "windup"
+    },
+    {
+     "key": "p_oW2",
+     "ms": 40,
+     "tag": "windup"
+    },
+    {
+     "key": "p_oS",
+     "ms": 37,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_oH",
+     "ms": 46,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "key": "p_oF",
+     "ms": 117,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_oR",
+     "ms": 116,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.riposte",
+   "trigger": "J within 650 ms of a parry (kiem classKit)",
+   "kits": [
+    "kiem"
+   ]
+  },
+  "phaThe": {
+   "name": "phaThe",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 549,
+   "frames": [
+    {
+     "key": "p_oW3",
+     "ms": 133,
+     "tag": "windup"
+    },
+    {
+     "key": "p_oS",
+     "ms": 37,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_oH",
+     "ms": 46,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "key": "p_oF",
+     "ms": 167,
+     "tag": "recovery"
+    },
+    {
+     "key": "p_oR",
+     "ms": 166,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.phaThe",
+   "trigger": "K from held guard with 2 The (kiem)",
+   "kits": [
+    "kiem"
+   ]
+  },
+  "air": {
+   "name": "air",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 350,
+   "frames": [
+    {
+     "key": "p_airW",
+     "ms": 67,
+     "tag": "windup"
+    },
+    {
+     "key": "p_airS",
+     "ms": 42,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "p_airH",
+     "ms": 41,
+     "tag": "active"
+    },
+    {
+     "key": "p_airF",
+     "ms": 200,
+     "tag": "recovery"
+    }
+   ],
+   "pcPath": "PC.air",
+   "trigger": "J airborne, once per jump (not co)",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ]
+  },
+  "charge": {
+   "name": "charge",
+   "loop": true,
+   "priority": 2,
+   "totalMs": 140,
+   "frames": [
+    {
+     "key": "p_charge0",
+     "ms": 70
+    },
+    {
+     "key": "p_charge1",
+     "ms": 70
+    }
+   ],
+   "pcPath": "PC.charge",
+   "trigger": "K held (loop)",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "dodge": {
+   "name": "dodge",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 230,
+   "frames": [
+    {
+     "key": "p_d0",
+     "ms": 32,
+     "tag": "dodge"
+    },
+    {
+     "key": "p_d1",
+     "ms": 69,
+     "tag": "dodge"
+    },
+    {
+     "key": "p_d2",
+     "ms": 69,
+     "tag": "dodge"
+    },
+    {
+     "key": "p_d3",
+     "ms": 60,
+     "tag": "dodge"
+    }
+   ],
+   "pcPath": "PC.dodge",
+   "trigger": "L / dodge",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "guard": {
+   "name": "guard",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 460,
+   "frames": [
+    {
+     "key": "p_g0",
+     "ms": 46,
+     "tag": "guard"
+    },
+    {
+     "key": "p_g1",
+     "ms": 414,
+     "tag": "guard"
+    }
+   ],
+   "pcPath": "PC.guard",
+   "trigger": "I (parry window opens)",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ]
+  },
+  "parry": {
+   "name": "parry",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 210,
+   "frames": [
+    {
+     "key": "p_parry",
+     "ms": 100
+    },
+    {
+     "key": "p_g1",
+     "ms": 110
+    }
+   ],
+   "pcPath": "PC.parry",
+   "trigger": "successful parry / ward / blocked-hit brace",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ]
+  },
+  "block": {
+   "name": "block",
+   "loop": true,
+   "priority": 1,
+   "totalMs": 1000,
+   "frames": [
+    {
+     "key": "p_g1",
+     "ms": 1000
+    }
+   ],
+   "pcPath": "PC.block",
+   "trigger": "I held past the parry window (loop)",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ]
+  },
+  "unguard": {
+   "name": "unguard",
+   "loop": false,
+   "priority": 1,
+   "totalMs": 120,
+   "frames": [
+    {
+     "key": "p_g0",
+     "ms": 120
+    }
+   ],
+   "pcPath": "PC.unguard",
+   "trigger": "I released from block",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ]
+  },
+  "heal": {
+   "name": "heal",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 420,
+   "frames": [
+    {
+     "key": "p_heal0",
+     "ms": 168,
+     "tag": "heal"
+    },
+    {
+     "key": "p_heal1",
+     "ms": 252,
+     "tag": "heal"
+    }
+   ],
+   "pcPath": "PC.heal",
+   "trigger": "Q herb/antidote",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "hurt": {
+   "name": "hurt",
+   "loop": false,
+   "priority": 3,
+   "totalMs": 320,
+   "frames": [
+    {
+     "key": "p_hurt0",
+     "ms": 144,
+     "tag": "hurt"
+    },
+    {
+     "key": "p_hurt1",
+     "ms": 176,
+     "tag": "hurt"
+    }
+   ],
+   "pcPath": "PC.hurt",
+   "trigger": "hit taken; also the net snare (state 'snared')",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  },
+  "death": {
+   "name": "death",
+   "loop": false,
+   "priority": 4,
+   "totalMs": 100509,
+   "frames": [
+    {
+     "key": "p_death0",
+     "ms": 160
+    },
+    {
+     "key": "p_death1",
+     "ms": 200
+    },
+    {
+     "key": "p_death2",
+     "ms": 150,
+     "event": "thud"
+    },
+    {
+     "key": "p_death3",
+     "ms": 99999
+    }
+   ],
+   "pcPath": "PC.death",
+   "trigger": "hp 0",
+   "kits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ]
+  }
+ },
+ "keys": {
+  "p_idle0": {
+   "clips": [
+    {
+     "clip": "idle",
+     "index": 0,
+     "ms": 200
+    },
+    {
+     "clip": "blink",
+     "index": 0,
+     "ms": 90
+    },
+    {
+     "clip": "blink",
+     "index": 2,
+     "ms": 90
+    },
+    {
+     "clip": "light1",
+     "index": 6,
+     "ms": 34,
+     "tag": "recovery"
+    },
+    {
+     "clip": "light2",
+     "index": 6,
+     "ms": 34,
+     "tag": "recovery"
+    },
+    {
+     "clip": "anh1",
+     "index": 6,
+     "ms": 26,
+     "tag": "recovery"
+    },
+    {
+     "clip": "anh2",
+     "index": 6,
+     "ms": 26,
+     "tag": "recovery"
+    },
+    {
+     "clip": "linh1",
+     "index": 6,
+     "ms": 37,
+     "tag": "recovery"
+    },
+    {
+     "clip": "linh2",
+     "index": 6,
+     "ms": 37,
+     "tag": "recovery"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "6f28e2bcbdcaa2af1c3866781bd24ee08daa30937c86b4026eb0535d290bd4bf",
+     "bbox": [
+      27,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 533
+    },
+    "kiem": {
+     "sha256": "c1b18d306eee6d947b71b6b693eed4bf2994fc35193cc4e74eea618ca71d8023",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 551
+    },
+    "anh": {
+     "sha256": "ca90267ab7fa3efd182a67310988c4cfb6a876bd53375e394a72fe7e8ffea61d",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 553
+    },
+    "linh": {
+     "sha256": "17031a0a4231cb6e5ffe855955913be30410b2e4725e5f6cd2357a77399001bb",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 550
+    },
+    "co": {
+     "sha256": "a62381f8d4f0212396b6a52b792a1ed7ed155311eea80826869208e719f1c24a",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 549
+    }
+   }
+  },
+  "p_idle1": {
+   "clips": [
+    {
+     "clip": "idle",
+     "index": 1,
+     "ms": 160
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "0a62407e8f6ed2a4c7a621440bde2d7f1a756f3923664b7822bc8318ed189c3c",
+     "bbox": [
+      27,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 537
+    },
+    "kiem": {
+     "sha256": "4005056acdd57118e747e65f541b1b3921c439eb233028663843f87264c28c16",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 555
+    },
+    "anh": {
+     "sha256": "3721c021a3ce39a64707cd09d13454172d41ca2380154046ca03f15dfc8bd45b",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 557
+    },
+    "linh": {
+     "sha256": "a031f47d41f882b0d4186476d34c74e5df2837d81d23581794ee24b32c954327",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 554
+    },
+    "co": {
+     "sha256": "7fa7b3d1e3c6c8c5987599fc16cfcbdd5dcda3ab5ff7f8f9f9f23eacc942a942",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 553
+    }
+   }
+  },
+  "p_idle2": {
+   "clips": [
+    {
+     "clip": "idle",
+     "index": 2,
+     "ms": 240
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "15dc3bce42a78dac061145a251049212f4cb2bb16298cf46e538d1138fdcb536",
+     "bbox": [
+      27,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 550
+    },
+    "kiem": {
+     "sha256": "af46531ae872ab68ed16be141447b00d44a065bd2c8efb512cfdc8fa2c71178c",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 558
+    },
+    "anh": {
+     "sha256": "814a35b1c5cf89cdaf1b0d488ef2b505468e39e475d49dfb27914610db8ed667",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 566
+    },
+    "linh": {
+     "sha256": "63f3bf526de3fae1242f725467d6fa5ee716ac64e358d200882c91440259dc85",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 563
+    },
+    "co": {
+     "sha256": "bf251eb12427c9d4ba7b97d5b4b4c418e98047c3ce8bc5d0f34793ccbb4eb4cc",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 561
+    }
+   }
+  },
+  "p_idle3": {
+   "clips": [
+    {
+     "clip": "idle",
+     "index": 3,
+     "ms": 240
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "6bc48584bf2b7c68fea30c451315b57b8dfcec325a40ac4471c177c34ba6d502",
+     "bbox": [
+      27,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 546
+    },
+    "kiem": {
+     "sha256": "76ec3738d7bb3b52e956d4f7b9cc76022feed9679d0fdafc88fb44ab3d12c0a0",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 554
+    },
+    "anh": {
+     "sha256": "8e9378be29af1d24a8206dfe5287f69838913dd1f99c794241d13f0041c1d16f",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 562
+    },
+    "linh": {
+     "sha256": "3819f5c571cc8dc50eee0d208774449bac3a2bb430b98bfe2e3dfa35d3d1894f",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 559
+    },
+    "co": {
+     "sha256": "4397773fc343bb19c739776296ab831bee7f367080b2f0140b73a3f5306bae0a",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 557
+    }
+   }
+  },
+  "p_idle4": {
+   "clips": [
+    {
+     "clip": "idle",
+     "index": 4,
+     "ms": 160
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "8e2f23d0825bd59179fef5249d8fd056bf532da657549ac01e8316ae11606854",
+     "bbox": [
+      27,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 527
+    },
+    "kiem": {
+     "sha256": "ce9ad39174a7a738d01365765aaad161b1c11d3efe3d79357acf906a1e6d8377",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 545
+    },
+    "anh": {
+     "sha256": "58e624064ef144b02987abf5714f14dc8b13a592266be551f039eb8e1edde294",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 547
+    },
+    "linh": {
+     "sha256": "82bc44b1bc97a3be0d1cb6e7a510f044163a8af93df3592fb9ebb1ce34a37712",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 544
+    },
+    "co": {
+     "sha256": "1a02f98e0462dc8eddb8540aade410cfd044f4ff4b0cdd0c259fce457982c437",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 543
+    }
+   }
+  },
+  "p_idle5": {
+   "clips": [
+    {
+     "clip": "idle",
+     "index": 5,
+     "ms": 200
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "6f28e2bcbdcaa2af1c3866781bd24ee08daa30937c86b4026eb0535d290bd4bf",
+     "bbox": [
+      27,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 533
+    },
+    "kiem": {
+     "sha256": "c1b18d306eee6d947b71b6b693eed4bf2994fc35193cc4e74eea618ca71d8023",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 551
+    },
+    "anh": {
+     "sha256": "ca90267ab7fa3efd182a67310988c4cfb6a876bd53375e394a72fe7e8ffea61d",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 553
+    },
+    "linh": {
+     "sha256": "17031a0a4231cb6e5ffe855955913be30410b2e4725e5f6cd2357a77399001bb",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 550
+    },
+    "co": {
+     "sha256": "a62381f8d4f0212396b6a52b792a1ed7ed155311eea80826869208e719f1c24a",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 549
+    }
+   }
+  },
+  "p_blink": {
+   "clips": [
+    {
+     "clip": "blink",
+     "index": 1,
+     "ms": 90
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "d6e5ea7299bb0b774b710815794c0a8f5fbb25d384256428a1fe80e9ce3e9e77",
+     "bbox": [
+      27,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 533
+    },
+    "kiem": {
+     "sha256": "2f45837d4ae7c7c76e96f4bce2061bf131f4351ebd16739880b3b5511a705ede",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 551
+    },
+    "anh": {
+     "sha256": "d328e05c0e1b68fcc67433de1b6796b03d26c7db2ac7a83806b6489fe37a49f9",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 553
+    },
+    "linh": {
+     "sha256": "41cc72d2095cded343fba97417b9ffcf7481dd72aa47cd0e10f12948255b5491",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 550
+    },
+    "co": {
+     "sha256": "e403ca065680f7be5e15aa549cfeb16cd75e25d1f1931398821a17239235c0c6",
+     "bbox": [
+      26,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 549
+    }
+   }
+  },
+  "p_run0": {
+   "clips": [
+    {
+     "clip": "run",
+     "index": 0,
+     "ms": 60,
+     "event": "step"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "7c3a267cfd25ce80c10e4356f5c79232f8d5e4ceb46edbcde2c41792dace8c22",
+     "bbox": [
+      23,
+      26,
+      47,
+      73
+     ],
+     "opaquePx": 714
+    },
+    "kiem": {
+     "sha256": "0ac9aeb63e1d99ae52a9e2a05a741b2efcbd1dc90d50aae78c592e96e00d4c55",
+     "bbox": [
+      23,
+      26,
+      47,
+      73
+     ],
+     "opaquePx": 716
+    },
+    "anh": {
+     "sha256": "fd53a3dad7deefdae43690cb7ce0ad4fe1e2a943f77490ff8e0ed1003a68272a",
+     "bbox": [
+      23,
+      26,
+      47,
+      73
+     ],
+     "opaquePx": 719
+    },
+    "linh": {
+     "sha256": "c5a6acae3604b1edf784260678af081cff35bb85e9c6a6187e926b57ad45d16d",
+     "bbox": [
+      23,
+      26,
+      47,
+      73
+     ],
+     "opaquePx": 714
+    },
+    "co": {
+     "sha256": "d5775d55f993a3a1f25ded8ec4ec6eacd995bf3156e88ea0f27371340a871384",
+     "bbox": [
+      23,
+      26,
+      47,
+      73
+     ],
+     "opaquePx": 720
+    }
+   }
+  },
+  "p_run1": {
+   "clips": [
+    {
+     "clip": "run",
+     "index": 1,
+     "ms": 60
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "0f8ac5e5729eedc4330031d31db8b33dd0e97cd01afdde83a12115bb200edffe",
+     "bbox": [
+      26,
+      27,
+      45,
+      73
+     ],
+     "opaquePx": 621
+    },
+    "kiem": {
+     "sha256": "5bda1bf0c4f38042d38fbbb620fcc1810c9a992ee3f04ed467bd04850934c123",
+     "bbox": [
+      26,
+      27,
+      45,
+      73
+     ],
+     "opaquePx": 622
+    },
+    "anh": {
+     "sha256": "2061bd2385a8e2bd090f6c70afd970565c5501347a9c5d2a0e10df147406d823",
+     "bbox": [
+      26,
+      27,
+      45,
+      73
+     ],
+     "opaquePx": 626
+    },
+    "linh": {
+     "sha256": "77fe42766dc2c6ae8558e31740794a906ea750172e6f272fd37469ce880f891c",
+     "bbox": [
+      26,
+      27,
+      45,
+      73
+     ],
+     "opaquePx": 621
+    },
+    "co": {
+     "sha256": "f269931f900e064390bab40400295498aca4b069997d0d60eb2e5d0ed9e1d8e6",
+     "bbox": [
+      26,
+      27,
+      45,
+      73
+     ],
+     "opaquePx": 627
+    }
+   }
+  },
+  "p_run2": {
+   "clips": [
+    {
+     "clip": "run",
+     "index": 2,
+     "ms": 60
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "95ec13b20ff9b3685ebe741efee32befbc13a0b53f14534d98ddbf545b4ecc29",
+     "bbox": [
+      27,
+      26,
+      44,
+      73
+     ],
+     "opaquePx": 560
+    },
+    "kiem": {
+     "sha256": "14e1811d937a482ac1f0c767767a17c2201f313d32e6f14c626eb22ed4e8a685",
+     "bbox": [
+      27,
+      26,
+      44,
+      73
+     ],
+     "opaquePx": 563
+    },
+    "anh": {
+     "sha256": "b088fe847e2ed7cc214d0af34365f909b526febfea88cae507d3115a39aadf0f",
+     "bbox": [
+      27,
+      26,
+      44,
+      73
+     ],
+     "opaquePx": 564
+    },
+    "linh": {
+     "sha256": "76516f7382ec89ccb5f244df4a826dd5c0863db9baaab5a4026fcb4beaaa8547",
+     "bbox": [
+      27,
+      26,
+      44,
+      73
+     ],
+     "opaquePx": 559
+    },
+    "co": {
+     "sha256": "f387eb260f26ac79561ead619b068b141e55c6834d5071f5a79fd2dff3f66baa",
+     "bbox": [
+      27,
+      26,
+      44,
+      73
+     ],
+     "opaquePx": 570
+    }
+   }
+  },
+  "p_run3": {
+   "clips": [
+    {
+     "clip": "run",
+     "index": 3,
+     "ms": 60
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "80534d9c7b4d27ed2fe3f867ef15e18951639497857e95f0e0f3fcde7a3bd22e",
+     "bbox": [
+      26,
+      25,
+      45,
+      73
+     ],
+     "opaquePx": 632
+    },
+    "kiem": {
+     "sha256": "4f49b287e0a11634d08a0d221c3150297eeea262a8356a6c8ae0794f67cfc187",
+     "bbox": [
+      26,
+      25,
+      45,
+      73
+     ],
+     "opaquePx": 632
+    },
+    "anh": {
+     "sha256": "83eba0e70ed29b7c337526a17bee8dac3aed4bb7001b84304d43e1325f235dbd",
+     "bbox": [
+      26,
+      25,
+      45,
+      73
+     ],
+     "opaquePx": 637
+    },
+    "linh": {
+     "sha256": "328a86dd427f12ca374d4cfff8c94843a5cb78a47e7cd7a3d326b006bbe6fc42",
+     "bbox": [
+      26,
+      25,
+      45,
+      73
+     ],
+     "opaquePx": 632
+    },
+    "co": {
+     "sha256": "96d972289c943333b8d8028759536e6263749876de29563ffb6a3f51d806d6ba",
+     "bbox": [
+      26,
+      25,
+      45,
+      73
+     ],
+     "opaquePx": 638
+    }
+   }
+  },
+  "p_run4": {
+   "clips": [
+    {
+     "clip": "run",
+     "index": 4,
+     "ms": 60,
+     "event": "step"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "8e9704ef30e62d5ed47ee380bce4e9135be9a731eb5746c80ddd70687e473a98",
+     "bbox": [
+      24,
+      26,
+      45,
+      73
+     ],
+     "opaquePx": 695
+    },
+    "kiem": {
+     "sha256": "a7078b099f1f2e2699d68f53def2001ec1847b683fc9a397912dd45853262514",
+     "bbox": [
+      24,
+      26,
+      45,
+      73
+     ],
+     "opaquePx": 697
+    },
+    "anh": {
+     "sha256": "e4686424af2f9c7a14e5ca517d65f0ec89e8e5c03c01fcfdd6d4ae889c5f9e02",
+     "bbox": [
+      24,
+      26,
+      45,
+      73
+     ],
+     "opaquePx": 700
+    },
+    "linh": {
+     "sha256": "d5f9fe765e1329f00ea4cc087c05b16ae07ac885a817c4c9950b6e7f953511ad",
+     "bbox": [
+      24,
+      26,
+      45,
+      73
+     ],
+     "opaquePx": 695
+    },
+    "co": {
+     "sha256": "b7e98671cd35355f90b4f229311823cac1f46c722cd0dc64e6113c8d6a691661",
+     "bbox": [
+      24,
+      26,
+      45,
+      73
+     ],
+     "opaquePx": 701
+    }
+   }
+  },
+  "p_run5": {
+   "clips": [
+    {
+     "clip": "run",
+     "index": 5,
+     "ms": 60
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "e5bd7219d0c97d904fb610e44ce16d4861c5d4822bb12516b68b89f2c64c6d89",
+     "bbox": [
+      26,
+      27,
+      45,
+      73
+     ],
+     "opaquePx": 606
+    },
+    "kiem": {
+     "sha256": "ba20c8fc0b145d5da0573b413888dd753459ca297917e57315a9e6aa33607d25",
+     "bbox": [
+      26,
+      27,
+      45,
+      73
+     ],
+     "opaquePx": 606
+    },
+    "anh": {
+     "sha256": "a615c3405415f4eebfedf0e6ec9c19270082c53e4705b6897b725c70be04fa41",
+     "bbox": [
+      26,
+      27,
+      45,
+      73
+     ],
+     "opaquePx": 611
+    },
+    "linh": {
+     "sha256": "9bbfb2b0d515920337721f3b0d55c9a7ae794f69f88b1989cfead63aaa031e7b",
+     "bbox": [
+      26,
+      27,
+      45,
+      73
+     ],
+     "opaquePx": 606
+    },
+    "co": {
+     "sha256": "d092e3ec249d11269ee32af0cb81912c8b7fbceb747b91d6610dd3db8e009df0",
+     "bbox": [
+      26,
+      27,
+      45,
+      73
+     ],
+     "opaquePx": 612
+    }
+   }
+  },
+  "p_run6": {
+   "clips": [
+    {
+     "clip": "run",
+     "index": 6,
+     "ms": 60
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "13674966fc9866a3d538a478dbe870c6df053ef4b55c8c87702def2dab7f729d",
+     "bbox": [
+      27,
+      26,
+      44,
+      73
+     ],
+     "opaquePx": 560
+    },
+    "kiem": {
+     "sha256": "01fd7d70ff6e9c53039523d5ec7e72f932d1b448b54f700c1dcc9f63120b02e9",
+     "bbox": [
+      27,
+      26,
+      44,
+      73
+     ],
+     "opaquePx": 563
+    },
+    "anh": {
+     "sha256": "393604f2c150000b5e24ed0a00d3e37f7daa2e99e90d51cef36cd3af6e6e8415",
+     "bbox": [
+      27,
+      26,
+      44,
+      73
+     ],
+     "opaquePx": 564
+    },
+    "linh": {
+     "sha256": "48bbc8c46a7316fa858d41d6467cd5036fc5fce01e771c7aabfaa86fd9beb2f7",
+     "bbox": [
+      27,
+      26,
+      44,
+      73
+     ],
+     "opaquePx": 559
+    },
+    "co": {
+     "sha256": "062e41de0ec0a6dcac7f033f698d9ba6921d6c4293f95ce481394a6c380d34dd",
+     "bbox": [
+      27,
+      26,
+      44,
+      73
+     ],
+     "opaquePx": 570
+    }
+   }
+  },
+  "p_run7": {
+   "clips": [
+    {
+     "clip": "run",
+     "index": 7,
+     "ms": 60
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "d72710547b0eb03b99cb7b7647d5756f4e7d1fbe29a580b51055eafd7614294d",
+     "bbox": [
+      26,
+      25,
+      45,
+      73
+     ],
+     "opaquePx": 649
+    },
+    "kiem": {
+     "sha256": "c96ff25475bdbd5d36ba24538f3e49ebc31eac46df5468f7632db7c264852522",
+     "bbox": [
+      26,
+      25,
+      45,
+      73
+     ],
+     "opaquePx": 649
+    },
+    "anh": {
+     "sha256": "edcac3f4dc188bee9bcf7d791f687d275a7548a7d5f22c9ba0c6e0bca5597517",
+     "bbox": [
+      26,
+      25,
+      45,
+      73
+     ],
+     "opaquePx": 654
+    },
+    "linh": {
+     "sha256": "cd4477a138cda2255f1184d332534019d7b276d4fc629b89f2fc124fac113633",
+     "bbox": [
+      26,
+      25,
+      45,
+      73
+     ],
+     "opaquePx": 649
+    },
+    "co": {
+     "sha256": "930b3598d12597e32c052dc215126958c2ea81f24c20f0c5126dd1e1ce570ab4",
+     "bbox": [
+      26,
+      25,
+      45,
+      73
+     ],
+     "opaquePx": 655
+    }
+   }
+  },
+  "p_runStart": {
+   "clips": [
+    {
+     "clip": "runStart",
+     "index": 0,
+     "ms": 70
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "20fd23cb4807ef3d57985f93024ff8b6e0cce57a7146bdf983ba1e5cfcb302a9",
+     "bbox": [
+      28,
+      26,
+      46,
+      73
+     ],
+     "opaquePx": 596
+    },
+    "kiem": {
+     "sha256": "d9c7f6870327a5514cdc02b98c468a0cff82b292e13ba67280a2bd4c10fbfae7",
+     "bbox": [
+      28,
+      26,
+      46,
+      73
+     ],
+     "opaquePx": 596
+    },
+    "anh": {
+     "sha256": "9c6719e62d60d03bdaa32d134c7dc691b1280c162b42245903cab76918642843",
+     "bbox": [
+      28,
+      26,
+      46,
+      73
+     ],
+     "opaquePx": 600
+    },
+    "linh": {
+     "sha256": "ae894f577555a4c9e9d67338a239a22fcfba1d7f64949e237b4709c72283892f",
+     "bbox": [
+      28,
+      26,
+      46,
+      73
+     ],
+     "opaquePx": 595
+    },
+    "co": {
+     "sha256": "5a7a24553c95aa6f0291bd299331a0aaec260c0659ac062fbc3457193135f68d",
+     "bbox": [
+      28,
+      26,
+      46,
+      73
+     ],
+     "opaquePx": 603
+    }
+   }
+  },
+  "p_skid": {
+   "clips": [
+    {
+     "clip": "skid",
+     "index": 0,
+     "ms": 110,
+     "event": "skid"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "1b17221f7c7c0e3f6e1ddb336b3337d363990bdc0153985df2e5174499692e1d",
+     "bbox": [
+      22,
+      27,
+      44,
+      73
+     ],
+     "opaquePx": 652
+    },
+    "kiem": {
+     "sha256": "6e8734b7caa51330a87a32d64b8540b7b4c82aee5af1f7057f99f3a05d7c26ae",
+     "bbox": [
+      22,
+      27,
+      44,
+      73
+     ],
+     "opaquePx": 662
+    },
+    "anh": {
+     "sha256": "09b76607fadf0a1bcac734980a90c7e3e589b678f1b1abf422723d8bda8fd2f7",
+     "bbox": [
+      22,
+      27,
+      44,
+      73
+     ],
+     "opaquePx": 668
+    },
+    "linh": {
+     "sha256": "07efb0dbb555326341deb603f8b5ef73c6cd0bfa8b4b31018bac5fb883854076",
+     "bbox": [
+      22,
+      27,
+      44,
+      73
+     ],
+     "opaquePx": 668
+    },
+    "co": {
+     "sha256": "4e0fc048473752cf11ad80e1e7310e9ae78eaa86bd177383f89acaa72e6c8486",
+     "bbox": [
+      22,
+      27,
+      44,
+      73
+     ],
+     "opaquePx": 663
+    }
+   }
+  },
+  "p_stop": {
+   "clips": [
+    {
+     "clip": "stop",
+     "index": 0,
+     "ms": 90
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "db128249f3b6424a1e347d7bea25e351b1fba5d3c4c02d2dffeb4d802154c57b",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 601
+    },
+    "kiem": {
+     "sha256": "f14e3d1601be6fba39631c839d06eeb2a4a745812133634c785e31d5b56933ac",
+     "bbox": [
+      25,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 609
+    },
+    "anh": {
+     "sha256": "6c724117402963d9389bd5201427582aa5e7e18ea82b3eb6e2eafb14f152ec41",
+     "bbox": [
+      25,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 617
+    },
+    "linh": {
+     "sha256": "b33c68082a208be66a0b86ab4ea78cdcb7bf06a94103535c19c419864f258d27",
+     "bbox": [
+      25,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 614
+    },
+    "co": {
+     "sha256": "bafca94b97c1d524254fdbd5a17df872e2ede3534ec691409c923ef89e025369",
+     "bbox": [
+      25,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 612
+    }
+   }
+  },
+  "p_takeoff": {
+   "clips": [
+    {
+     "clip": "takeoff",
+     "index": 0,
+     "ms": 80
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "fc178f3ec2aa835125879138fc1b78ce7959397c21c493cb2756f798a3dbd24f",
+     "bbox": [
+      28,
+      25,
+      44,
+      73
+     ],
+     "opaquePx": 570
+    },
+    "kiem": {
+     "sha256": "36bbd5361d9c4fceae20f63779fc3cae604c61a98562869ba159015182d4b5a2",
+     "bbox": [
+      27,
+      25,
+      44,
+      73
+     ],
+     "opaquePx": 577
+    },
+    "anh": {
+     "sha256": "62ea39880ed4964cfc1b266ebd00c7521d4fe7c93788fe7415ac44c8c35eba6c",
+     "bbox": [
+      27,
+      25,
+      44,
+      73
+     ],
+     "opaquePx": 585
+    },
+    "linh": {
+     "sha256": "4faf664f96bd0d6e11cd7ba04b420910a4016c4d5a45706adbe9b2a72d0392c6",
+     "bbox": [
+      27,
+      25,
+      44,
+      73
+     ],
+     "opaquePx": 581
+    },
+    "co": {
+     "sha256": "0e6354d9fb6d88be183ab10949b3919fdad2bbadfa64895d4d944d36749da53e",
+     "bbox": [
+      27,
+      25,
+      44,
+      73
+     ],
+     "opaquePx": 584
+    }
+   }
+  },
+  "p_rise": {
+   "clips": [
+    {
+     "clip": "rise",
+     "index": 0,
+     "ms": 1000
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "39ca43f6fb85f43a24d4fc56439595a8afc3102f6bede2b5c7d495ee52a0e52d",
+     "bbox": [
+      27,
+      25,
+      43,
+      72
+     ],
+     "opaquePx": 570
+    },
+    "kiem": {
+     "sha256": "ee9de90e1a93725eb93f66caf314092df55a13dcba8e9828ccde04935e07822b",
+     "bbox": [
+      26,
+      25,
+      43,
+      72
+     ],
+     "opaquePx": 578
+    },
+    "anh": {
+     "sha256": "c713aa21cb69de8b4388143e85ad2e045af0a327cdac814f90d937bdc1aed762",
+     "bbox": [
+      26,
+      25,
+      43,
+      72
+     ],
+     "opaquePx": 586
+    },
+    "linh": {
+     "sha256": "3068578a7fa2f3ab0dc2a6df3b1e0559dfa94b0915e0ef62096a4bbe21555b32",
+     "bbox": [
+      26,
+      25,
+      43,
+      72
+     ],
+     "opaquePx": 583
+    },
+    "co": {
+     "sha256": "f4876cad71f19ca61f811b9d689790d9e6b5745ca18f35e2015eefd7475a1c40",
+     "bbox": [
+      26,
+      25,
+      43,
+      72
+     ],
+     "opaquePx": 581
+    }
+   }
+  },
+  "p_apex": {
+   "clips": [
+    {
+     "clip": "apex",
+     "index": 0,
+     "ms": 1000
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "901355d2e64af391551ad50050cbc07fa10ef0d3f04aec12dd2918977651500f",
+     "bbox": [
+      26,
+      26,
+      44,
+      70
+     ],
+     "opaquePx": 596
+    },
+    "kiem": {
+     "sha256": "6cedf661d3ea317b1b91f1982c3b0eefc327418d9b6f50ab6f0850dddbffe7b4",
+     "bbox": [
+      26,
+      26,
+      44,
+      70
+     ],
+     "opaquePx": 599
+    },
+    "anh": {
+     "sha256": "7535c31b68f29b14fe000d1575e75eba07c37a49c1adbb9e522c3b252f1d148f",
+     "bbox": [
+      26,
+      26,
+      44,
+      70
+     ],
+     "opaquePx": 603
+    },
+    "linh": {
+     "sha256": "9c9c3128911bd657ee3415b693d5f71dc8a7704bcd28f5b0881bede339fce7be",
+     "bbox": [
+      26,
+      26,
+      44,
+      70
+     ],
+     "opaquePx": 598
+    },
+    "co": {
+     "sha256": "6cac3066a62bd7b563ee019c7f7b4c2ddfde8fa7f81794f4036afb0cc8b57d4c",
+     "bbox": [
+      26,
+      26,
+      44,
+      70
+     ],
+     "opaquePx": 601
+    }
+   }
+  },
+  "p_fall0": {
+   "clips": [
+    {
+     "clip": "fall",
+     "index": 0,
+     "ms": 90
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "78c31920fc4379571147fc26b753120be5aebdc407e5757278e685ad445196e3",
+     "bbox": [
+      25,
+      25,
+      43,
+      73
+     ],
+     "opaquePx": 643
+    },
+    "kiem": {
+     "sha256": "97bc266ecbaf31c7d55ff07bbaba48b84e29b1eac26b7907cce8187a32291767",
+     "bbox": [
+      25,
+      25,
+      43,
+      73
+     ],
+     "opaquePx": 645
+    },
+    "anh": {
+     "sha256": "c6d946edccc6af610317b6d4e2baccfbd10efe28b9290540b8895fe0764b04f4",
+     "bbox": [
+      25,
+      25,
+      43,
+      73
+     ],
+     "opaquePx": 648
+    },
+    "linh": {
+     "sha256": "d21efb6748d2fa49e62463f9d256549dc8476ffe62e14a8864fadac6e4abc3de",
+     "bbox": [
+      25,
+      25,
+      43,
+      73
+     ],
+     "opaquePx": 643
+    },
+    "co": {
+     "sha256": "bfba30bb52cbcb0ab7a4216ab081d28f5c620268a4a19813ede5ba033edfe5dc",
+     "bbox": [
+      25,
+      25,
+      43,
+      73
+     ],
+     "opaquePx": 648
+    }
+   }
+  },
+  "p_fall1": {
+   "clips": [
+    {
+     "clip": "fall",
+     "index": 1,
+     "ms": 90
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "d32a8a6d77192acf2160e6f340e8f15f567fc5520dcf13bb28925d27464e56d6",
+     "bbox": [
+      24,
+      25,
+      44,
+      73
+     ],
+     "opaquePx": 666
+    },
+    "kiem": {
+     "sha256": "736147fc364783287d2d90a1d4458a716d57ce5fa0f1c676e08d98ff8717cc5e",
+     "bbox": [
+      24,
+      25,
+      44,
+      73
+     ],
+     "opaquePx": 668
+    },
+    "anh": {
+     "sha256": "66bd258ea966ff17ca840615db9bf674e07a14d682eb6a327cb8bfc6a3ed7cb2",
+     "bbox": [
+      24,
+      25,
+      44,
+      73
+     ],
+     "opaquePx": 671
+    },
+    "linh": {
+     "sha256": "070479e8aa03b96afa0f952fa358866b730788caf61b9bb266a0f792fcde5d55",
+     "bbox": [
+      24,
+      25,
+      44,
+      73
+     ],
+     "opaquePx": 666
+    },
+    "co": {
+     "sha256": "62213edc88a10ee904a329fce963bd99a55df3774ea99ae98b93b3fc6eba20bc",
+     "bbox": [
+      24,
+      25,
+      44,
+      73
+     ],
+     "opaquePx": 671
+    }
+   }
+  },
+  "p_land0": {
+   "clips": [
+    {
+     "clip": "land",
+     "index": 0,
+     "ms": 60
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "e9e642c7e4b2b5dbaada51c69ef86bc9a86d53c2a9fb743256f4a72f1a832e63",
+     "bbox": [
+      27,
+      30,
+      44,
+      73
+     ],
+     "opaquePx": 573
+    },
+    "kiem": {
+     "sha256": "2653916567422d2bb96dee51d562061199a47a04b9f452b6c07f1bb075e88123",
+     "bbox": [
+      27,
+      30,
+      44,
+      73
+     ],
+     "opaquePx": 573
+    },
+    "anh": {
+     "sha256": "8b7fbc12fe5547d0e318184003ac891d7c55a59b7a01506658c83e899c534e22",
+     "bbox": [
+      27,
+      30,
+      44,
+      73
+     ],
+     "opaquePx": 580
+    },
+    "linh": {
+     "sha256": "1ab250ab735c892eed359f045b9a8cfcddc6374859a163b634e909c432a0a9f2",
+     "bbox": [
+      27,
+      30,
+      44,
+      73
+     ],
+     "opaquePx": 573
+    },
+    "co": {
+     "sha256": "81500babde7917e8fadb5962dbd759a23ebb1a663e7b1dbdbea51accd0d11e91",
+     "bbox": [
+      27,
+      30,
+      44,
+      73
+     ],
+     "opaquePx": 578
+    }
+   }
+  },
+  "p_land1": {
+   "clips": [
+    {
+     "clip": "land",
+     "index": 1,
+     "ms": 70
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "499b18c6e922e4f6c17dc38dc31cab634da32a0c2edd9571f16514371b98bd6b",
+     "bbox": [
+      27,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 567
+    },
+    "kiem": {
+     "sha256": "0dd210b5d7c4c5b8ab2b132b746222c628d0ead5686f94da36448ca95aebf676",
+     "bbox": [
+      26,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 576
+    },
+    "anh": {
+     "sha256": "8c6589dcd6280f8e5594428b318ecb46d896cff78a2a566e64ca2d90417e9ee8",
+     "bbox": [
+      26,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 583
+    },
+    "linh": {
+     "sha256": "a8cde06e18d01218c633a36ed57029fda40ed1ac9c599a44ebeb09a9ff4a9e09",
+     "bbox": [
+      26,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 580
+    },
+    "co": {
+     "sha256": "1df0d7493b335f03598d5dd8cc616991b08110ea712bef7110ded79dbcdfc645",
+     "bbox": [
+      26,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 578
+    }
+   }
+  },
+  "p_aW1": {
+   "clips": [
+    {
+     "clip": "light1",
+     "index": 0,
+     "ms": 37,
+     "tag": "windup"
+    },
+    {
+     "clip": "anh1",
+     "index": 0,
+     "ms": 30,
+     "tag": "windup"
+    },
+    {
+     "clip": "linh1",
+     "index": 0,
+     "ms": 45,
+     "tag": "windup"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "25ab65416164b88de3b71b0293589b985696e62ece50635a3b02108a4e61068a",
+     "bbox": [
+      25,
+      23,
+      42,
+      73
+     ],
+     "opaquePx": 630
+    },
+    "kiem": {
+     "sha256": "703be9054d689af2653991ee490285ca140000e395957b24b0c7235d282abc2d",
+     "bbox": [
+      22,
+      17,
+      42,
+      73
+     ],
+     "opaquePx": 651
+    },
+    "anh": {
+     "sha256": "003076bd0dd325d1964dd4300ee17507a27f89c3a5f09c8ba4ed5dba9d1eb396",
+     "bbox": [
+      25,
+      25,
+      49,
+      73
+     ],
+     "opaquePx": 634
+    },
+    "linh": {
+     "sha256": "790b56d59662f4214f4c51ea25b578f0b3095d9500e0e1ec84b2b22c83c334d2",
+     "bbox": [
+      21,
+      15,
+      42,
+      73
+     ],
+     "opaquePx": 668
+    },
+    "co": {
+     "sha256": "3299fe581e01016e3a1878045a0e78d73e2bf1338bd9a5b03e147cdd9f7957ac",
+     "bbox": [
+      22,
+      25,
+      42,
+      73
+     ],
+     "opaquePx": 635
+    }
+   }
+  },
+  "p_aW2": {
+   "clips": [
+    {
+     "clip": "light1",
+     "index": 1,
+     "ms": 46,
+     "tag": "windup"
+    },
+    {
+     "clip": "anh1",
+     "index": 1,
+     "ms": 37,
+     "tag": "windup"
+    },
+    {
+     "clip": "linh1",
+     "index": 1,
+     "ms": 55,
+     "tag": "windup"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "529654a209f8e0a33ea7ac748e1442fc735f410799e19c6dd7e931467b1d8b1a",
+     "bbox": [
+      22,
+      21,
+      41,
+      73
+     ],
+     "opaquePx": 652
+    },
+    "kiem": {
+     "sha256": "602abb5d830e6d95d975e08fcce0e69252d9b2b1e9f6ca1c4d4db60274cd1a82",
+     "bbox": [
+      19,
+      14,
+      41,
+      73
+     ],
+     "opaquePx": 681
+    },
+    "anh": {
+     "sha256": "acaadcb544af50977b9ac12242278dbd8ba131dfa3c252b323d99d8b85b39b3c",
+     "bbox": [
+      23,
+      25,
+      47,
+      73
+     ],
+     "opaquePx": 643
+    },
+    "linh": {
+     "sha256": "2b6798a6c7d6589be3c9567040073916e805bf501c9ff9b1ee60b95aedf19a0c",
+     "bbox": [
+      18,
+      12,
+      41,
+      73
+     ],
+     "opaquePx": 674
+    },
+    "co": {
+     "sha256": "06067683a4baabde0b55af0acce7aeed7ce178b0cfafdc6f2f858ffe97a7f0c2",
+     "bbox": [
+      19,
+      25,
+      41,
+      73
+     ],
+     "opaquePx": 660
+    }
+   }
+  },
+  "p_aS": {
+   "clips": [
+    {
+     "clip": "light1",
+     "index": 2,
+     "ms": 34,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "anh1",
+     "index": 2,
+     "ms": 25,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "linh1",
+     "index": 2,
+     "ms": 34,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "anhKich",
+     "index": 1,
+     "ms": 56,
+     "tag": "active",
+     "event": "swing"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "5aa4e3ecb720f8c66989f3aa8d8f727bfc77b0ff06df6d3ea525886c3d007ce3",
+     "bbox": [
+      27,
+      19,
+      66,
+      73
+     ],
+     "opaquePx": 760
+    },
+    "kiem": {
+     "sha256": "73962ed85b1d2b4edbd81df4630d35f632bbd952871c473c94ae65d0c7de8e1c",
+     "bbox": [
+      27,
+      11,
+      71,
+      73
+     ],
+     "opaquePx": 782
+    },
+    "anh": {
+     "sha256": "2af5971a219a014b8136ebca880253d5ff0cdd037f920e0ef2dc9eaea1564950",
+     "bbox": [
+      27,
+      21,
+      63,
+      73
+     ],
+     "opaquePx": 736
+    },
+    "linh": {
+     "sha256": "1da310e151734236c868cc94594176c91eecddd45b3d0b9c54bc92ce8b275091",
+     "bbox": [
+      27,
+      9,
+      71,
+      73
+     ],
+     "opaquePx": 775
+    },
+    "co": {
+     "sha256": "b3fb9e928b6985d1b425a7ba13746fb12325a7f0ed9295dcca847750d3977219",
+     "bbox": [
+      27,
+      22,
+      63,
+      73
+     ],
+     "opaquePx": 776
+    }
+   }
+  },
+  "p_aH": {
+   "clips": [
+    {
+     "clip": "light1",
+     "index": 3,
+     "ms": 33,
+     "tag": "active"
+    },
+    {
+     "clip": "anh1",
+     "index": 3,
+     "ms": 25,
+     "tag": "active"
+    },
+    {
+     "clip": "linh1",
+     "index": 3,
+     "ms": 33,
+     "tag": "active"
+    },
+    {
+     "clip": "anhKich",
+     "index": 2,
+     "ms": 56,
+     "tag": "active"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "3fdc462c3a3619b563bc99c6a4b0bd8a741e7d255b1d1ef29bc55d41db8f5a3b",
+     "bbox": [
+      27,
+      25,
+      59,
+      73
+     ],
+     "opaquePx": 705
+    },
+    "kiem": {
+     "sha256": "27bbdf3bb9620e4bd7d97f97b0c96099fe50feb85f20e4e366197690341842ba",
+     "bbox": [
+      27,
+      25,
+      65,
+      73
+     ],
+     "opaquePx": 727
+    },
+    "anh": {
+     "sha256": "84ce95e9d014d87b89841f390a59703d221e99276af1a6e03bae9cf1806285b3",
+     "bbox": [
+      27,
+      25,
+      57,
+      73
+     ],
+     "opaquePx": 679
+    },
+    "linh": {
+     "sha256": "c0f582c943b48c1bd72a54e70927e45873cadaa621df4ad29af509a33c8a2522",
+     "bbox": [
+      27,
+      25,
+      66,
+      73
+     ],
+     "opaquePx": 729
+    },
+    "co": {
+     "sha256": "473adb61da6293990cc7c67cca429857ded556bf30d9d88d432fda8867cdac31",
+     "bbox": [
+      27,
+      25,
+      59,
+      73
+     ],
+     "opaquePx": 730
+    }
+   }
+  },
+  "p_aF": {
+   "clips": [
+    {
+     "clip": "light1",
+     "index": 4,
+     "ms": 75,
+     "tag": "recovery"
+    },
+    {
+     "clip": "anh1",
+     "index": 4,
+     "ms": 60,
+     "tag": "recovery"
+    },
+    {
+     "clip": "linh1",
+     "index": 4,
+     "ms": 82,
+     "tag": "recovery"
+    },
+    {
+     "clip": "anhKich",
+     "index": 3,
+     "ms": 84,
+     "tag": "recovery"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "442937dd6662ca235d025bfcf5a370ffe6ead6397bbbc27cd9857343ff53bf7e",
+     "bbox": [
+      28,
+      26,
+      58,
+      73
+     ],
+     "opaquePx": 669
+    },
+    "kiem": {
+     "sha256": "625d2c2562d5da2da5fc8e53a19a97f848629aa418ff0dd05716524b9b43dd61",
+     "bbox": [
+      28,
+      26,
+      64,
+      73
+     ],
+     "opaquePx": 691
+    },
+    "anh": {
+     "sha256": "1cc7f7a832c47715f3fae918f8acc84f251099f6146a7e6beb21ddef33d28a63",
+     "bbox": [
+      28,
+      26,
+      56,
+      73
+     ],
+     "opaquePx": 640
+    },
+    "linh": {
+     "sha256": "ab80a1df1ab459553fc6bb2b3447e63c28c8733b181dbc236e72fb6769881c9f",
+     "bbox": [
+      28,
+      26,
+      65,
+      73
+     ],
+     "opaquePx": 693
+    },
+    "co": {
+     "sha256": "db6bc143c4b21729a31d218b215e05ada81fec026f440e8471533c4145d8961f",
+     "bbox": [
+      28,
+      26,
+      58,
+      73
+     ],
+     "opaquePx": 694
+    }
+   }
+  },
+  "p_aR": {
+   "clips": [
+    {
+     "clip": "light1",
+     "index": 5,
+     "ms": 58,
+     "tag": "recovery"
+    },
+    {
+     "clip": "anh1",
+     "index": 5,
+     "ms": 47,
+     "tag": "recovery"
+    },
+    {
+     "clip": "linh1",
+     "index": 5,
+     "ms": 64,
+     "tag": "recovery"
+    },
+    {
+     "clip": "anhKich",
+     "index": 4,
+     "ms": 56,
+     "tag": "recovery"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "1061cbf6c14c89f22c75b680eaf0a13183114793f01b723ee2b23f8ef4509a43",
+     "bbox": [
+      28,
+      26,
+      54,
+      73
+     ],
+     "opaquePx": 648
+    },
+    "kiem": {
+     "sha256": "7f80228bc0b16ed8b7d2b25cd20569b5c09cac4893ebc8ee16e89a16d1c45153",
+     "bbox": [
+      28,
+      26,
+      60,
+      73
+     ],
+     "opaquePx": 667
+    },
+    "anh": {
+     "sha256": "e33cf1e94d130b7f4eae0edc11fa39d31bd19b54ea306a298cf66799dbc44027",
+     "bbox": [
+      28,
+      26,
+      52,
+      73
+     ],
+     "opaquePx": 627
+    },
+    "linh": {
+     "sha256": "2c11bf3070150e84b7bd74fbcf489aef1846ce33e7343b732a657dfa10416e22",
+     "bbox": [
+      28,
+      26,
+      61,
+      73
+     ],
+     "opaquePx": 672
+    },
+    "co": {
+     "sha256": "55bfacc8aff3a03ffae5d6c71d4112d967d338bb9df9f12ac9065074408c7319",
+     "bbox": [
+      28,
+      26,
+      54,
+      73
+     ],
+     "opaquePx": 673
+    }
+   }
+  },
+  "p_bW1": {
+   "clips": [
+    {
+     "clip": "light2",
+     "index": 0,
+     "ms": 37,
+     "tag": "windup"
+    },
+    {
+     "clip": "anh2",
+     "index": 0,
+     "ms": 30,
+     "tag": "windup"
+    },
+    {
+     "clip": "linh2",
+     "index": 0,
+     "ms": 45,
+     "tag": "windup"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "158e9c234d79292ee9c209fabe62a21d57f4b106404c3059ab7ae2c6047784f1",
+     "bbox": [
+      17,
+      26,
+      42,
+      73
+     ],
+     "opaquePx": 627
+    },
+    "kiem": {
+     "sha256": "86b29b1a56b8f69554ce6d6fc645fd007854a2bcc2f80c04a8175036f6a59973",
+     "bbox": [
+      12,
+      26,
+      42,
+      73
+     ],
+     "opaquePx": 641
+    },
+    "anh": {
+     "sha256": "77c1b6c45ddf488bd065aca52de56f5815caef645b48bd6413fd73f5cff3eccc",
+     "bbox": [
+      21,
+      26,
+      49,
+      73
+     ],
+     "opaquePx": 625
+    },
+    "linh": {
+     "sha256": "4aa6a3a62562184586ef1d9619959ad800433cbe2855d2518cb750ca5327f535",
+     "bbox": [
+      11,
+      26,
+      42,
+      73
+     ],
+     "opaquePx": 654
+    },
+    "co": {
+     "sha256": "3c04e25cff32f8c634e01ff64ba4477e5261677cbc3e3a15bafaa6ad5c085ee2",
+     "bbox": [
+      20,
+      26,
+      42,
+      73
+     ],
+     "opaquePx": 651
+    }
+   }
+  },
+  "p_bW2": {
+   "clips": [
+    {
+     "clip": "light2",
+     "index": 1,
+     "ms": 46,
+     "tag": "windup"
+    },
+    {
+     "clip": "anh2",
+     "index": 1,
+     "ms": 37,
+     "tag": "windup"
+    },
+    {
+     "clip": "linh2",
+     "index": 1,
+     "ms": 55,
+     "tag": "windup"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "9cde6c853d2807f2ba5b83e0a681da0d784487d7c29731653280355e94c699e0",
+     "bbox": [
+      13,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 643
+    },
+    "kiem": {
+     "sha256": "9f2095632f32d9c923080237bb530921f09fb9fa07dafa2b0637e790e887957b",
+     "bbox": [
+      7,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 664
+    },
+    "anh": {
+     "sha256": "fef9e5593290bb5c7df8ca7ee55726b2b45dd8e10ee68e5b7707d1d19176be47",
+     "bbox": [
+      16,
+      27,
+      47,
+      73
+     ],
+     "opaquePx": 631
+    },
+    "linh": {
+     "sha256": "315e221a7224a07dd72e6ec2b9c44a08e71ac4ea157993055c16efeda877eca7",
+     "bbox": [
+      5,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 669
+    },
+    "co": {
+     "sha256": "5adcf3a6f6dadc7e01172ad7b8e54a55883cba90f87cdfe6fb97a4ffdeeee150",
+     "bbox": [
+      16,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 669
+    }
+   }
+  },
+  "p_bS": {
+   "clips": [
+    {
+     "clip": "light2",
+     "index": 2,
+     "ms": 34,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "anh2",
+     "index": 2,
+     "ms": 25,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "linh2",
+     "index": 2,
+     "ms": 34,
+     "tag": "active",
+     "event": "swing"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "757a5e01c4e2ec3026a9c926a592e6bd3f3d22649e2611a4421dbba28cfb08ca",
+     "bbox": [
+      27,
+      18,
+      62,
+      73
+     ],
+     "opaquePx": 752
+    },
+    "kiem": {
+     "sha256": "cbc1b103fc8e648cf32646a75fb68d94f5612dd9573fb7221737abdaf853c08a",
+     "bbox": [
+      27,
+      10,
+      71,
+      73
+     ],
+     "opaquePx": 778
+    },
+    "anh": {
+     "sha256": "750dde61a22f9ea8d3d1e498e738c9afda2a6e8c19c1da7db885de1390f40815",
+     "bbox": [
+      27,
+      20,
+      60,
+      73
+     ],
+     "opaquePx": 731
+    },
+    "linh": {
+     "sha256": "42e2be7ed7619e821bd071b8c0b0e689ea139f6e45892d48fcf7eb093305af10",
+     "bbox": [
+      27,
+      8,
+      71,
+      73
+     ],
+     "opaquePx": 771
+    },
+    "co": {
+     "sha256": "3feb2ddb9782a4a95b689cf2b3078e69d9dc047194c9fe86dae37922729748d4",
+     "bbox": [
+      27,
+      21,
+      60,
+      73
+     ],
+     "opaquePx": 768
+    }
+   }
+  },
+  "p_bH": {
+   "clips": [
+    {
+     "clip": "light2",
+     "index": 3,
+     "ms": 33,
+     "tag": "active"
+    },
+    {
+     "clip": "anh2",
+     "index": 3,
+     "ms": 25,
+     "tag": "active"
+    },
+    {
+     "clip": "linh2",
+     "index": 3,
+     "ms": 33,
+     "tag": "active"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "2c2874842248e98ab50a24e66d58f798d0af9b140efa5033a589a015ff1d4c4b",
+     "bbox": [
+      27,
+      13,
+      46,
+      73
+     ],
+     "opaquePx": 676
+    },
+    "kiem": {
+     "sha256": "69cd9c83bd1b8ee2713993e80fc00c9478e2ba04e5d3ff98682aca8ca63b71fe",
+     "bbox": [
+      27,
+      7,
+      45,
+      73
+     ],
+     "opaquePx": 696
+    },
+    "anh": {
+     "sha256": "5729259818daffc35eefab07240297ed670b7b667bb60d1b90553d4a49900e58",
+     "bbox": [
+      27,
+      17,
+      46,
+      73
+     ],
+     "opaquePx": 656
+    },
+    "linh": {
+     "sha256": "e7b8b701d4d527c352a43b87583ec7525f38449b8353b8715caa4a521db50b80",
+     "bbox": [
+      27,
+      5,
+      49,
+      73
+     ],
+     "opaquePx": 733
+    },
+    "co": {
+     "sha256": "b0914bff20b3f0ca7a4b323d183c582c8eede7be006aa1e53ee9b5315e342839",
+     "bbox": [
+      27,
+      17,
+      47,
+      73
+     ],
+     "opaquePx": 705
+    }
+   }
+  },
+  "p_bF": {
+   "clips": [
+    {
+     "clip": "light2",
+     "index": 4,
+     "ms": 75,
+     "tag": "recovery"
+    },
+    {
+     "clip": "anh2",
+     "index": 4,
+     "ms": 60,
+     "tag": "recovery"
+    },
+    {
+     "clip": "linh2",
+     "index": 4,
+     "ms": 82,
+     "tag": "recovery"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "ba76992050a68f13143abf630e20c90c260b57609632e8ec832aeb64174bf346",
+     "bbox": [
+      28,
+      13,
+      45,
+      73
+     ],
+     "opaquePx": 656
+    },
+    "kiem": {
+     "sha256": "34e0a705d1164c577abda0492480f9335d548db9940b3a9ece3816682de9e673",
+     "bbox": [
+      28,
+      7,
+      44,
+      73
+     ],
+     "opaquePx": 677
+    },
+    "anh": {
+     "sha256": "f28c927db85a55b477b3e4d754e9e3b8d053d8951939a7582e4c2e50730bedd1",
+     "bbox": [
+      28,
+      17,
+      48,
+      73
+     ],
+     "opaquePx": 645
+    },
+    "linh": {
+     "sha256": "92032c4525d8d515a158d5c22d3ac8ba3d73857a15c8a23aecbf20287dcee7ba",
+     "bbox": [
+      28,
+      5,
+      48,
+      73
+     ],
+     "opaquePx": 714
+    },
+    "co": {
+     "sha256": "8f7251aa54611bfaffaab149b2d2ad3ef23ba74a506a2dd6c301bb639050b13d",
+     "bbox": [
+      28,
+      17,
+      46,
+      73
+     ],
+     "opaquePx": 686
+    }
+   }
+  },
+  "p_bR": {
+   "clips": [
+    {
+     "clip": "light2",
+     "index": 5,
+     "ms": 58,
+     "tag": "recovery"
+    },
+    {
+     "clip": "anh2",
+     "index": 5,
+     "ms": 47,
+     "tag": "recovery"
+    },
+    {
+     "clip": "linh2",
+     "index": 5,
+     "ms": 64,
+     "tag": "recovery"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "3097990c97c908cd30a688e519b499b92b46c81908eb40d953bb1ce1f64a9957",
+     "bbox": [
+      27,
+      26,
+      51,
+      73
+     ],
+     "opaquePx": 614
+    },
+    "kiem": {
+     "sha256": "e475fc3c14d219c400f3bf14be9d0128859c13495fb063a060afa10f07b99a2c",
+     "bbox": [
+      27,
+      26,
+      57,
+      73
+     ],
+     "opaquePx": 631
+    },
+    "anh": {
+     "sha256": "44726e7f87a8ab30c00050fb60575550adbe899c6fb68b836a3013d044cf6245",
+     "bbox": [
+      27,
+      26,
+      49,
+      73
+     ],
+     "opaquePx": 597
+    },
+    "linh": {
+     "sha256": "1a805fbcd9dfac1c89892c922be1cd6da5e15c38c1992737b9d834d004152d46",
+     "bbox": [
+      27,
+      26,
+      58,
+      73
+     ],
+     "opaquePx": 641
+    },
+    "co": {
+     "sha256": "b7df1866aaeafffcdf0a6636ad2e0bc90fc1825d055e89807ae2e30e0ec7b395",
+     "bbox": [
+      27,
+      26,
+      51,
+      73
+     ],
+     "opaquePx": 637
+    }
+   }
+  },
+  "p_oW1": {
+   "clips": [
+    {
+     "clip": "light3",
+     "index": 0,
+     "ms": 47,
+     "tag": "windup"
+    },
+    {
+     "clip": "anh3",
+     "index": 0,
+     "ms": 33,
+     "tag": "windup"
+    },
+    {
+     "clip": "linh3",
+     "index": 0,
+     "ms": 53,
+     "tag": "windup"
+    },
+    {
+     "clip": "riposte",
+     "index": 0,
+     "ms": 27,
+     "tag": "windup"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "3e6869991a9e465471b6236bfd87f16b175791032729a52c1a01e95b9cbaa604",
+     "bbox": [
+      26,
+      16,
+      42,
+      73
+     ],
+     "opaquePx": 634
+    },
+    "kiem": {
+     "sha256": "61c4e075452ba4fe70a5933000789955372e16f1daf9bfea6cc1c1c06f33829d",
+     "bbox": [
+      21,
+      11,
+      42,
+      73
+     ],
+     "opaquePx": 644
+    },
+    "anh": {
+     "sha256": "76536371fd4b603993d8a35fef45a28ee1720aa3994420759aef08a295422cad",
+     "bbox": [
+      26,
+      20,
+      49,
+      73
+     ],
+     "opaquePx": 630
+    },
+    "linh": {
+     "sha256": "3ef0c91d63fc3af2117709661098fdc2afb3ee479fd6dfa777c0b3be69fe9cd2",
+     "bbox": [
+      20,
+      9,
+      42,
+      73
+     ],
+     "opaquePx": 664
+    },
+    "co": {
+     "sha256": "0a75381989717e09ee1c0cc869d03023534d93db773c4a231e253e765874a20d",
+     "bbox": [
+      24,
+      20,
+      42,
+      73
+     ],
+     "opaquePx": 652
+    }
+   }
+  },
+  "p_oW2": {
+   "clips": [
+    {
+     "clip": "light3",
+     "index": 1,
+     "ms": 70,
+     "tag": "windup"
+    },
+    {
+     "clip": "anh3",
+     "index": 1,
+     "ms": 50,
+     "tag": "windup"
+    },
+    {
+     "clip": "linh3",
+     "index": 1,
+     "ms": 80,
+     "tag": "windup"
+    },
+    {
+     "clip": "riposte",
+     "index": 1,
+     "ms": 40,
+     "tag": "windup"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "4ca32d4bcd555ed045449f2e7a9b0351c422585826256f6c106e541c84caca22",
+     "bbox": [
+      22,
+      16,
+      41,
+      73
+     ],
+     "opaquePx": 660
+    },
+    "kiem": {
+     "sha256": "e1eaa6de8de207032423e82ead72535ee9da43da16c1836247a0bbbd3617c723",
+     "bbox": [
+      15,
+      12,
+      41,
+      73
+     ],
+     "opaquePx": 679
+    },
+    "anh": {
+     "sha256": "be9229d650d72a05b1eea0cbc467049df4b313820c898b09cacff84d6bcb3871",
+     "bbox": [
+      23,
+      19,
+      45,
+      73
+     ],
+     "opaquePx": 649
+    },
+    "linh": {
+     "sha256": "181b4ccbbd5a5ae91881c57f76eeee618eb5948f8cb4e452fcb492c87094282b",
+     "bbox": [
+      13,
+      11,
+      42,
+      73
+     ],
+     "opaquePx": 716
+    },
+    "co": {
+     "sha256": "c154b7abf65e0f808fbf54fc5f3861996d881f4b104d8da921f1063d9c4edc30",
+     "bbox": [
+      22,
+      18,
+      41,
+      73
+     ],
+     "opaquePx": 690
+    }
+   }
+  },
+  "p_oS": {
+   "clips": [
+    {
+     "clip": "light3",
+     "index": 2,
+     "ms": 37,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "anh3",
+     "index": 2,
+     "ms": 30,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "linh3",
+     "index": 2,
+     "ms": 45,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "heavy",
+     "index": 1,
+     "ms": 37,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "riposte",
+     "index": 2,
+     "ms": 37,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "phaThe",
+     "index": 1,
+     "ms": 37,
+     "tag": "active",
+     "event": "swing"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "1d001340983d720dac4166b94e4681651b8230f5b149b3edfef91c7a2da4ec2d",
+     "bbox": [
+      26,
+      15,
+      66,
+      73
+     ],
+     "opaquePx": 781
+    },
+    "kiem": {
+     "sha256": "c5633a9c9db866750bc3311e7ea95401f6b9ea954ecea881604d928d121d3e24",
+     "bbox": [
+      26,
+      6,
+      71,
+      73
+     ],
+     "opaquePx": 782
+    },
+    "anh": {
+     "sha256": "e9eec0088280ab99aa3e7177e0907ff446afe70c7f18139905f252a24ab20c81",
+     "bbox": [
+      26,
+      17,
+      64,
+      73
+     ],
+     "opaquePx": 768
+    },
+    "linh": {
+     "sha256": "a0578232c7c169f4fb8c1991c0a83927c411589b797edbd8fcb6c977338ae03f",
+     "bbox": [
+      26,
+      4,
+      71,
+      73
+     ],
+     "opaquePx": 781
+    },
+    "co": {
+     "sha256": "adac9920a2da5c79295e2c0f91b974026a8feb7f8dd92a808ddcb46ebb294926",
+     "bbox": [
+      26,
+      18,
+      63,
+      73
+     ],
+     "opaquePx": 814
+    }
+   }
+  },
+  "p_oH": {
+   "clips": [
+    {
+     "clip": "light3",
+     "index": 3,
+     "ms": 46,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "clip": "anh3",
+     "index": 3,
+     "ms": 37,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "clip": "linh3",
+     "index": 3,
+     "ms": 55,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "clip": "heavy",
+     "index": 2,
+     "ms": 46,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "clip": "riposte",
+     "index": 3,
+     "ms": 46,
+     "tag": "active",
+     "event": "slam"
+    },
+    {
+     "clip": "phaThe",
+     "index": 2,
+     "ms": 46,
+     "tag": "active",
+     "event": "slam"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "db37f346d9248c04783c3a7c5cf91e9b46c787828fd2a08b1685573720311e4b",
+     "bbox": [
+      26,
+      28,
+      62,
+      73
+     ],
+     "opaquePx": 702
+    },
+    "kiem": {
+     "sha256": "dccbb62f5178130d1c7c0e4db7c33f9fe8a042a0e26177b69e7fcfe29e83c6c1",
+     "bbox": [
+      26,
+      28,
+      69,
+      73
+     ],
+     "opaquePx": 727
+    },
+    "anh": {
+     "sha256": "798c77605782f7851ade4d59b4e40e0305ee2c58e7903d755c6da032d14452ce",
+     "bbox": [
+      26,
+      28,
+      61,
+      73
+     ],
+     "opaquePx": 680
+    },
+    "linh": {
+     "sha256": "219ee5d0349f503bba1727fa80ba23306191b3f14994441d9de25147e9532f3b",
+     "bbox": [
+      26,
+      28,
+      70,
+      73
+     ],
+     "opaquePx": 734
+    },
+    "co": {
+     "sha256": "7f804e20991f2b4e192479400bf470a91e13e0de42a1d14d27bf94d80e8bccbf",
+     "bbox": [
+      26,
+      28,
+      62,
+      73
+     ],
+     "opaquePx": 737
+    }
+   }
+  },
+  "p_oF": {
+   "clips": [
+    {
+     "clip": "light3",
+     "index": 4,
+     "ms": 134,
+     "tag": "recovery"
+    },
+    {
+     "clip": "anh3",
+     "index": 4,
+     "ms": 100,
+     "tag": "recovery"
+    },
+    {
+     "clip": "linh3",
+     "index": 4,
+     "ms": 134,
+     "tag": "recovery"
+    },
+    {
+     "clip": "heavy",
+     "index": 3,
+     "ms": 150,
+     "tag": "recovery"
+    },
+    {
+     "clip": "riposte",
+     "index": 4,
+     "ms": 117,
+     "tag": "recovery"
+    },
+    {
+     "clip": "phaThe",
+     "index": 3,
+     "ms": 167,
+     "tag": "recovery"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "e3aa50ec16482810fd6e5e72c9bc6423bf39b0dc039c4ae2cfefe4d968daf2e8",
+     "bbox": [
+      27,
+      28,
+      61,
+      73
+     ],
+     "opaquePx": 676
+    },
+    "kiem": {
+     "sha256": "6ba75db44fabf16874ad0873bcf571221da936c3091982225538655896fa5fc8",
+     "bbox": [
+      27,
+      28,
+      68,
+      73
+     ],
+     "opaquePx": 701
+    },
+    "anh": {
+     "sha256": "b6bd39e11cdf48d6f5a033b3bced73380c6fc7e9e1a76177921a7e299af0ed6f",
+     "bbox": [
+      27,
+      28,
+      60,
+      73
+     ],
+     "opaquePx": 652
+    },
+    "linh": {
+     "sha256": "860aa04b214d418f4b26e7e755c8c98fddbb9f38af166e24ae8d4584e66fdbee",
+     "bbox": [
+      27,
+      28,
+      69,
+      73
+     ],
+     "opaquePx": 708
+    },
+    "co": {
+     "sha256": "be42463b0680ccb24397442c70202f11be64214bfc3d21bf4cd21366a35048cb",
+     "bbox": [
+      27,
+      28,
+      61,
+      73
+     ],
+     "opaquePx": 711
+    }
+   }
+  },
+  "p_oR": {
+   "clips": [
+    {
+     "clip": "light3",
+     "index": 5,
+     "ms": 133,
+     "tag": "recovery"
+    },
+    {
+     "clip": "anh3",
+     "index": 5,
+     "ms": 100,
+     "tag": "recovery"
+    },
+    {
+     "clip": "linh3",
+     "index": 5,
+     "ms": 133,
+     "tag": "recovery"
+    },
+    {
+     "clip": "heavy",
+     "index": 4,
+     "ms": 150,
+     "tag": "recovery"
+    },
+    {
+     "clip": "riposte",
+     "index": 5,
+     "ms": 116,
+     "tag": "recovery"
+    },
+    {
+     "clip": "phaThe",
+     "index": 4,
+     "ms": 166,
+     "tag": "recovery"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "9222212764f7c92b1db1a413786690160107d80449a4cd4e7c36b15ca93ad371",
+     "bbox": [
+      28,
+      26,
+      52,
+      73
+     ],
+     "opaquePx": 637
+    },
+    "kiem": {
+     "sha256": "9b03557c0aab1a50b23cb2604a9ef354593510c7556313d33aee44655bc4db7e",
+     "bbox": [
+      28,
+      26,
+      58,
+      73
+     ],
+     "opaquePx": 655
+    },
+    "anh": {
+     "sha256": "4549e4f6babacfd25446027d8f77d8e1d47f68540aa22a73024b8eb4f07582c5",
+     "bbox": [
+      28,
+      26,
+      50,
+      73
+     ],
+     "opaquePx": 622
+    },
+    "linh": {
+     "sha256": "d825123e7bd8b8aa188a71305217a6b992ac03af664a6bc1639e3e608ce2b7e3",
+     "bbox": [
+      28,
+      26,
+      59,
+      73
+     ],
+     "opaquePx": 663
+    },
+    "co": {
+     "sha256": "25c3a737ba991cd916737905f7b66c713d030aee70a30d3ce5eea4243e96ef06",
+     "bbox": [
+      28,
+      26,
+      52,
+      73
+     ],
+     "opaquePx": 663
+    }
+   }
+  },
+  "p_g1": {
+   "clips": [
+    {
+     "clip": "phong",
+     "index": 0,
+     "ms": 133,
+     "tag": "windup"
+    },
+    {
+     "clip": "phong",
+     "index": 3,
+     "ms": 133,
+     "tag": "recovery"
+    },
+    {
+     "clip": "summon",
+     "index": 0,
+     "ms": 152,
+     "tag": "summon"
+    },
+    {
+     "clip": "guard",
+     "index": 1,
+     "ms": 414,
+     "tag": "guard"
+    },
+    {
+     "clip": "parry",
+     "index": 1,
+     "ms": 110
+    },
+    {
+     "clip": "block",
+     "index": 0,
+     "ms": 1000
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "ec27b37a56321dea71a83e72274cf8914c661987fcf74128897871148e22613b",
+     "bbox": [
+      27,
+      25,
+      46,
+      73
+     ],
+     "opaquePx": 661
+    },
+    "kiem": {
+     "sha256": "cefb430ec0c7ff03a86ec3cf64a51063986f6885a0e83d54b838f80455c6dd16",
+     "bbox": [
+      27,
+      17,
+      46,
+      73
+     ],
+     "opaquePx": 686
+    },
+    "anh": {
+     "sha256": "c44dfc862b2d865c3ea69eaafda6ba15e8dbaa250755c2eae78f61ab05a66640",
+     "bbox": [
+      27,
+      26,
+      52,
+      73
+     ],
+     "opaquePx": 652
+    },
+    "linh": {
+     "sha256": "a8d99dab6b2586fa3bb03d7ee117b8eb12e37cfa78639f8b173be3a53ad4bac9",
+     "bbox": [
+      27,
+      15,
+      46,
+      73
+     ],
+     "opaquePx": 707
+    },
+    "co": {
+     "sha256": "243919a6ab9e61d41db2d1251be31ec70bb43d923384d00710a954adb967bca4",
+     "bbox": [
+      27,
+      26,
+      49,
+      73
+     ],
+     "opaquePx": 667
+    }
+   }
+  },
+  "p_parry": {
+   "clips": [
+    {
+     "clip": "phong",
+     "index": 1,
+     "ms": 100,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "clip": "phong",
+     "index": 2,
+     "ms": 134,
+     "tag": "recovery"
+    },
+    {
+     "clip": "parry",
+     "index": 0,
+     "ms": 100
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "629fe367651f9cb49d847bad60e4679c772fe2030bcf2c8b1507c2a4d949b3f5",
+     "bbox": [
+      23,
+      26,
+      48,
+      73
+     ],
+     "opaquePx": 684
+    },
+    "kiem": {
+     "sha256": "4078767ffd13c311eeb8b4af82da261f15d90c72322e51900b6c9b0c41ea7873",
+     "bbox": [
+      23,
+      17,
+      47,
+      73
+     ],
+     "opaquePx": 707
+    },
+    "anh": {
+     "sha256": "7289207e76babddedf8e9f85bdbca3b915c586517c3a1e8d4d62b081b942108b",
+     "bbox": [
+      23,
+      27,
+      48,
+      73
+     ],
+     "opaquePx": 667
+    },
+    "linh": {
+     "sha256": "30c9bb443f16f648155cec70fa5cb28cf7b609a5432d6ebcab79bf010b3bbdd0",
+     "bbox": [
+      23,
+      15,
+      48,
+      73
+     ],
+     "opaquePx": 742
+    },
+    "co": {
+     "sha256": "b25f161134e08a3bca4d0f8c0f1a6fcf24ecce275938bf4675b8522cba062c34",
+     "bbox": [
+      23,
+      27,
+      50,
+      73
+     ],
+     "opaquePx": 716
+    }
+   }
+  },
+  "p_plant": {
+   "clips": [
+    {
+     "clip": "summon",
+     "index": 1,
+     "ms": 228,
+     "tag": "summon"
+    }
+   ],
+   "usedByKits": [
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "3189378a7260163c1158c3361ace55bb63816d9fad63c35f54511af52832611a",
+     "bbox": [
+      28,
+      26,
+      46,
+      73
+     ],
+     "opaquePx": 659
+    },
+    "kiem": {
+     "sha256": "cbcfb776b163324581cf441cd0acfb805496ce84c12537f1d68751954cf23e71",
+     "bbox": [
+      28,
+      26,
+      47,
+      73
+     ],
+     "opaquePx": 688
+    },
+    "anh": {
+     "sha256": "d736b50001e76e2231cce3506b01de8218e6387a1a6937fa23c7481c6042b0a1",
+     "bbox": [
+      28,
+      26,
+      53,
+      73
+     ],
+     "opaquePx": 667
+    },
+    "linh": {
+     "sha256": "3afc8ddbbb11c042825790f6b84900a96ef802cb61a8bd09481803476aaba9c6",
+     "bbox": [
+      28,
+      26,
+      46,
+      73
+     ],
+     "opaquePx": 717
+    },
+    "co": {
+     "sha256": "e309951bfc9656e88f5e06243441857628a9372376ae73a849be5a0209300599",
+     "bbox": [
+      28,
+      26,
+      50,
+      73
+     ],
+     "opaquePx": 679
+    }
+   }
+  },
+  "p_aim": {
+   "clips": [
+    {
+     "clip": "shoot",
+     "index": 0,
+     "ms": 100,
+     "tag": "windup"
+    },
+    {
+     "clip": "shoot",
+     "index": 2,
+     "ms": 233
+    }
+   ],
+   "usedByKits": [
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "f132b21dc7addff767b5f25088250ab40e6b8773e1692f3e3c7661d26e84444d",
+     "bbox": [
+      28,
+      25,
+      64,
+      73
+     ],
+     "opaquePx": 693
+    },
+    "kiem": {
+     "sha256": "5b79902c078b237994eaa976dc21f44d3e153c4dfae74e1ff98502ab83847830",
+     "bbox": [
+      28,
+      25,
+      71,
+      73
+     ],
+     "opaquePx": 719
+    },
+    "anh": {
+     "sha256": "57fc1bc279797a7e6a7c2e09215d0eda0efcb7f4c94593c398b5eda0b2687d3e",
+     "bbox": [
+      28,
+      25,
+      61,
+      73
+     ],
+     "opaquePx": 676
+    },
+    "linh": {
+     "sha256": "14e1e4dbe4a37063f66c2da9d1a8d8cca691d37440193e3c9fb6362e604c82b4",
+     "bbox": [
+      28,
+      25,
+      71,
+      73
+     ],
+     "opaquePx": 719
+    },
+    "co": {
+     "sha256": "7a2bfa23b7bd5ca97f2d086eb19d1a0a3f71d67e90a841e00188128cc02dd063",
+     "bbox": [
+      28,
+      25,
+      61,
+      73
+     ],
+     "opaquePx": 715
+    }
+   }
+  },
+  "p_recoil": {
+   "clips": [
+    {
+     "clip": "shoot",
+     "index": 1,
+     "ms": 90,
+     "event": "swing"
+    }
+   ],
+   "usedByKits": [
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "8adbcfb2cb4da1fae9d62ab7e84f59f9ee826b0427220d958f9bda3d70a6f2b5",
+     "bbox": [
+      26,
+      25,
+      60,
+      73
+     ],
+     "opaquePx": 693
+    },
+    "kiem": {
+     "sha256": "0ecf0c7b5e4c79c0299d9ceb957949c52a437b5417de4785b68231d8b382a555",
+     "bbox": [
+      26,
+      25,
+      68,
+      73
+     ],
+     "opaquePx": 723
+    },
+    "anh": {
+     "sha256": "2241b1c800355ab3d77f0c037be079a7d185a4f495be519a1b83c4eff8cbc840",
+     "bbox": [
+      26,
+      25,
+      57,
+      73
+     ],
+     "opaquePx": 681
+    },
+    "linh": {
+     "sha256": "d99463373b4021f4aa9e520bac2174b0143930be7f7293734c839126dd111ed7",
+     "bbox": [
+      26,
+      25,
+      70,
+      73
+     ],
+     "opaquePx": 743
+    },
+    "co": {
+     "sha256": "3ae1406bd88dd4a450e7b50d224d69b0b994917187a3847c5f6ced301aebaed4",
+     "bbox": [
+      26,
+      25,
+      57,
+      73
+     ],
+     "opaquePx": 719
+    }
+   }
+  },
+  "p_heal0": {
+   "clips": [
+    {
+     "clip": "setTrap",
+     "index": 0,
+     "ms": 150,
+     "tag": "setTrap"
+    },
+    {
+     "clip": "heal",
+     "index": 0,
+     "ms": 168,
+     "tag": "heal"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "e058e7baa74569b6c740e70be3eeda2f1335081d9db8523eba35a524638efc29",
+     "bbox": [
+      27,
+      29,
+      44,
+      73
+     ],
+     "opaquePx": 560
+    },
+    "kiem": {
+     "sha256": "7b495be9a802c6c0606d7fe663afe0878a6dc04bcf221f28b235220b60230d6c",
+     "bbox": [
+      26,
+      29,
+      44,
+      73
+     ],
+     "opaquePx": 566
+    },
+    "anh": {
+     "sha256": "567696eca6dbf1c3423ab85b81d18045fc9bd72616a198f9e9dd6206b731d0db",
+     "bbox": [
+      26,
+      29,
+      44,
+      73
+     ],
+     "opaquePx": 578
+    },
+    "linh": {
+     "sha256": "628f765f0df4f7658ad15a4bbd1948f343ca8d3cba2a6ec82c92d178d74e7bd3",
+     "bbox": [
+      26,
+      29,
+      44,
+      73
+     ],
+     "opaquePx": 574
+    },
+    "co": {
+     "sha256": "2c134c12327fb89e4e0bf9095553347e99ab7f9c8c3ad5099b9e0cd26ffb7fca",
+     "bbox": [
+      26,
+      29,
+      44,
+      73
+     ],
+     "opaquePx": 574
+    }
+   }
+  },
+  "p_kneel": {
+   "clips": [
+    {
+     "clip": "setTrap",
+     "index": 1,
+     "ms": 150,
+     "tag": "setTrap"
+    }
+   ],
+   "usedByKits": [
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "9ffec66da400841386e75e7e667847dcc5d2b95ded0420c7e0c1a2627bf3f89b",
+     "bbox": [
+      27,
+      31,
+      44,
+      73
+     ],
+     "opaquePx": 549
+    },
+    "kiem": {
+     "sha256": "c39520a9e4de430f1f3d694b5015a920faadf9b0bc3d9cd5777aa8dfae7abcd3",
+     "bbox": [
+      26,
+      31,
+      44,
+      73
+     ],
+     "opaquePx": 551
+    },
+    "anh": {
+     "sha256": "f7f78682d674074ab3b4f398b829c5a9c9acefba982777bfabb81f3680269cb0",
+     "bbox": [
+      26,
+      31,
+      44,
+      73
+     ],
+     "opaquePx": 565
+    },
+    "linh": {
+     "sha256": "1aad1cfdd1cd0997952beb0cec528bc3335c5eae3a71a69b08d2446b288fc741",
+     "bbox": [
+      26,
+      31,
+      44,
+      73
+     ],
+     "opaquePx": 559
+    },
+    "co": {
+     "sha256": "4d04fb75ad732fd32d9cc16af6def95e45293f5218ffaa8524648b958253f1fe",
+     "bbox": [
+      26,
+      31,
+      44,
+      73
+     ],
+     "opaquePx": 562
+    }
+   }
+  },
+  "p_d1": {
+   "clips": [
+    {
+     "clip": "anhKich",
+     "index": 0,
+     "ms": 48,
+     "tag": "active"
+    },
+    {
+     "clip": "dodge",
+     "index": 1,
+     "ms": 69,
+     "tag": "dodge"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "3e7fc27b5ec08ffc677c47a722ff13f6cbeb6bb674a71be594a5fb91b5aa96c3",
+     "bbox": [
+      25,
+      31,
+      48,
+      73
+     ],
+     "opaquePx": 583
+    },
+    "kiem": {
+     "sha256": "d99e5a273a5e40b0181ec5905e951b28475a1294ae211205410fd362618be2b0",
+     "bbox": [
+      25,
+      31,
+      48,
+      73
+     ],
+     "opaquePx": 600
+    },
+    "anh": {
+     "sha256": "9aad3cb57e848e4cd9036a06508608d2c1ef823b8ace896d1d8cbca1d8c4fd6d",
+     "bbox": [
+      25,
+      31,
+      48,
+      73
+     ],
+     "opaquePx": 582
+    },
+    "linh": {
+     "sha256": "b38aa0754cd4223d4e4280bc62cdfd03d202ff871add944cce597427b243b6cd",
+     "bbox": [
+      25,
+      31,
+      48,
+      73
+     ],
+     "opaquePx": 577
+    },
+    "co": {
+     "sha256": "c806dc512aa3c8d457eb0553eeaeb678f0017091202f94502d535112ae696f71",
+     "bbox": [
+      25,
+      31,
+      48,
+      73
+     ],
+     "opaquePx": 592
+    }
+   }
+  },
+  "p_oW3": {
+   "clips": [
+    {
+     "clip": "heavy",
+     "index": 0,
+     "ms": 167,
+     "tag": "windup"
+    },
+    {
+     "clip": "phaThe",
+     "index": 0,
+     "ms": 133,
+     "tag": "windup"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "ef8abdfb668df36e8fab11f1eb314fada12bd0cc993c84f80f6a9721badb4ad4",
+     "bbox": [
+      22,
+      17,
+      41,
+      73
+     ],
+     "opaquePx": 653
+    },
+    "kiem": {
+     "sha256": "ccbc82646d73c0a36d567787e7657f8013f99e11ee2c033246cdf1721b9fbc86",
+     "bbox": [
+      15,
+      13,
+      41,
+      73
+     ],
+     "opaquePx": 672
+    },
+    "anh": {
+     "sha256": "91202f2aacb35c7501f038cc3b6fda8c5c490033751304affed8e4a5b45118f7",
+     "bbox": [
+      23,
+      20,
+      45,
+      73
+     ],
+     "opaquePx": 642
+    },
+    "linh": {
+     "sha256": "6ce78253de305d241cceabd5c42172d46755429c5e5052942c8ef2ee8ce34c45",
+     "bbox": [
+      13,
+      12,
+      42,
+      73
+     ],
+     "opaquePx": 709
+    },
+    "co": {
+     "sha256": "df57f7f2bfe1367f5132864f1097f268ca492140b3fd12b30a652eb10851b7e1",
+     "bbox": [
+      22,
+      19,
+      41,
+      73
+     ],
+     "opaquePx": 683
+    }
+   }
+  },
+  "p_airW": {
+   "clips": [
+    {
+     "clip": "air",
+     "index": 0,
+     "ms": 67,
+     "tag": "windup"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "ec13ccd1cc629bfa2b9af91d9181e70d84b75eb782cae2bdfe33f7f979ffbd24",
+     "bbox": [
+      25,
+      15,
+      42,
+      70
+     ],
+     "opaquePx": 638
+    },
+    "kiem": {
+     "sha256": "429c7c233c5c8923b5eb0a1e94c315930b0e8699fe895cb448a952d4a70637f4",
+     "bbox": [
+      21,
+      10,
+      42,
+      70
+     ],
+     "opaquePx": 648
+    },
+    "anh": {
+     "sha256": "e8e4cc932232818e0293c726327715f51c5807879e318635a7da0baf9cb01750",
+     "bbox": [
+      25,
+      19,
+      49,
+      70
+     ],
+     "opaquePx": 633
+    },
+    "linh": {
+     "sha256": "01de68d505d707c15d7ef4f7deecf8147ed61ae47b911089fa560c2eb99dbe95",
+     "bbox": [
+      20,
+      8,
+      42,
+      70
+     ],
+     "opaquePx": 674
+    },
+    "co": {
+     "sha256": "b06d2cf3960eed70a9481588e30da72b023ecca552199385b714c32285df766b",
+     "bbox": [
+      24,
+      19,
+      42,
+      70
+     ],
+     "opaquePx": 653
+    }
+   }
+  },
+  "p_airS": {
+   "clips": [
+    {
+     "clip": "air",
+     "index": 1,
+     "ms": 42,
+     "tag": "active",
+     "event": "swing"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "fd3993c50185143467338ed07b7fd098a041d64f3891118e7211be62664adee0",
+     "bbox": [
+      26,
+      14,
+      65,
+      70
+     ],
+     "opaquePx": 731
+    },
+    "kiem": {
+     "sha256": "f9c73c1ad0db048065c783b8f7fab9b1667a4b0b5921562f1f826586c8d68ff2",
+     "bbox": [
+      26,
+      5,
+      71,
+      70
+     ],
+     "opaquePx": 739
+    },
+    "anh": {
+     "sha256": "0a547fd3fb53e6615dd7e67f1d1443318585bdb5ac0846cbf6b8f4d923e346e0",
+     "bbox": [
+      26,
+      16,
+      63,
+      70
+     ],
+     "opaquePx": 715
+    },
+    "linh": {
+     "sha256": "053d4f27c6355bd024ccab60a7075af92da9074c0fb020b49240b2a88d652443",
+     "bbox": [
+      26,
+      3,
+      71,
+      70
+     ],
+     "opaquePx": 738
+    },
+    "co": {
+     "sha256": "9fdb4ad7aa4de412862b94ad4b53df429711647c3c6f256b389cb1af30ab1901",
+     "bbox": [
+      26,
+      17,
+      62,
+      70
+     ],
+     "opaquePx": 764
+    }
+   }
+  },
+  "p_airH": {
+   "clips": [
+    {
+     "clip": "air",
+     "index": 2,
+     "ms": 41,
+     "tag": "active"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "3f7c170fb9e874419c030c3611f1b9ff198e2d98ff4ff5fa2677313babbc8e26",
+     "bbox": [
+      25,
+      25,
+      61,
+      70
+     ],
+     "opaquePx": 696
+    },
+    "kiem": {
+     "sha256": "64bc4e1922c90da96f3e6c766129d97342bc45c9eccfe19706c1c1524f088d4b",
+     "bbox": [
+      25,
+      25,
+      68,
+      70
+     ],
+     "opaquePx": 721
+    },
+    "anh": {
+     "sha256": "99057a3b6cc030f3bf31dc4d41bd0b9f93e504e98cedb505cdd7f0bbd8c47491",
+     "bbox": [
+      25,
+      25,
+      60,
+      70
+     ],
+     "opaquePx": 672
+    },
+    "linh": {
+     "sha256": "ff7afff942d87835fffc64e985f83c70826a2bb6c0f4a00f8b9dabe09ebaa3b7",
+     "bbox": [
+      25,
+      25,
+      69,
+      70
+     ],
+     "opaquePx": 728
+    },
+    "co": {
+     "sha256": "e73bd049e9677038e2984262ec93e3122470fd5248028749ae925e3c2ea0006e",
+     "bbox": [
+      25,
+      25,
+      61,
+      70
+     ],
+     "opaquePx": 731
+    }
+   }
+  },
+  "p_airF": {
+   "clips": [
+    {
+     "clip": "air",
+     "index": 3,
+     "ms": 200,
+     "tag": "recovery"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "07ee6e4abe02bda360d140bd9fc148b3e38ab183befe352c046b2d5fb2181bcd",
+     "bbox": [
+      25,
+      25,
+      57,
+      73
+     ],
+     "opaquePx": 726
+    },
+    "kiem": {
+     "sha256": "af11a725adb13c98bcfbebe42cfd2e415834ddf78b3cff9bfc99aa3ca26606dc",
+     "bbox": [
+      25,
+      25,
+      63,
+      73
+     ],
+     "opaquePx": 746
+    },
+    "anh": {
+     "sha256": "1a1e3645bbcdc4f49416730b96150f0e227470fc43be29eb59e4cb86133978b1",
+     "bbox": [
+      25,
+      25,
+      55,
+      73
+     ],
+     "opaquePx": 712
+    },
+    "linh": {
+     "sha256": "3d23adee0e36071faf50ea2e9a49246eb67fcba701dcf5d91d47fcc212c7f10b",
+     "bbox": [
+      25,
+      25,
+      64,
+      73
+     ],
+     "opaquePx": 750
+    },
+    "co": {
+     "sha256": "a21fb0c53fece8f9ed66ebf5d4b92af2bc612275815be3ce85f6bd658e5b9a7f",
+     "bbox": [
+      25,
+      25,
+      57,
+      73
+     ],
+     "opaquePx": 751
+    }
+   }
+  },
+  "p_charge0": {
+   "clips": [
+    {
+     "clip": "charge",
+     "index": 0,
+     "ms": 70
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "4ca32d4bcd555ed045449f2e7a9b0351c422585826256f6c106e541c84caca22",
+     "bbox": [
+      22,
+      16,
+      41,
+      73
+     ],
+     "opaquePx": 660
+    },
+    "kiem": {
+     "sha256": "e1eaa6de8de207032423e82ead72535ee9da43da16c1836247a0bbbd3617c723",
+     "bbox": [
+      15,
+      12,
+      41,
+      73
+     ],
+     "opaquePx": 679
+    },
+    "anh": {
+     "sha256": "be9229d650d72a05b1eea0cbc467049df4b313820c898b09cacff84d6bcb3871",
+     "bbox": [
+      23,
+      19,
+      45,
+      73
+     ],
+     "opaquePx": 649
+    },
+    "linh": {
+     "sha256": "181b4ccbbd5a5ae91881c57f76eeee618eb5948f8cb4e452fcb492c87094282b",
+     "bbox": [
+      13,
+      11,
+      42,
+      73
+     ],
+     "opaquePx": 716
+    },
+    "co": {
+     "sha256": "c154b7abf65e0f808fbf54fc5f3861996d881f4b104d8da921f1063d9c4edc30",
+     "bbox": [
+      22,
+      18,
+      41,
+      73
+     ],
+     "opaquePx": 690
+    }
+   }
+  },
+  "p_charge1": {
+   "clips": [
+    {
+     "clip": "charge",
+     "index": 1,
+     "ms": 70
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "f3ef114cd814da185f2d9c68604dd5baf6adc5e6d4f8acd4b8baae2d27631920",
+     "bbox": [
+      22,
+      17,
+      41,
+      73
+     ],
+     "opaquePx": 657
+    },
+    "kiem": {
+     "sha256": "d9f28bdc59d1791464a75e1a9fb451b84024d3d9440d8b3173e26676ef1c067b",
+     "bbox": [
+      15,
+      13,
+      41,
+      73
+     ],
+     "opaquePx": 676
+    },
+    "anh": {
+     "sha256": "d22399218fd538b2bdca32ef5af2271f03f1ace4a8bb1b1460eaaefc7a295eca",
+     "bbox": [
+      23,
+      20,
+      45,
+      73
+     ],
+     "opaquePx": 646
+    },
+    "linh": {
+     "sha256": "eac4ae738aa376d9f65f5e2a88335ce98464970cefbed95b6819cd951368ad4f",
+     "bbox": [
+      13,
+      12,
+      42,
+      73
+     ],
+     "opaquePx": 713
+    },
+    "co": {
+     "sha256": "37d0458dddff68bba2efdf4fadcb4e33e004888d8b7a20d5a8158bede8e2afb4",
+     "bbox": [
+      22,
+      19,
+      41,
+      73
+     ],
+     "opaquePx": 687
+    }
+   }
+  },
+  "p_d0": {
+   "clips": [
+    {
+     "clip": "dodge",
+     "index": 0,
+     "ms": 32,
+     "tag": "dodge"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "d16a35211add234d2617bf0cc95db7cc9859e209906c4452e687724ff01bda5c",
+     "bbox": [
+      27,
+      28,
+      46,
+      73
+     ],
+     "opaquePx": 587
+    },
+    "kiem": {
+     "sha256": "1bb66a53d83287ae0ca5948874aa2541f4d042750d16d25d456414aaa09056b2",
+     "bbox": [
+      27,
+      28,
+      46,
+      73
+     ],
+     "opaquePx": 588
+    },
+    "anh": {
+     "sha256": "9b411dafeb733b842b6d54edc9b20f1dce6fb874afa74aef28e9337542b4d1c2",
+     "bbox": [
+      27,
+      28,
+      46,
+      73
+     ],
+     "opaquePx": 591
+    },
+    "linh": {
+     "sha256": "b20d753affa680b528d3b37435f1ce55d1a1cf8e16b6af53f685b8b8110a4af7",
+     "bbox": [
+      27,
+      28,
+      46,
+      73
+     ],
+     "opaquePx": 586
+    },
+    "co": {
+     "sha256": "f5416939bbb56eeef3b69299bd3e5bbecccf9d81d4a170eb197cd6d75d695d9e",
+     "bbox": [
+      27,
+      28,
+      46,
+      73
+     ],
+     "opaquePx": 597
+    }
+   }
+  },
+  "p_d2": {
+   "clips": [
+    {
+     "clip": "dodge",
+     "index": 2,
+     "ms": 69,
+     "tag": "dodge"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "5950179037f0ce2db4525f374cccdc16614fe9d6512e42c709861c3e0732cfdf",
+     "bbox": [
+      26,
+      30,
+      48,
+      72
+     ],
+     "opaquePx": 584
+    },
+    "kiem": {
+     "sha256": "96cdc48ce278e8760d8f622eea0d2f06e10660ceec29730350a840a219d70d39",
+     "bbox": [
+      26,
+      30,
+      48,
+      72
+     ],
+     "opaquePx": 594
+    },
+    "anh": {
+     "sha256": "8b868a06b1ee41c2fca286d42e7809911bf8c2b1c6ccafc5c230d4e3daaaa97f",
+     "bbox": [
+      26,
+      30,
+      48,
+      72
+     ],
+     "opaquePx": 583
+    },
+    "linh": {
+     "sha256": "98b97295789fff666090591fe9fc6ef329533b9a7ee54cc48172f574a17ad58f",
+     "bbox": [
+      26,
+      30,
+      48,
+      72
+     ],
+     "opaquePx": 578
+    },
+    "co": {
+     "sha256": "9d66ffe2809bb4e59de293fccb36eb490065ebf9c6d0f680986e6e1194e4ebd6",
+     "bbox": [
+      26,
+      30,
+      48,
+      72
+     ],
+     "opaquePx": 593
+    }
+   }
+  },
+  "p_d3": {
+   "clips": [
+    {
+     "clip": "dodge",
+     "index": 3,
+     "ms": 60,
+     "tag": "dodge"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "e7b3a61b88593925e0a22a9ff64639bae4807b8c8b23b199cbdab4099fc66c0f",
+     "bbox": [
+      26,
+      27,
+      44,
+      73
+     ],
+     "opaquePx": 610
+    },
+    "kiem": {
+     "sha256": "b955a27b7c046efaa3fe3d0cdc2f0c86f93f3ce5e34011928ec0269d81ac3d42",
+     "bbox": [
+      26,
+      27,
+      44,
+      73
+     ],
+     "opaquePx": 613
+    },
+    "anh": {
+     "sha256": "b9147f676bd1471045272d20adf49be3f8d189d1bc1375e4f827723028dd333f",
+     "bbox": [
+      26,
+      27,
+      44,
+      73
+     ],
+     "opaquePx": 615
+    },
+    "linh": {
+     "sha256": "2af6b4a10e92ebdf90a381989203d016956ed818f507fef98e602061426f028c",
+     "bbox": [
+      26,
+      27,
+      44,
+      73
+     ],
+     "opaquePx": 610
+    },
+    "co": {
+     "sha256": "d37e23113f53509674360ae2d98438351500450a0408e96c48b2f092ffd22afe",
+     "bbox": [
+      26,
+      27,
+      44,
+      73
+     ],
+     "opaquePx": 615
+    }
+   }
+  },
+  "p_g0": {
+   "clips": [
+    {
+     "clip": "guard",
+     "index": 0,
+     "ms": 46,
+     "tag": "guard"
+    },
+    {
+     "clip": "unguard",
+     "index": 0,
+     "ms": 120
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "7a2c41967cd30841938c9e14b630d5d8276d20b8e41f32729a98c3dda311abbc",
+     "bbox": [
+      27,
+      25,
+      46,
+      73
+     ],
+     "opaquePx": 653
+    },
+    "kiem": {
+     "sha256": "040854f6b66833ab6dce7de2fbe75ab479fd545448a2ffb1b07b2a365b6945e1",
+     "bbox": [
+      27,
+      17,
+      46,
+      73
+     ],
+     "opaquePx": 678
+    },
+    "anh": {
+     "sha256": "dd24ad47a2cd355d9d5c3776551b3174f6b754c0aa9c25fd6f0bbcbd8511ff81",
+     "bbox": [
+      27,
+      26,
+      52,
+      73
+     ],
+     "opaquePx": 644
+    },
+    "linh": {
+     "sha256": "a79658b7cc4a1e44cd75ceefbfa0c525c14bee4e0af49422a0a396dfd5ac5c98",
+     "bbox": [
+      27,
+      15,
+      46,
+      73
+     ],
+     "opaquePx": 699
+    },
+    "co": {
+     "sha256": "d5534ad4d86a44037d702487d2a7a984dfba101b9ac33a99dd0e71219687bf8d",
+     "bbox": [
+      27,
+      26,
+      49,
+      73
+     ],
+     "opaquePx": 659
+    }
+   }
+  },
+  "p_heal1": {
+   "clips": [
+    {
+     "clip": "heal",
+     "index": 1,
+     "ms": 252,
+     "tag": "heal"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "86576ffaaf688bd68ee2033826fb174bf4f373c33d879bbc9efa2871cd092cec",
+     "bbox": [
+      27,
+      29,
+      44,
+      73
+     ],
+     "opaquePx": 559
+    },
+    "kiem": {
+     "sha256": "9a303726b3fc71007b14c71f1ce29083acf952b031b93ee3feef7a88516a7db6",
+     "bbox": [
+      26,
+      29,
+      44,
+      73
+     ],
+     "opaquePx": 565
+    },
+    "anh": {
+     "sha256": "d967b694cb3c1e22cdb3c4e567c3122454188427891da596432bbe9c6d8381b7",
+     "bbox": [
+      26,
+      29,
+      44,
+      73
+     ],
+     "opaquePx": 577
+    },
+    "linh": {
+     "sha256": "05e1b18e898331f6e667c4c3e8c87a54ebdad8b968063dc66ebc8cb0124ff5b8",
+     "bbox": [
+      26,
+      29,
+      44,
+      73
+     ],
+     "opaquePx": 573
+    },
+    "co": {
+     "sha256": "5409ec5f90f32fcc434b993784f6e16144bdc295e92df805b4938d483bd2701d",
+     "bbox": [
+      26,
+      29,
+      44,
+      73
+     ],
+     "opaquePx": 573
+    }
+   }
+  },
+  "p_hurt0": {
+   "clips": [
+    {
+     "clip": "hurt",
+     "index": 0,
+     "ms": 144,
+     "tag": "hurt"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "10f8e5f39164a082efefb3164d8f4a412dce0e17d641089a20265d575d79d6d6",
+     "bbox": [
+      24,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 574
+    },
+    "kiem": {
+     "sha256": "24b77c9afad1959ea76da1ed4477c33554a3f3dde1234a8f2088def7d99cdb70",
+     "bbox": [
+      23,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 603
+    },
+    "anh": {
+     "sha256": "785aa41a9bdb6fd69e0b27871e275c5cd3ee8e8bcb12134aea90c69c86ae3b73",
+     "bbox": [
+      23,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 595
+    },
+    "linh": {
+     "sha256": "0d49e53a327c6052dae3394442476c6c2cc857220a84f06842bdeac70967283b",
+     "bbox": [
+      23,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 594
+    },
+    "co": {
+     "sha256": "8aeaff9fff38571cec5604ff5d1f4203cc8589311db669803e9125b55a6b5ad0",
+     "bbox": [
+      23,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 592
+    }
+   }
+  },
+  "p_hurt1": {
+   "clips": [
+    {
+     "clip": "hurt",
+     "index": 1,
+     "ms": 176,
+     "tag": "hurt"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "1db14173a4a84e9b670fb7af9db9d86ddc6f1911a150da75ac7be3d3f5a9f80a",
+     "bbox": [
+      26,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 583
+    },
+    "kiem": {
+     "sha256": "ec8d9c1e958d3dc955cc2a6572b7ee31ca5b7af7f8084534ccf978208cccb7f5",
+     "bbox": [
+      25,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 597
+    },
+    "anh": {
+     "sha256": "4bcf3ef124ddf5d85aaecddeaa4d586068b0ffac8f7c51f2773f42e45e97c7f2",
+     "bbox": [
+      25,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 603
+    },
+    "linh": {
+     "sha256": "5c538d517219457197c4cf7cad4d0617c345344bc44c32d7d514b6a6a7b61c23",
+     "bbox": [
+      25,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 600
+    },
+    "co": {
+     "sha256": "5ee4bb41573462fae5469fc36cfe6246029cd7a1c39925e414608557141cb233",
+     "bbox": [
+      25,
+      26,
+      41,
+      73
+     ],
+     "opaquePx": 599
+    }
+   }
+  },
+  "p_death0": {
+   "clips": [
+    {
+     "clip": "death",
+     "index": 0,
+     "ms": 160
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "980c56cdb0b5552ec733df891c270eb1ced3ac84519f109d1de0ce0d35e10031",
+     "bbox": [
+      24,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 565
+    },
+    "kiem": {
+     "sha256": "79563edab9c12d6a9d7372d9bd51130423351c71775caeab38897a1590cf7ab5",
+     "bbox": [
+      23,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 594
+    },
+    "anh": {
+     "sha256": "acb292c8099088c3f39bc8d35290864667ff5c5d06200ad4e602e6ac12d5c91a",
+     "bbox": [
+      23,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 586
+    },
+    "linh": {
+     "sha256": "17c9d0ff04cf9733190e2349e87f747787e6797c3042b61d3a60700c6c309e06",
+     "bbox": [
+      23,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 585
+    },
+    "co": {
+     "sha256": "046d4f9cf27466199cb828049c06d8d52cf5a1dff9c6f9e4c090bc821406bf5f",
+     "bbox": [
+      23,
+      27,
+      41,
+      73
+     ],
+     "opaquePx": 583
+    }
+   }
+  },
+  "p_death1": {
+   "clips": [
+    {
+     "clip": "death",
+     "index": 1,
+     "ms": 200
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "649cbb3cb5d6542077193ae1af362ba473cb0d799070dba4b9eafb52b6c49068",
+     "bbox": [
+      29,
+      32,
+      46,
+      73
+     ],
+     "opaquePx": 503
+    },
+    "kiem": {
+     "sha256": "9299397fe562c834f0fea12bf20c60e7248bf103fdf1251e07fadbea77e8d157",
+     "bbox": [
+      28,
+      32,
+      46,
+      73
+     ],
+     "opaquePx": 505
+    },
+    "anh": {
+     "sha256": "ccffa73bacf70fc74c3cff87d314eac7712a1e27bb5455ad80c783edf83bedc6",
+     "bbox": [
+      28,
+      32,
+      46,
+      73
+     ],
+     "opaquePx": 513
+    },
+    "linh": {
+     "sha256": "43be8712f1ffdd2273f74d3674d317b4b935ff38ebb0b1b205afaeba68c35b85",
+     "bbox": [
+      28,
+      32,
+      46,
+      73
+     ],
+     "opaquePx": 507
+    },
+    "co": {
+     "sha256": "9f93d20665c539de3064052ad7dd05d2bf9daad7bd06c169c326cd246442755f",
+     "bbox": [
+      28,
+      32,
+      46,
+      73
+     ],
+     "opaquePx": 510
+    }
+   }
+  },
+  "p_death2": {
+   "clips": [
+    {
+     "clip": "death",
+     "index": 2,
+     "ms": 150,
+     "event": "thud"
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 5,
+   "generated": {
+    "prologue": {
+     "sha256": "cef1eefb68bacaa48ca240869462a07f4e206bbcb7d3a7ab45f113c7cde531a6",
+     "bbox": [
+      28,
+      36,
+      49,
+      71
+     ],
+     "opaquePx": 461
+    },
+    "kiem": {
+     "sha256": "dd6a7b7c3597a3e620eb237bd21739db2479d76ec9337b018f6231aa3049beec",
+     "bbox": [
+      28,
+      36,
+      49,
+      75
+     ],
+     "opaquePx": 491
+    },
+    "anh": {
+     "sha256": "87a70f42a9fef1c1aff76713cd17dda380e8c2cca5750067564d928df6ed0979",
+     "bbox": [
+      28,
+      36,
+      49,
+      71
+     ],
+     "opaquePx": 452
+    },
+    "linh": {
+     "sha256": "1e49b5492fd6d7cffd8f8967ace822711df2cd69e9d749aee6432847ebb4981e",
+     "bbox": [
+      28,
+      36,
+      49,
+      71
+     ],
+     "opaquePx": 446
+    },
+    "co": {
+     "sha256": "25b5331aba8ea4163bd023255302ad8c19b96e7eef69417fcc4b92c61d21576b",
+     "bbox": [
+      28,
+      36,
+      49,
+      71
+     ],
+     "opaquePx": 454
+    }
+   }
+  },
+  "p_death3": {
+   "clips": [
+    {
+     "clip": "death",
+     "index": 3,
+     "ms": 99999
+    }
+   ],
+   "usedByKits": [
+    "prologue",
+    "kiem",
+    "anh",
+    "linh",
+    "co"
+   ],
+   "weaponVarying": true,
+   "distinctGeneratedDrawings": 4,
+   "generated": {
+    "prologue": {
+     "sha256": "0f9622ac789ac0aefbd336949bf04521dc7db2f0d18b5904060f3d1755fca337",
+     "bbox": [
+      15,
+      63,
+      67,
+      72
+     ],
+     "opaquePx": 314
+    },
+    "kiem": {
+     "sha256": "d62b63ac3cf5d1aac9cc0cc075bf46245878e87e36a3936f348547b0e0b6a9a6",
+     "bbox": [
+      15,
+      63,
+      71,
+      72
+     ],
+     "opaquePx": 328
+    },
+    "anh": {
+     "sha256": "e88a66f193f8527777245171c30396193da4f1f4fa4feb8c355c35cfc25fc67d",
+     "bbox": [
+      15,
+      63,
+      65,
+      72
+     ],
+     "opaquePx": 308
+    },
+    "linh": {
+     "sha256": "d62b63ac3cf5d1aac9cc0cc075bf46245878e87e36a3936f348547b0e0b6a9a6",
+     "bbox": [
+      15,
+      63,
+      71,
+      72
+     ],
+     "opaquePx": 328
+    },
+    "co": {
+     "sha256": "3b5ad18dedcb0c94aef1d61823fcecf90fa55279cde345549fe7697cf8350f65",
+     "bbox": [
+      15,
+      63,
+      64,
+      72
+     ],
+     "opaquePx": 305
+    }
+   }
+  }
+ },
+ "attackGeometryRules": {
+  "source": "player.ts currentHit(): the rect exists only while anim.tag === 'active' and the state is in ATTACKING",
+  "ground": "x = body.right (cell 41) facing right / body.x - reach facing left; y = body.y + 8 (cell 36); w = reach + KIT.reachDelta; h = max(def.height, body.h - 10 = 34). Every def.height is <= 28, so h is always 34 (cell rows 36..69).",
+  "air": "y = body.y + 8, h = body.h + 4 = 48 (cell rows 36..83: 11 px below the feet)",
+  "phong": "y = body.y - 4, h = 48 (rows 24..71), w = 110, no reachDelta",
+  "blink": "x = body.x - 30 facing right (b.right - reach + 30 facing left), w = 70, no reachDelta",
+  "fx": {
+   "slash": "Stage 'swing' event: fx.slash at (p.x + f*4, p.y - 32) = cell (40,44)",
+   "afterimage": "dodge/blink 'ghost' events reuse the current p_* texture tinted 0x62d3c3"
+  }
+ },
+ "generatedClipping": {
+  "prologue": [],
+  "kiem": [
+   "p_aS",
+   "p_aim",
+   "p_airS",
+   "p_bS",
+   "p_death2",
+   "p_death3",
+   "p_oS"
+  ],
+  "anh": [],
+  "linh": [
+   "p_aS",
+   "p_aim",
+   "p_airS",
+   "p_bS",
+   "p_death3",
+   "p_oS"
+  ],
+  "co": []
+ },
+ "counts": {
+  "keys": 69,
+  "outlineKeys": 69,
+  "clips": 38,
+  "keysInNoClip": [],
+  "clipKeysNotGenerated": [],
+  "keysPerKit": {
+   "prologue": 65,
+   "kiem": 65,
+   "anh": 65,
+   "linh": 66,
+   "co": 47
+  },
+  "clipsPerKit": {
+   "prologue": 25,
+   "kiem": 27,
+   "anh": 26,
+   "linh": 27,
+   "co": 19
+  },
+  "keysSharedByAllKits": [
+   "p_apex",
+   "p_blink",
+   "p_charge0",
+   "p_charge1",
+   "p_d0",
+   "p_d1",
+   "p_d2",
+   "p_d3",
+   "p_death0",
+   "p_death1",
+   "p_death2",
+   "p_death3",
+   "p_fall0",
+   "p_fall1",
+   "p_heal0",
+   "p_heal1",
+   "p_hurt0",
+   "p_hurt1",
+   "p_idle0",
+   "p_idle1",
+   "p_idle2",
+   "p_idle3",
+   "p_idle4",
+   "p_idle5",
+   "p_land0",
+   "p_land1",
+   "p_oF",
+   "p_oH",
+   "p_oR",
+   "p_oS",
+   "p_oW3",
+   "p_rise",
+   "p_run0",
+   "p_run1",
+   "p_run2",
+   "p_run3",
+   "p_run4",
+   "p_run5",
+   "p_run6",
+   "p_run7",
+   "p_runStart",
+   "p_skid",
+   "p_stop",
+   "p_takeoff"
+  ],
+  "keysExclusiveToOneKit": {
+   "prologue": [],
+   "kiem": [],
+   "anh": [],
+   "linh": [
+    "p_plant"
+   ],
+   "co": [
+    "p_aim",
+    "p_kneel",
+    "p_recoil"
+   ]
+  },
+  "drawingsIfEveryKitAuthoredSeparately": 308
+ }
+}
