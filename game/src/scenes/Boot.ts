@@ -10,6 +10,7 @@ import { isQuick, quickStage } from "../core/mode";
 import { FIRST_STAGE, STAGES } from "../data/stages";
 import { loadFont } from "../ui/text";
 import { PLATE_KEY, artTrial, artTrialScene, backdropUrl, fallBackFromWorldPlate, installTrial, officialBackdropUrl, preloadTrial, queueTrial } from "../core/artTrial";
+import { installCharacterSets, preloadCharacterSets, queueCharacterSets } from "../core/characterSets";
 
 /**
  * Boot: everything the session needs once, before the first screen.
@@ -20,7 +21,8 @@ import { PLATE_KEY, artTrial, artTrialScene, backdropUrl, fallBackFromWorldPlate
  * 2. **Generated greybox art** and the hero's outline textures.
  * 3. **The pixel font** (VT323, Vietnamese glyphs), so no text is drawn in a fallback font.
  * 4. **The save** (and the one-time import of pre-save flags).
- * Art trials (`?art=trial`, `?art=reset-c`, src/core/artTrial.ts) load candidate files on top, before the generators;
+ * Art trials (`?art=trial`, `?art=reset-c`, src/core/artTrial.ts; complete character sets `&hero=`, `&diep=`,
+ * src/core/characterSets.ts) load candidate files on top, before the generators;
  * without a flag nothing extra is fetched. A candidate backdrop that fails to load falls back to the official layer. The
  * review scene (`?arttrial=…`) opens before the save is touched, and trial runs never migrate legacy data.
  * Then it launches the UI layer and opens the title screen, or the stage directly in quick mode (`?quick=1`, used by
@@ -29,14 +31,14 @@ import { PLATE_KEY, artTrial, artTrialScene, backdropUrl, fallBackFromWorldPlate
 export class BootScene extends Phaser.Scene {
   constructor() { super("Boot"); }
 
-  preload(): void { this.load.json("artManifest", "art/manifest.json"); preloadTrial(this); }
+  preload(): void { this.load.json("artManifest", "art/manifest.json"); preloadTrial(this); preloadCharacterSets(this); }
 
   create(): void {
     const manifest = this.cache.json.get("artManifest") as { atlases?: string[]; backdrops?: string[] } | undefined;
     const atlases = manifest?.atlases ?? [], backdrops = manifest?.backdrops ?? [];
     const go = () => void this.finish();
-    const trial = queueTrial(this);
-    if (!atlases.length && !backdrops.length && !trial) { go(); return; }
+    const trial = queueTrial(this), sets = queueCharacterSets(this);
+    if (!atlases.length && !backdrops.length && !trial && !sets) { go(); return; }
     for (const a of atlases) this.load.atlas(`atlas:${a}`, `art/${a}.png`, `art/${a}.json`);
     // Parallax backdrop layers baked from vector drafts (game/art/bake.cjs), each its own texture: `bg:<name>`
     for (const b of backdrops) this.load.image(`bg:${b}`, backdropUrl(b));
@@ -46,7 +48,8 @@ export class BootScene extends Phaser.Scene {
       const name = file.key.startsWith("bg:") ? file.key.slice(3) : null;
       if (name && file.url !== officialBackdropUrl(name)) { console.warn(`art trial: ${file.url} missing, official layer used`); this.load.image(file.key, officialBackdropUrl(name)); }
     });
-    const done = () => { for (const a of atlases) this.split(`atlas:${a}`); installTrial(this); go(); };
+    // a complete character set (&hero=, &diep=) goes in before the other trial frames, so it wins over &chars=b
+    const done = () => { for (const a of atlases) this.split(`atlas:${a}`); installCharacterSets(this); installTrial(this); go(); };
     this.load.once(Phaser.Loader.Events.COMPLETE, () => {
       // a world plate that downloaded but did not decode is dropped without an error event: fall back here too
       if (fallBackFromWorldPlate(this, PLATE_KEY)) { this.load.once(Phaser.Loader.Events.COMPLETE, done); this.load.start(); }
