@@ -9,7 +9,7 @@ import { loadSave, migrateLegacy, newSave } from "../core/save";
 import { isQuick, quickStage } from "../core/mode";
 import { FIRST_STAGE, STAGES } from "../data/stages";
 import { loadFont } from "../ui/text";
-import { artTrial, artTrialScene, backdropUrl, installTrial, officialBackdropUrl, preloadTrial, queueTrial } from "../core/artTrial";
+import { PLATE_KEY, artTrial, artTrialScene, backdropUrl, fallBackFromWorldPlate, installTrial, officialBackdropUrl, preloadTrial, queueTrial } from "../core/artTrial";
 
 /**
  * Boot: everything the session needs once, before the first screen.
@@ -42,10 +42,16 @@ export class BootScene extends Phaser.Scene {
     for (const b of backdrops) this.load.image(`bg:${b}`, backdropUrl(b));
     // a trial layer that fails to load: the official one instead (queued into the same load)
     this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, (file: Phaser.Loader.File) => {
+      if (fallBackFromWorldPlate(this, file.key)) return; // a world plate missing or unreadable: the Reset C plate
       const name = file.key.startsWith("bg:") ? file.key.slice(3) : null;
       if (name && file.url !== officialBackdropUrl(name)) { console.warn(`art trial: ${file.url} missing, official layer used`); this.load.image(file.key, officialBackdropUrl(name)); }
     });
-    this.load.once(Phaser.Loader.Events.COMPLETE, () => { for (const a of atlases) this.split(`atlas:${a}`); installTrial(this); go(); });
+    const done = () => { for (const a of atlases) this.split(`atlas:${a}`); installTrial(this); go(); };
+    this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+      // a world plate that downloaded but did not decode is dropped without an error event: fall back here too
+      if (fallBackFromWorldPlate(this, PLATE_KEY)) { this.load.once(Phaser.Loader.Events.COMPLETE, done); this.load.start(); }
+      else done();
+    });
     this.load.start();
   }
 

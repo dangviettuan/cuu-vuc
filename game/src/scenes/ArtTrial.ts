@@ -4,7 +4,7 @@ import { dirtTile, generatedHeroFrames, groundTile, impactFrame, slash } from ".
 import { generatedDiepFrames } from "../artDiep";
 import { mocGiac } from "../artFoes";
 import { MOC_GIAC } from "../data/foes";
-import { PLATE_KEY, TRIAL_DIR, bossSet, trialBossInstalled, trialBossManifest, trialCanvas, trialManifest, trialSet, wideArena } from "../core/artTrial";
+import { PLATE_KEY, TRIAL_DIR, bossSet, trialBossInstalled, trialBossManifest, trialCanvas, trialManifest, trialSet, worldArena } from "../core/artTrial";
 import { Plate, syncPlateFilter } from "../core/arenaPlate";
 import { viewZoom } from "../core/view";
 import { text } from "../ui/text";
@@ -53,6 +53,7 @@ export class ArtTrialScene extends Phaser.Scene {
     this.light = Math.max(0, LIGHTS.indexOf((q.get("light") ?? "day") as (typeof LIGHTS)[number]));
     this.official = q.get("bgset") === "official";
     this.panRight = q.get("pan") === "right";
+    this.groundLine = q.get("ground") === "1";
     this.bossState = Math.max(0, MG_STATES.indexOf((q.get("state") ?? "idle0") as (typeof MG_STATES)[number]));
     this.bossV09 = q.get("v09") === "1";
     const hero = generatedHeroFrames(), diep = generatedDiepFrames();
@@ -247,14 +248,15 @@ export class ArtTrialScene extends Phaser.Scene {
 
   /**
    * The plate exactly as Stage draws it: screen space, 480×270 view pixels, ground line at y 214. The arena-wide plate
-   * (`&arena=wide`) is 660 px wide: the view shows the part a camera at either end of the arena sees (P switches).
+   * (`&arena=wide`, 660 px) and E1 (`&arena=e1`, 680 px): the view shows what a camera at either end of the arena sees
+   * (P switches).
    */
   private arena(): void {
     const L = LIGHTS[this.light];
     this.cameras.main.setBackgroundColor("#0b0d11");
     if (!this.textures.exists(PLATE_KEY)) { text(this, 4, 22, "arena plate missing", { color: "#ff8080", depth: 50 }); return; }
     const src = this.textures.get(PLATE_KEY).getSourceImage();
-    const wide = wideArena() ? trialManifest()?.arena?.wide : undefined, w = wide?.width ?? VIEW.width;
+    const wide = worldArena(), w = wide?.width ?? VIEW.width;
     const pan = wide && this.panRight ? w - VIEW.width : 0;
     const img = this.add.image(-pan, 0, PLATE_KEY).setOrigin(0).setDepth(-20).setDisplaySize(w, VIEW.height);
     const plate = { img, scale: Math.round(src.width / w), wide: !!wide };

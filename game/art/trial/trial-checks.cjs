@@ -15,6 +15,9 @@
  *    pixels, mirrored, exactly, and nothing else changes (same hurtbox); with the atlas missing, the v0.9 boss; with 15
  *    of 16 frames (a test fixture served by this script, never shipped), none is used. D and D2 differ. Unknown or
  *    empty `boss` values, or a boss flag without the Reset C trial, are no boss trial.
+ * 8. `&arena=e1` (environment E1): the plate in world space over x 300–980 (the locked camera and the camera after the
+ *    defeat), only visuals changed; a missing or corrupt E1 plate gives the Reset C screen plate; unknown values none.
+ * 9. `&hud=compact|fade` (HUD prototype, Reset C only): as specified; otherwise the default HUD, unchanged.
  *
  *   GAME_URL=http://localhost:4173/ node art/trial/trial-checks.cjs
  */
@@ -246,6 +249,53 @@ const arena = (page) => page.evaluate(() => {
       const h = await mgHashes(page), atl = await page.evaluate(() => window.__cuuVuc.textures.getTextureKeys().filter((k) => /^trial:mocgiac-batch-d/.test(k)).length);
       check(`?${q}: no boss trial (boss frames as without the flag, no boss atlas loaded)`, KEYS.every((k) => h[k] === base[k]) && atl === 0, `${atl} boss atlases`);
     }
+    await page.close();
+  }
+
+  // 8. environment E1 (`&arena=e1`): world-aligned over x 300–980; missing or corrupt: the Reset C plate instead
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 810 } });
+    const warns = []; page.on("console", (m) => { if (m.type() === "warning" && m.text().includes("art trial")) warns.push(m.text()); });
+    await page.goto(url("quick=1&stage=ch1-boss-mocGiac&zoom=3")); await stageReady(page);
+    const base = await arena(page);
+    await page.goto(url("quick=1&stage=ch1-boss-mocGiac&zoom=3&art=reset-c&arena=e1")); await stageReady(page);
+    const on = await arena(page);
+    const rect = await page.evaluate(() => { const i = window.__cuuVuc.scene.getScene("Stage").plate?.img; return i ? [i.x, i.y, i.displayWidth, i.displayHeight, i.scrollFactorX, i.texture.getSourceImage().width] : null; });
+    check("arena=e1: world plate at x 300–980, y 90–360 (view 0–270), 2040 px texture, scroll factor 1",
+      !!rect && rect[0] === 300 && rect[1] === 90 && rect[2] === 680 && rect[3] === 270 && rect[4] === 1 && rect[5] === 2040, JSON.stringify(rect));
+    check("arena=e1: covers the locked camera (scrollX 300–480) and the camera after the defeat (scrollX 500, view to 980)", !!rect && rect[0] <= 300 && rect[0] + rect[2] >= 980);
+    const same = (k) => JSON.stringify(on[k]) === JSON.stringify(base[k]);
+    check("arena=e1: colliders, camera bounds, world bounds, player body, ground unchanged", ["solids", "camBounds", "world", "body", "groundY"].every(same), ["solids", "camBounds", "world", "body", "groundY"].filter((k) => !same(k)).join(" "));
+    for (const [what, route] of [["missing", (r) => r.abort()], ["corrupt", (r) => r.fulfill({ status: 200, contentType: "image/png", body: Buffer.from("not a png") })]]) {
+      warns.length = 0;
+      await page.route("**/art/trial/environment-e1/*.png", route);
+      await page.goto(url("quick=1&stage=ch1-boss-mocGiac&zoom=3&art=reset-c&arena=e1")); await stageReady(page);
+      const f = await arena(page), w = await page.evaluate(() => window.__cuuVuc.scene.getScene("Stage").plate?.wide);
+      check(`arena=e1, plate ${what}: the Reset C screen plate instead (3×, screen space), a warning`, !!f.plate && f.plate.scale === 3 && f.plate.sf === 0 && w === false && warns.length > 0, `${JSON.stringify(f.plate)} ${warns.length} warning(s)`);
+      await page.unrouteAll();
+    }
+    for (const q of ["art=reset-c&arena=E1", "art=reset-c&arena=e2", "arena=e1"]) {
+      await page.goto(url(`quick=1&stage=ch1-boss-mocGiac&zoom=3&${q}`)); await stageReady(page);
+      const a = await arena(page), e1 = await page.evaluate(() => window.__cuuVuc.textures.exists("trial:arena") && window.__cuuVuc.textures.get("trial:arena").getSourceImage().width === 2040);
+      check(`?${q}: no E1 plate`, !e1 && (!a.plate || a.plate.sf === 0), JSON.stringify(a.plate));
+    }
+    await page.close();
+  }
+
+  // 9. HUD prototype (`&hud=compact|fade`, Reset C only); the default HUD unchanged otherwise
+  {
+    const page = await browser.newPage({ viewport: { width: 480, height: 270 } });
+    const hud = () => page.evaluate(() => { const u = window.__cuuVuc.scene.getScene("UI"); return { mode: u.hudMode, text: [u.hudText.x, u.hudText.y], fade: !!u.bossG }; });
+    const runs = {};
+    for (const q of ["", "art=reset-c", "art=reset-c&hud=compact", "art=reset-c&hud=fade", "art=reset-c&hud=bogus", "hud=compact", "art=trial&hud=compact"]) {
+      await page.goto(url(`quick=1&stage=ch1-boss-mocGiac&zoom=1${q ? `&${q}` : ""}`)); await stageReady(page);
+      runs[q] = await hud();
+    }
+    const def = JSON.stringify({ mode: null, text: [10, 30], fade: false });
+    check("default HUD: counters at (10, 30), no prototype", JSON.stringify(runs[""]) === def && JSON.stringify(runs["art=reset-c"]) === def, JSON.stringify(runs[""]));
+    check("hud=compact: counters on the top row (196, 5)", runs["art=reset-c&hud=compact"].mode === "compact" && runs["art=reset-c&hud=compact"].text.join() === "196,5");
+    check("hud=fade: the boss bar drawn apart, counters where they were", runs["art=reset-c&hud=fade"].mode === "fade" && runs["art=reset-c&hud=fade"].fade && runs["art=reset-c&hud=fade"].text.join() === "10,30");
+    check("hud=bogus, hud without Reset C, hud with Batch A: the default HUD", ["art=reset-c&hud=bogus", "hud=compact", "art=trial&hud=compact"].every((q) => JSON.stringify(runs[q]) === def));
     await page.close();
   }
 

@@ -13,7 +13,9 @@ import { TrialSet, artTrialSet, isArtTrialScene } from "./mode";
  *   render resolution in the Mộc Giác test arena only (src/core/arenaPlate.ts). `&arenares=1…4` picks the plate's
  *   resolution (default: the render zoom, but the 3× plate at zoom 3 and above). Characters stay as they are unless
  *   `&chars=b`, which puts the retained Batch B Hero and Diệp poses on their provisional keys (one candidate pose per
- *   key, nothing filled in). `&arena=wide` draws the arena-wide plate instead, in world space (src/core/arenaPlate.ts).
+ *   key, nothing filled in). `&arena=wide` draws the arena-wide plate instead, in world space (src/core/arenaPlate.ts);
+ *   `&arena=e1` the environment E1 plate the same way (x 300–980). If a world plate fails to load or decode, the
+ *   screen-space Reset C plate is loaded in its place.
  *   `&boss=d` adds the Batch D Mộc Giác on top, `&boss=d2` the Batch D2 one (kept side by side for comparison): all 16
  *   `mg_*` frames together, or none (the v0.9 boss stays). Any other `boss` value is no boss trial.
  *
@@ -37,10 +39,11 @@ export interface TrialManifest {
   mirror?: boolean;
   /** Reset C: the locked-arena plate. */
   arena?: { stages: string[]; scales: number[]; groundY: number; file: string;
-    /** The arena-wide plate (`&arena=wide`): world-aligned from `x`, `width` view pixels wide. */
-    wide?: { x: number; width: number; scales: number[]; file: string } };
+    /** World-aligned plates (`&arena=wide`, `&arena=e1`): from world `x`, `width` view pixels wide. */
+    wide?: WorldPlate; e1?: WorldPlate };
 }
 export type { TrialSet };
+export interface WorldPlate { x: number; width: number; scales: number[]; file: string }
 
 const q = () => (typeof location === "undefined" ? new URLSearchParams() : new URLSearchParams(location.search));
 const DIRS: Record<TrialSet, string> = { "batch-a": "art/trial/batch-a", "reset-c": "art/trial/reset-c" };
@@ -50,8 +53,37 @@ export const trialSet = (): TrialSet | null => artTrialSet();
 /** Any trial set (the game or its review scene). */
 export const artTrial = (): boolean => trialSet() !== null;
 export const artTrialScene = (): boolean => isArtTrialScene();
-/** Reset C with `&arena=wide`: the arena-wide, world-aligned plate. */
-export const wideArena = (): boolean => trialSet() === "reset-c" && q().get("arena") === "wide";
+/** Reset C with `&arena=wide` or `&arena=e1` (whitelisted): that world-aligned plate's name. */
+export function worldArenaName(): "wide" | "e1" | null {
+  const a = q().get("arena");
+  return trialSet() === "reset-c" && (a === "wide" || a === "e1") ? a : null;
+}
+/** The world plate in use, unless it failed to load (then the screen-space plate stands in). */
+export function worldArena(): WorldPlate | null {
+  const n = worldArenaName();
+  return n && !plateFellBack ? manifest?.arena?.[n] ?? null : null;
+}
+let plateFellBack = false;
+/**
+ * Boot: the world plate did not load (a load error, or a file that did not decode: Phaser drops those silently, so Boot
+ * also asks once the load completes); load the screen-space Reset C plate under the same key instead.
+ */
+export function fallBackFromWorldPlate(scene: Phaser.Scene, fileKey: string): boolean {
+  const a = manifest?.arena;
+  if (fileKey !== PLATE_KEY || !worldArenaName() || plateFellBack || !a || scene.textures.exists(PLATE_KEY)) return false;
+  plateFellBack = true;
+  console.warn(`art trial: arena=${worldArenaName()} plate missing or unreadable, the Reset C plate used`);
+  scene.load.image(PLATE_KEY, `${trialDir()}/${a.file.replace("{n}", String(plateScale()))}`);
+  return true;
+}
+/**
+ * Reset C with `&hud=compact` or `&hud=fade` (whitelisted): a HUD prototype that keeps the counters clear of a boss
+ * crown at the view's top left (src/scenes/UI.ts). The default HUD is untouched without it.
+ */
+export function hudTrial(): "compact" | "fade" | null {
+  const h = q().get("hud");
+  return trialSet() === "reset-c" && (h === "compact" || h === "fade") ? h : null;
+}
 /** Mộc Giác candidates, by `&boss=` value (whitelisted): their folder under public/. */
 const BOSS_SETS: Record<string, { id: string; dir: string }> = { d: { id: "Batch D", dir: "art/trial/batch-d" }, d2: { id: "Batch D2", dir: "art/trial/batch-d2" } };
 /** Reset C with `&boss=d` or `&boss=d2`: that Mộc Giác candidate (null: none, or an unknown value). */
@@ -101,7 +133,7 @@ export function queueTrial(scene: Phaser.Scene): boolean {
   // Reset C loads its characters only when they are asked for, or for the review scene, which shows them side by side
   if (trialSet() === "batch-a" || resetCChars() || artTrialScene())
     for (const a of manifest.atlases) scene.load.atlas(`trial:${a}`, `${dir}/${a}.png`, `${dir}/${a}.json`);
-  const a = manifest.arena, wide = wideArena() && a?.wide;
+  const a = manifest.arena, wide = worldArena();
   if (wide) scene.load.image(PLATE_KEY, `${dir}/${wide.file.replace("{n}", String(plateScale(wide.scales)))}`);
   else if (a) scene.load.image(PLATE_KEY, `${dir}/${a.file.replace("{n}", String(plateScale()))}`);
   const boss = bossSet();

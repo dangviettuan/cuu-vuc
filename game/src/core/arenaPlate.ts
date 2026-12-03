@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { VIEW } from "../tuning";
 import { viewZoom } from "./view";
-import { PLATE_KEY, trialManifest, trialSet, wideArena } from "./artTrial";
+import { PLATE_KEY, trialManifest, trialSet, worldArena } from "./artTrial";
 
 /**
  * Art Reset C (issue #12, `?art=reset-c`): the clean Thanh Mộc arena, a single painted plate, in the Mộc Giác test
@@ -15,8 +15,8 @@ import { PLATE_KEY, trialManifest, trialSet, wideArena } from "./artTrial";
  *   multiple), each plate pixel lands on whole device pixels (nearest); otherwise it is filtered (linear).
  * - Only the visuals it replaces are hidden: the backdrop layers, the ground and dirt tiles, the grass tufts. Their
  *   colliders, the camera, physics, timing and every actor are untouched. If the plate did not load, nothing is hidden.
- * - `&arena=wide`: the arena-wide plate instead, **in world space**, over the arena's whole width (x 300–960 in the
- *   test arena, 660 view pixels), its top on the camera's top line, so the ground and the roots move with the actors
+ * - `&arena=wide` (x 300–960) or `&arena=e1` (environment E1, x 300–980): a plate **in world space** over the arena,
+ *   its top on the camera's top line, so the ground and the roots move with the actors
  *   as the camera follows the hero. It sits above the floor tiles and below every actor; outside it (the approach,
  *   before the arena locks) the v0.9 backdrop and ground still show. Only the foreground leaf layer and the tufts over
  *   it are hidden. The camera and its limits are unchanged.
@@ -35,8 +35,8 @@ export function addArenaPlate(scene: Phaser.Scene, stageId: string, camTop: numb
   const arena = trialManifest()?.arena;
   if (trialSet() !== "reset-c" || !arena || !arena.stages.includes(stageId) || !scene.textures.exists(PLATE_KEY)) return null;
   const src = scene.textures.get(PLATE_KEY).getSourceImage();
-  if (wideArena() && arena.wide) {
-    const w = arena.wide;
+  const w = worldArena();
+  if (w) {
     const img = scene.add.image(w.x, camTop, PLATE_KEY).setOrigin(0).setDepth(WIDE_DEPTH).setDisplaySize(w.width, VIEW.height);
     for (const o of parts.backdrop) if (o.depth > WIDE_DEPTH) o.setVisible(false); // the foreground leaves would cover it
     for (const o of parts.tufts) if (o.x >= w.x && o.x <= w.x + w.width) o.setVisible(false);

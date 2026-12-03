@@ -12,6 +12,7 @@ import { Menu } from "../ui/menu";
 import { OptionsPanel } from "../ui/options";
 import { PALETTE, text } from "../ui/text";
 import type { StageScene } from "./Stage";
+import { hudTrial } from "../core/artTrial";
 
 /** Bottom controls strip: two lines of the 16 px pixel font. The boss bar and name sit just above it. */
 /** Input ignored on each line of a script that ends in a choice, and on its options, after they appear. */
@@ -39,6 +40,11 @@ export class UIScene extends Phaser.Scene {
   private stripLines: Phaser.GameObjects.Text[] = [];
   // modal state
   private dialogue: DialogueBox | null = null;
+  /** Art-trial HUD prototype (`&hud=compact|fade`, src/core/artTrial.ts); null: the default HUD. */
+  private hudMode: "compact" | "fade" | null = null;
+  private bossG: Phaser.GameObjects.Graphics | null = null;
+  private hudAlpha = 1;
+  private readonly opaque = new Map<string, Phaser.Geom.Rectangle>();
   private card: { panel: Phaser.GameObjects.Text; onConfirm: () => void } | null = null;
   private pause: { bg: Phaser.GameObjects.Rectangle; title: Phaser.GameObjects.Text; menu: Menu } | null = null;
   private options: OptionsPanel | null = null;
@@ -51,7 +57,10 @@ export class UIScene extends Phaser.Scene {
 
   create(): void {
     this.hud = this.add.graphics().setDepth(100);
-    this.hudText = text(this, 10, 30, "", { depth: 101 });
+    // HUD prototype (art trial only, `&hud=`): the default HUD is exactly as before without it
+    this.hudMode = hudTrial();
+    this.hudText = this.hudMode === "compact" ? text(this, 196, 5, "", { depth: 101, bg: "#16211acc", pad: 2 }) : text(this, 10, 30, "", { depth: 101 });
+    if (this.hudMode === "fade") this.bossG = this.add.graphics().setDepth(100);
     this.maIcon = this.add.image(170, 16, "ma_reGiu").setDepth(101).setVisible(false);
     this.toastText = text(this, VIEW.width / 2, 44, "", { color: PALETTE.gold, bg: "#0b0d11cc", pad: 5, ox: 0.5, depth: 101, wrap: 420, align: "center" }).setVisible(false);
     this.bossName = text(this, VIEW.width / 2, 0, "", { ox: 0.5, depth: 101 }).setVisible(false);
@@ -193,12 +202,14 @@ export class UIScene extends Phaser.Scene {
     // damage trail: the white part of the bar drains after a short delay so the size of a hit is readable
     this.hpTrail = this.hpTrail > p.hp ? Math.max(p.hp, this.hpTrail - (dtMs / 1000) * 60) : p.hp;
     g.clear();
-    g.fillStyle(PALETTE.panel, 0.8).fillRect(8, 8, 124, 20);
+    // compact (trial): the panel ends at view y 22, the stamina, poison and Rễ Giữ marks tucked inside it
+    const compact = this.hudMode === "compact", panelH = compact ? 14 : 20, stY = compact ? 17 : 19, stH = compact ? 3 : 4;
+    g.fillStyle(PALETTE.panel, 0.8).fillRect(8, 8, 124, panelH);
     g.fillStyle(0x3a2a2a, 1).fillRect(10, 10, 120, 6);
     g.fillStyle(0xebe6dc, 1).fillRect(10, 10, Math.round(120 * (this.hpTrail / PLAYER.maxHp)), 6);
     g.fillStyle(0xb8574a, 1).fillRect(10, 10, Math.round(120 * (p.hp / PLAYER.maxHp)), 6);
-    g.fillStyle(0x2a3a34, 1).fillRect(10, 19, 120, 4);
-    g.fillStyle(0x62d3c3, 1).fillRect(10, 19, Math.round(120 * (p.stamina / PLAYER.maxStamina)), 4);
+    g.fillStyle(0x2a3a34, 1).fillRect(10, stY, 120, stH);
+    g.fillStyle(0x62d3c3, 1).fillRect(10, stY, Math.round(120 * (p.stamina / PLAYER.maxStamina)), stH);
     // Thế pips (Kiếm Khách only); a gold tick marks the Phá Thế threshold
     if (KIT.classKit) {
       for (let i = 0; i < PLAYER.maxThe; i++) g.fillStyle(i < p.the ? 0xf6e7a0 : 0x3a3f48, 1).fillRect(136 + i * 8, 10, 6, 6);
@@ -219,7 +230,8 @@ export class UIScene extends Phaser.Scene {
     // parts (Cơ Sư): brass pips
     if (KIT.id === "co") for (let i = 0; i < CO.partsMax; i++) g.fillStyle(i < p.parts ? 0xd8c890 : 0x3a3f48, 1).fillRect(136 + i * 8, 10, 6, 6);
     // poison: the meter fills under the stamina bar; poisoned, the health bar's colour turns sickly
-    if (p.poison > 0 && !p.poisoned) { g.fillStyle(0x2a3a20, 1).fillRect(10, 24, 120, 2); g.fillStyle(0x9ab84a, 1).fillRect(10, 24, Math.round(120 * p.poison / POISON.max), 2); }
+    const poY = compact ? 21 : 24, poH = compact ? 1 : 2;
+    if (p.poison > 0 && !p.poisoned) { g.fillStyle(0x2a3a20, 1).fillRect(10, poY, 120, poH); g.fillStyle(0x9ab84a, 1).fillRect(10, poY, Math.round(120 * p.poison / POISON.max), poH); }
     if (p.poisoned) g.fillStyle(0x8aa040, 1).fillRect(10, 10, Math.round(120 * (p.hp / PLAYER.maxHp)), 6);
     const pouch = [p.herbCap > 0 ? t("hud.herbs", { n: p.herbs, cap: p.herbCap }) : "", p.antidoteCap > 0 ? t("hud.antidotes", { n: p.antidotes, cap: p.antidoteCap }) : ""].filter(Boolean);
     this.hudText.setText(pouch.join(" · ")); // the pouch appears with the first herb
@@ -227,19 +239,50 @@ export class UIScene extends Phaser.Scene {
     if (st.reGiu) {
       const left = Math.max(0, st.reGiuReady - st.sim);
       this.maIcon.setAlpha(left > 0 ? 0.3 : 1).setX(KIT.id === "prologue" ? 142 : KIT.id === "co" ? 178 : 174);
-      if (left > 0) g.fillStyle(0x7ee08a, 1).fillRect(this.maIcon.x - 6, 23, Math.round(12 * (1 - left / RE_GIU.cooldownMs)), 1);
+      if (left > 0) g.fillStyle(0x7ee08a, 1).fillRect(this.maIcon.x - 6, compact ? 21 : 23, Math.round(12 * (1 - left / RE_GIU.cooldownMs)), 1);
     }
+    if (this.hudMode === "fade") this.fadeUnderBoss(dtMs);
     const boss = st.boss;
     if (this.bossShown && boss && boss.isAlive()) {
       const ratio = boss.hp / boss.maxHp;
       this.bossTrail = this.bossTrail > ratio ? Math.max(ratio, this.bossTrail - (dtMs / 1000) * 0.35) : ratio;
       const w = 260, x = (VIEW.width - w) / 2, y = VIEW.height - this.stripH - 9;
       this.bossName.setY(y - 20);
-      g.fillStyle(PALETTE.panel, 0.8).fillRect(x - 2, y - 2, w + 4, 8);
-      g.fillStyle(0x3a2a2a, 1).fillRect(x, y, w, 4);
-      g.fillStyle(0xebe6dc, 1).fillRect(x, y, Math.round(w * this.bossTrail), 4);
-      g.fillStyle(0x7fa65a, 1).fillRect(x, y, Math.round(w * ratio), 4);
+      const gb = this.bossG ?? g; // fade (trial): the boss bar is drawn apart, so it never fades with the top HUD
+      gb.fillStyle(PALETTE.panel, 0.8).fillRect(x - 2, y - 2, w + 4, 8);
+      gb.fillStyle(0x3a2a2a, 1).fillRect(x, y, w, 4);
+      gb.fillStyle(0xebe6dc, 1).fillRect(x, y, Math.round(w * this.bossTrail), 4);
+      gb.fillStyle(0x7fa65a, 1).fillRect(x, y, Math.round(w * ratio), 4);
     }
+  }
+
+  /**
+   * HUD prototype `&hud=fade` (art trial only): while the boss's drawn silhouette reaches into the top-left HUD, the bars
+   * and counters fade to 35% so its crown shows through; they come back as it leaves. The boss's opaque bounds per frame
+   * are measured once per texture and cached.
+   */
+  private fadeUnderBoss(dtMs: number): void {
+    const st = this.stage!, b = st.boss, cam = st.cameras.main;
+    let over = false;
+    if (b && b.visible && b.active) {
+      const k = b.texture.key;
+      let r = this.opaque.get(k);
+      if (!r) {
+        const src = b.texture.getSourceImage() as HTMLImageElement | HTMLCanvasElement, c = document.createElement("canvas");
+        c.width = src.width; c.height = src.height; const cx = c.getContext("2d")!; cx.drawImage(src, 0, 0);
+        const d = cx.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+        for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        r = new Phaser.Geom.Rectangle(x0, y0, Math.max(0, x1 - x0 + 1), Math.max(0, y1 - y0 + 1)); this.opaque.set(k, r);
+      }
+      const left = b.x - b.displayOriginX - cam.scrollX, top = b.y - b.displayOriginY - cam.scrollY;
+      const rx = b.flipX ? left + b.width - r.right : left + r.x, ry = top + r.y;
+      const hudR = this.hudText.text ? Math.max(this.hudText.x + this.hudText.width, 180) : 180;
+      over = rx < hudR && rx + r.width > 8 && ry < 46 && ry + r.height > 8;
+    }
+    this.hudAlpha += ((over ? 0.35 : 1) - this.hudAlpha) * Math.min(1, dtMs / 120);
+    this.hud.setAlpha(this.hudAlpha); this.hudText.setAlpha(this.hudAlpha);
+    this.maIcon.setAlpha(this.maIcon.alpha * this.hudAlpha);
+    this.bossG?.clear();
   }
 }
 

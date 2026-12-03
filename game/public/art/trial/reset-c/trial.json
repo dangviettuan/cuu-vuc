@@ -24,6 +24,15 @@
    ],
    "file": "arena-wide-{n}x.png",
    "source": "master.png crop (0,142)-(1672,826), uniform scale 660/1672 per view px (1x); 3x is upsampled 1.18x from the master. Framing candidate for the arena-wide plate: it loses the top of the light well."
+  },
+  "e1": {
+   "x": 300,
+   "width": 680,
+   "scales": [
+    3
+   ],
+   "file": "../environment-e1/thanh-moc-arena-e1-3x.png",
+   "source": "cuuvuc-environment-e1.zip (SHA-256 622befe2…94e6), runtime/thanh-moc-arena-e1-3x.png unchanged: 2040×810, world x 300–980 (exclusive), y 0–270, painted floor estimated at y 214. Only a 3× export: at zoom 1 and 2 it is filtered down."
   }
  },
  "atlases": [
