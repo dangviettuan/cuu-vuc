@@ -204,6 +204,8 @@ E1 extends these into a teal-green full-RGB range (§2).
 
 ## 9. Recipe template: Qwen-Image-Edit-2511 (mflux 0.24.0)
 
+> **Lead note (2026-12-04): this backend is superseded.** Qwen-Image-Edit-2511 doesn't fit this Mac (ledger, probe 1). Production runs on **FLUX.2 [klein] 4B** (rev `e7b7dc27`): `mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --steps 4 --guidance 1.0 --image-paths … --seed …`, one job at a time inside the `~/cuuvuc-imagegen/gpu.lock` mutex. The canvas, reference-slot and cutout steps below still apply. Use 4 steps, not 30; post-processing as ledger D-3.
+
 The backend was installed by the lead (ledger, B-1). This card does not run it. The flags below come from `mflux-generate-qwen-edit --help` (read 2026-12-03), and nothing beyond them is assumed.
 - **RGBA output is not offered by this CLI:** no flag for it. Use a key background and a deterministic cutout. If the lead's probe shows RGBA output, record it and drop the key step.
 
