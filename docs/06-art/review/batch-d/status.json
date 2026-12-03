@@ -1,0 +1,2036 @@
+{
+ "url": "quick=1&stage=ch1-boss-mocGiac&kit=kiem&seed=7&art=reset-c&boss=d",
+ "fixture": false,
+ "installed": true,
+ "states": {
+  "mg_idle0": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "idle"
+   ]
+  },
+  "mg_idle1": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "idle"
+   ]
+  },
+  "mg_walk0": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "walk"
+   ]
+  },
+  "mg_walk1": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "walk"
+   ]
+  },
+  "mg_walk2": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "walk"
+   ]
+  },
+  "mg_walk3": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "walk"
+   ]
+  },
+  "mg_low": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "sweep / fury: tell, active, recovery",
+    "charge: tell, active"
+   ]
+  },
+  "mg_sweep": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "sweep / fury: tell, active, recovery"
+   ]
+  },
+  "mg_rear": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "roots: tell, active"
+   ]
+  },
+  "mg_stomp": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "roots: tell, active"
+   ]
+  },
+  "mg_charge": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "charge: tell, active"
+   ]
+  },
+  "mg_bleed": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "bleed (phase 2)"
+   ]
+  },
+  "mg_bow": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "recognition beat (phase 3)"
+   ]
+  },
+  "mg_hurt": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "hurt"
+   ]
+  },
+  "mg_stun": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "stun / stagger"
+   ]
+  },
+  "mg_down": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "defeat"
+   ]
+  }
+ },
+ "stills": {
+  "arena-locks.1x": [],
+  "mg_walk2.1x": [],
+  "mg_low.1x": [],
+  "tell-mg_rear.1x": [],
+  "mg_idle0.1x": [],
+  "active-mg_stomp.1x": [],
+  "tell-mg_low.1x": [],
+  "mg_idle1.1x": [],
+  "mg_walk0.1x": [],
+  "mg_walk1.1x": [],
+  "active-mg_low.1x": [],
+  "mg_walk3.1x": [],
+  "active-mg_charge.1x": [],
+  "active-mg_rear.1x": [],
+  "mg_hurt.1x": [],
+  "mg_stun.1x": [],
+  "active-mg_sweep.1x": [],
+  "tell-mg_bleed.1x": [],
+  "mg_bow.1x": [],
+  "mg_down.1x": [],
+  "arena-locks.3x": [
+   "arena-locks.3x.antlers.png",
+   "arena-locks.3x.head.png",
+   "arena-locks.3x.torso.png",
+   "arena-locks.3x.legs.png"
+  ],
+  "mg_walk3.3x": [
+   "mg_walk3.3x.antlers.png",
+   "mg_walk3.3x.head.png",
+   "mg_walk3.3x.torso.png",
+   "mg_walk3.3x.legs.png"
+  ],
+  "mg_low.3x": [
+   "mg_low.3x.antlers.png",
+   "mg_low.3x.head.png",
+   "mg_low.3x.torso.png",
+   "mg_low.3x.legs.png"
+  ],
+  "mg_idle0.3x": [
+   "mg_idle0.3x.antlers.png",
+   "mg_idle0.3x.head.png",
+   "mg_idle0.3x.torso.png",
+   "mg_idle0.3x.legs.png"
+  ],
+  "tell-mg_rear.3x": [
+   "tell-mg_rear.3x.antlers.png",
+   "tell-mg_rear.3x.head.png",
+   "tell-mg_rear.3x.torso.png",
+   "tell-mg_rear.3x.legs.png"
+  ],
+  "mg_idle1.3x": [
+   "mg_idle1.3x.antlers.png",
+   "mg_idle1.3x.head.png",
+   "mg_idle1.3x.torso.png",
+   "mg_idle1.3x.legs.png"
+  ],
+  "tell-mg_low.3x": [
+   "tell-mg_low.3x.antlers.png",
+   "tell-mg_low.3x.head.png",
+   "tell-mg_low.3x.torso.png",
+   "tell-mg_low.3x.legs.png"
+  ],
+  "mg_walk1.3x": [
+   "mg_walk1.3x.antlers.png",
+   "mg_walk1.3x.head.png",
+   "mg_walk1.3x.torso.png",
+   "mg_walk1.3x.legs.png"
+  ],
+  "active-mg_low.3x": [
+   "active-mg_low.3x.antlers.png",
+   "active-mg_low.3x.head.png",
+   "active-mg_low.3x.torso.png",
+   "active-mg_low.3x.legs.png"
+  ],
+  "active-mg_charge.3x": [
+   "active-mg_charge.3x.antlers.png",
+   "active-mg_charge.3x.head.png",
+   "active-mg_charge.3x.torso.png",
+   "active-mg_charge.3x.legs.png"
+  ],
+  "mg_walk0.3x": [
+   "mg_walk0.3x.antlers.png",
+   "mg_walk0.3x.head.png",
+   "mg_walk0.3x.torso.png",
+   "mg_walk0.3x.legs.png"
+  ],
+  "active-mg_stomp.3x": [
+   "active-mg_stomp.3x.antlers.png",
+   "active-mg_stomp.3x.head.png",
+   "active-mg_stomp.3x.torso.png",
+   "active-mg_stomp.3x.legs.png"
+  ],
+  "mg_stomp.3x": [
+   "mg_stomp.3x.antlers.png",
+   "mg_stomp.3x.head.png",
+   "mg_stomp.3x.torso.png",
+   "mg_stomp.3x.legs.png"
+  ],
+  "active-mg_sweep.3x": [
+   "active-mg_sweep.3x.antlers.png",
+   "active-mg_sweep.3x.head.png",
+   "active-mg_sweep.3x.torso.png",
+   "active-mg_sweep.3x.legs.png"
+  ],
+  "mg_stun.3x": [
+   "mg_stun.3x.antlers.png",
+   "mg_stun.3x.head.png",
+   "mg_stun.3x.torso.png",
+   "mg_stun.3x.legs.png"
+  ],
+  "active-mg_rear.3x": [
+   "active-mg_rear.3x.antlers.png",
+   "active-mg_rear.3x.head.png",
+   "active-mg_rear.3x.torso.png",
+   "active-mg_rear.3x.legs.png"
+  ],
+  "mg_walk2.3x": [
+   "mg_walk2.3x.antlers.png",
+   "mg_walk2.3x.head.png",
+   "mg_walk2.3x.torso.png",
+   "mg_walk2.3x.legs.png"
+  ],
+  "tell-mg_bleed.3x": [
+   "tell-mg_bleed.3x.antlers.png",
+   "tell-mg_bleed.3x.head.png",
+   "tell-mg_bleed.3x.torso.png",
+   "tell-mg_bleed.3x.legs.png"
+  ],
+  "mg_hurt.3x": [
+   "mg_hurt.3x.antlers.png",
+   "mg_hurt.3x.head.png",
+   "mg_hurt.3x.torso.png",
+   "mg_hurt.3x.legs.png"
+  ],
+  "mg_bow.3x": [
+   "mg_bow.3x.antlers.png",
+   "mg_bow.3x.head.png",
+   "mg_bow.3x.torso.png",
+   "mg_bow.3x.legs.png"
+  ],
+  "mg_down.3x": [
+   "mg_down.3x.antlers.png",
+   "mg_down.3x.head.png",
+   "mg_down.3x.torso.png",
+   "mg_down.3x.legs.png"
+  ]
+ },
+ "clips": {
+  "idle": [
+   11.21,
+   13.71
+  ],
+  "walk": [
+   11.01,
+   16.01
+  ],
+  "sweep": [
+   22.16,
+   27.16
+  ],
+  "charge": [
+   83.01,
+   88.01
+  ],
+  "roots": [
+   39.79,
+   44.79
+  ],
+  "bleed": [
+   156.5,
+   161.5
+  ],
+  "stun": [
+   126.47,
+   131.47
+  ],
+  "bow": [
+   172.57,
+   177.57
+  ],
+  "down": [
+   180.55,
+   183.45
+  ]
+ },
+ "log": [
+  {
+   "t": 1.57,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 1.69,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 2.01,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 2.33,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 2.64,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 2.96,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 3.29,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 3.61,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 3.93,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 4.24,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 4.56,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 10.74,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 11.06,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 11.21,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 11.33,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 11.46,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 11.59,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 11.73,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 11.86,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 11.98,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 12.11,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 18.42,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 18.54,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 18.66,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 18.79,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 18.93,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 19.03,
+   "state": "tell",
+   "frame": "mg_walk0",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 19.04,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 19.89,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 19.91,
+   "state": "active",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 20.88,
+   "state": "recover",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 20.89,
+   "state": "recover",
+   "frame": "mg_idle1",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 21.79,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 21.81,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 21.93,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 22.01,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 22.14,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 22.31,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 22.54,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 22.56,
+   "state": "tell",
+   "frame": "mg_walk0",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 22.58,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 23.29,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 23.38,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 23.61,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 23.63,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 30.57,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 30.58,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 30.61,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 30.78,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 30.94,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 31.26,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 31.32,
+   "state": "tell",
+   "frame": "mg_idle1",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 31.34,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 31.99,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 32.01,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 32.21,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 32.23,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 39.42,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 39.74,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 40.06,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 40.19,
+   "state": "tell",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 40.21,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 46.69,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 46.71,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 46.89,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 46.91,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 47.67,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 47.99,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 54.06,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 54.19,
+   "state": "tell",
+   "frame": "mg_idle0",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 54.21,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 54.93,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 55.01,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 55.24,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 55.26,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 55.96,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 56.27,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 56.59,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 56.72,
+   "state": "tell",
+   "frame": "mg_idle0",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 56.74,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 63.22,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 63.31,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 63.54,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 63.56,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 64.26,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 64.32,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 64.44,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 70.61,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 70.74,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 70.79,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 71.06,
+   "state": "tell",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 71.07,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 71.72,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 71.74,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 71.94,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 71.96,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 72.72,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 72.74,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 72.86,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 72.87,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 73.12,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 73.24,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 73.96,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 79.91,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 80.14,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 80.16,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 80.81,
+   "state": "recover",
+   "frame": "mg_hurt",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 80.82,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 80.86,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 80.87,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 80.99,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 81.12,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 81.17,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 81.49,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 81.62,
+   "state": "tell",
+   "frame": "mg_idle1",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 81.64,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 82.36,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 82.44,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 82.67,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 82.69,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 83.39,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 83.41,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 84.26,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 84.34,
+   "state": "active",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 90.95,
+   "state": "recover",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 90.97,
+   "state": "recover",
+   "frame": "mg_idle1",
+   "move": "charge",
+   "phase": 1
+  },
+  {
+   "t": 91.87,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 91.89,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 97.89,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 98.02,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 98.34,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 98.52,
+   "state": "tell",
+   "frame": "mg_idle1",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 98.54,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 99.26,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 99.34,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 99.57,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 99.59,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 100.29,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 100.31,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 100.96,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 100.97,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 106.94,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 106.95,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 107.71,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 108.02,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 108.34,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 108.41,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 108.47,
+   "state": "tell",
+   "frame": "mg_hurt",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 108.49,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 109.14,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 109.16,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 109.34,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 115.23,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 115.97,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 116.29,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 116.61,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 116.64,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 116.74,
+   "state": "tell",
+   "frame": "mg_hurt",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 116.75,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 117.47,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 117.56,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 123.61,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 123.62,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 124.32,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 124.64,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 124.95,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 125.09,
+   "state": "tell",
+   "frame": "mg_idle0",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 125.1,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 125.82,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 125.9,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 126.14,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 126.16,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 126.86,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 126.87,
+   "state": "stun",
+   "frame": "mg_stun",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 133.52,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 133.84,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 134.15,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 134.29,
+   "state": "tell",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 134.3,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 134.96,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 140.93,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 141.1,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 141.12,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1
+  },
+  {
+   "t": 141.89,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 142.2,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 142.52,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 142.65,
+   "state": "tell",
+   "frame": "mg_idle0",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 142.67,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 143.39,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 143.47,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 143.7,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 143.72,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 144.32,
+   "state": "recover",
+   "frame": "mg_hurt",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 144.34,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1
+  },
+  {
+   "t": 144.42,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 144.74,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 145.05,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1
+  },
+  {
+   "t": 145.09,
+   "state": "tell",
+   "frame": "mg_idle0",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 145.1,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 145.7,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 145.72,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 146.02,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 146.04,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 146.24,
+   "state": "recover",
+   "frame": "mg_hurt",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 146.3,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 146.67,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 146.69,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 146.8,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 146.94,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 153,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 153.14,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 153.24,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 153.25,
+   "state": "tell",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 153.27,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 153.82,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 153.84,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 154.02,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 154.04,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 154.69,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 155,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 155.24,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 155.34,
+   "state": "tell",
+   "frame": "mg_walk0",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 155.35,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 155.95,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 156.04,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 156.27,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 156.29,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 156.87,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 156.9,
+   "state": "tell",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2
+  },
+  {
+   "t": 163.47,
+   "state": "active",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2
+  },
+  {
+   "t": 163.69,
+   "state": "recover",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2
+  },
+  {
+   "t": 163.7,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "bleed",
+   "phase": 2
+  },
+  {
+   "t": 164.45,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 164.55,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 170.47,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 170.79,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 170.85,
+   "state": "tell",
+   "frame": "mg_idle1",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 170.87,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 171.42,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 171.44,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 171.64,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 171.65,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 2
+  },
+  {
+   "t": 172.3,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 172.62,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 172.94,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2
+  },
+  {
+   "t": 172.95,
+   "state": "tell",
+   "frame": "mg_idle0",
+   "move": "sweep",
+   "phase": 2
+  },
+  {
+   "t": 172.97,
+   "state": "beat",
+   "frame": "mg_bow",
+   "move": null,
+   "phase": 3
+  },
+  {
+   "t": 180.95,
+   "state": "down",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 3
+  },
+  {
+   "t": 181.25,
+   "state": "down",
+   "frame": "mg_down",
+   "move": null,
+   "phase": 3
+  }
+ ],
+ "errors": []
+}

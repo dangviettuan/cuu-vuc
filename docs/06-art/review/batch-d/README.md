@@ -1,54 +1,95 @@
-# Batch D: Mộc Giác review path
+# Batch D: Mộc Giác candidate in the Reset C arena
 
-Issue #12, branch `art/reset-c-arena` (draft PR #14). **The Batch D art has not been delivered yet.** This folder holds the review path, ready for it. Until the art pack arrives, `&boss=d` shows the v0.9 boss, and nothing here is a boss candidate.
+Issue #12, branch `art/reset-c-arena` (draft PR #14). **This is a candidate, not production art, and nothing here is merged.** All 16 boss states run in the real game behind an opt-in flag. Without the flag, the game and `main` are unchanged.
 
-## How it works
+**Source.** `cuuvuc-art-batch-d.zip`. Its SHA-256 matches the issue (`7c0749ea…2175`), and so do all 7 per-file checksums. The copied files are unchanged: `node game/art/trial/batch-d/verify.cjs` checks them.
+- The runtime atlas is in `game/public/art/trial/batch-d/`.
+- The master, pose sheet, contact sheet, validation and the pack's README are in `game/art/trial/batch-d/pack/`.
 
-- **Flag.** `?quick=1&stage=ch1-boss-mocGiac&kit=kiem&art=reset-c&boss=d` puts the candidate in the Reset C arena. `?art=reset-c` on its own is unchanged. Add `&arena=wide` for the arena-wide plate.
-- **Review pages.** `?arttrial=reset-c&boss=d` adds two pages:
-  - **One state in the arena:** the state on the plate where the fight puts it, facing the hero, with its hurtbox, and its hitbox on an active frame. S cycles the 16 states, V shows the v0.9 frame instead, and `&state=sweep` opens a given state.
-  - **Contact sheet:** all 16 states at quarter size, for judging silhouettes.
-- **All or nothing.** The candidate is used only if all 16 `mg_*` frames load. If one is missing or the files are absent, the whole v0.9 boss stays, so the game never draws two styles at once. This is tested with a throwaway test atlas, which is never shipped.
-- **Unchanged:** physics, timings, hitboxes, balance, camera, the production manifest and `main`. Only the frames' pixels change.
+## How to look at it
 
-## The frame contract
-
-This is what the art has to be: see `game/public/art/trial/batch-d/trial.json`.
-
-- **Files:** `mocgiac-d.png` and `mocgiac-d.json` (a Phaser atlas, hash or array format) in `game/public/art/trial/batch-d/`. Frame names must be exactly the 16 keys below.
-- **Cells:** 400×270. The feet rest on the last row. The boss faces right (the game mirrors it to face the hero).
-- **Hurtbox:** stays 150×100 at (107, 170) in the cell. The art should fill it; the box doesn't change.
-- **Optional label per frame:** `"kind": "drawn" | "derived" | "placeholder"` in the manifest. It is reported per state.
-
-| Key | State | Used by |
-|---|---|---|
-| `mg_idle0`, `mg_idle1` | Idle, breathing | idle |
-| `mg_walk0`–`mg_walk3` | Walk cycle | walk |
-| `mg_low` | Head low, antlers forward | the tell for sweep and charge, and the sweep's recovery |
-| `mg_sweep` | Antler sweep | sweep / fury, active. Hitbox from 60 px inside the body front to 90 px past it, 44 px high |
-| `mg_charge` | Charge | charge, active. Hitbox from 20 px inside the front to 40 px past it, 70 px high |
-| `mg_rear`, `mg_stomp` | Rearing, then the stomp | roots: tell, then active |
-| `mg_bleed` | Veins burst | phase 2 bleed |
-| `mg_bow` | Head lowered to his chest | phase 3 recognition beat |
-| `mg_hurt`, `mg_stun`, `mg_down` | Hit, staggered or parried, collapsed | reactions and defeat |
-
-## Evidence, once the art is here
-
-`node game/art/trial/batch-d/capture-boss.cjs` (with a build served) writes the following into this folder:
-
-- `status.md` / `status.json`: for each state, whether it is the candidate's (with its label) or the v0.9 one, and which moves use it;
-- `stills/`: the boss in the arena at 1× and 3×: as the arena locks, at its first telegraph and active frame, and at the first frame of every other state the fight reaches;
-- `crops/`: from each 3× still, the antlers, head, torso and rune, and legs;
-- `video/`: idle, locomotion and attack clips at 3×, cut from one recorded fight.
-
-The script has been dry-run against the test atlas to check that crops land on the boss and that the clips cut correctly. That output is not evidence and is not committed.
-
-## Acceptance (Batch D handoff), status
-
-| Criterion | Status |
+| URL (on a local build) | What you see |
 |---|---|
-| Mộc Giác matches the approved Thanh Mộc concept | Not started: no art |
-| Strong, readable silhouette in gameplay | Not started: no art |
-| Antler asymmetry reads at gameplay zoom | Not started: no art |
-| No longer clashes badly with the painted arena | Not started: no art |
-| Runtime opt-in and non-destructive to `main` | **Pass** (see `docs/06-art/review/reset-c/README.md`, Tests) |
+| `?quick=1&stage=ch1-boss-mocGiac&kit=kiem&art=reset-c&boss=d` | The fight with the Batch D Mộc Giác in the Reset C arena |
+| the same, plus `&arena=wide` | The same on the arena-wide plate |
+| `?arttrial=reset-c&boss=d&page=8` | One state on the plate, facing the hero, with its hurtbox (green) and, on an active frame, its hitbox (orange). S cycles the states, V shows the v0.9 frame; `&state=rear` opens a given one |
+| `?arttrial=reset-c&boss=d&page=9` | All 16 states at quarter size |
+
+## Integration
+
+- **Install.** All 16 `mg_*` keys go in together, or none do; if any frame is missing, the whole v0.9 boss stays. Tested: the delivered atlas, a missing atlas, and a 15-of-16 test atlas.
+- **Facing (registration fix, documented).** The pack draws Mộc Giác facing **left**, while the game's boss frames face **right** (the game mirrors them toward the hero). Used as delivered, it would have faced away from the hero in every fight. Each frame is mirrored once at load. That is a lossless flip: a check confirms every texture equals its atlas cell mirrored, pixel for pixel. Nothing is redrawn, shifted or scaled.
+- **Registration.** Checked against the unchanged hurtbox (150×100 at cell (107, 170)); no shift was needed.
+  - Every frame's feet reach the baseline (row 269).
+  - Mirrored, the body mass sits within about 15 px of the hurtbox centre in the standing poses. In the low poses (low, bow, sweep, down) it sits 35–70 px forward, as the head comes down.
+  - The head and antlers reach about 70 px past the body front, as with v0.9.
+- **Unchanged:** physics, hitboxes, timings, camera, balance, the production manifest and default mode (Tests).
+
+## The 16 states
+
+Every state is the candidate's art ("generated candidate" in the pack). None is v0.9, derived or repeated. Clips, stills and crops for each are listed under Evidence.
+
+| Key | Used by | In game | Verdict |
+|---|---|---|---|
+| `mg_idle0` | idle | Strong silhouette; the rune and face read. Antler crown 29 px above the view | **Repaint: fit the height** |
+| `mg_idle1` | idle | Antler branches differ in shape from `idle0`, so the idle loop flickers. Crown 19 px above the view | **Repaint: match idle0's antlers, fit the height** |
+| `mg_walk0`–`mg_walk3` | walk | Four distinct poses, but:<br>• the rearmost hoof stays planted in all four frames (x 111–119 at the baseline), so the cycle shuffles rather than walks;<br>• the antler branches change shape every frame;<br>• crowns 16–28 px above the view | **Repaint: a true four-beat cycle, the same antlers in every frame, fit the height** |
+| `mg_low` | tell for the sweep and the charge; sweep recovery | Head down, antlers forward: a clear tell. (The sweep and the charge share this tell by design of the 16-key contract, so the two attacks look the same before they start) | Pass |
+| `mg_sweep` | sweep / fury, active | Reads as a forward lunge. The antlers stay at head height, above the sweep's hitbox (44 px from the ground); the forelegs and muzzle are inside it. The antler tips end about 10 px past the hitbox front | **Repaint: antlers swung low across the hitbox** |
+| `mg_charge` | charge, active | A leap with one hoof down, which is fine. But the forelegs and head reach about 35 px past the charge hitbox's front, so it looks as if it hits before it does | **Repaint: pull the reach back, or confirm hitbox design (not changed here)** |
+| `mg_rear` | roots, tell | The rearing pose reads, but its head and antlers are 40 px above the view (12% of the frame), under the HUD. The tell loses its most important part (`stills/tell-mg_rear.3x.png`) | **Repaint: fit the height (top ≥ row 56)** |
+| `mg_stomp` | roots, active | All four hooves planted, like a stand: no visible impact for the attack that raises roots | **Repaint: a hoof striking the ground** |
+| `mg_bleed` | phase 2 bleed | Ember cracks over the body and the charred antler glowing: a strong phase cue. Crown 13 px above the view | Pass (fit the height when repainting the set) |
+| `mg_bow` | phase 3 recognition beat | Head lowered, crouched: reads as the beat | Pass |
+| `mg_hurt` | hit | Head up, mouth open. Crown 15 px above the view | Pass (fit the height) |
+| `mg_stun` | stagger / parried | Reads; fully on screen | Pass |
+| `mg_down` | defeat | Collapsed, antlers on the ground; reads at 1× | Pass |
+
+**The whole set:**
+1. **Too tall for the view.** The view has 214 px above the ground line. The standing poses are up to 254 px tall, antlers included (`mg_rear` 254, `mg_idle0` 243, the walk frames 230–242), so the crowns are cut by the screen edge and covered by the HUD. The camera stays as it is. Fitting would need the art: about 205 px standing height including the antlers, or about 0.85 of the current size.
+2. **Antler geometry varies between frames.** The branch shapes differ from pose to pose (the pack's README warns of this), which is visible in motion in idle and walk.
+3. **Pixel density.** The atlas is a 0.85 nearest-neighbour reduction of a generated sheet, so at 3× each art pixel is 3×3 device pixels: chunkier than the plate, finer than the hero. The pack's README confirms 3× is an upscale.
+4. **Colour.** About 19,000 colours per frame: full RGB, the proposed exception. No #C8323C pixels; the ribbons are a darker crimson (1 pixel in the whole atlas is within 24 RGB steps of the reserved red). The red cracks in `mg_bleed` are the art-direction exception the pack asks about.
+5. **Against this plate.** The pale bark-and-stone body reads very well against the darker plate. The charred antler is dark brown over the plate's dark trunks and the treehouse roof, so it reads mostly through its ribbons. The flowering antler merges with the canopy at 1× (`stills/*.1x.png`, `crops/*.antlers.png`).
+
+## Acceptance (Batch D handoff)
+
+The owner decides; this is my read of the evidence.
+
+| Criterion | Read |
+|---|---|
+| Matches the approved Thanh Mộc concept | **Largely.** The asymmetric antlers (flowering and charred, with ribbons), runes, moss, bark and stone are all there. Proportions and antler shapes vary between poses. |
+| Strong silhouette in gameplay | **Yes in 12 of 16 states.** Not in `mg_rear` (head off screen) or `mg_stomp` (no impact); weakened in idle and walk by the clipped crowns. |
+| Antler asymmetry reads at gameplay zoom | **Partly.** Clear at 3×. At 1× it is carried by the ribbons, and both antlers lose contrast against this plate. |
+| No longer clashes with the painted arena | **Yes.** It sits in the scene (`stills/mg_idle0.3x.png`); the v0.9 boss did not. |
+| Opt-in and non-destructive to `main` | **Pass** (Tests). |
+
+**Return to the art owner for repaint:**
+- `mg_rear`, `mg_stomp`, `mg_sweep`, `mg_charge`;
+- `mg_walk0`–`3` (as a set);
+- `mg_idle1`;
+- the standing height of the whole set.
+
+Nothing was redrawn here.
+
+## Evidence
+
+Written by `node game/art/trial/batch-d/capture-boss.cjs`, from the real build, GPU, Kiếm Khách.
+
+- `status.md` / `status.json`: per-state source and moves, the clips' time spans, and the boss's frame-by-frame state log.
+- `stills/`: in-game, at 1× (480×270) for every state reached, and 3× (1440×810) for the key ones. Names: `tell-mg_low`, `active-mg_sweep`, `mg_bow`…
+- `crops/`: from each 3× still, the antlers, head, torso and rune, and legs, cut from the boss's on-screen bounds.
+- `boxes/`: each of the 16 states on the plate with its hurtbox and hitbox (1×), and the 16-state sheet at 3×.
+- `video/`: 3× clips of idle, walk, sweep, charge, roots (rear and stomp), bleed, stun, the phase-3 bow and down.
+
+The session plays the fight with the keyboard. Some steps are DEBUG-ASSISTED, as in `playtest/ci-smoke.cjs`; each move then runs with its own timings and hitboxes:
+- each move is started once, after a free fight;
+- the boss's HP is set to reach phases 2 and 3;
+- a finishing hit brings the defeat;
+- the hero's HP is held at 60 so the arena stays locked.
+
+Transitional single frames, where a started move still shows the previous walk or idle frame for one frame, are left out of the stills.
+
+## Tests
+
+Running on code commit `eebe2dd`: default and `art=reset-c&boss=d` CI suites, trial checks, texture regression. Results will be added here and on PR #14. Already passed on this commit's build: the boss checks in `trial-checks.cjs` (delivered frames exact, missing atlas and 15-of-16 fall back to v0.9).
