@@ -23,9 +23,11 @@
  *    weapon (65/65/65/66/47, as the W0-2 inventory when present) and the generated anchor (the hero's body); a complete
  *    set puts every key on (pixel for pixel) and rebuilds the outlines from it, only for the weapons it covers (the other
  *    kits keep their generated hero), and wins over `&chars=b`; a larger declared cell is placed on the anchor (frame
- *    offsets, on screen) with the sprite's size, origin and body unchanged; one key missing, an extra or not-shown key,
- *    an unknown weapon, a bad anchor, a frame missing from the atlas, a wrong cell size, a missing or corrupt atlas, or
- *    no files at all: none of it, the generated character as before, a warning. Wrong flag values (`hero=bogus`,
+ *    offsets; on screen in WebGL and Canvas, facing right and left) with the sprite's size, origin and body unchanged;
+ *    one key missing, an extra or not-shown key, an unknown weapon, a bad anchor, a non-boolean mirror, a frame missing
+ *    from the atlas or outside its image, a transparent frame, a wrong cell size, a missing or corrupt atlas, a
+ *    trial.json answered with index.html or 404, or no files at all: none of it, the generated character as before,
+ *    one warning, no page error. Required keys = the W0-2 contract inventory (SKIP when absent). Wrong flag values (`hero=bogus`,
  *    `hero=`, `hero=C1`, no Reset C) are no set and fetch nothing. And art/trial/validate-atlas.cjs passes valid
  *    fixtures (also in a larger cell) and reports each defect of a broken one.
  *
@@ -153,6 +155,7 @@ async function characterSetChecks(browser) {
   const KITW = { prologue: "knife", kiem: "sword", anh: "twin", linh: "staff", co: "crossbow" };
   const page = await browser.newPage({ viewport: { width: 480, height: 270 } });
   const warns = []; page.on("console", (m) => { if (m.type() === "warning" && m.text().includes("art trial")) warns.push(m.text()); });
+  const pageErrors = []; page.on("pageerror", (e) => pageErrors.push(`${page.url().split("?")[1]}: ${e.message}`));
   const load = async (q) => { await page.goto(url(`quick=1&stage=ch1-boss-mocGiac&zoom=1&${q}`)); await stageReady(page); await page.waitForTimeout(200); return allHashes(page); };
   await page.goto(url("zoom=1")); await page.waitForFunction(() => window.__cuuVucCharacterSets, null, { timeout: 30000 });
   const contract = (k, w) => page.evaluate(({ k, w }) => window.__cuuVucCharacterSets.contract(k, w), { k, w });
@@ -168,14 +171,15 @@ async function characterSetChecks(browser) {
     const req = await page.evaluate(() => Object.fromEntries(window.__cuuVucCharacterSets.weapons.map((w) => [w, window.__cuuVucCharacterSets.required("hero", w)])));
     const counts = Object.fromEntries(Object.entries(req).map(([w, k]) => [w, k.length])), union = new Set(Object.values(req).flat());
     const want = { knife: 65, sword: 65, twin: 65, staff: 66, crossbow: 47 };
-    const inv = path.join(__dirname, "../../../docs/06-art/production/contracts/hero.json"); // on branches that have the W0-2 inventory
-    let invOk = true;
-    if (fs.existsSync(inv)) {
-      const h = JSON.parse(fs.readFileSync(inv, "utf8"));
-      invOk = Object.entries(KITW).every(([kit, w]) => JSON.stringify([...h.kits[kit].keysUsed].sort()) === JSON.stringify([...req[w]].sort()));
-    }
-    check(`hero required keys per weapon: ${JSON.stringify(counts)} (knife 65, sword 65, twin 65, staff 66, crossbow 47; 69 in all)${fs.existsSync(inv) ? ", the same keys as the contract inventory" : ""}`,
-      JSON.stringify(counts) === JSON.stringify(want) && union.size === 69 && invOk && diepKeys.length === 18);
+    check(`hero required keys per weapon: ${JSON.stringify(counts)} (knife 65, sword 65, twin 65, staff 66, crossbow 47; 69 in all); Diệp 18`,
+      JSON.stringify(counts) === JSON.stringify(want) && union.size === 69 && diepKeys.length === 18);
+    // the W0-2 contract inventory (docs/06-art/production/contracts): the same keys, kit by kit
+    const inv = path.join(__dirname, "../../../docs/06-art/production/contracts"), heroInv = path.join(inv, "hero.json"), diepInv = path.join(inv, "diep.json");
+    if (fs.existsSync(heroInv) && fs.existsSync(diepInv)) {
+      const h = JSON.parse(fs.readFileSync(heroInv, "utf8")), d = JSON.parse(fs.readFileSync(diepInv, "utf8")), sorted = (a) => JSON.stringify([...a].sort());
+      const diff = Object.entries(KITW).filter(([kit, w]) => sorted(h.kits[kit].keysUsed) !== sorted(req[w])).map(([kit]) => kit);
+      check("required keys = the contract inventory (hero.json kits.*.keysUsed for all 5 kits, diep.json keys)", !diff.length && sorted(Object.keys(d.keys)) === sorted(diepKeys), `differs: ${diff.join(", ")}`);
+    } else console.log(`SKIP required keys vs the contract inventory: ${path.relative(process.cwd(), inv)}/hero.json or diep.json not found on this branch`);
   }
   // the generated anchor: the hero's body (10×44 at (31, 28) in a 72×76 frame) is centred on x 36 with its feet on row 72
   {
@@ -254,15 +258,25 @@ async function characterSetChecks(browser) {
       swordKeys.every((k) => h[k] === wideHero.hashes.sword[k]) && diepKeys.every((k) => h[k] === wideDiep.hashes[""][k]) && !ol.bad.length && inst.hero && inst.diep && !warns.length,
       `${st.hero.join(" ")} | ${st.diep.join(" ")} ${warns[0] ?? ""}`);
     check("larger cell: the hero's size, display origin and Arcade body (size, offset, position) as with the generated frames", JSON.stringify(st.player) === JSON.stringify(baseP), `${st.player} vs ${baseP}`);
-    // on screen: the block is drawn about the anchor (sole 4 px above the sprite's foot, centre x on the sprite's x)
+    // on screen, in both renderers and both facings: the block (16 px wide, centred on the anchor) is drawn about the
+    // sprite's x, 10 px above its foot; a cell-centred placement (the offset ignored) would put it 10 px towards the back
     await serveFx(page, "hero-c1", wideHero);
-    await load("art=reset-c&hero=c1&kit=kiem");
-    const pos = await page.evaluate(() => { const s = window.__cuuVuc.scene.getScene("Stage"), p = s.player, c = s.cameras.main, r = window.__cuuVuc.canvas.getBoundingClientRect(); return { x: r.left + (p.x - c.scrollX) * c.zoom, y: r.top + (p.y - c.scrollY) * c.zoom, z: c.zoom }; });
-    const shot = png.decode(await page.screenshot()), at = (x, y) => [...shot.data.subarray((Math.round(y) * shot.w + Math.round(x)) * 4, (Math.round(y) * shot.w + Math.round(x)) * 4 + 3)].join();
     const id = 3 * 400, fxCol = [30 + (id & 63) * 3, 30 + ((id >> 6) & 63) * 3, 140].join(); // the flat fixture's colour (seed 3)
-    const inside = at(pos.x + 4 * pos.z, pos.y - 10 * pos.z), naive = at(pos.x - 14 * pos.z, pos.y - 10 * pos.z);
-    check("larger cell on screen: the set's block at the anchor (x +4, 10 px up), not where a cell-centred placement would put it (x -14)",
-      inside === fxCol && naive !== fxCol, `at anchor ${inside}, at -14 ${naive}, block ${fxCol}`);
+    for (const renderer of ["webgl", "canvas"]) {
+      await load(`art=reset-c&hero=c1&kit=kiem&renderer=${renderer}`);
+      for (const facing of [1, -1]) {
+        const pos = await page.evaluate(async (f) => {
+          const g = window.__cuuVuc, s = g.scene.getScene("Stage"), p = s.player;
+          p.facing = f; await new Promise((r) => setTimeout(r, 200));
+          const c = s.cameras.main, r = g.canvas.getBoundingClientRect();
+          return { x: r.left + (p.x - c.scrollX) * c.zoom, y: r.top + (p.y - c.scrollY) * c.zoom, z: c.zoom, flip: p.flipX, canvas: g.renderer.type === 1 };
+        }, facing);
+        const shot = png.decode(await page.screenshot()), at = (x, y) => [...shot.data.subarray((Math.round(y) * shot.w + Math.round(x)) * 4, (Math.round(y) * shot.w + Math.round(x)) * 4 + 3)].join();
+        const inside = at(pos.x + 4 * facing * pos.z, pos.y - 10 * pos.z), naive = at(pos.x - 14 * facing * pos.z, pos.y - 10 * pos.z);
+        check(`larger cell on screen, ${renderer}, facing ${facing > 0 ? "right" : "left"}: the set's block on the anchor (${4 * facing} px), not where a cell-centred placement would put it (${-14 * facing} px)`,
+          inside === fxCol && naive !== fxCol && pos.flip === (facing < 0) && pos.canvas === (renderer === "canvas"), `at anchor ${inside}, at ${-14 * facing} ${naive}, block ${fxCol}, flipX ${pos.flip}, canvas ${pos.canvas}`);
+      }
+    }
     await page.unrouteAll();
   }
 
@@ -280,22 +294,41 @@ async function characterSetChecks(browser) {
   { const fx = cloneFx(diep); fx.override[`${fx.atlas}.png`] = (r) => r.abort(); broken.push(["diep", "atlas missing", fx]); }
   { const fx = cloneFx(heroSword); fx.override[`${fx.atlas}.png`] = (r) => r.fulfill({ status: 200, contentType: "image/png", body: Buffer.from("not a png") }); broken.push(["hero", "atlas corrupt", fx]); }
   { const fx = cloneFx(diep); fx.override["trial.json"] = (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{ not json" }); broken.push(["diep", "manifest corrupt", fx]); }
+  { const fx = cloneFx(heroSword); fx.manifest.mirror = "yes"; broken.push(["hero", "mirror not a boolean", fx]); }
+  { const fx = cloneFx(diep); fx.manifest.mirror = 1; broken.push(["diep", "mirror not a boolean", fx]); }
+  { const fx = cloneFx(heroSword); fx.atlasJson.frames["sword/p_heal1"].frame.x = fx.img.w + 8; broken.push(["hero", "a frame outside its atlas image", fx]); }
+  { const fx = cloneFx(heroSword); fx.img = png.crop(fx.img, 0, 0, fx.img.w, fx.img.h - 76); broken.push(["hero", "an atlas image too short for its last row of frames", fx]); }
+  { const fx = cloneFx(heroSword), f = fx.atlasJson.frames["sword/p_idle0"].frame;
+    for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) fx.img.data.set([0, 0, 0, 0], ((f.y + y) * fx.img.w + f.x + x) * 4);
+    broken.push(["hero", "a fully transparent frame", fx]); }
+  { const fx = cloneFx(diep); fx.override["trial.json"] = (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><html><body>index</body></html>" }); broken.push(["diep", "trial.json answered with index.html (200)", fx]); }
   for (const [kind, what, fx] of broken) {
     warns.length = 0;
     await serveFx(page, `${kind}-c1`, fx);
-    const h = await load(`art=reset-c&${kind}=c1&kit=kiem`), inst = await installed();
+    const errs = pageErrors.length, h = await load(`art=reset-c&${kind}=c1&kit=kiem`), inst = await installed();
     const prefix = kind === "hero" ? "p_" : "d_", keys = Object.keys(base.kiem).filter((k) => k.startsWith(prefix) && !k.endsWith("_ol"));
-    const ok = keys.every((k) => h[k] === base.kiem[k]) && olSame(h, base.kiem, prefix) && inst[kind] === null && warns.length > 0;
-    check(`${kind}=c1, ${what}: none of the set, the generated ${kind === "hero" ? "hero" : "Diệp"} (every frame and outline), a warning`, ok, `${warns[0] ?? "no warning"}`);
+    const ok = keys.every((k) => h[k] === base.kiem[k]) && olSame(h, base.kiem, prefix) && inst[kind] === null && warns.length === 1 && pageErrors.length === errs;
+    check(`${kind}=c1, ${what}: none of the set, the generated ${kind === "hero" ? "hero" : "Diệp"} (every frame and outline), one warning, no page error`, ok,
+      `${warns[0] ?? "no warning"}${warns.length > 1 ? ` (+${warns.length - 1})` : ""}${pageErrors.length > errs ? ` | ${pageErrors.at(-1)}` : ""}`);
     await page.unrouteAll();
   }
   // the reserved ids with no files on the server: nothing changes
   {
+    // (the preview server answers the missing trial.json with index.html and status 200, a real host with a 404)
     warns.length = 0;
-    const h = await load("art=reset-c&hero=c1&diep=c1&kit=kiem"), inst = await installed();
+    const errs = pageErrors.length, h = await load("art=reset-c&hero=c1&diep=c1&kit=kiem"), inst = await installed();
     const wrong = compare(h, base.kiem, () => undefined, []);
-    check("hero=c1 + diep=c1 with no files delivered: every texture as without them, two warnings", !wrong.length && olSame(h, base.kiem, "p_") && olSame(h, base.kiem, "d_") && !inst.hero && !inst.diep && warns.length >= 2,
-      `${wrong.slice(0, 5).join(", ")} ${warns.length} warning(s)`);
+    check("hero=c1 + diep=c1 with no files delivered: every texture as without them, exactly two warnings (one per set), no page error",
+      !wrong.length && olSame(h, base.kiem, "p_") && olSame(h, base.kiem, "d_") && !inst.hero && !inst.diep && warns.length === 2 && pageErrors.length === errs,
+      `${wrong.slice(0, 5).join(", ")} ${warns.length} warning(s) ${pageErrors.slice(errs).join(" | ")}`);
+    for (const [what, route] of [["404", (r) => r.fulfill({ status: 404, body: "" })]]) {
+      await page.route("**/art/trial/hero-c1/**", route);
+      warns.length = 0;
+      const e2 = pageErrors.length, h2 = await load("art=reset-c&hero=c1&kit=kiem");
+      check(`hero=c1 with trial.json answered ${what}: the generated hero, one warning, no page error`, Object.keys(base.kiem).filter((k) => k.startsWith("p_")).every((k) => h2[k] === base.kiem[k]) && warns.length === 1 && pageErrors.length === e2,
+        `${warns.length} warning(s) ${pageErrors.slice(e2).join(" | ")}`);
+      await page.unrouteAll();
+    }
   }
   // wrong flag values: no set, nothing fetched (the complete fixtures are served, so a wrongly accepted flag would show)
   {
@@ -312,6 +345,7 @@ async function characterSetChecks(browser) {
     }
     await page.unrouteAll();
   }
+  check("no uncaught page error in any character-set run", !pageErrors.length, pageErrors.slice(0, 3).join(" | "));
   await page.close();
 
   // the validator: a valid fixture passes; a broken one fails with each defect reported against its key
@@ -327,6 +361,12 @@ async function characterSetChecks(browser) {
       writeFx(path.join(tmp, "good"), good);
       const g = run(path.join(tmp, "good"));
       check("validate-atlas: a complete fixture (red only inside its declared thread) passes", g.status === 0, g.stdout.split("\n").filter((l) => l.startsWith("FAIL")).slice(0, 3).join(" | ") || g.stderr.slice(0, 200));
+      // table columns: status, weapon, key, size, feet, feetX, alpha, red, dup
+      const cells = g.stdout.split("\n").filter((l) => /^ok +sword /.test(l)).map((l) => l.trim().split(/\s{2,}/)), fxOf = (k) => cells.find((c) => c[2] === k)?.[5];
+      const grounded = cells.filter((c) => c[5] !== "-").length;
+      check(`validate-atlas: the feet centre checked on grounded keys only (${grounded} of ${swordKeys.length} sword keys: idle on the anchor, run strides and air frames not checked)`,
+        fxOf("p_idle0") === "+0" && fxOf("p_run1") === "-" && fxOf("p_apex") === "-" && fxOf("p_death3") === "-" && grounded >= 30 && grounded < swordKeys.length,
+        `p_idle0 ${fxOf("p_idle0")}, p_run1 ${fxOf("p_run1")}, p_apex ${fxOf("p_apex")}`);
       const wide = charFixture("hero", { sword: swordC, staff: staffC }, 5, { cell: [100, 110], anchor: [40, 96] });
       writeFx(path.join(tmp, "wide"), wide);
       const wv = run(path.join(tmp, "wide"));
@@ -347,15 +387,20 @@ async function characterSetChecks(browser) {
       bad.manifest.frames.sword.p_bogus = { atlas: bad.atlas, frame: "sword/p_idle0" };                    // extra key
       bad.manifest.frames.sword.p_aim = { atlas: bad.atlas, frame: "sword/p_idle0" };                      // a key the sword kit never shows
       delete bad.manifest.provenance;
+      bad.manifest.mirror = "no";                                                                          // not a boolean
+      A["sword/p_heal1"].frame.x = W + 8;                                                                   // outside the atlas
+      { const f = at("p_idle2"), row = (y) => bad.img.data.slice(((f.y + y) * W + f.x) * 4, ((f.y + y) * W + f.x + f.w) * 4);
+        for (let y = 0; y < f.h; y++) { const r = row(y); bad.img.data.fill(0, ((f.y + y) * W + f.x) * 4, ((f.y + y) * W + f.x + f.w) * 4); bad.img.data.set(r.subarray(0, (f.w - 5) * 4), ((f.y + y) * W + f.x + 5) * 4); } } // feet 5 px forward
       writeFx(path.join(tmp, "bad"), bad);
       const b = run(path.join(tmp, "bad")), lines = b.stdout.split("\n"), row = (k, re) => lines.some((l) => l.startsWith("FAIL") && l.includes(` ${k} `) && re.test(l));
       const want = { "missing key p_idle1": row("p_idle1", /MISSING/), "soft alpha p_run0": row("p_run0", /soft px/), "feet p_run1": row("p_run1", /≠/),
         "red p_run2": row("p_run2", /#C8323C/), "duplicate p_run4": row("p_run4", /= p_run3/), "size p_aS": row("p_aS", /74×76 ≠ 72×76/),
         "extra key p_bogus": lines.some((l) => /FAIL .*p_bogus is not one the game shows/.test(l)), "p_aim with the sword": lines.some((l) => /FAIL .*p_aim is not one the game shows with the sword/.test(l)),
-        "provenance": lines.some((l) => /FAIL .*provenance/.test(l)) };
+        "provenance": lines.some((l) => /FAIL .*provenance/.test(l)), "mirror": lines.some((l) => /FAIL .*mirror must be true or false/.test(l)),
+        "outside the atlas p_heal1": row("p_heal1", /frame outside the/), "feet centre p_idle2": row("p_idle2", /\+5 \(> ±3\)/) };
       const missed = Object.entries(want).filter(([, v]) => !v).map(([k]) => k);
       check("validate-atlas: a broken fixture fails (exit 1) with each defect reported on its key", b.status === 1 && !missed.length, `exit ${b.status}; not reported: ${missed.join(", ")}`);
-      const others = lines.filter((l) => l.startsWith("FAIL") && !/ p_(idle1|run0|run1|run2|run4|aS) |p_bogus|p_aim|provenance|sword\/p_idle1 is not used/.test(l));
+      const others = lines.filter((l) => l.startsWith("FAIL") && !/ p_(idle1|idle2|run0|run1|run2|run4|aS|heal1) |p_bogus|p_aim|provenance|mirror|sword\/p_idle1 is not used/.test(l));
       check("validate-atlas: no other key of the broken fixture reported", !others.length, others.slice(0, 3).join(" | "));
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   }
