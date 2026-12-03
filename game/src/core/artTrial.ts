@@ -14,7 +14,8 @@ import { TrialSet, artTrialSet, isArtTrialScene } from "./mode";
  *   resolution (default: the render zoom, but the 3× plate at zoom 3 and above). Characters stay as they are unless
  *   `&chars=b`, which puts the retained Batch B Hero and Diệp poses on their provisional keys (one candidate pose per
  *   key, nothing filled in). `&arena=wide` draws the arena-wide plate instead, in world space (src/core/arenaPlate.ts).
- *   `&boss=d` adds the Batch D Mộc Giác on top: all 16 `mg_*` frames together, or none (the v0.9 boss stays).
+ *   `&boss=d` adds the Batch D Mộc Giác on top, `&boss=d2` the Batch D2 one (kept side by side for comparison): all 16
+ *   `mg_*` frames together, or none (the v0.9 boss stays). Any other `boss` value is no boss trial.
  *
  * Only whitelisted values count (src/core/mode.ts): `?art=foo` or `?arttrial=` is no trial at all.
  *
@@ -51,9 +52,13 @@ export const artTrial = (): boolean => trialSet() !== null;
 export const artTrialScene = (): boolean => isArtTrialScene();
 /** Reset C with `&arena=wide`: the arena-wide, world-aligned plate. */
 export const wideArena = (): boolean => trialSet() === "reset-c" && q().get("arena") === "wide";
-/** Reset C with `&boss=d`: the Batch D Mộc Giác candidate. */
-export const bossD = (): boolean => trialSet() === "reset-c" && q().get("boss") === "d";
-export const BOSS_DIR = "art/trial/batch-d";
+/** Mộc Giác candidates, by `&boss=` value (whitelisted): their folder under public/. */
+const BOSS_SETS: Record<string, { id: string; dir: string }> = { d: { id: "Batch D", dir: "art/trial/batch-d" }, d2: { id: "Batch D2", dir: "art/trial/batch-d2" } };
+/** Reset C with `&boss=d` or `&boss=d2`: that Mộc Giác candidate (null: none, or an unknown value). */
+export function bossSet(): { id: string; dir: string } | null {
+  const b = q().get("boss");
+  return trialSet() === "reset-c" && b && Object.hasOwn(BOSS_SETS, b) ? BOSS_SETS[b] : null;
+}
 export const artTrialBackdrop = (): boolean => trialSet() === "batch-a" && q().get("artbg") === "1";
 /** Reset C: the retained Batch B characters on their provisional keys. */
 const resetCChars = (): boolean => q().get("chars") === "b";
@@ -67,13 +72,14 @@ let bossManifest: TrialManifest | null = null;
 let bossOn = false;
 export const trialManifest = (): TrialManifest | null => manifest;
 export const trialBossManifest = (): TrialManifest | null => bossManifest;
-/** The Batch D boss frames are in (all of them). */
+/** The boss candidate's frames are in (all of them). */
 export const trialBossInstalled = (): boolean => bossOn;
 
-/** Boot.preload: the trial's manifest (and the Batch D boss's). */
+/** Boot.preload: the trial's manifest (and the boss candidate's). */
 export function preloadTrial(scene: Phaser.Scene): void {
   if (artTrial()) scene.load.json("artTrial", `${trialDir()}/trial.json`);
-  if (bossD()) scene.load.json("artTrialBoss", `${BOSS_DIR}/trial.json`);
+  const boss = bossSet();
+  if (boss) scene.load.json("artTrialBoss", `${boss.dir}/trial.json`);
 }
 
 /**
@@ -98,8 +104,9 @@ export function queueTrial(scene: Phaser.Scene): boolean {
   const a = manifest.arena, wide = wideArena() && a?.wide;
   if (wide) scene.load.image(PLATE_KEY, `${dir}/${wide.file.replace("{n}", String(plateScale(wide.scales)))}`);
   else if (a) scene.load.image(PLATE_KEY, `${dir}/${a.file.replace("{n}", String(plateScale()))}`);
-  bossManifest = bossD() ? (scene.cache.json.get("artTrialBoss") as TrialManifest | undefined) ?? null : null;
-  if (bossManifest) for (const at of bossManifest.atlases) scene.load.atlas(`trial:${at}`, `${BOSS_DIR}/${at}.png`, `${BOSS_DIR}/${at}.json`);
+  const boss = bossSet();
+  bossManifest = boss ? (scene.cache.json.get("artTrialBoss") as TrialManifest | undefined) ?? null : null;
+  if (boss && bossManifest) for (const at of bossManifest.atlases) scene.load.atlas(`trial:${at}`, `${boss.dir}/${at}.png`, `${boss.dir}/${at}.json`);
   return true;
 }
 

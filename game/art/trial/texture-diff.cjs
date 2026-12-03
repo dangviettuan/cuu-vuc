@@ -13,7 +13,7 @@
  * - `EXPECT=same` (default): no texture added, removed or changed.
  * - `EXPECT=manifest`: exactly the manifest's changes, per kit. Changed: every mapped key the kit can use (hero keys
  *   only with their weapon), the outline of each mapped `p_`/`d_` key, the backdrop layers with `artbg=1`, and with
- *   Reset C's `boss=d` the 16 `mg_*` frames of public/art/trial/batch-d/trial.json (and its atlas, added). Added:
+ *   Reset C's `boss=d` / `boss=d2` the 16 `mg_*` frames of public/art/trial/batch-d(2)/trial.json (and its atlas, added). Added:
  *   the trial's own textures (`trial:<atlas>`, `trial:arena`). Removed: none. Frames are mapped in every Batch A run,
  *   and in a Reset C run only with `chars=b`; its atlases load only then too.
  * - `EXPECT=report`: print the differences, never fail.
@@ -39,9 +39,10 @@ function expected(kit) {
   if (!resetC && q.get("artbg") === "1") for (const b of m.backdrops) changed.add(`bg:${b}`);
   if (chars) for (const a of m.atlases) added.add(`trial:${a}`);
   if (m.arena) added.add("trial:arena");
-  // Reset C with &boss=d: the Batch D boss's frames (all 16 together) and its atlas
-  if (resetC && q.get("boss") === "d") {
-    const bm = JSON.parse(fs.readFileSync(path.join(path.dirname(process.env.MANIFEST), "../batch-d/trial.json"), "utf8"));
+  // Reset C with &boss=d or d2: that boss candidate's frames (all 16 together) and its atlas
+  const bossDir = { d: "batch-d", d2: "batch-d2" }[q.get("boss")];
+  if (resetC && bossDir) {
+    const bm = JSON.parse(fs.readFileSync(path.join(path.dirname(process.env.MANIFEST), `../${bossDir}/trial.json`), "utf8"));
     for (const key of Object.keys(bm.frames)) changed.add(key);
     for (const a of bm.atlases) added.add(`trial:${a}`);
   }

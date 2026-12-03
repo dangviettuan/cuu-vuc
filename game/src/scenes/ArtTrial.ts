@@ -4,7 +4,7 @@ import { dirtTile, generatedHeroFrames, groundTile, impactFrame, slash } from ".
 import { generatedDiepFrames } from "../artDiep";
 import { mocGiac } from "../artFoes";
 import { MOC_GIAC } from "../data/foes";
-import { PLATE_KEY, TRIAL_DIR, bossD, trialBossInstalled, trialBossManifest, trialCanvas, trialManifest, trialSet, wideArena } from "../core/artTrial";
+import { PLATE_KEY, TRIAL_DIR, bossSet, trialBossInstalled, trialBossManifest, trialCanvas, trialManifest, trialSet, wideArena } from "../core/artTrial";
 import { Plate, syncPlateFilter } from "../core/arenaPlate";
 import { viewZoom } from "../core/view";
 import { text } from "../ui/text";
@@ -23,7 +23,7 @@ import { text } from "../ui/text";
 type Page = { title: string; draw: () => void };
 const GREEN = 0x7ee08a, ORANGE = 0xffa040, GROUND = 0x8a8670;
 const LIGHTS = ["day", "night", "deep", "flat"] as const;
-/** Mộc Giác's 16 frames (the `mg_*` keys), in the order the Batch D pages show them. */
+/** Mộc Giác's 16 frames (the `mg_*` keys), in the order the boss pages show them. */
 const MG_STATES = ["idle0", "idle1", "walk0", "walk1", "walk2", "walk3", "low", "sweep", "rear", "stomp", "charge", "bleed", "bow", "hurt", "stun", "down"] as const;
 
 export class ArtTrialScene extends Phaser.Scene {
@@ -35,7 +35,7 @@ export class ArtTrialScene extends Phaser.Scene {
   private official = false;
   private groundLine = false;
   private panRight = false;
-  /** Batch D boss page: which of the 16 states, and v0.9 instead of the candidate (V). */
+  /** Boss candidate page: which of the 16 states, and v0.9 instead of the candidate (V). */
   private bossState = 0;
   private bossV09 = false;
 
@@ -114,7 +114,7 @@ export class ArtTrialScene extends Phaser.Scene {
     const p = this.pages[this.page];
     this.plate = null;
     // pages drawn on the arena plate (or the parallax layers) bring their own backdrop
-    if (!/^(Parallax|Arena|Mộc Giác \(Batch D\): one)/.test(p.title)) this.backdrop();
+    if (!/^(Parallax|Arena|Mộc Giác \(Batch D2?\): one)/.test(p.title)) this.backdrop();
     p.draw();
     const m = trialManifest();
     text(this, 4, 2, `${this.page + 1}/${this.pages.length}  ${p.title}   light: ${LIGHTS[this.light]}`, { color: "#f6e7a0", bg: "#0b0d11cc", pad: 2, depth: 50 });
@@ -238,9 +238,9 @@ export class ArtTrialScene extends Phaser.Scene {
       { title: "Hero: v0.9 vs Batch B 2/2", draw: heroCols(h.slice(6)) },
       { title: "Diệp: v0.9 vs Batch B 1/2", draw: diepCols(d.slice(0, 6)) },
       { title: "Diệp: v0.9 vs Batch B 2/2", draw: diepCols(d.slice(6)) },
-      ...(bossD() ? [
-        { title: "Mộc Giác (Batch D): one state in the arena", draw: () => { this.arena(); this.bossInArena(hero); } },
-        { title: "Mộc Giác (Batch D): all 16 states", draw: () => this.bossSheet() },
+      ...(bossSet() ? [
+        { title: `Mộc Giác (${bossSet()!.id}): one state in the arena`, draw: () => { this.arena(); this.bossInArena(hero); } },
+        { title: `Mộc Giác (${bossSet()!.id}): all 16 states`, draw: () => this.bossSheet() },
       ] : []),
     ];
   }
@@ -290,7 +290,7 @@ export class ArtTrialScene extends Phaser.Scene {
     }
   }
 
-  /* ------------------------------------------------------------------ Batch D boss */
+  /* ------------------------------------------------------------------ boss candidates (Batch D, D2) */
 
   /** The candidate frame for a state, or the v0.9 one (when asked, or when the candidate set is not installed). */
   private bossKey(state: (typeof MG_STATES)[number]): { key: string; v09: boolean } {
@@ -309,7 +309,8 @@ export class ArtTrialScene extends Phaser.Scene {
     const move = MOC_GIAC.moves.find((m) => m.box && m.frames?.active === `mg_${state}`);
     if (move?.box) { const [ox, w, yf, h] = move.box; this.box(bodyL - (ox + w), ground - yf - h, w, h, ORANGE); }
     if (this.groundLine) this.add.rectangle(0, ground, VIEW.width, 1, 0xff40ff, 0.8).setOrigin(0).setDepth(40);
-    const status = v09 ? (trialBossInstalled() ? "v0.9 (V)" : "v0.9: Batch D art not delivered yet") : "Batch D candidate";
+    const id = bossSet()?.id ?? "?";
+    const status = v09 ? (trialBossInstalled() ? "v0.9 (V)" : `v0.9: ${id} art missing`) : `${id} candidate`;
     text(this, 4, 32, `mg_${state} · ${status}${move ? ` · ${move.id} active` : ""} · green: hurtbox${move?.box ? " · orange: hitbox" : ""}`,
       { size: 8, color: v09 && !trialBossInstalled() ? "#ffb0a0" : "#f6e7a0", bg: "#0b0d11cc", pad: 1, depth: 50 });
   }
@@ -325,7 +326,8 @@ export class ArtTrialScene extends Phaser.Scene {
       text(this, cx, feet + 1, `${state}${v09 ? " (v0.9)" : ""}`, { size: 8, color: "#f6e7a0", ox: 0.5, depth: 30 });
     });
     const m = trialBossManifest();
-    text(this, 4, 14, `${trialBossInstalled() ? "Batch D candidate" : `v0.9 (Batch D ${m ? "art not delivered yet" : "manifest missing"})`} · ¼ size`,
+    const id = bossSet()?.id ?? "?";
+    text(this, 4, 14, `${trialBossInstalled() ? `${id} candidate` : `v0.9 (${id} ${m ? "art missing" : "manifest missing"})`} · ¼ size`,
       { size: 8, color: "#0b0d11", bg: "#f6e7a0", pad: 1, depth: 50 });
   }
 }
