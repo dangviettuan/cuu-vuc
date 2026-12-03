@@ -11,7 +11,7 @@
  *    (the player's save key, the title screen, no trial texture).
  * 6. Reset C defaults to the 3× plate at render zoom 4; `&arena=wide` lays the arena-wide plate in world space over the
  *    arena, covering the view at both ends of the camera's range once the arena locks, colliders and camera unchanged.
- * 7. `&boss=d` and `&boss=d2` (Mộc Giác, Batch D and D2): with the delivered atlas, all 16 `mg_*` frames are its
+ * 7. `&boss=d`, `&boss=d2` and `&boss=d3` (Mộc Giác, Batch D, D2 and the D3 candidate): with the delivered atlas, all 16 `mg_*` frames are its
  *    pixels, mirrored, exactly, and nothing else changes (same hurtbox); with the atlas missing, the v0.9 boss; with 15
  *    of 16 frames (a test fixture served by this script, never shipped), none is used. D and D2 differ. Unknown or
  *    empty `boss` values, or a boss flag without the Reset C trial, are no boss trial.
@@ -552,7 +552,7 @@ async function characterSetChecks(browser) {
     const v09 = await mgHashes(page), v09boss = await boss(page);
     const othersSame = (h) => Object.keys(v09).filter((k) => !k.startsWith("mg_")).every((k) => h[k] === v09[k]);
     const hashesByBoss = {};
-    for (const [flag, dir] of [["d", "batch-d"], ["d2", "batch-d2"]]) {
+    for (const [flag, dir] of [["d", "batch-d"], ["d2", "batch-d2"], ["d3", "batch-d3"]]) {
       const atlas = JSON.parse(fs.readFileSync(path.join(__dirname, `../../public/art/trial/${dir}/trial.json`), "utf8")).atlases[0];
       // the delivered atlas: every mg_* texture is its cell, mirrored, pixel for pixel
       await page.goto(url(`quick=1&stage=ch1-boss-mocGiac&zoom=1&art=reset-c&boss=${flag}`)); await stageReady(page);
@@ -592,10 +592,10 @@ async function characterSetChecks(browser) {
       check(`boss=${flag}, 15 of 16 frames: none used, the whole v0.9 boss`, KEYS.every((k) => h15[k] === v09[k]) && othersSame(h15));
       await page.unrouteAll();
     }
-    check("boss=d and boss=d2 are different art (D kept for comparison)", KEYS.every((k) => hashesByBoss.d[k] !== hashesByBoss.d2[k]));
+    check("boss=d, d2 and d3 are different art (each kept for comparison)", KEYS.every((k) => hashesByBoss.d[k] !== hashesByBoss.d2[k] && hashesByBoss.d3[k] !== hashesByBoss.d2[k] && hashesByBoss.d3[k] !== hashesByBoss.d[k]));
     // unknown or empty boss values, and a boss flag without the Reset C trial: no boss trial
     // each against the same URL without the boss flag (Batch A, for one, has its own mg_idle frames)
-    for (const q of ["art=reset-c&boss=d3", "art=reset-c&boss=", "art=reset-c&boss=D2", "boss=d2", "art=trial&boss=d2"]) {
+    for (const q of ["art=reset-c&boss=d4", "art=reset-c&boss=D3", "art=reset-c&boss=", "art=reset-c&boss=D2", "boss=d2", "art=trial&boss=d2"]) {
       const bare = q.replace(/&?boss=[^&]*/, "");
       await page.goto(url(`quick=1&stage=ch1-boss-mocGiac&zoom=1${bare ? `&${bare}` : ""}`)); await stageReady(page);
       const base = await mgHashes(page);
