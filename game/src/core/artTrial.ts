@@ -32,6 +32,8 @@ export interface TrialManifest {
   id: string; status: string; atlases: string[]; backdrops: string[]; frames: Record<string, TrialFrame>;
   /** Install the frames only if every one of them is there (a boss is never drawn in two styles at once). */
   requireAll?: boolean;
+  /** The pack draws them facing the other way: each frame is mirrored once at load (lossless; nothing redrawn). */
+  mirror?: boolean;
   /** Reset C: the locked-arena plate. */
   arena?: { stages: string[]; scales: number[]; groundY: number; file: string;
     /** The arena-wide plate (`&arena=wide`): world-aligned from `x`, `width` view pixels wide. */
@@ -132,13 +134,21 @@ function install(scene: Phaser.Scene, m: TrialManifest): boolean {
   }
   let any = false;
   for (const [key, f] of Object.entries(m.frames)) {
-    const c = trialCanvas(scene, f.atlas, f.frame);
+    const c = m.mirror ? mirrored(trialCanvas(scene, f.atlas, f.frame)) : trialCanvas(scene, f.atlas, f.frame);
     if (!c) { console.warn(`art trial: ${f.atlas}/${f.frame} missing, ${key} stays generated`); continue; }
     if (f.weapons) frames.set(key, { canvas: c, weapons: f.weapons });
     else if (!scene.textures.exists(key)) scene.textures.addCanvas(key, c);
     any = true;
   }
   return any;
+}
+
+/** The same pixels, left for right. */
+function mirrored(src: HTMLCanvasElement | null): HTMLCanvasElement | null {
+  if (!src) return null;
+  const c = document.createElement("canvas"); c.width = src.width; c.height = src.height;
+  const g = c.getContext("2d")!; g.translate(src.width, 0); g.scale(-1, 1); g.drawImage(src, 0, 0);
+  return c;
 }
 
 /** A fresh copy of the trial frame for `key` while the hero carries `weapon`, or null (draw the generated one). */

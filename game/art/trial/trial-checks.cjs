@@ -11,9 +11,9 @@
  *    (the player's save key, the title screen, no trial texture).
  * 6. Reset C defaults to the 3× plate at render zoom 4; `&arena=wide` lays the arena-wide plate in world space over the
  *    arena, covering the view at both ends of the camera's range once the arena locks, colliders and camera unchanged.
- * 7. `&boss=d` (Batch D Mộc Giác): with no art delivered, the v0.9 boss; with a complete 16-frame atlas (a test fixture
- *    served by this script, never shipped), all 16 `mg_*` frames are the atlas's and nothing else changes; with 15 of
- *    16 frames, none is used.
+ * 7. `&boss=d` (Batch D Mộc Giác): with the delivered atlas, all 16 `mg_*` frames are its pixels, mirrored, exactly,
+ *    and nothing else changes (same hurtbox); with the atlas missing, the v0.9 boss; with 15 of 16 frames (a test
+ *    fixture served by this script, never shipped), none is used.
  *
  *   GAME_URL=http://localhost:4173/ node art/trial/trial-checks.cjs
  */
@@ -176,7 +176,7 @@ const arena = (page) => page.evaluate(() => {
         for (let y = 100; y < 270; y++) for (let x = 107; x < 257; x++) { const o = (y * img.w + i * 400 + x) * 4; img.data.set([40 + i * 10, 200 - i * 8, 90, 255], o); }
         frames[KEYS[i]] = { frame: { x: i * 400, y: 0, w: 400, h: 270 }, rotated: false, trimmed: false, spriteSourceSize: { x: 0, y: 0, w: 400, h: 270 }, sourceSize: { w: 400, h: 270 } };
       }
-      return { png: png.encode(img), json: JSON.stringify({ frames, meta: { image: "mocgiac-d.png", size: { w: img.w, h: 270 }, scale: "1" } }) };
+      return { png: png.encode(img), json: JSON.stringify({ frames, meta: { image: "mocgiac-batch-d.png", size: { w: img.w, h: 270 }, scale: "1" } }) };
     };
     const mgHashes = (page) => page.evaluate(() => {
       const out = {}, tm = window.__cuuVuc.textures;
@@ -192,20 +192,43 @@ const arena = (page) => page.evaluate(() => {
     const warns = []; page.on("console", (m) => { if (m.type() === "warning" && m.text().includes("batch-d")) warns.push(m.text()); });
     await page.goto(url("quick=1&stage=ch1-boss-mocGiac&zoom=1&art=reset-c")); await stageReady(page);
     const v09 = await mgHashes(page), v09boss = await boss(page);
+    // the delivered atlas: every mg_* texture is its cell, mirrored, pixel for pixel
+    await page.goto(url("quick=1&stage=ch1-boss-mocGiac&zoom=1&art=reset-c&boss=d")); await stageReady(page);
+    const art = await mgHashes(page), b = await boss(page);
+    const exact = await page.evaluate((keys) => {
+      const tm = window.__cuuVuc.textures, atlas = tm.get("trial:mocgiac-batch-d"), src = atlas.getSourceImage();
+      const a = document.createElement("canvas"); a.width = src.width; a.height = src.height; const ag = a.getContext("2d"); ag.drawImage(src, 0, 0);
+      let same = 0;
+      for (const k of keys) {
+        const fr = atlas.get(k), cell = ag.getImageData(fr.cutX, fr.cutY, fr.cutWidth, fr.cutHeight).data;
+        const t = tm.get(k).getSourceImage(), c = document.createElement("canvas"); c.width = t.width; c.height = t.height;
+        const g = c.getContext("2d"); g.drawImage(t, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data, w = c.width;
+        let ok = c.width === fr.cutWidth && c.height === fr.cutHeight;
+        for (let y = 0; ok && y < c.height; y++) for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4, j = (y * w + (w - 1 - x)) * 4;
+          if (d[i] !== cell[j] || d[i + 1] !== cell[j + 1] || d[i + 2] !== cell[j + 2] || d[i + 3] !== cell[j + 3]) { ok = false; break; }
+        }
+        if (ok) same++;
+      }
+      return same;
+    }, KEYS);
+    const othersSame = (h) => Object.keys(v09).filter((k) => !k.startsWith("mg_")).every((k) => h[k] === v09[k]);
+    check("boss=d, delivered atlas: all 16 mg_* frames are its pixels mirrored exactly, nothing else changed, same hurtbox",
+      exact === 16 && KEYS.every((k) => art[k] !== v09[k]) && othersSame(art) && JSON.stringify(b.body) === JSON.stringify(v09boss.body), `${exact}/16 exact`);
+    // the atlas missing: the whole v0.9 boss
+    await page.route("**/art/trial/batch-d/mocgiac-batch-d.*", (r) => r.abort());
     await page.goto(url("quick=1&stage=ch1-boss-mocGiac&zoom=1&art=reset-c&boss=d")); await stageReady(page);
     const none = await mgHashes(page);
-    check("boss=d, no art delivered: the v0.9 boss, every texture as without it", Object.keys(v09).every((k) => none[k] === v09[k]) && warns.length > 0, `${warns.length} warning(s)`);
-    for (const [n, want] of [[16, true], [15, false]]) {
-      const f = fixture(n);
-      await page.route("**/art/trial/batch-d/mocgiac-d.png", (r) => r.fulfill({ status: 200, contentType: "image/png", body: f.png }));
-      await page.route("**/art/trial/batch-d/mocgiac-d.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: f.json }));
-      await page.goto(url("quick=1&stage=ch1-boss-mocGiac&zoom=1&art=reset-c&boss=d")); await stageReady(page);
-      const h = await mgHashes(page), b = await boss(page);
-      const mgChanged = KEYS.filter((k) => h[k] !== v09[k]).length, othersSame = Object.keys(v09).filter((k) => !k.startsWith("mg_")).every((k) => h[k] === v09[k]);
-      if (want) check("boss=d, complete 16-frame atlas: all 16 mg_* frames from it, nothing else changed, same hurtbox", mgChanged === 16 && othersSame && JSON.stringify(b.body) === JSON.stringify(v09boss.body), `${mgChanged} changed`);
-      else check("boss=d, 15 of 16 frames: none used, the whole v0.9 boss", mgChanged === 0 && othersSame, `${mgChanged} changed`);
-      await page.unrouteAll();
-    }
+    check("boss=d, atlas missing: the v0.9 boss, every texture as without it", Object.keys(v09).every((k) => none[k] === v09[k]) && warns.length > 0, `${warns.length} warning(s)`);
+    await page.unrouteAll();
+    // 15 of 16 frames: none used
+    const f = fixture(15);
+    await page.route("**/art/trial/batch-d/mocgiac-batch-d.png", (r) => r.fulfill({ status: 200, contentType: "image/png", body: f.png }));
+    await page.route("**/art/trial/batch-d/mocgiac-batch-d.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: f.json }));
+    await page.goto(url("quick=1&stage=ch1-boss-mocGiac&zoom=1&art=reset-c&boss=d")); await stageReady(page);
+    const h15 = await mgHashes(page);
+    check("boss=d, 15 of 16 frames: none used, the whole v0.9 boss", KEYS.every((k) => h15[k] === v09[k]) && othersSame(h15));
+    await page.unrouteAll();
     await page.close();
   }
 

@@ -8,8 +8,9 @@
  *   frame, and the first frame of every other state it reaches in the fight;
  * - close-up crops of each still (3×), from the frame's opaque bounds as drawn on screen: antlers (top band), head
  *   (front of the top half), torso and rune (middle), legs (bottom band);
- * - recordings at 3×, cut from one fight: idle, locomotion (the hero backs off, it follows), attack (its first sweep or
- *   charge, tell to recovery). Needs ffmpeg.
+ * - a recorded 3× session cut into clips from a frame-accurate log of the boss's states: idle, walk, sweep, charge,
+ *   roots (rear and stomp), bleed, the phase-3 bow, down; and the whole session. Needs ffmpeg. Three DEBUG-ASSISTED
+ *   steps set the boss's HP to reach phase 2, phase 3 and the defeat (see below).
  *
  *   GAME_URL=http://localhost:4173/ node art/trial/batch-d/capture-boss.cjs
  *
@@ -47,9 +48,9 @@ async function serveFixture(ctx) {
     for (let y = 60 + (i % 4) * 10; y < 270; y++) for (let x = 90; x < 300; x++) img.data.set([60 + i * 9, 150, 80 + i * 6, 255], (y * img.w + i * 400 + x) * 4);
     frames[`mg_${k}`] = { frame: { x: i * 400, y: 0, w: 400, h: 270 }, rotated: false, trimmed: false, spriteSourceSize: { x: 0, y: 0, w: 400, h: 270 }, sourceSize: { w: 400, h: 270 } };
   });
-  const body = png.encode(img), json = JSON.stringify({ frames, meta: { image: "mocgiac-d.png", size: { w: img.w, h: 270 }, scale: "1" } });
-  await ctx.route("**/art/trial/batch-d/mocgiac-d.png", (r) => r.fulfill({ status: 200, contentType: "image/png", body }));
-  await ctx.route("**/art/trial/batch-d/mocgiac-d.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: json }));
+  const body = png.encode(img), json = JSON.stringify({ frames, meta: { image: "mocgiac-batch-d.png", size: { w: img.w, h: 270 }, scale: "1" } });
+  await ctx.route("**/art/trial/batch-d/mocgiac-batch-d.png", (r) => r.fulfill({ status: 200, contentType: "image/png", body }));
+  await ctx.route("**/art/trial/batch-d/mocgiac-batch-d.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: json }));
 }
 
 const watch = (page, label) => {
@@ -150,14 +151,30 @@ async function fight(page, ms, onState) {
     await ctx.close();
   }
 
-  // 2. stills (1× and 3×) and crops (3×)
+  // 2. one scripted session per size: stills of the first frame of every state it reaches (3×: with crops), and at 3×
+  //    a recording cut into clips. The fight is played with the keyboard. DEBUG-ASSISTED steps (as in
+  //    playtest/ci-smoke.cjs) reach what a short random fight may not: after the free fight, each move is started once
+  //    on purpose (sweep, charge, roots; a parry stun), the boss's HP is set to 55% (phase 2) and its bleed started,
+  //    then 28% (phase 3: the bow), then a finishing hit (down). The hero never falls (HP held at 60). Each move then
+  //    runs with its own timings and hitboxes; only which move comes next is chosen.
   for (const [size, w, h, zoom] of [["1x", 480, 270, 1], ["3x", 1440, 810, 3]]) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h } }); await serveFixture(ctx);
-    const page = await ctx.newPage(); watch(page, `stills-${size}`);
+    const record = zoom === 3, tmp = path.join(OUT, "video", "tmp");
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...(record ? { recordVideo: { dir: tmp, size: { width: w, height: h } } } : {}) });
+    await serveFixture(ctx);
+    const page = await ctx.newPage(); watch(page, `session-${size}`);
+    const tVideo0 = Date.now();
     await page.goto(url(`${Q}&zoom=${zoom}`)); await ready(page); await page.waitForTimeout(800);
-    await enter(page); await page.waitForTimeout(400);
-    // the stage's simulation is held while a still and its crop box are taken (it keeps drawing), so a moving boss is
-    // where the box says; nothing about the fight's timing changes once it resumes
+    // every change of the boss's state, frame or move, stamped with the wall clock (the video's clock)
+    await page.evaluate(() => {
+      const w = window; w.__bl = []; let last = "";
+      const tick = () => {
+        const b = w.__cuuVuc.scene.getScene("Stage")?.boss;
+        if (b) { const k = `${b.state}|${b.texture.key}|${b.move?.id ?? ""}`; if (k !== last) { w.__bl.push({ t: Date.now(), state: b.state, frame: b.texture.key, move: b.move?.id ?? null, phase: b.phase }); last = k; } }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    const seen = new Set();
     const shoot = async (tag) => {
       const f = path.join(OUT, "stills", `${tag}.${size}.png`);
       await page.evaluate(() => window.__cuuVuc.scene.pause("Stage"));
@@ -167,46 +184,102 @@ async function fight(page, ms, onState) {
       await page.evaluate(() => window.__cuuVuc.scene.resume("Stage"));
       report.stills[`${tag}.${size}`] = zoom === 3 ? crops(f, box, `${tag}.${size}`) : [];
     };
-    await shoot("arena-locks");
-    const seen = new Set();
-    await fight(page, 40000, async (b) => {
+    const onState = async (b) => {
       const tag = b.state === "tell" || b.state === "active" ? `${b.state}-${b.frame}` : b.frame;
-      if (!b.frame?.startsWith("mg_") || seen.has(tag)) return;
-      seen.add(tag); await shoot(tag);
-    });
-    console.log(`stills ${size}: ${[...seen].join(", ")}`);
-    await ctx.close();
+      // a move started on purpose shows one frame of its tell before its own frame comes up: not a still
+      if ((b.state === "tell" || b.state === "active") && /mg_(idle|walk)/.test(b.frame ?? "")) return;
+      if (b.frame?.startsWith("mg_") && !seen.has(tag)) { seen.add(tag); await shoot(tag); }
+    };
+    // DEBUG-ASSISTED: the hero never falls (HP held at 60 or more every frame; hits, knockback and hurt still play), so
+    // the arena stays locked and every move is shown in the fight it belongs to
+    await page.evaluate(() => { const keep = () => { const p = window.__cuuVuc.scene.getScene("Stage")?.player; if (p && p.hp < 60) p.hp = 60; requestAnimationFrame(keep); }; requestAnimationFrame(keep); });
+    const heal = async () => {};
+    const debug = (expr, arg) => page.evaluate(expr, arg);
+    await enter(page); await page.waitForTimeout(300); await shoot("arena-locks");
+    // idle: stand once it is awake; then back off so it walks after him
+    await page.waitForFunction(() => window.__cuuVuc.scene.getScene("Stage").boss?.state === "idle", null, { timeout: 15000 }).catch(() => {});
+    await onState(await state(page)); await page.waitForTimeout(2500);
+    await hold(page, "KeyA", 1800); for (let i = 0; i < 12; i++) { await onState(await state(page)); await page.waitForTimeout(120); }
+    // DEBUG-ASSISTED: start one move now (once the boss is free to act), let it play out with its own timings
+    const showcase = async (id) => {
+      await page.waitForFunction(() => ["idle", "walk"].includes(window.__cuuVuc.scene.getScene("Stage").boss?.state) || window.__cuuVuc.scene.getScene("Stage").boss?.state === "recover", null, { timeout: 8000, polling: 50 }).catch(() => {});
+      await page.waitForFunction(() => window.__cuuVuc.scene.getScene("Stage").boss?.state === "idle", null, { timeout: 8000, polling: 16 }).catch(() => {});
+      await debug((m) => { const b = window.__cuuVuc.scene.getScene("Stage").boss; if (m === "stun") b.parried(); else b.begin(b.def.moves.find((x) => x.id === m)); }, id);
+      for (let i = 0; i < 40; i++) { const b = await state(page); await onState(b); if (b.state === "idle" && i > 4) break; await page.waitForTimeout(80); }
+      await heal(); await page.waitForTimeout(600);
+    };
+    // phase 1: a free fight, then each move on purpose
+    for (let i = 0; i < 2; i++) { await fight(page, 7000, onState); await heal(); }
+    await hold(page, "KeyA", 900);
+    for (const id of ["sweep", "charge", "roots", "stun"]) await showcase(id);
+    // phase 2 (DEBUG-ASSISTED): bleed
+    await debug(() => { const b = window.__cuuVuc.scene.getScene("Stage").boss; b.hp = Math.round(b.maxHp * 0.55); });
+    await fight(page, 5000, onState); await heal();
+    await showcase("bleed");
+    // phase 3: the recognition beat (DEBUG-ASSISTED)
+    await debug(() => { const b = window.__cuuVuc.scene.getScene("Stage").boss; b.hp = Math.round(b.maxHp * 0.28); });
+    await fight(page, 6000, onState); await heal();
+    // down (DEBUG-ASSISTED finishing hit)
+    await debug(() => window.__cuuVuc.scene.getScene("Stage").boss.takeHit({ id: 99001, rect: null, damage: 99999, guardBreak: false, poise: 0, direction: 1 }));
+    for (let i = 0; i < 14; i++) { await onState(await state(page)); await page.waitForTimeout(150); }
+    const log = await page.evaluate(() => window.__bl);
+    console.log(`session ${size}: ${[...seen].join(", ")}`);
+    const video = record ? page.video() : null; await ctx.close();
+    if (!video) continue;
+    // clips: each from the log, padded; the video's clock starts at the context's first page
+    const sec = (t) => Math.max(0, (t - tVideo0) / 1000);
+    const first = (pred) => log.findIndex(pred);
+    // from the entry i0 to the first entry after it matching `pred`, padded, at most `max` seconds
+    const span = (i0, pred, pad = 0.4, max = 5) => { if (i0 < 0) return null; let i1 = log.findIndex((e, i) => i > i0 && pred(e)); if (i1 < 0) i1 = log.length - 1; const a = sec(log[i0].t) - pad; return [a, Math.min(a + max, sec(log[i1].t) + pad)]; };
+    // the longest time the move played out (a phase change can cut one short)
+    const moveClip = (id) => {
+      let best = null;
+      log.forEach((e, k) => {
+        if (e.move !== id || e.state !== "tell" || (k > 0 && log[k - 1].move === id)) return;
+        const c = span(k, (x) => x.move !== id);
+        if (c && (!best || c[1] - c[0] > best[1] - best[0])) best = c;
+      });
+      return best;
+    };
+    const clips = {
+      idle: (() => { const i = first((e) => e.state === "idle"); return i < 0 ? null : [sec(log[i].t), sec(log[i].t) + 2.5]; })(),
+      walk: (() => { const i = first((e) => e.frame.startsWith("mg_walk")); return span(i, (e) => !e.frame.startsWith("mg_walk"), 0.2); })(),
+      sweep: moveClip("sweep") ?? moveClip("fury"), charge: moveClip("charge"), roots: moveClip("roots") ?? moveClip("roots2"),
+      bleed: moveClip("bleed"),
+      stun: (() => { const i = first((e) => e.state === "stun"); return span(i, (e) => e.state !== "stun"); })(),
+      bow: (() => { const i = first((e) => e.frame === "mg_bow"); return span(i, (e) => e.frame !== "mg_bow"); })(),
+      down: (() => { const i = first((e) => e.state === "down"); return i < 0 ? null : [sec(log[i].t) - 0.4, sec(log[i].t) + 2.5]; })(),
+    };
+    const webm = await video.path();
+    for (const [name, c] of Object.entries(clips)) {
+      if (!c) { report.clips[name] = "not reached"; continue; }
+      const mp4 = path.join(OUT, "video", `mocGiac.${name}.mp4`);
+      try { execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", c[0].toFixed(2), "-i", webm, "-t", (c[1] - c[0]).toFixed(2), "-vf", "fps=30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "26", "-an", mp4]); report.clips[name] = c.map((v) => +v.toFixed(2)); }
+      catch (e) { report.clips[name] = `ffmpeg failed: ${e.message.split("\n")[0]}`; }
+    }
+    // the whole session too
+    try { execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", webm, "-vf", "fps=30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "32", "-an", path.join(OUT, "video", "mocGiac.session.mp4")]); } catch { /* ffmpeg missing */ }
+    report.log = log.map((e) => ({ ...e, t: +sec(e.t).toFixed(2) }));
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 
-  // 3. one recorded fight at 3×, cut into idle, locomotion and attack clips
+  // 3. the review pages: each state on the plate with its hurtbox (and hitbox when active), and the 16-state sheet
   {
-    const tmp = path.join(OUT, "video", "tmp");
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, recordVideo: { dir: tmp, size: { width: 1440, height: 810 } } }); await serveFixture(ctx);
-    const page = await ctx.newPage(); watch(page, "video");
-    const t0 = Date.now(), at = () => (Date.now() - t0) / 1000, marks = {};
-    await page.goto(url(`${Q}&zoom=3`)); await ready(page); await page.waitForTimeout(800);
-    await enter(page);
-    // idle: stand still once it is awake
-    await page.waitForFunction(() => window.__cuuVuc.scene.getScene("Stage").boss?.state === "idle", null, { timeout: 15000 }).catch(() => {});
-    marks.idle = [at(), 0]; await page.waitForTimeout(3000); marks.idle[1] = at();
-    // locomotion: back off to the arena's left wall; it walks after him
-    marks.locomotion = [at(), 0]; await hold(page, "KeyA", 1600); await page.waitForTimeout(1600); marks.locomotion[1] = at();
-    // attack: fight until the first sweep or charge has played out
-    let start = 0, done = 0;
-    await fight(page, 30000, async (b) => {
-      if (!start && b.state === "tell" && /mg_(low|rear)/.test(b.frame)) start = at();
-      if (start && !done && b.state === "recover") done = at() + 0.6;
-      return done && at() > done ? "stop" : undefined;
-    });
-    if (start) marks.attack = [Math.max(0, start - 0.5), done || at()];
-    const video = page.video(); await ctx.close();
-    const webm = await video.path();
-    for (const [name, [a, b]] of Object.entries(marks)) {
-      const mp4 = path.join(OUT, "video", `mocGiac.${name}.mp4`);
-      try { execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", a.toFixed(2), "-i", webm, "-t", (b - a).toFixed(2), "-vf", "fps=30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "28", "-an", mp4]); report.clips[name] = [+a.toFixed(2), +b.toFixed(2)]; }
-      catch (e) { console.error(`ffmpeg: ${name}: ${e.message}`); }
+    fs.mkdirSync(path.join(OUT, "boxes"), { recursive: true });
+    const ctx = await browser.newContext({ viewport: { width: 480, height: 270 } }); await serveFixture(ctx);
+    const page = await ctx.newPage(); watch(page, "review");
+    for (const st of STATES) {
+      await page.goto(url(`arttrial=reset-c&boss=d&page=8&state=${st}&zoom=1`));
+      await page.waitForFunction(() => window.__artTrialReady, null, { timeout: 30000 }); await page.waitForTimeout(200);
+      await page.screenshot({ path: path.join(OUT, "boxes", `mg_${st}.png`) });
     }
-    fs.rmSync(tmp, { recursive: true, force: true });
+    await ctx.close();
+    const ctx3 = await browser.newContext({ viewport: { width: 1440, height: 810 } }); await serveFixture(ctx3);
+    const p3 = await ctx3.newPage(); watch(p3, "review-3x");
+    await p3.goto(url("arttrial=reset-c&boss=d&page=9&zoom=3"));
+    await p3.waitForFunction(() => window.__artTrialReady, null, { timeout: 30000 }); await p3.waitForTimeout(300);
+    await p3.screenshot({ path: path.join(OUT, "boxes", "contact-sheet.3x.png") });
+    await ctx3.close();
   }
 
   await browser.close();

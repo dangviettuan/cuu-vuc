@@ -113,7 +113,8 @@ export class ArtTrialScene extends Phaser.Scene {
     for (const k of this.children.list.slice()) if (k !== this.layer) k.destroy();
     const p = this.pages[this.page];
     this.plate = null;
-    if (!p.title.startsWith("Parallax") && !p.title.startsWith("Arena")) this.backdrop();
+    // pages drawn on the arena plate (or the parallax layers) bring their own backdrop
+    if (!/^(Parallax|Arena|Mộc Giác \(Batch D\): one)/.test(p.title)) this.backdrop();
     p.draw();
     const m = trialManifest();
     text(this, 4, 2, `${this.page + 1}/${this.pages.length}  ${p.title}   light: ${LIGHTS[this.light]}`, { color: "#f6e7a0", bg: "#0b0d11cc", pad: 2, depth: 50 });

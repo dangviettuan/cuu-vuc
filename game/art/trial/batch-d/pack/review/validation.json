@@ -1,0 +1,307 @@
+{
+  "checks": {
+    "exact_16_keys": true,
+    "unique_rgba": true,
+    "nonempty": true,
+    "binary_alpha": true,
+    "atlas_bounds": true,
+    "phaser_runtime_tested": false,
+    "visual_approval_all_poses": false
+  },
+  "uniform_scale": 0.85,
+  "cell": [
+    400,
+    270
+  ],
+  "baseline_y": 269,
+  "frames": [
+    {
+      "key": "mg_idle0",
+      "source_bbox_xyxy": [
+        31,
+        6,
+        278,
+        292
+      ],
+      "placed_bbox_xyxy": [
+        76,
+        27,
+        286,
+        270
+      ],
+      "opaque_pixels": 21765,
+      "sha256_rgba": "a3c5df83698e9058548da6ae37dd82659af6e29c99467be8982b55135354f1ea",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_idle1",
+      "source_bbox_xyxy": [
+        341,
+        18,
+        601,
+        292
+      ],
+      "placed_bbox_xyxy": [
+        72,
+        37,
+        293,
+        270
+      ],
+      "opaque_pixels": 21790,
+      "sha256_rgba": "db8b9ed1b95e2a60b9c87d1ff401731cfc62b630cdbeb51e2f8083266622c9ce",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_walk0",
+      "source_bbox_xyxy": [
+        660,
+        15,
+        920,
+        292
+      ],
+      "placed_bbox_xyxy": [
+        70,
+        35,
+        291,
+        270
+      ],
+      "opaque_pixels": 21420,
+      "sha256_rgba": "2fb920b422fec452fd2cc59cd051a5ad148aaebf6bc7cb2fbeeeaa21d47dc10d",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_walk1",
+      "source_bbox_xyxy": [
+        971,
+        7,
+        1229,
+        292
+      ],
+      "placed_bbox_xyxy": [
+        73,
+        28,
+        292,
+        270
+      ],
+      "opaque_pixels": 20777,
+      "sha256_rgba": "c15b1feaa3f0e424a28d057aa332b4d665309dfdc97455950507042ffe1eedfb",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_walk2",
+      "source_bbox_xyxy": [
+        26,
+        323,
+        284,
+        594
+      ],
+      "placed_bbox_xyxy": [
+        69,
+        40,
+        288,
+        270
+      ],
+      "opaque_pixels": 20955,
+      "sha256_rgba": "ea323d4f912c594fce1b32da13cf27b2c6f2a63b413ab59cf5e38bf9806753c4",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_walk3",
+      "source_bbox_xyxy": [
+        340,
+        320,
+        603,
+        595
+      ],
+      "placed_bbox_xyxy": [
+        70,
+        36,
+        294,
+        270
+      ],
+      "opaque_pixels": 21517,
+      "sha256_rgba": "c110c52d5ab5f32922cc2b7a0cde6fcbb7d823ddb8a95ca4bef3da5c255b4d25",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_hurt",
+      "source_bbox_xyxy": [
+        672,
+        326,
+        915,
+        595
+      ],
+      "placed_bbox_xyxy": [
+        80,
+        41,
+        287,
+        270
+      ],
+      "opaque_pixels": 22454,
+      "sha256_rgba": "a65258e851d87b498c07f9bfb60a1be8e325cc5a83c6676f835055a86d1a0c66",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_stun",
+      "source_bbox_xyxy": [
+        955,
+        348,
+        1226,
+        595
+      ],
+      "placed_bbox_xyxy": [
+        62,
+        60,
+        292,
+        270
+      ],
+      "opaque_pixels": 21443,
+      "sha256_rgba": "73ca1aac046f15b3305fe6a644fa6ce1cdd5ec8fdd3b73e5623530c37bc5a088",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_down",
+      "source_bbox_xyxy": [
+        10,
+        745,
+        309,
+        870
+      ],
+      "placed_bbox_xyxy": [
+        48,
+        164,
+        302,
+        270
+      ],
+      "opaque_pixels": 15265,
+      "sha256_rgba": "d76fe52397a5a182654082203b3f82bc60668726fd83bd5dbb56088e17588ab4",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_bow",
+      "source_bbox_xyxy": [
+        318,
+        666,
+        612,
+        868
+      ],
+      "placed_bbox_xyxy": [
+        52,
+        98,
+        302,
+        270
+      ],
+      "opaque_pixels": 20376,
+      "sha256_rgba": "f86c2f97fb9d1a681332f2d22075a3934dd8322789c049bba3a4ff29e886a9bc",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_low",
+      "source_bbox_xyxy": [
+        632,
+        687,
+        919,
+        869
+      ],
+      "placed_bbox_xyxy": [
+        54,
+        115,
+        298,
+        270
+      ],
+      "opaque_pixels": 19889,
+      "sha256_rgba": "e05206cdb1ad2b9c26e5651b3d54894e5e92479277622defe2b29eac86a38057",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_sweep",
+      "source_bbox_xyxy": [
+        946,
+        665,
+        1246,
+        868
+      ],
+      "placed_bbox_xyxy": [
+        42,
+        97,
+        297,
+        270
+      ],
+      "opaque_pixels": 19294,
+      "sha256_rgba": "2f3315403af28079d3f9620d250051405ebcfda3c1fc8f2afefe93afd45d1dd6",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_charge",
+      "source_bbox_xyxy": [
+        11,
+        975,
+        334,
+        1193
+      ],
+      "placed_bbox_xyxy": [
+        40,
+        85,
+        315,
+        270
+      ],
+      "opaque_pixels": 20168,
+      "sha256_rgba": "e1e251ab8760e64862af8c7d46b83f0853373c0392bbcba10277f5401f399e1c",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_rear",
+      "source_bbox_xyxy": [
+        376,
+        907,
+        573,
+        1206
+      ],
+      "placed_bbox_xyxy": [
+        103,
+        16,
+        270,
+        270
+      ],
+      "opaque_pixels": 18777,
+      "sha256_rgba": "7e71583e8a29356e2abbe00f5ff82250a8fb06823c3d337d87b755af891df6b9",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_stomp",
+      "source_bbox_xyxy": [
+        642,
+        970,
+        926,
+        1206
+      ],
+      "placed_bbox_xyxy": [
+        58,
+        69,
+        299,
+        270
+      ],
+      "opaque_pixels": 22094,
+      "sha256_rgba": "9c2df7643555f1c62f7a3e3a0b3b070b6cab92263a1d5bcbb60aab0e2ba8edeb",
+      "status": "generated candidate; runtime registration unverified"
+    },
+    {
+      "key": "mg_bleed",
+      "source_bbox_xyxy": [
+        972,
+        939,
+        1232,
+        1206
+      ],
+      "placed_bbox_xyxy": [
+        70,
+        43,
+        291,
+        270
+      ],
+      "opaque_pixels": 21701,
+      "sha256_rgba": "3d50717a5845e0e5bd23fdd103659dfd62eb21a5989eac2b9146881aa6529234",
+      "status": "generated candidate; runtime registration unverified"
+    }
+  ]
+}
