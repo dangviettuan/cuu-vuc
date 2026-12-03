@@ -1,0 +1,20 @@
+---
+name: cuuvuc-art-review
+description: Independently critique Cửu Vực art, animation, world logic and runtime integration. Use before accepting any asset or art PR; reject ugly or inconsistent work even if tests pass.
+---
+# Independent art and runtime review
+Reviewer must not be the producing agent. Read the production skill, canon, master and exact runtime contract. Inspect original images, contact sheets, 1x/3x game stills and motion clips yourself with image/vision tools; text/metrics alone do not qualify. If unable to view images or clips, mark visual review blocked, not passed. Review at intended gameplay zoom against approved master, E1 and actual opponents, HUD and terrain.
+
+Score each category 0–5, with evidence paths and actionable per-frame notes (0 absent, 3 usable but needs revision, 4 production-worthy, 5 excellent): composition/craft, reference/style consistency, anatomy/material/world logic, silhouette/value/readability, motion/weight/contact (or spatial continuity for environment), gameplay registration/telegraphs. Gate: each applicable category >=4, no P0/P1, and mechanical and runtime gates pass. Not an average; a good palette cannot compensate for broken anatomy. Scores are reasoned judgments, not objective truth. Record N/A with rationale. Use comparative crops and before/after clips. Never accept on numeric scores alone.
+
+P0: wrong/missing frames or broken runtime, gameplay regression, corrupt asset, visual misrepresentation of hit causing unfair combat, canon violation that changes identity, unlicensed/unknown provenance pending resolution.
+P1: ugly/flat/procedural-looking art, unstable anatomy/identity, unreadable danger, sliding feet, clipped crown, attack/hurtbox mismatch, broken silhouette, visible seams, incoherent pixel density/style or HUD obstruction. P2: minor polish that does not change usability or canon. Both P0 and P1 block promotion. No producer self-approval. Ask for exact repaint or reframe, not blanket 'looks good'.
+
+## Mechanical and runtime acceptance
+- All expected keys exactly once; unique nonempty required poses (intentional holds documented); valid atlas bounds, alpha, trim offsets, sourceSize, anchor, facing and baseline; compare against current manifest and original bytes. Shared palette/reserved red and approved exception tracked; verify source provenance and checksums.
+- Compare body silhouette and attack contact against engine F1 hurtbox/hitbox overlays at tell/active/recovery, including first active tick. Check full-body bounds at both camera ends, defeat and HUD; floor contacts, transitions, parallax and scene depth. Review locomotion in motion at game speed; no slide or flicker. For Mộc Giác, preserve D2 fixes and specifically inspect stomp impact, bleed cue, charge body registration, rear crown and charred antler.
+- Test all supported kits/renderers, missing/corrupt/incomplete/unknown flag fallback, isolated trial save, existing CI, typecheck/build, trial-checks and texture-diff using actual scripts; compare no-flag main baseline (739 textures as of E1, rediscover current count) and intended manifest diff. No timing, damage, AI, camera, collision or balance changes as a workaround; any separate bug fix needs its own regression proof.
+- Run load-sensitive CI serially or controlled; retain initial failed logs, rerun with documented reason, never waive steps or conceal flakes. Capture performance (frame times, decoded texture budget and load size) on named hardware; do not generalize from one machine.
+- Distinguish synthetic/debug-assisted captures from actual playthrough. At least one real Prologue/Chapter I traversal and boss fight for integrated vertical slice. No release without owner's approval.
+
+Report per asset: PASS / REPAINT / BLOCKED, category scores, exact keys, severity, reference/actual image evidence, reproduction URL/commands, tests and SHA, remaining risks. Escalate unresolved disagreement to lead; lead cannot waive P0/P1. Keep rejected assets out of production manifest; only owner can approve final promotion and art-bible changes.
