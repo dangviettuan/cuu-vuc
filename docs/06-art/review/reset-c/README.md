@@ -10,7 +10,9 @@ Source: `cuuvuc-art-reset-c.zip`. Its SHA-256 matches (`8cf926c1…700c`), and s
 |---|---|
 | `?quick=1&stage=ch1-boss-mocGiac&kit=kiem&art=reset-c` | The Mộc Giác test arena drawn with the plate, the v0.9 Hero and Diệp, and the v0.9 boss as a placeholder |
 | the same, plus `&chars=b` | The retained Batch B Hero and Diệp poses on their provisional keys |
-| the same, plus `&arenares=1`…`4` | A chosen plate resolution (the default follows the render zoom) |
+| the same, plus `&arenares=1`…`4` | A chosen plate resolution (default: the render zoom, but 3× at zoom 3 and 4) |
+| the same, plus `&arena=wide` | The arena-wide plate, world-aligned (see Review follow-ups) |
+| the same, plus `&boss=d` | The Batch D Mộc Giác, once delivered (`docs/06-art/review/batch-d/`); until then, v0.9 |
 | `?quick=1&stage=ch1-boss-mocGiac&kit=kiem` | The same arena as on `main`, for comparison |
 | `?arttrial=reset-c` | Review pages: the plate alone, the plate with each cast, and the Batch B poses beside the v0.9 frames, with hurtboxes and hitboxes |
 
@@ -99,13 +101,13 @@ Software rendering (SwiftShader, as in CI), 60 Hz:
 - **Memory.** The plate adds its decoded size to texture memory: 0.5 MB at 1×, 2 MB at 2×, 4.4 MB at 3× and 7.9 MB at 4×. Whole-browser memory varies by ±30 MB between runs, so no plate is measurably above that noise.
 - **Download.** Only the chosen plate is fetched: 0.27 MB (1×), 1.0 MB (2×), 2.2 MB (3×) or 3.5 MB (4×). Load time to the stage stays within about 160 ms of v0.9.
 - **Spikes.** Uncapped runs show 2–8 spikes of 0.5–1.2 s each, with or without the plate (`max` in the JSON). They don't appear at 60 Hz, so I put them down to the uncapped mode. They are not caused by the plate.
-- **Recommendation.** At render zoom 3 and 4, use the 3× plate. At zoom 4 it is filtered up 1.33×, and it looks almost the same as the 4× plate (`res/zoom4.plate3x.crop.png` against `res/zoom4.plate4x.crop.png`). That's because the 4× plate is itself upsampled from the master. The 4× plate costs 3.5 MB more texture memory and 1.3 MB more download. Below zoom 3, use the plate that matches the zoom. The code currently picks the plate matching the zoom, so it loads 4× at zoom 4; switching to 3× there is a one-line change if you agree.
+- **Recommendation.** At render zoom 3 and 4, use the 3× plate. At zoom 4 it is filtered up 1.33×, and it looks almost the same as the 4× plate (`res/zoom4.plate3x.crop.png` against `res/zoom4.plate4x.crop.png`). That's because the 4× plate is itself upsampled from the master. The 4× plate costs 3.5 MB more texture memory and 1.3 MB more download. Below zoom 3, use the plate that matches the zoom. The game now does this by default (review follow-up); `&arenares=4` still forces the 4× plate.
 
 ## Tests
 
-All results are for code commit `acabd4a` (`game/` at that commit). Later commits add only `docs/`. Production build (`npm run build`, then `vite preview`), headless Chromium.
+All results are for code commit `f24aa8b`. Later commits change only `docs/` and `game/art/README.md`. Production build (`npm run build`, then `vite preview`), headless Chromium. Logs are in `ci/`.
 
-**CI suites.** The suites from `.github/workflows/ci.yml` (SwiftShader, as in CI), run twice: as the default game, and with `art=reset-c` on every URL (summaries in `ci/`).
+**CI suites.** The suites from `.github/workflows/ci.yml` (SwiftShader, as in CI), run as the default game and with `art=reset-c` on every URL:
 
 | Suite | Default | `art=reset-c` |
 |---|---|---|
@@ -115,29 +117,59 @@ All results are for code commit `acabd4a` (`game/` at that commit). Later commit
 | Smoke, Canvas renderer | PASS | PASS |
 | Smoke, Canvas renderer + Kiếm Khách | n/a | PASS |
 | Chapter I, all four classes | PASS ×4 | PASS ×4 |
-| Class rules | PASS | PASS |
-| Shell: title, name entry, pause, options, Continue | PASS | **1 step fails, by design** |
+| Class rules | PASS | PASS on rerun (see below) |
+| Shell: title, name entry, pause, options, Continue | PASS | PASS, including the new check that the player's save and legacy flags are byte-identical |
 
-The failing step is "a finished v0.6 Prologue save continues into Chapter I". It writes the player's save key (`cuu-vuc-save`) directly, but trial runs now read `cuu-vuc-save-trial`. That separation is the fix for PR #13's P1, so the step can't pass in a trial run. The other 17 steps pass (`ci/reset-c-shell.log`). Every suite reports no console errors.
+- **Class rules, flaky under load.** The two modes ran in parallel, and in that run two Cơ Sư timing steps failed in the `art=reset-c` pass ("J fires a bolt that strikes the boar from 170 px", "a full-charge K is Nỏ Ba"; `ci/reset-c-classes-parallel.log`). Neither involves anything this trial changes: a boar stage, and with no `chars=b` no texture differs. Run on its own, the suite passed 3 of 3 times in each mode.
+- **Console errors:** none in any suite.
 
-**Trial checks.** `art/trial/trial-checks.cjs`: 19 of 19 pass.
-- Storage stays byte-identical for `?arttrial=1`, `?arttrial=reset-c`, `?art=reset-c` and `?art=trial`.
-- Fallbacks: a missing Batch A layer is replaced by the official one; a missing Reset C plate leaves the v0.9 arena.
-- Plate on at zoom 1 and 3: colliders, camera bounds, world bounds, the player's body and the ground are unchanged.
-- No plate outside the arena.
-- Page normalisation works.
+**Trial checks.** `art/trial/trial-checks.cjs`: 36 of 36 pass (`ci/trial-checks.log`).
+- **Storage** stays byte-identical for `?arttrial=1`, `?arttrial=reset-c`, `?art=reset-c` and `?art=trial`.
+- **Fallbacks:** a missing Batch A layer falls back to the official one; a missing Reset C plate leaves the v0.9 arena.
+- **The plate at zoom 1 and 3:** colliders, camera bounds, world bounds, the player's body and the ground are unchanged.
+- **No plate outside its arena.**
+- **Page normalisation** works.
+- **Whitelist:** six unknown or empty flag values are no trial.
+- **Plate resolution:** the 3× plate by default at zoom 4, and `&arenares=4` still forces the 4× plate.
+- **Arena-wide plate,** at zoom 1 and 3:
+  - it is in world space and covers the locked camera's whole range;
+  - only the tufts over it and the foreground leaves are hidden;
+  - colliders, world bounds, body and ground are unchanged.
+- **Batch D boss:**
+  - no art yet: v0.9;
+  - a complete 16-frame test atlas: all 16 frames from it, nothing else changed, same hurtbox;
+  - 15 of 16 frames: none used.
 
-**Texture regression.** `art/trial/texture-diff.cjs`, 5 classes each (`regression-*.json`).
+**Texture regression.** `art/trial/texture-diff.cjs`, 5 classes each (`regression-*.json`):
 - `main` (`b4f0d9b`) against this branch, default mode: 0 of 739 textures changed, added or removed, for every class.
-- `art=reset-c`: no texture changes; one added, the plate. Exactly as the manifest says.
-- `art=reset-c&chars=b`: 22 changed (Diệp's 11 keys and their outlines), 46 for Kiếm Khách (plus the hero's 12 keys and outlines); 3 added. Exactly as the manifest says.
-- `art=trial` and `art=trial&artbg=1` (Batch A): exactly as the manifest says (31 / 105 and 36 / 110 changed).
+- `art=reset-c`, `&arena=wide` and `&boss=d` (no art): no texture changed; one added, the plate. Exactly as the manifest says.
+- `art=reset-c&chars=b`: 22 changed (46 for Kiếm Khách), 3 added. Exactly as the manifest says.
+- `art=trial` and `art=trial&artbg=1` (Batch A): exactly as the manifest says.
 
-**Pack integrity.** `art/trial/reset-c/verify.cjs`: all 13 copied files match the pack's checksums.
-
-**Type-check and build.** `npm run build` passes.
+**Pack integrity.** All 13 copied files match the pack's checksums. **Type-check and build:** pass.
 
 Not covered by automation: whether the art reads well. Judge that from the stills, the recordings and the review pages.
+
+## Review follow-ups (issue #12, 2026-12-03 06:28)
+
+| Finding | Fix |
+|---|---|
+| P1: unknown or empty `art` / `arttrial` values could turn on trial mode | Flags are whitelisted in one place (`src/core/mode.ts`). `?art=foo`, `?art=`, `?arttrial=`, `?arttrial=foo`, `?art=TRIAL` and `?arttrial=RESET-C` are no trial: no trial art, no review scene, the player's own save key (tested). |
+| P1: the shell test's failing step was waived | The test seeds saves through the key the game reports (`window.__cuuVucSaveKey`). In an art-trial run it plants the player's save and legacy flags first, and asserts they come out byte-identical. No step is waived. |
+| P2: default to the 3× plate at zoom 3 and 4 | Done. `&arenares=N` still overrides (tested at zoom 4). |
+| P2: an arena-wide plate, world-aligned, no stretch | `&arena=wide`, below. |
+
+**Arena-wide plate.** At `&arena=wide` the plate is 660×270 view px (1980×810 at 3×). It sits in world space over the whole arena (x 300–960), with its top on the camera's top line, so the ground, roots and houses move with the actors as the camera follows.
+- **What changed:** it sits above the floor tiles and below every actor, and hides only the foreground leaf layer and the tufts over it.
+- **What didn't:** the camera, its limits, collision and physics (tested).
+- **Framing:** it covers the view at both ends of the locked camera (`wide/left-end.*.png`, `wide/right-end.*.png`; the right end was reached by moving the hero there directly, for framing only).
+
+This plate was cut from the existing master at a uniform scale (rows 142–826, full width). It is a framing candidate, not the authored art the review asks for:
+- **It loses the top of the light well.** The master has no image above its ground line beyond what the 16:9 plate used, so a 660-wide frame at the same scale must start lower.
+- **The 3× plate is upsampled 1.18× from the master** (1672 px wide against 1980).
+- **There is a visible seam at the arena entrance.** During the approach, before the arena locks, the v0.9 backdrop shows left of x 300 (`wide/approach.*.png`).
+
+A proper arena-wide plate needs a master at least 1980×810 for this framing, composed for 660×270, with the light well inside it.
 
 ## PR #13 review findings
 
@@ -152,9 +184,9 @@ Not covered by automation: whether the art reads well. Judge that from the still
 ## Remaining defects and decisions
 
 1. **Decision: the Art Bible exception** (resolution, palette, pixel density, red hue), above.
-2. **Decision: the locked camera.** Either a wider plate for the arena or an approved camera lock.
-3. **Defect: the aspect stretch** (8.9%). Re-export from the master at a uniform scale, with a chosen crop.
-4. **Missing: a coherent Mộc Giác set** at the plate's level of detail, every `mg_*` key together.
+2. **Missing: an authored arena-wide plate.** The review chose the wide, world-aligned plate over a camera lock. The `&arena=wide` crop proves the framing and camera behaviour, but it loses the top of the light well, and its 3× is upsampled. It needs a new master composed for 660×270 (at least 1980×810).
+3. **Defect: the aspect stretch** (8.9%) in the delivered 16:9 plate. The `&arena=wide` crop is at a uniform scale; the default screen-space plate is still the pack's stretched one.
+4. **Missing: a coherent Mộc Giác set** at the plate's level of detail, every `mg_*` key together. The Batch D review path is ready for it (`docs/06-art/review/batch-d/`).
 5. **Missing: complete Hero and Diệp animation sets.** With `chars=b`, clips mix two costumes.
 6. **Missing: matching shrine, herbs and props** for the plate's style. The v0.9 ones stand out.
 7. **HUD:** the key-hint bar covers the plate's lower edge, the root arch under the lane. This is an existing UI issue, not new.

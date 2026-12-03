@@ -68,7 +68,8 @@ Issue #12's Art Reset C replaces the backdrop of **one locked arena** with a sin
 
 - `art/trial/reset-c/`: the pack's README, builder, validation and the 1672×941 master, unchanged. `node art/trial/reset-c/verify.cjs` checks every copied file (here and in `public/art/trial/reset-c/`) against the pack's checksums.
 - `public/art/trial/reset-c/`: the 1×–4× plates, the retained Batch B Hero and Diệp atlases, and `trial.json`.
-- `?art=reset-c` draws the plate in the Mộc Giác test arena (`src/core/arenaPlate.ts`) at the render resolution; `&arenares=N` forces a plate resolution; `&chars=b` puts the Batch B poses on their provisional keys. `?arttrial=reset-c` opens its review pages.
+- `?art=reset-c` draws the plate in the Mộc Giác test arena (`src/core/arenaPlate.ts`) at the render resolution (3× at zoom 3 and 4); `&arenares=N` forces a plate resolution; `&arena=wide` draws the arena-wide plate in world space instead; `&chars=b` puts the Batch B poses on their provisional keys. `?arttrial=reset-c` opens its review pages. Only whitelisted flag values count (`src/core/mode.ts`).
+- `&boss=d` adds the Batch D Mộc Giác from `public/art/trial/batch-d/` (its `trial.json` is the frame contract): all 16 `mg_*` frames or none. `node art/trial/batch-d/capture-boss.cjs` writes its evidence to `docs/06-art/review/batch-d/`.
 - `node art/trial/reset-c/capture.cjs` writes the stills and recordings, `node art/trial/reset-c/bench.cjs` the frame-time and memory benchmark, and `node art/trial/trial-checks.cjs` checks storage, fallbacks and that only visuals change.
 
 The report is `docs/06-art/review/reset-c/README.md`.

@@ -1,6 +1,6 @@
 {
- "A": "http://localhost:4180/",
- "B": "http://localhost:4180/?art=reset-c",
+ "A": "http://localhost:4182/",
+ "B": "http://localhost:4182/?art=reset-c&boss=d",
  "report": {
   "prologue": {
    "textures": 740,

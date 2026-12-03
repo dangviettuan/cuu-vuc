@@ -1,0 +1,56 @@
+{
+ "A": "http://localhost:4182/",
+ "B": "http://localhost:4182/?art=reset-c&arena=wide",
+ "report": {
+  "prologue": {
+   "textures": 740,
+   "changed": 0,
+   "onlyA": [],
+   "onlyB": [
+    "trial:arena"
+   ],
+   "keys": [],
+   "unexpected": []
+  },
+  "kiem": {
+   "textures": 740,
+   "changed": 0,
+   "onlyA": [],
+   "onlyB": [
+    "trial:arena"
+   ],
+   "keys": [],
+   "unexpected": []
+  },
+  "anh": {
+   "textures": 740,
+   "changed": 0,
+   "onlyA": [],
+   "onlyB": [
+    "trial:arena"
+   ],
+   "keys": [],
+   "unexpected": []
+  },
+  "linh": {
+   "textures": 740,
+   "changed": 0,
+   "onlyA": [],
+   "onlyB": [
+    "trial:arena"
+   ],
+   "keys": [],
+   "unexpected": []
+  },
+  "co": {
+   "textures": 740,
+   "changed": 0,
+   "onlyA": [],
+   "onlyB": [
+    "trial:arena"
+   ],
+   "keys": [],
+   "unexpected": []
+  }
+ }
+}

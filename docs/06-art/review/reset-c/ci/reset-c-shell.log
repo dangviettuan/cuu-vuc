@@ -14,7 +14,8 @@ PASS Continue resumes at the lit shrine {"x":1440,"lit":true,"mode":"continue"}
 PASS gamepad Start pauses, and prompts switch to buttons {"paused":true,"strip":"←/→ chạy · A nhảy · X chém · Y giữ: chém"}
 PASS gamepad B backs out of pause {"paused":false}
 PASS gamepad X swings {}
-FAIL a finished v0.6 Prologue save continues into Chapter I {"stage":"prologue-s1"}
+PASS a finished v0.6 Prologue save continues into Chapter I {"stage":"ch1-road"}
+PASS art trial: the player's save and legacy flags are byte-identical {"key":"cuu-vuc-save-trial","identical":["cuu-vuc-save","cuu-vuc-flags"]}
 PASS no console errors {"errors":[]}
 
-1 step(s) failed
+all steps passed
