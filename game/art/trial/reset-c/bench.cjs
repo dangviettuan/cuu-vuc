@@ -10,6 +10,7 @@
  *
  *   GAME_URL=http://localhost:4173/ node art/trial/reset-c/bench.cjs > bench.json
  *
+ * `UNCAPPED=1` lifts vsync and the frame-rate limit (frame time = the work, not the 60 Hz cadence).
  * `GPU=0` runs SwiftShader (as CI does) instead of the machine's GPU. Absolute numbers depend on the machine; compare
  * the rows with each other.
  */
@@ -27,7 +28,10 @@ function chromiumPath() {
   const d = path.join(base, dirs[dirs.length - 1]);
   return path.join(d, fs.readdirSync(d).find((s) => s.startsWith("chrome-headless-shell")), "chrome-headless-shell");
 }
-const ARGS = [...(GPU ? ["--use-angle=metal", "--ignore-gpu-blocklist"] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]), "--enable-precise-memory-info"];
+// UNCAPPED=1: no vsync or frame-rate limit, so the frame time is the work itself (the headroom), not the 60 Hz cadence
+const UNCAPPED = process.env.UNCAPPED === "1";
+const ARGS = [...(GPU ? ["--use-angle=metal", "--ignore-gpu-blocklist"] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]), "--enable-precise-memory-info",
+  ...(UNCAPPED ? ["--disable-gpu-vsync", "--disable-frame-rate-limit"] : [])];
 const url = (q) => `${URL0}${URL0.includes("?") ? "&" : "?"}${q}`;
 
 /** Resident memory (KB) of a process and all its descendants. */
@@ -44,7 +48,9 @@ const pct = (a, q) => a[Math.min(a.length - 1, Math.floor(q * a.length))];
 
 async function run(zoom, res) {
   const [w, h] = [480 * zoom, 270 * zoom];
-  const browser = await chromium.launch({ executablePath: chromiumPath(), args: ARGS });
+  // a tag on the command line finds this browser's process (and from it the whole tree) for the memory reading
+  const tag = `--bench-tag=${process.pid}-${zoom}-${res}-${Date.now()}`;
+  const browser = await chromium.launch({ executablePath: chromiumPath(), args: [...ARGS, tag] });
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   const t0 = Date.now();
@@ -81,7 +87,8 @@ async function run(zoom, res) {
     return { d: w.__bench.d.slice(5), stage: w.__bench.stage.slice(5), heap: performance.memory?.usedJSHeapSize ?? null, tex, plate,
       plateOn: !!s.plate, canvas: [g.canvas.width, g.canvas.height], gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : String(g.renderer.type) };
   });
-  const rssKB = treeRss(browser.process().pid);
+  const root = execSync("ps -A -o pid=,command=").toString().split("\n").find((l) => l.includes(tag) && !/--type=/.test(l));
+  const rssKB = root ? treeRss(Number(root.trim().split(/\s+/)[0])) : NaN;
   await browser.close();
   const d = m.d.slice().sort((a, b) => a - b), stage = m.stage.slice().sort((a, b) => a - b);
   const r1 = (x) => Math.round(x * 100) / 100, MB = (b) => Math.round((b / 1048576) * 10) / 10;
@@ -102,5 +109,5 @@ async function run(zoom, res) {
     const r = await run(zoom, res); rows.push(r);
     console.error(`zoom ${zoom} plate ${r.plate.padEnd(11)} frame p50 ${r.frameMs.p50} p95 ${r.frameMs.p95} p99 ${r.frameMs.p99} max ${r.frameMs.max} >20ms ${r.frameMs.over20}/${r.frames} · rss ${r.memoryMB.browserRss} MB · tex ${r.memoryMB.textures} MB · load ${r.loadMs} ms`);
   }
-  console.log(JSON.stringify({ gpu: GPU, secs: SECS, at: new Date().toISOString(), rows }, null, 1));
+  console.log(JSON.stringify({ gpu: GPU, uncapped: UNCAPPED, secs: SECS, at: new Date().toISOString(), rows }, null, 1));
 })().catch((e) => { console.error("FAIL", e); process.exit(1); });
