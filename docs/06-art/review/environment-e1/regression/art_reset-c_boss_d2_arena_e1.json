@@ -1,0 +1,146 @@
+{
+ "A": "http://localhost:4180/",
+ "B": "http://localhost:4180/?art=reset-c&boss=d2&arena=e1",
+ "report": {
+  "prologue": {
+   "textures": 741,
+   "changed": 16,
+   "onlyA": [],
+   "onlyB": [
+    "trial:arena",
+    "trial:mocgiac-batch-d2"
+   ],
+   "keys": [
+    "mg_bleed",
+    "mg_bow",
+    "mg_charge",
+    "mg_down",
+    "mg_hurt",
+    "mg_idle0",
+    "mg_idle1",
+    "mg_low",
+    "mg_rear",
+    "mg_stomp",
+    "mg_stun",
+    "mg_sweep",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3"
+   ],
+   "unexpected": []
+  },
+  "kiem": {
+   "textures": 741,
+   "changed": 16,
+   "onlyA": [],
+   "onlyB": [
+    "trial:arena",
+    "trial:mocgiac-batch-d2"
+   ],
+   "keys": [
+    "mg_bleed",
+    "mg_bow",
+    "mg_charge",
+    "mg_down",
+    "mg_hurt",
+    "mg_idle0",
+    "mg_idle1",
+    "mg_low",
+    "mg_rear",
+    "mg_stomp",
+    "mg_stun",
+    "mg_sweep",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3"
+   ],
+   "unexpected": []
+  },
+  "anh": {
+   "textures": 741,
+   "changed": 16,
+   "onlyA": [],
+   "onlyB": [
+    "trial:arena",
+    "trial:mocgiac-batch-d2"
+   ],
+   "keys": [
+    "mg_bleed",
+    "mg_bow",
+    "mg_charge",
+    "mg_down",
+    "mg_hurt",
+    "mg_idle0",
+    "mg_idle1",
+    "mg_low",
+    "mg_rear",
+    "mg_stomp",
+    "mg_stun",
+    "mg_sweep",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3"
+   ],
+   "unexpected": []
+  },
+  "linh": {
+   "textures": 741,
+   "changed": 16,
+   "onlyA": [],
+   "onlyB": [
+    "trial:arena",
+    "trial:mocgiac-batch-d2"
+   ],
+   "keys": [
+    "mg_bleed",
+    "mg_bow",
+    "mg_charge",
+    "mg_down",
+    "mg_hurt",
+    "mg_idle0",
+    "mg_idle1",
+    "mg_low",
+    "mg_rear",
+    "mg_stomp",
+    "mg_stun",
+    "mg_sweep",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3"
+   ],
+   "unexpected": []
+  },
+  "co": {
+   "textures": 741,
+   "changed": 16,
+   "onlyA": [],
+   "onlyB": [
+    "trial:arena",
+    "trial:mocgiac-batch-d2"
+   ],
+   "keys": [
+    "mg_bleed",
+    "mg_bow",
+    "mg_charge",
+    "mg_down",
+    "mg_hurt",
+    "mg_idle0",
+    "mg_idle1",
+    "mg_low",
+    "mg_rear",
+    "mg_stomp",
+    "mg_stun",
+    "mg_sweep",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3"
+   ],
+   "unexpected": []
+  }
+ }
+}
