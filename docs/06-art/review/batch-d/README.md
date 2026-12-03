@@ -92,4 +92,45 @@ Transitional single frames, where a started move still shows the previous walk o
 
 ## Tests
 
-Running on code commit `eebe2dd`: default and `art=reset-c&boss=d` CI suites, trial checks, texture regression. Results will be added here and on PR #14. Already passed on this commit's build: the boss checks in `trial-checks.cjs` (delivered frames exact, missing atlas and 15-of-16 fall back to v0.9).
+All results are for code commit `eebe2dd`. Later commits change only `docs/` and `game/art/trial/texture-diff.cjs` (the boss expectation, below). Production build, headless Chromium. Logs are in `ci/`.
+
+**CI suites.** The suites from `.github/workflows/ci.yml` (SwiftShader, as in CI), run as the default game and with `art=reset-c&boss=d` on every URL.
+
+| Suite | Default | `art=reset-c&boss=d` |
+|---|---|---|
+| Smoke, Prologue kit (WebGL) | PASS | PASS |
+| Smoke, Kiếm Khách (fights Mộc Giác to phase 3 and down) | PASS | PASS |
+| Smoke, Ảnh Vệ | PASS | PASS |
+| Smoke, Canvas renderer | PASS | PASS |
+| Smoke, Canvas renderer + Kiếm Khách | n/a | PASS |
+| Chapter I, all four classes | PASS ×4 | PASS ×4 |
+| Class rules | PASS | PASS |
+| Shell, including the art-trial storage check | PASS | PASS |
+
+Every suite reports no console errors.
+
+**Trial checks.** `art/trial/trial-checks.cjs`: 36 of 36 pass (`ci/trial-checks.log`).
+- **Delivered boss art:** all 16 `mg_*` textures are the atlas's pixels, mirrored, exactly. Nothing else changes, and the hurtbox is the same.
+- **Atlas missing:** the whole v0.9 boss. **15 of 16 frames:** none used.
+- **Earlier checks, still passing:**
+  - storage stays byte-identical in every trial mode;
+  - both plate fallbacks work;
+  - only visuals change, in the screen-space and arena-wide plates alike;
+  - unknown or empty flag values are no trial;
+  - the 3× plate by default at zoom 4;
+  - page normalisation.
+
+**Texture regression.** `art/trial/texture-diff.cjs`, 5 classes each (`regression/`). With `EXPECT=manifest` it fails on any difference from what the manifests map; with `boss=d` it now expects the 16 `mg_*` frames.
+
+| Comparison | Result |
+|---|---|
+| `main` (`b4f0d9b`) against this branch, no flag | **PASS**: 0 of 739 changed, added or removed, every class |
+| `art=reset-c` | **PASS**: 0 changed, 1 added (the plate) |
+| `art=reset-c&boss=d` | **PASS**: exactly the 16 `mg_*` frames changed, 2 added (plate, boss atlas) |
+| `art=reset-c&boss=d&chars=b` | **PASS**: 38 changed (62 for Kiếm Khách), 4 added |
+| `art=reset-c&boss=d&arena=wide` | **PASS**: 16 changed, 2 added |
+| `art=trial` (Batch A) | **PASS**: as its manifest says |
+
+**Pack integrity.** Batch D: all 7 files match the pack's checksums. Reset C: all 13. **Type-check and build:** pass.
+
+Not covered by automation: whether the art reads well. That is the per-state table above, and the stills, crops and clips.
