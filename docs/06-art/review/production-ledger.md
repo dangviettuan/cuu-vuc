@@ -33,7 +33,7 @@ The durable record of Claude-owned production (`.claude/skills/cuuvuc-production
 | ID | Task | Owner | Depends on | Branch / SHA | Inputs | Status | Latest review | Evidence | Next / blocker |
 |---|---|---|---|---|---|---|---|---|---|
 | W0-0 | Image-backend capability gate | lead | — | `6644aab` | env, local tools | active | — | this file, capability gate | download Qwen-Image-Edit-2511, probe one reference-conditioned edit, inspect |
-| W0-1 | Shared style card and design packets: D3 repaint briefs per key, Hero and Diệp complete-set briefs, E1 approach-transition brief | `cuuvuc-art-director` (re-run; the first run produced nothing before the session ended) | — | `e061704` | art bible, picks, D2/E1 reports and images, packs | active | — | `docs/06-art/production/packets/` | — |
+| W0-1 | Shared style card and design packets: D3 repaint briefs per key, Hero and Diệp complete-set briefs, E1 approach-transition brief | `cuuvuc-art-director` (re-run) | W0-2 | `5461191` | art bible, picks, D2/E1 reports and images, packs, W0-2 contracts | **done** | lead read: accepted; conflicts settled below | `docs/06-art/production/packets/` (style card SC-1 with reference SHA-256s and Qwen recipe; `d3-mocgiac.md`, `hero.md`, `diep.md`, `e1-approach.md`, `README.md`) | the probe confirms the recipe's steps, size and guidance |
 | W0-2 | Exact runtime contracts: every clip key, frame, cell, anchor and weapon variant for Hero (5 kits), Diệp, Mộc Giác; machine-readable | `cuuvuc-runtime-engineer`, read-only (re-run) | — | `5461191` (game source = `e061704`) | `game/src`, ADR-0011, running build | **done** | lead sanity check: counts match | `docs/06-art/production/contracts/` (`hero.json` 69 keys / 38 clips, `diep.json` 18 / 8, `mocgiac.json` 16; `derive/` regenerates them; two runs byte-identical) | decisions D-1, D-2 below |
 | W0-3 | Atlas contract validator and atomic complete-set trial install for Hero/Diệp (`&hero=`, `&diep=`), with tests | runtime-engineer agent (worktree `agent-ab99fe955760f2500`; resumed with its uncommitted work) | W0-2 (keys from code) | worktree branch | `game/src/core/artTrial.ts`, Boot, art.ts, artDiep.ts | active | — | worktree | QA review after |
 | W1-1 | D3 Mộc Giác repaint: `mg_stomp`, `mg_bleed`, `mg_charge`, `mg_rear`, antler asymmetry across all 16 | asset artist | W0-1, **B-1** | — | D2 pack, D master | todo (waits for the backend probe) | — | — | — |
@@ -59,3 +59,16 @@ From the W0-2 inventory (`docs/06-art/production/contracts/README.md`). Gameplay
 | E-5 | `trialCanvas()` ignores atlas trim offsets; trial atlases must be untrimmed (the production `Boot.split` handles trim) | loader | no, while atlases stay untrimmed |
 | E-6 | Comments give stale sizes (`art.ts` hero 48×56; `mocGiac` doc 300×170) | docs | no |
 | E-7 | The v0.9 generated Mộc Giác antlers touch cell row 0 (cut at the top) | generated fallback art | no |
+
+## Canon and direction questions
+
+| ID | Question | Settled by | Status |
+|---|---|---|---|
+| C-1 | `approved-direction.png` shows the hero with a red head ribbon and sash, Diệp with a bun, and both boss antlers leafy, against locked canon | The standing rule (Batch A handoff) that canon overrides generated mockups. The image is a reference for rendering and light only | **lead, settled** |
+| C-2 | Batch B Diệp's bun/top-knot vs canon short hair | Canon: short hair | **lead, settled** |
+| C-3 | `mg_bleed` cue: canon prose says black sap; the owner's D3 brief says "clear ember-red phase cue"; Batch D used red cracks | **Provisional:** black sap bursting from the veins, lit by ember heat (orange-red, well clear of #C8323C's hue), which satisfies both | **owner to confirm** |
+| G-1 | The boss's physics body (offset x 107, centre 182 of a 400-wide cell) does not mirror with `flipX`. In the usual left-facing fight, the body and the sweep/charge boxes sit about 36 px off the art's body; the sweep and charge art ends about 35 px short of their boxes. This is true for v0.9 too, and art cannot fit both facings | Only a combat-geometry change fixes it (mirror the body offset with facing, or centre the body) | **owner decision (gameplay)** |
+| G-2 | With the default HUD, no boss crown clears the counters at the view's left; the compact HUD prototype clears idle but not a rear at row 65 | Making the compact HUD the default is a UI change | **owner decision (UI)** |
+| X-1 | Full RGB and 3×-density art (plates, possibly actors); no baked outline on Mộc Giác (as in D2); the red already in E1 | Provisional exceptions, all opt-in | **owner decision (Art Bible)** |
+
+Producers follow the provisional settlements; nothing is promoted to production before the owner decides the open items.
