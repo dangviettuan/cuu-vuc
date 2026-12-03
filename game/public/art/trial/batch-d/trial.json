@@ -1,0 +1,105 @@
+{
+ "id": "batch-d",
+ "status": "trial: Batch D Mộc Giác candidate (issue #12), not production art. Art not delivered yet: until mocgiac-d.png/.json are here, ?boss=d keeps the v0.9 boss.",
+ "source": "pending: Batch D art pack",
+ "contract": {
+  "cell": [
+   400,
+   270
+  ],
+  "feet": "last row (y 269), the body resting there",
+  "facing": "right (the game flips it to face the hero)",
+  "hurtbox": "[w 150, h 100, x 107, y 170] in the cell, unchanged",
+  "atlas": "mocgiac-d.png + mocgiac-d.json (Phaser hash or array JSON), frame names exactly the 16 mg_* keys",
+  "states": {
+   "mg_idle0": "idle",
+   "mg_idle1": "idle (breath)",
+   "mg_walk0": "walk",
+   "mg_walk1": "walk",
+   "mg_walk2": "walk",
+   "mg_walk3": "walk",
+   "mg_low": "sweep and charge tell (head low, antlers forward)",
+   "mg_sweep": "antler sweep, active: the hitbox runs from 60 px inside the body front to 90 px past it, 44 px high from the feet",
+   "mg_rear": "roots tell (rearing)",
+   "mg_stomp": "roots, active (stomp)",
+   "mg_charge": "charge, active: the hitbox runs from 20 px inside the body front to 40 px past it, 70 px high",
+   "mg_bleed": "phase 2 vein burst (tell and active)",
+   "mg_bow": "phase 3 recognition beat (head lowered to his chest)",
+   "mg_hurt": "hit",
+   "mg_stun": "staggered / parried",
+   "mg_down": "collapsed (defeat)"
+  },
+  "rule": "all 16 frames or none: a missing frame keeps the whole v0.9 boss"
+ },
+ "atlases": [
+  "mocgiac-d"
+ ],
+ "backdrops": [],
+ "requireAll": true,
+ "frames": {
+  "mg_idle0": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_idle0"
+  },
+  "mg_idle1": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_idle1"
+  },
+  "mg_walk0": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_walk0"
+  },
+  "mg_walk1": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_walk1"
+  },
+  "mg_walk2": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_walk2"
+  },
+  "mg_walk3": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_walk3"
+  },
+  "mg_low": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_low"
+  },
+  "mg_sweep": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_sweep"
+  },
+  "mg_rear": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_rear"
+  },
+  "mg_stomp": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_stomp"
+  },
+  "mg_charge": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_charge"
+  },
+  "mg_bleed": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_bleed"
+  },
+  "mg_bow": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_bow"
+  },
+  "mg_hurt": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_hurt"
+  },
+  "mg_stun": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_stun"
+  },
+  "mg_down": {
+   "atlas": "mocgiac-d",
+   "frame": "mg_down"
+  }
+ }
+}

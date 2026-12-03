@@ -5,10 +5,12 @@
  *   locks ("idle", the boss not yet awake), then the boss's first telegraph and active frames ("tell", "active");
  * - a recording of the fight for each variant at 3× (webm → mp4 with ffmpeg if installed), with the camera's range;
  * - the plate alone (review page 1) at each plate resolution against render zoom 3 and 4, with magnified crops;
- * - the review scene's pages (`?arttrial=reset-c`).
+ * - the review scene's pages (`?arttrial=reset-c`);
+ * - the arena-wide plate (`&arena=wide`) at 1× and 3×, with the camera at each end of the locked arena (the right end is
+ *   reached by moving the hero there directly: DEBUG-ASSISTED, for framing only).
  *
  *   npm run build && npx vite preview --port 4173 &
- *   GAME_URL=http://localhost:4173/ node art/trial/reset-c/capture.cjs        (ONLY=stills|video|res|review: one part)
+ *   GAME_URL=http://localhost:4173/ node art/trial/reset-c/capture.cjs        (ONLY=stills|video|res|review|wide: one part)
  *
  * Runs Chromium on the machine's GPU (`GPU=0`: SwiftShader, as in CI). Kiếm Khách in every run.
  */
@@ -129,6 +131,24 @@ async function fight(page, ms, onState) {
     await page.goto(url(`arttrial=reset-c&page=${n}&light=${light}&zoom=3`));
     await page.waitForFunction(() => window.__artTrialReady, null, { timeout: 30000 }); await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(OUT, "review", `page${n}.${light}.png`) });
+    await page.close();
+  }
+
+  // 5. the arena-wide plate, the camera at each end of the arena
+  for (const [size, [w, h, zoom]] of part("wide") ? Object.entries(SIZES).filter(([k]) => k !== "4x") : []) {
+    fs.mkdirSync(path.join(OUT, "wide"), { recursive: true });
+    const page = await browser.newPage({ viewport: { width: w, height: h } }); watch(page, `wide-${size}`);
+    await page.goto(url(`quick=1&stage=ch1-boss-mocGiac&kit=kiem&zoom=${zoom}&seed=7&art=reset-c&arena=wide`)); await ready(page); await page.waitForTimeout(800);
+    await page.screenshot({ path: path.join(OUT, "wide", `approach.${size}.png`) }); // before the arena: the plate's left edge
+    await enter(page); await page.waitForTimeout(600);
+    await page.screenshot({ path: path.join(OUT, "wide", `left-end.${size}.png`) });
+    // DEBUG-ASSISTED: the hero moved to the arena's right end so the camera reaches it (framing only)
+    await page.evaluate(() => { const s = window.__cuuVuc.scene.getScene("Stage"); s.player.body.reset(930, s.player.y); s.player.facing = -1; });
+    await page.waitForFunction(() => window.__cuuVuc.scene.getScene("Stage").cameras.main.scrollX >= 479, null, { timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    const cam = await page.evaluate(() => Math.round(window.__cuuVuc.scene.getScene("Stage").cameras.main.scrollX));
+    await page.screenshot({ path: path.join(OUT, "wide", `right-end.${size}.png`) });
+    console.log(`wide ${size}: right end at scrollX ${cam}`);
     await page.close();
   }
 

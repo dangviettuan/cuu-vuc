@@ -13,7 +13,18 @@
    4
   ],
   "groundY": 214,
-  "file": "arena-{n}x.png"
+  "file": "arena-{n}x.png",
+  "wide": {
+   "x": 300,
+   "width": 660,
+   "scales": [
+    1,
+    2,
+    3
+   ],
+   "file": "arena-wide-{n}x.png",
+   "source": "master.png crop (0,142)-(1672,826), uniform scale 660/1672 per view px (1x); 3x is upsampled 1.18x from the master. Framing candidate for the arena-wide plate: it loses the top of the light well."
+  }
  },
  "atlases": [
   "hero-b",

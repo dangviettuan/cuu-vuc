@@ -36,6 +36,8 @@ export interface SaveData {
 
 /** Quick mode (playtest tools) and art trials (review builds) keep their saves apart from the player's. */
 const KEY = isQuick() ? "cuu-vuc-save-quick" : isArtTrial() ? "cuu-vuc-save-trial" : "cuu-vuc-save";
+/** The storage key this run reads and writes (tests seed and check saves through it). */
+export const SAVE_KEY = KEY;
 const LEGACY_FLAGS = "cuu-vuc-flags";
 export const NAME_MAX = 16;
 

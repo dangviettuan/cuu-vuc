@@ -262,7 +262,7 @@ export class StageScene extends Phaser.Scene {
     this.fx = new Fx(this, 180);
     this.ambience();
     // Art trial Reset C (`?art=reset-c`): the painted arena in place of the backdrop, ground tiles and tufts (visuals only)
-    this.plate = addArenaPlate(this, def.id, [...this.backdrop.map((b) => b.ts), ...this.floorArt, ...this.tufts]);
+    this.plate = addArenaPlate(this, def.id, camY, { backdrop: this.backdrop.map((b) => b.ts), floor: this.floorArt, tufts: this.tufts });
 
     // Player.
     this.player = new Player(this, def.start.x, def.groundY);

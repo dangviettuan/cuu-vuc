@@ -4,7 +4,7 @@ import { dirtTile, generatedHeroFrames, groundTile, impactFrame, slash } from ".
 import { generatedDiepFrames } from "../artDiep";
 import { mocGiac } from "../artFoes";
 import { MOC_GIAC } from "../data/foes";
-import { PLATE_KEY, TRIAL_DIR, trialCanvas, trialManifest, trialSet } from "../core/artTrial";
+import { PLATE_KEY, TRIAL_DIR, bossD, trialBossInstalled, trialBossManifest, trialCanvas, trialManifest, trialSet, wideArena } from "../core/artTrial";
 import { Plate, syncPlateFilter } from "../core/arenaPlate";
 import { viewZoom } from "../core/view";
 import { text } from "../ui/text";
@@ -23,6 +23,8 @@ import { text } from "../ui/text";
 type Page = { title: string; draw: () => void };
 const GREEN = 0x7ee08a, ORANGE = 0xffa040, GROUND = 0x8a8670;
 const LIGHTS = ["day", "night", "deep", "flat"] as const;
+/** Mộc Giác's 16 frames (the `mg_*` keys), in the order the Batch D pages show them. */
+const MG_STATES = ["idle0", "idle1", "walk0", "walk1", "walk2", "walk3", "low", "sweep", "rear", "stomp", "charge", "bleed", "bow", "hurt", "stun", "down"] as const;
 
 export class ArtTrialScene extends Phaser.Scene {
   private page = 0;
@@ -32,6 +34,10 @@ export class ArtTrialScene extends Phaser.Scene {
   private scroll: Phaser.GameObjects.TileSprite[] = [];
   private official = false;
   private groundLine = false;
+  private panRight = false;
+  /** Batch D boss page: which of the 16 states, and v0.9 instead of the candidate (V). */
+  private bossState = 0;
+  private bossV09 = false;
 
   constructor() { super("ArtTrial"); }
 
@@ -46,6 +52,9 @@ export class ArtTrialScene extends Phaser.Scene {
     const q = new URLSearchParams(location.search);
     this.light = Math.max(0, LIGHTS.indexOf((q.get("light") ?? "day") as (typeof LIGHTS)[number]));
     this.official = q.get("bgset") === "official";
+    this.panRight = q.get("pan") === "right";
+    this.bossState = Math.max(0, MG_STATES.indexOf((q.get("state") ?? "idle0") as (typeof MG_STATES)[number]));
+    this.bossV09 = q.get("v09") === "1";
     const hero = generatedHeroFrames(), diep = generatedDiepFrames();
     const gen = (m: Map<string, HTMLCanvasElement>, k: string) => this.canvasKey(`gen:${k}`, m.get(k)!);
     const cand = (atlas: string, frame: string) => this.canvasKey(`cand:${atlas}:${frame}`, trialCanvas(this, atlas, frame)!);
@@ -79,6 +88,9 @@ export class ArtTrialScene extends Phaser.Scene {
       else if (e.code === "KeyB") this.light = (this.light + 1) % LIGHTS.length;
       else if (e.code === "KeyO") this.official = !this.official;
       else if (e.code === "KeyG") this.groundLine = !this.groundLine;
+      else if (e.code === "KeyP") this.panRight = !this.panRight;
+      else if (e.code === "KeyS") this.bossState = (this.bossState + 1) % MG_STATES.length;
+      else if (e.code === "KeyV") this.bossV09 = !this.bossV09;
       else return;
       this.render();
     });
@@ -105,7 +117,7 @@ export class ArtTrialScene extends Phaser.Scene {
     p.draw();
     const m = trialManifest();
     text(this, 4, 2, `${this.page + 1}/${this.pages.length}  ${p.title}   light: ${LIGHTS[this.light]}`, { color: "#f6e7a0", bg: "#0b0d11cc", pad: 2, depth: 50 });
-    const keys = m?.id === "reset-c" ? "← → page · B light · G ground line" : "← → page · B light · O official layers";
+    const keys = m?.id !== "reset-c" ? "← → page · B light · O official layers" : p.title.startsWith("Mộc Giác") ? "← → page · S state · V v0.9 · G ground" : "← → page · B light · G ground line";
     text(this, VIEW.width - 2, VIEW.height - 2, `TRIAL ${m?.id ?? "?"}: not production art · ${keys}`, { size: 8, color: "#0b0d11", bg: "#f6e7a0", pad: 1, ox: 1, oy: 1, depth: 50 });
   }
 
@@ -225,23 +237,34 @@ export class ArtTrialScene extends Phaser.Scene {
       { title: "Hero: v0.9 vs Batch B 2/2", draw: heroCols(h.slice(6)) },
       { title: "Diệp: v0.9 vs Batch B 1/2", draw: diepCols(d.slice(0, 6)) },
       { title: "Diệp: v0.9 vs Batch B 2/2", draw: diepCols(d.slice(6)) },
+      ...(bossD() ? [
+        { title: "Mộc Giác (Batch D): one state in the arena", draw: () => { this.arena(); this.bossInArena(hero); } },
+        { title: "Mộc Giác (Batch D): all 16 states", draw: () => this.bossSheet() },
+      ] : []),
     ];
   }
 
-  /** The plate exactly as Stage draws it: screen space, 480×270 view pixels, ground line at y 214. */
+  /**
+   * The plate exactly as Stage draws it: screen space, 480×270 view pixels, ground line at y 214. The arena-wide plate
+   * (`&arena=wide`) is 660 px wide: the view shows the part a camera at either end of the arena sees (P switches).
+   */
   private arena(): void {
     const L = LIGHTS[this.light];
     this.cameras.main.setBackgroundColor("#0b0d11");
     if (!this.textures.exists(PLATE_KEY)) { text(this, 4, 22, "arena plate missing", { color: "#ff8080", depth: 50 }); return; }
     const src = this.textures.get(PLATE_KEY).getSourceImage();
-    const img = this.add.image(0, 0, PLATE_KEY).setOrigin(0).setDepth(-20).setDisplaySize(VIEW.width, VIEW.height);
-    this.plate = { img, scale: Math.round(src.width / VIEW.width) };
-    syncPlateFilter(this.plate);
+    const wide = wideArena() ? trialManifest()?.arena?.wide : undefined, w = wide?.width ?? VIEW.width;
+    const pan = wide && this.panRight ? w - VIEW.width : 0;
+    const img = this.add.image(-pan, 0, PLATE_KEY).setOrigin(0).setDepth(-20).setDisplaySize(w, VIEW.height);
+    const plate = { img, scale: Math.round(src.width / w), wide: !!wide };
+    this.plate = plate;
+    syncPlateFilter(plate);
     if (L === "night") this.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x070b18, 0.62).setOrigin(0).setDepth(-4.5);
     if (L === "deep") this.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0a1a10, 0.55).setOrigin(0).setDepth(-4.5);
     if (this.groundLine) this.add.rectangle(0, 214, VIEW.width, 1, 0xff40ff, 0.8).setOrigin(0).setDepth(40);
     const z = viewZoom();
-    text(this, 4, 22, `plate ${src.width}×${src.height} (${this.plate.scale}×) · render zoom ${z} · ${z % this.plate.scale === 0 ? "nearest" : "linear"}${L === "day" ? "" : " · " + L + " wash (approximation)"}`,
+    const where = wide ? ` · arena-wide, camera at the ${this.panRight ? "right" : "left"} end (P)` : "";
+    text(this, 4, 22, `plate ${src.width}×${src.height} (${plate.scale}×) · render zoom ${z} · ${z % plate.scale === 0 ? "nearest" : "linear"}${where}${L === "day" ? "" : " · " + L + " wash (approximation)"}`,
       { size: 8, color: "#f6e7a0", bg: "#0b0d11aa", pad: 1, depth: 50 });
   }
 
@@ -264,5 +287,44 @@ export class ArtTrialScene extends Phaser.Scene {
       this.add.image(380, ground, k).setOrigin(0.5, 1).setFlipX(true).setDepth(9);
       text(this, 476, 36, "Mộc Giác: v0.9 placeholder (new art pending)", { size: 8, color: "#0b0d11", bg: "#f6e7a0", pad: 1, ox: 1, depth: 50 });
     }
+  }
+
+  /* ------------------------------------------------------------------ Batch D boss */
+
+  /** The candidate frame for a state, or the v0.9 one (when asked, or when the candidate set is not installed). */
+  private bossKey(state: (typeof MG_STATES)[number]): { key: string; v09: boolean } {
+    if (this.bossV09 || !trialBossInstalled()) return { key: this.canvasKey(`gen:mg_${state}`, mocGiac(state).toCanvas()), v09: true };
+    return { key: `mg_${state}`, v09: false }; // installed under its game key, before the generators (ADR-0011)
+  }
+
+  /** One state on the plate where the fight puts it, facing the hero; hurtbox, and the hitbox on an active frame. */
+  private bossInArena(hero: Map<string, HTMLCanvasElement>): void {
+    const ground = 214, x = 330, state = MG_STATES[this.bossState], { key, v09 } = this.bossKey(state);
+    this.add.image(x, ground, key).setOrigin(0.5, 1).setFlipX(true).setDepth(9);
+    this.add.image(110, ground - 72, this.canvasKey("gen:p_idle0", hero.get("p_idle0")!)).setOrigin(0.5, 0).setDepth(10);
+    // facing left: the cell is mirrored, so the body's front is its left edge
+    const [bw, bh, bx, by] = MOC_GIAC.body, cellL = x - 200, bodyL = cellL + (400 - bx - bw), cellT = ground - 270;
+    this.box(bodyL, cellT + by, bw, bh, GREEN);
+    const move = MOC_GIAC.moves.find((m) => m.box && m.frames?.active === `mg_${state}`);
+    if (move?.box) { const [ox, w, yf, h] = move.box; this.box(bodyL - (ox + w), ground - yf - h, w, h, ORANGE); }
+    if (this.groundLine) this.add.rectangle(0, ground, VIEW.width, 1, 0xff40ff, 0.8).setOrigin(0).setDepth(40);
+    const status = v09 ? (trialBossInstalled() ? "v0.9 (V)" : "v0.9: Batch D art not delivered yet") : "Batch D candidate";
+    text(this, 4, 32, `mg_${state} · ${status}${move ? ` · ${move.id} active` : ""} · green: hurtbox${move?.box ? " · orange: hitbox" : ""}`,
+      { size: 8, color: v09 && !trialBossInstalled() ? "#ffb0a0" : "#f6e7a0", bg: "#0b0d11cc", pad: 1, depth: 50 });
+  }
+
+  /** All 16 states at a quarter of their size on a flat ground: the silhouettes at a glance. */
+  private bossSheet(): void {
+    this.cameras.main.setBackgroundColor("#5a5e62");
+    const s = 0.25, cw = 100, ch = 62;
+    MG_STATES.forEach((state, i) => {
+      const { key, v09 } = this.bossKey(state), cx = 40 + (i % 4) * (cw + 20) + cw / 2, feet = 24 + Math.floor(i / 4) * ch + ch - 6;
+      this.add.image(cx, feet, key).setOrigin(0.5, 1).setScale(s).setFlipX(true).setDepth(10);
+      this.add.rectangle(cx - cw / 2, feet, cw, 1, GROUND).setOrigin(0).setDepth(9);
+      text(this, cx, feet + 1, `${state}${v09 ? " (v0.9)" : ""}`, { size: 8, color: "#f6e7a0", ox: 0.5, depth: 30 });
+    });
+    const m = trialBossManifest();
+    text(this, 4, 14, `${trialBossInstalled() ? "Batch D candidate" : `v0.9 (Batch D ${m ? "art not delivered yet" : "manifest missing"})`} · ¼ size`,
+      { size: 8, color: "#0b0d11", bg: "#f6e7a0", pad: 1, depth: 50 });
   }
 }

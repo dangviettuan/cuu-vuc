@@ -10,7 +10,7 @@ import { setVolume, unlockAudio } from "./sfx";
 import { music, setMusicVolume } from "./music";
 import { input } from "./core/input";
 import { onSettings, settings } from "./core/settings";
-import { save } from "./core/save";
+import { SAVE_KEY, save } from "./core/save";
 import { patchCameras, setViewZoom } from "./core/view";
 import { KIT, VIEW, WORLD } from "./tuning";
 
@@ -73,4 +73,5 @@ onSettings((s) => { setVolume(s.volume); setMusicVolume(s.music); applyScale(); 
 // Exposed for automated smoke tests and console debugging.
 (window as unknown as { __cuuVuc: Phaser.Game }).__cuuVuc = game;
 (window as unknown as { __cuuVucSave: typeof save }).__cuuVucSave = save;
+(window as unknown as { __cuuVucSaveKey: string }).__cuuVucSaveKey = SAVE_KEY;
 (window as unknown as { __cuuVucMusic: typeof music }).__cuuVucMusic = music;
