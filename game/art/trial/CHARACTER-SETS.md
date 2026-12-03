@@ -39,7 +39,7 @@ public/art/trial/hero-c1/
       // … every required key for the sword, and no other
     }
   },
-  "mirror": false,                      // true: drawn facing left, each frame is mirrored once at load (lossless)
+  "mirror": false,                      // boolean only; true: drawn facing left, each frame is mirrored once at load (lossless)
   "repeats": { "p_idle5": "p_idle0" },  // optional: keys deliberately the same pixels as another key
   "provenance": {                       // required by the validator
     "source": "…", "tool": "…", "model/settings/seed": "…", "references": ["path @ sha256"],
@@ -93,9 +93,11 @@ between columns 35 and 36); with `mirror: true` give the anchor as drawn (before
 ### What the game does with it
 
 - **Load:** all frames, or none. A missing, extra or not-shown key, an undeclared or unknown weapon, a frame missing
-  from its atlas, a rotated frame, a frame not the declared cell size, an anchor outside the cell, a missing or
-  unreadable atlas or manifest: none of the set is used, the generated character stays, and a console warning names
-  the problem. The hero's and Diệp's sets are independent.
+  from its atlas, a frame rect outside its atlas image (or a trim outside its cell), a fully transparent frame, a
+  rotated frame, a frame not the declared cell size, an anchor outside the cell, a `mirror` that is not a boolean, a
+  missing or unreadable atlas or manifest (including a host answering the missing `trial.json` with an HTML page): none
+  of the set is used, the generated character stays, and one console warning names the problem; no page error. The
+  hero's and Diệp's sets are independent.
 - **Hero** frames replace the generated ones for the declared weapons, through `trialFrame()` in `registerHero`, so a
   class change swaps them in and out like generated frames. **Diệp** frames are added before the generators.
 - The `_ol` outlines are built from the installed frames, with the same placement (Boot, and the Stage after a class
@@ -116,12 +118,13 @@ Against the running build's required keys, per key (and weapon), with a table an
 | check | rule |
 |---|---|
 | present | every required key exactly once (duplicate JSON keys count), no key the game does not show, no unused atlas frame |
-| size | the cell (`sourceSize`) equals the declared `cell` (default the generated one); the anchor lies in the cell |
+| size | the cell (`sourceSize`) equals the declared `cell` (default the generated one); the anchor lies in the cell; the frame rect lies inside its atlas image and its trim inside the cell |
 | alpha | binary: every pixel 0 or 255; no empty cell |
 | feet | the lowest opaque row minus the sole row (`anchor` y) equals the generated frame's lowest opaque row minus its sole row (72 / 76): `+1` when standing on the outline row, negative for a lifted foot |
+| feetX | **grounded keys only**: the feet centre (the middle of the opaque extent on the sole row and the row below it) within **±3 px** of the anchor x, as shown (after any mirror). A key is grounded when the game shows it standing on both feet: it is not in an airborne or falling clip (`rise`, `apex`, `fall`, `air`; `p_death2`, `p_death3`), and the generated frame's feet centre is within 2 px of the anchor. With the sword that is 44 of 65 keys (idle, blink, stop, skid, land, the attack stances and recoveries, guard, parry, charge, heal, …); run strides, take-off, dodge and staggers touch the ground with one foot and are not checked (the table prints `-`). Diệp: all but `d_hurt`. The build's contract (`contract(...).keys[].grounded`) is the list |
 | red | no `#C8323C` except inside the frame's declared `thread` rectangles (`[x, y, w, h]` or a list; hero only: the left-wrist thread) |
 | unique | no two keys of one weapon with identical pixels, unless declared in `repeats` |
-| manifest | `kind`, `id`, `status`, `provenance` present; `weapons` valid (hero only); `cell`, `anchor` well formed |
+| manifest | `kind`, `id`, `status`, `provenance` present; `weapons` valid (hero only); `cell`, `anchor` well formed; `mirror` a boolean |
 
 Mirrored sets are checked as shown in the game (after the flip); `thread` rectangles are in those coordinates too.
 Passing is mechanical only: the art still goes through review (`cuuvuc-art-review`).

@@ -12,6 +12,11 @@
  * - binary alpha (every pixel 0 or 255) and not empty;
  * - feet: the lowest opaque row, relative to the declared sole row, equals the generated frame's lowest opaque row
  *   relative to its sole row (a lifted foot in the air frames, the outline row below the sole when standing);
+ * - feetX, grounded keys only (the build's contract marks them: not an airborne/falling/lying key, and the generated
+ *   frame stands on both feet, its feet centre within 2 px of the anchor; see `characterContract` in
+ *   src/core/characterSets.ts): the feet centre (middle of the opaque extent on the sole row and the row below) within
+ *   ±3 px of the anchor x as shown; other keys print "-";
+ * - the frame rect inside its atlas image and its trim inside its cell;
  * - no #C8323C outside the rectangles the frame declares as `thread` (hero only: the left-wrist thread);
  * - unique: no two keys of one weapon with identical pixels, unless declared in `repeats`.
  * `mirror: true` sets are checked as the game shows them (mirrored once). The manifest must also carry `id`, `status`
@@ -74,6 +79,12 @@ function parseStrict(text) {
   return { value: v, dups };
 }
 
+/** As `feetCentre` in src/core/characterSets.ts: the middle of the opaque extent on the sole row and the row below. */
+function feetCentre(d, w, h, sole) {
+  let x0 = w, x1 = -1;
+  for (let y = sole; y <= sole + 1 && y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 0) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
+  return x1 < 0 ? null : (x0 + x1 + 1) / 2;
+}
 const rects = (t) => (!t ? [] : Array.isArray(t[0]) ? t : [t]);
 const inRects = (rs, x, y) => rs.some(([rx, ry, rw, rh]) => x >= rx && y >= ry && x < rx + rw && y < ry + rh);
 
@@ -116,6 +127,8 @@ const inRects = (rs, x, y) => rs.some(([rx, ry, rw, rh]) => x >= rx && y >= ry &
   if (m.anchor !== undefined && !pair(m.anchor)) errors.push("manifest: anchor must be [feet centre x, sole row]");
   const cellWH = pair(m.cell) ? m.cell : gen.cell, anchor = pair(m.anchor) ? m.anchor : gen.anchor;
   if (anchor[0] < 0 || anchor[0] > cellWH[0] || anchor[1] < 0 || anchor[1] >= cellWH[1]) errors.push(`manifest: anchor ${anchor} outside the ${cellWH.join("×")} cell`);
+  if (m.mirror !== undefined && typeof m.mirror !== "boolean") errors.push(`manifest: mirror must be true or false, not ${JSON.stringify(m.mirror)}`);
+  const mirror = m.mirror === true, shownAX = mirror ? cellWH[0] - anchor[0] : anchor[0]; // the anchor as the game shows it
 
   // atlases
   const atlases = {}, used = new Set();
@@ -135,7 +148,7 @@ const inRects = (rs, x, y) => rs.some(([rx, ry, rw, rh]) => x >= rx && y >= ry &
     for (const k of Object.keys(map)) if (!reqKeys.includes(k)) errors.push(`${w || kind}: key ${k} is not one the game shows${w ? ` with the ${w}` : ""}`);
     const seen = new Map();
     for (const c of req) {
-      const row = { weapon: w || "-", key: c.key, size: "", feet: "", alpha: "", red: "", dup: "", ok: true }, bad = (col, v) => { row[col] = v; row.ok = false; };
+      const row = { weapon: w || "-", key: c.key, size: "", feet: "", feetX: "", alpha: "", red: "", dup: "", ok: true }, bad = (col, v) => { row[col] = v; row.ok = false; };
       rows.push(row);
       const ref = map[c.key];
       if (!ref) { bad("size", "MISSING"); continue; }
@@ -146,11 +159,14 @@ const inRects = (rs, x, y) => rs.some(([rx, ry, rw, rh]) => x >= rx && y >= ry &
       const sw = fr.sourceSize?.w ?? fr.frame.w, sh = fr.sourceSize?.h ?? fr.frame.h;
       row.size = `${sw}×${sh}`;
       if (sw !== cellWH[0] || sh !== cellWH[1]) { bad("size", `${sw}×${sh} ≠ ${cellWH.join("×")}`); continue; }
+      // the frame rect inside its atlas image, and its trim inside its cell (the game refuses the set otherwise)
+      const F = fr.frame, ox = fr.spriteSourceSize?.x ?? 0, oy = fr.spriteSourceSize?.y ?? 0;
+      if (F.x < 0 || F.y < 0 || F.w < 1 || F.h < 1 || F.x + F.w > at.img.w || F.y + F.h > at.img.h) { bad("size", `frame outside the ${at.img.w}×${at.img.h} atlas`); continue; }
+      if (ox < 0 || oy < 0 || ox + F.w > sw || oy + F.h > sh) { bad("size", "trim outside the cell"); continue; }
       // the full cell, trim restored, as the game shows it (mirrored once if the set says so)
-      const ox = fr.spriteSourceSize?.x ?? 0, oy = fr.spriteSourceSize?.y ?? 0;
-      const cut = png.crop(at.img, fr.frame.x, fr.frame.y, fr.frame.w, fr.frame.h), img = png.blank(sw, sh);
+      const cut = png.crop(at.img, F.x, F.y, F.w, F.h), img = png.blank(sw, sh);
       for (let y = 0; y < cut.h; y++) for (let x = 0; x < cut.w; x++) {
-        const tx = m.mirror ? sw - 1 - (ox + x) : ox + x, ty = oy + y;
+        const tx = mirror ? sw - 1 - (ox + x) : ox + x, ty = oy + y;
         if (tx < 0 || ty < 0 || tx >= sw || ty >= sh) continue;
         img.data.set(cut.data.subarray((y * cut.w + x) * 4, (y * cut.w + x) * 4 + 4), (ty * sw + tx) * 4);
       }
@@ -167,6 +183,12 @@ const inRects = (rs, x, y) => rs.some(([rx, ry, rw, rh]) => x >= rx && y >= ry &
       // feet: the lowest opaque row, relative to the sole row, as in the generated frame (relative to its sole)
       const rel = (n) => (n >= 0 ? `+${n}` : `${n}`), got = low - anchor[1], want = c.baseline - genSole;
       row.feet = `${rel(got)}/${rel(want)}`; if (low < 0) bad("feet", "empty"); else if (got !== want) bad("feet", `${rel(got)} ≠ ${rel(want)}`);
+      // grounded keys (standing on both feet, per the build's contract): the feet centre on the anchor, within tolerance
+      if (c.grounded && low >= 0) {
+        const fx = feetCentre(img.data, sw, sh, anchor[1]), tol = contracts[w].feetTolerance;
+        if (fx === null) bad("feetX", "off the ground");
+        else { const dx = fx - shownAX; row.feetX = `${dx >= 0 ? "+" : ""}${dx}`; if (Math.abs(dx) > tol) bad("feetX", `${row.feetX} (> ±${tol})`); }
+      } else if (!c.grounded) row.feetX = "-";
       if (red) bad("red", `${red} px #C8323C outside thread`); else if (!row.red) row.red = thread.length ? "thread only" : "none";
       const h = Buffer.from(img.data).toString("base64"), twin = seen.get(h);
       const declared = (a, b) => m.repeats && (m.repeats[a] === b || m.repeats[b] === a);
@@ -176,7 +198,7 @@ const inRects = (rs, x, y) => rs.some(([rx, ry, rw, rh]) => x >= rx && y >= ry &
   }
   for (const [a, at] of Object.entries(atlases)) for (const f of Object.keys(at.frames)) if (!used.has(`${a}/${f}`)) errors.push(`atlas ${a}: frame ${f} is not used by any key`);
 
-  const cols = ["weapon", "key", "size", "feet", "alpha", "red", "dup"], width = Object.fromEntries(cols.map((c) => [c, Math.max(c.length, ...rows.map((r) => String(r[c]).length))]));
+  const cols = ["weapon", "key", "size", "feet", "feetX", "alpha", "red", "dup"], width = Object.fromEntries(cols.map((c) => [c, Math.max(c.length, ...rows.map((r) => String(r[c]).length))]));
   console.log(["", ...cols].map((c) => (c ? c.padEnd(width[c]) : "    ")).join("  "));
   for (const r of rows) console.log([r.ok ? "ok  " : "FAIL", ...cols.map((c) => String(r[c]).padEnd(width[c]))].join("  "));
   for (const e of errors) console.log(`FAIL ${e}`);

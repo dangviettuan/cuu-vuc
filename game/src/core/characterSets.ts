@@ -110,6 +110,7 @@ export function manifestError(kind: CharacterKind, m: unknown): string | null {
   if (!isObj(m.frames)) return "no frames";
   if (m.cell !== undefined && (!isPair(m.cell) || m.cell.some((n) => n < 1 || n > MAX_CELL))) return `cell must be [w, h], 1–${MAX_CELL} px`;
   if (m.anchor !== undefined && !isPair(m.anchor)) return "anchor must be [feet centre x, sole row]";
+  if (m.mirror !== undefined && typeof m.mirror !== "boolean") return `mirror must be true or false, not ${JSON.stringify(m.mirror)}`;
   const { cell, anchor } = cellOf(m as unknown as CharacterSetManifest);
   if (anchor[0] < 0 || anchor[0] > cell[0] || anchor[1] < 0 || anchor[1] >= cell[1]) return `anchor ${anchor.join(",")} is outside the ${cell.join("×")} cell`;
   let maps: [Weapon | "", unknown][];
@@ -133,9 +134,19 @@ export function manifestError(kind: CharacterKind, m: unknown): string | null {
   return null;
 }
 
-/** Boot.preload: the manifest of each set asked for. */
+/**
+ * The manifest text, parsed here rather than by Phaser's JSON loader: a set id that has no files is answered by
+ * `vite preview` (and some hosts) with index.html and status 200, which Phaser's JSON file would throw on as an
+ * uncaught page error. Anything that is not a JSON object is no manifest (the set falls back with one warning).
+ */
+function parseManifest(text: unknown): unknown {
+  if (typeof text !== "string") return null;
+  try { const v: unknown = JSON.parse(text); return isObj(v) ? v : null; } catch { return null; }
+}
+
+/** Boot.preload: the manifest of each set asked for (as text, see `parseManifest`). */
 export function preloadCharacterSets(scene: Phaser.Scene): void {
-  for (const kind of CHARACTER_KINDS) { const e = ENTRY[kind](); if (e) scene.load.json(jsonKey(kind), `${e.dir}/trial.json`); }
+  for (const kind of CHARACTER_KINDS) { const e = ENTRY[kind](); if (e) scene.load.text(jsonKey(kind), `${e.dir}/trial.json`); }
 }
 
 /** Boot.create: queue each usable set's atlases (returns true if anything was queued). */
@@ -144,7 +155,7 @@ export function queueCharacterSets(scene: Phaser.Scene): boolean {
   for (const kind of CHARACTER_KINDS) {
     const e = ENTRY[kind]();
     if (!e) continue;
-    const m: unknown = scene.cache.json.get(jsonKey(kind)), err = manifestError(kind, m);
+    const m = parseManifest(scene.cache.text.get(jsonKey(kind))), err = manifestError(kind, m);
     if (err) { console.warn(`art trial ${e.id}: ${err}; the generated ${NAME[kind]} stays`); continue; }
     const cm = m as CharacterSetManifest;
     manifests[kind] = cm;
@@ -159,11 +170,20 @@ function cell(scene: Phaser.Scene, kind: CharacterKind, r: FrameRef): HTMLCanvas
   const key = atlasKey(kind, r.atlas);
   if (!scene.textures.exists(key)) return `atlas ${r.atlas} missing or unreadable`;
   if (!scene.textures.get(key).has(r.frame)) return `${r.atlas}/${r.frame} missing`;
-  const fr = scene.textures.getFrame(key, r.frame);
+  const fr = scene.textures.getFrame(key, r.frame), src = fr.source;
   if (fr.rotated) return `${r.atlas}/${r.frame} is rotated`;
+  // Phaser does not clamp atlas rects: a frame outside its image (or a trim offset outside its cell) would draw nothing
+  if (fr.cutX < 0 || fr.cutY < 0 || fr.cutWidth < 1 || fr.cutHeight < 1 || fr.cutX + fr.cutWidth > src.width || fr.cutY + fr.cutHeight > src.height)
+    return `${r.atlas}/${r.frame} lies outside its atlas image`;
+  if (fr.x < 0 || fr.y < 0 || fr.x + fr.cutWidth > fr.realWidth || fr.y + fr.cutHeight > fr.realHeight) return `${r.atlas}/${r.frame} trim lies outside its cell`;
   const c = document.createElement("canvas");
   c.width = fr.realWidth; c.height = fr.realHeight;
-  c.getContext("2d")!.drawImage(fr.source.image as CanvasImageSource, fr.cutX, fr.cutY, fr.cutWidth, fr.cutHeight, fr.x, fr.y, fr.cutWidth, fr.cutHeight);
+  const g = c.getContext("2d", { willReadFrequently: true })!;
+  g.drawImage(src.image as CanvasImageSource, fr.cutX, fr.cutY, fr.cutWidth, fr.cutHeight, fr.x, fr.y, fr.cutWidth, fr.cutHeight);
+  const d = g.getImageData(fr.x, fr.y, fr.cutWidth, fr.cutHeight).data;
+  let opaque = false;
+  for (let i = 3; i < d.length && !opaque; i += 4) opaque = d[i] > 0;
+  if (!opaque) return `${r.atlas}/${r.frame} is empty (fully transparent)`;
   return c;
 }
 
@@ -218,17 +238,47 @@ export function installCharacterSets(scene: Phaser.Scene): void {
 }
 
 /**
- * The contract a set is checked against (game/art/trial/validate-atlas.cjs reads it from the running build): the
- * generated cell and anchor, and every required key (for the hero, with `weapon`) with its generated frame's size and
- * lowest opaque row.
+ * Grounded keys (the validator checks their feet centre against the anchor, within `FEET_TOLERANCE` px): a key is
+ * grounded when the game shows it standing on both feet, which the running build tells as
+ * - not a key of an airborne or falling clip (`rise`, `apex`, `fall`, `air`; `p_death2` falling, `p_death3` lying), and
+ * - its generated frame's feet centre (`feetCentre`) within `GROUNDED_SPREAD` px of the anchor x: both feet planted
+ *   about the body. One-foot contacts (run strides, take-off, dodge, a stagger) put it further out and are not checked.
+ * Hero: idle, blink, stop, skid, land, the attack stances, guard, charge, heal, … (about 40 per weapon); Diệp: all but
+ * `d_hurt`. art/trial/validate-atlas.cjs lists which keys it checked.
  */
-export function characterContract(kind: CharacterKind, weapon?: Weapon): { cell: [number, number]; anchor: [number, number]; keys: { key: string; w: number; h: number; baseline: number }[] } {
-  const w = weapon ?? "sword", gen = kind === "hero" ? generatedHeroFrames(w) : generatedDiepFrames();
+export const FEET_TOLERANCE = 3;
+const GROUNDED_SPREAD = 2;
+const airborneHeroKeys = (): Set<string> =>
+  new Set([...[PC.rise, PC.apex, PC.fall, PC.air].flatMap((c) => c.frames.map((f) => f.key)), "p_death2", "p_death3"]);
+
+/**
+ * The contract a set is checked against (game/art/trial/validate-atlas.cjs reads it from the running build): the
+ * generated cell and anchor, and every required key (for the hero, with `weapon`) with its generated frame's size,
+ * lowest opaque row, feet centre and whether it is grounded.
+ */
+export function characterContract(kind: CharacterKind, weapon?: Weapon): {
+  cell: [number, number]; anchor: [number, number]; feetTolerance: number;
+  keys: { key: string; w: number; h: number; baseline: number; feetX: number | null; grounded: boolean }[];
+} {
+  const w = weapon ?? "sword", gen = kind === "hero" ? generatedHeroFrames(w) : generatedDiepFrames(), [ax, sole] = GENERATED[kind].anchor;
+  const air = kind === "hero" ? airborneHeroKeys() : new Set<string>();
   const keys = requiredKeys(kind, w).map((key) => {
     const c = gen.get(key)!, d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
     let baseline = -1;
     for (let i = 3; i < d.length; i += 4) if (d[i] > 0) baseline = Math.floor((i >> 2) / c.width);
-    return { key, w: c.width, h: c.height, baseline };
+    const feetX = feetCentre(d, c.width, c.height, sole);
+    return { key, w: c.width, h: c.height, baseline, feetX, grounded: !air.has(key) && feetX !== null && Math.abs(feetX - ax) <= GROUNDED_SPREAD };
   });
-  return { ...GENERATED[kind], keys };
+  return { ...GENERATED[kind], feetTolerance: FEET_TOLERANCE, keys };
+}
+
+/**
+ * The feet centre x (pixel-edge coordinate, as the anchor): the middle of the opaque extent on the sole row `sole` and
+ * the outline row below it, where the feet touch the ground (a weapon held low stays above it). Null when nothing is
+ * there (off the ground). The same rule is in art/trial/validate-atlas.cjs.
+ */
+export function feetCentre(d: Uint8ClampedArray, w: number, h: number, sole: number): number | null {
+  let x0 = w, x1 = -1;
+  for (let y = sole; y <= sole + 1 && y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 0) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
+  return x1 < 0 ? null : (x0 + x1 + 1) / 2;
 }
