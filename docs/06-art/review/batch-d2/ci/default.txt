@@ -1,0 +1,11 @@
+PASS smoke-prologue 130s
+PASS smoke-kiem 128s
+PASS smoke-anh 129s
+PASS smoke-canvas 122s
+PASS ch1-kiem 72s
+PASS ch1-anh 71s
+PASS ch1-linh 71s
+PASS ch1-co 72s
+PASS classes 26s
+PASS shell 12s
+DONE

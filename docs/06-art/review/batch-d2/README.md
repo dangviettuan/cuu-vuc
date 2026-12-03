@@ -112,6 +112,44 @@ The session plays the fight with the keyboard. Some steps are DEBUG-ASSISTED, as
 
 ## Tests
 
-Running on code commit `09eeb64`: the CI suites, default and with `art=reset-c&boss=d2&arena=wide`, and the texture regression. Results will be added here and on PR #14.
+All results are for code commit `09eeb64`. Later commits change only `docs/`. Production build, headless Chromium. Logs are in `ci/`.
 
-Already passed on this commit's build: `trial-checks.cjs`, 45 of 45. That includes, for both D and D2, exact mirrored frames and the missing-atlas and 15-of-16 fallbacks; D and D2 differing; and the five unknown or misplaced `boss` flags. Pack integrity passes for D2 (26 files), D (7) and Reset C (13).
+**CI suites.** The suites from `.github/workflows/ci.yml` (SwiftShader, as in CI), run as the default game and with `art=reset-c&boss=d2&arena=wide` on every URL. They cover WebGL and the Canvas renderer.
+
+| Suite | Default | `art=reset-c&boss=d2&arena=wide` |
+|---|---|---|
+| Smoke, Prologue kit (WebGL) | PASS | PASS |
+| Smoke, Kiếm Khách (fights Mộc Giác to phase 3 and down) | PASS | PASS |
+| Smoke, Ảnh Vệ | PASS | PASS |
+| Smoke, Canvas renderer | PASS | PASS |
+| Smoke, Canvas renderer + Kiếm Khách | n/a | PASS |
+| Chapter I, all four classes | PASS ×4 | PASS ×4 |
+| Class rules | PASS | PASS |
+| Shell, including the art-trial storage check (the player's save and legacy flags byte-identical) | PASS | PASS |
+
+All 21 runs pass, and every one reports no console errors.
+
+**Trial checks.** `art/trial/trial-checks.cjs`: 45 of 45 pass (`ci/trial-checks.log`).
+- **For D and D2:**
+  - all 16 frames are the atlas's pixels mirrored exactly, nothing else changes, and the hurtbox is the same;
+  - a missing atlas gives the whole v0.9 boss;
+  - 15 of 16 frames gives none of them.
+- **D and D2 differ.**
+- **Unknown or misplaced `boss` values are no boss trial:** `d3`, empty, `D2`, `d2` without `art=reset-c`, and `art=trial&boss=d2`.
+- **Earlier checks, still passing:** storage, plate fallbacks, flag whitelist, 3× default, arena-wide plate geometry, page normalisation.
+
+**Texture regression.** `art/trial/texture-diff.cjs`, 5 classes each, `EXPECT=manifest` (`regression/`).
+
+| Comparison | Result |
+|---|---|
+| `main` (`b4f0d9b`) against this branch, no flag | **PASS**: 0 of 739 changed, added or removed, every class |
+| `art=reset-c&boss=d2` | **PASS**: exactly the 16 `mg_*` frames changed, 2 added (plate, D2 atlas) |
+| `art=reset-c&boss=d2&arena=wide` | **PASS**: 16 changed, 2 added |
+| `art=reset-c&boss=d2&chars=b` | **PASS**: 38 changed (62 for Kiếm Khách), 4 added |
+| `art=reset-c&boss=d` (Batch D, kept) | **PASS**: 16 changed, 2 added |
+| `art=reset-c` | **PASS**: 0 changed, 1 added |
+| `art=trial` (Batch A) | **PASS**: as its manifest says |
+
+**Pack integrity:** D2, 26 of 26 files match; D, 7 of 7; Reset C, 13 of 13. **Type-check and build:** pass.
+
+Not covered by automation: whether the art reads well. That is the per-state table above, and the stills, overlays, clips and the D vs D2 sheet.

@@ -1,0 +1,46 @@
+PASS storage untouched by ?arttrial=1
+PASS storage untouched by ?arttrial=reset-c
+PASS storage untouched by ?art=reset-c
+PASS storage untouched by ?art=trial
+PASS Batch A backdrop missing: official layers used (5/5 official)
+PASS Reset C plate missing: v0.9 arena shown
+PASS zoom 1: plate on at 1x, 480×270 view px, screen space ({"scale":1,"w":480,"h":270,"sf":0})
+PASS zoom 1: backdrop, ground tiles and tufts hidden
+PASS zoom 1: colliders, camera bounds, world bounds, player body, ground unchanged
+PASS zoom 3: plate on at 3x, 480×270 view px, screen space ({"scale":3,"w":480,"h":270,"sf":0})
+PASS zoom 3: backdrop, ground tiles and tufts hidden
+PASS zoom 3: colliders, camera bounds, world bounds, player body, ground unchanged
+PASS Reset C outside its arena: no plate, v0.9 art
+PASS review ?arttrial=1&page=1.5 → page 1 (got 1)
+PASS review ?arttrial=1&page=100 → page 9 (got 9)
+PASS review ?arttrial=1&page=Infinity → page 1 (got 1)
+PASS review ?arttrial=1&page=-3 → page 1 (got 1)
+PASS review ?arttrial=reset-c&page=100 → page 7 (got 7)
+PASS review ?arttrial=reset-c&page=2 → page 2 (got 2)
+PASS ?art=foo is no trial ({"key":"cuu-vuc-save","review":false,"trialTex":0})
+PASS ?art= is no trial ({"key":"cuu-vuc-save","review":false,"trialTex":0})
+PASS ?arttrial= is no trial ({"key":"cuu-vuc-save","review":false,"trialTex":0})
+PASS ?arttrial=foo is no trial ({"key":"cuu-vuc-save","review":false,"trialTex":0})
+PASS ?art=TRIAL is no trial ({"key":"cuu-vuc-save","review":false,"trialTex":0})
+PASS ?arttrial=RESET-C is no trial ({"key":"cuu-vuc-save","review":false,"trialTex":0})
+PASS zoom 4: the 3× plate by default ({"scale":3,"w":480,"h":270,"sf":0})
+PASS zoom 4: &arenares=4 still picks the 4× plate
+PASS zoom 1: arena-wide plate in world space at 1×, covering the locked camera's whole range (both ends) ({"wide":true,"scale":1,"sf":1,"rect":[300,90,660,270],"cam":[300,90,660,270],"tuftsInside":0,"tuftsOutside":14,"front":0})
+PASS zoom 1: arena-wide: tufts over it and the foreground layer hidden, the rest outside kept
+PASS zoom 1: arena-wide: colliders, world bounds, player body, ground unchanged
+PASS zoom 3: arena-wide plate in world space at 3×, covering the locked camera's whole range (both ends) ({"wide":true,"scale":3,"sf":1,"rect":[300,90,660,270],"cam":[300,90,660,270],"tuftsInside":0,"tuftsOutside":14,"front":0})
+PASS zoom 3: arena-wide: tufts over it and the foreground layer hidden, the rest outside kept
+PASS zoom 3: arena-wide: colliders, world bounds, player body, ground unchanged
+PASS boss=d, delivered atlas: all 16 mg_* frames are its pixels mirrored exactly, nothing else changed, same hurtbox (16/16 exact)
+PASS boss=d, atlas missing: the v0.9 boss, every texture as without it (1 warning(s))
+PASS boss=d, 15 of 16 frames: none used, the whole v0.9 boss
+PASS boss=d2, delivered atlas: all 16 mg_* frames are its pixels mirrored exactly, nothing else changed, same hurtbox (16/16 exact)
+PASS boss=d2, atlas missing: the v0.9 boss, every texture as without it (1 warning(s))
+PASS boss=d2, 15 of 16 frames: none used, the whole v0.9 boss
+PASS boss=d and boss=d2 are different art (D kept for comparison)
+PASS ?art=reset-c&boss=d3: no boss trial (boss frames as without the flag, no boss atlas loaded) (0 boss atlases)
+PASS ?art=reset-c&boss=: no boss trial (boss frames as without the flag, no boss atlas loaded) (0 boss atlases)
+PASS ?art=reset-c&boss=D2: no boss trial (boss frames as without the flag, no boss atlas loaded) (0 boss atlases)
+PASS ?boss=d2: no boss trial (boss frames as without the flag, no boss atlas loaded) (0 boss atlases)
+PASS ?art=trial&boss=d2: no boss trial (boss frames as without the flag, no boss atlas loaded) (0 boss atlases)
+all trial checks passed
