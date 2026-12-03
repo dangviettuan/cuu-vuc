@@ -33,6 +33,13 @@ The durable record of Claude-owned production (`.claude/skills/cuuvuc-production
   - It's a distilled 4B model with native multi-reference editing in about 4 steps, so it fits 24 GB.
   - Its sibling, klein 9B, is non-commercial: excluded.
   - The Qwen weights stay cached for a machine with more memory.
+- **Probe 2 (FLUX.2 klein 4B, 8-bit): the capability gate PASSES** (2026-12-03, revision `e7b7dc27`, licence file checked: Apache 2.0).
+  - **Run:** the D3 stomp edit with 3 references (D2 `mg_stomp` ×3 on magenta, the approved D master, D2 `mg_rear` ×3), 1200×816, 4 steps, seeds 101 and 102. About 3.6 min per image, 18.4 GB peak memory.
+  - **Identity:** excellent. Mane, rune, fungus, moss, bark and stone match the master, and the living/charred antler asymmetry with amber cracks and both strips reads more clearly than D2's.
+  - **Pose control:** weak. Seed 101 stays near the D2 stance, so it isn't a stomp. Seed 102 lifts a forehoof but grows a charred branch from the tail (anatomy P1).
+  - **Lessons:** use the nearest existing pose as the base canvas, fewer competing references, explicit change-the-pose wording, and seed sweeps.
+  - **Evidence:** `docs/06-art/production/probe/` (side-by-side, prompts, metadata, input and output SHA-256).
+  - **GPU:** one generation at a time (18 GB peak), so one producer at a time.
 
 *Original finding (before the owner's decision):* **Blocker B-1: no image-generation backend.** No authored art (D3 repaints, Hero/Diệp sets, E1 approach transition) can be produced in this session. This is escalated to the owner on issue #12 with options. Until it's resolved, waves continue on design packets, contracts, validation and integration infrastructure, and QA. Nothing procedural stands in for art.
 
@@ -40,11 +47,11 @@ The durable record of Claude-owned production (`.claude/skills/cuuvuc-production
 
 | ID | Task | Owner | Depends on | Branch / SHA | Inputs | Status | Latest review | Evidence | Next / blocker |
 |---|---|---|---|---|---|---|---|---|---|
-| W0-0 | Image-backend capability gate | lead | — | `6644aab` | env, local tools | active | — | this file, capability gate | download Qwen-Image-Edit-2511, probe one reference-conditioned edit, inspect |
+| W0-0 | Image-backend capability gate | lead | — | `6a0377c` | env, local tools | **done** (FLUX.2 klein 4B passes) | lead inspection of the probe outputs | `docs/06-art/production/probe/` | — |
 | W0-1 | Shared style card and design packets: D3 repaint briefs per key, Hero and Diệp complete-set briefs, E1 approach-transition brief | `cuuvuc-art-director` (re-run) | W0-2 | `5461191` | art bible, picks, D2/E1 reports and images, packs, W0-2 contracts | **done** | lead read: accepted; conflicts settled below | `docs/06-art/production/packets/` (style card SC-1 with reference SHA-256s and Qwen recipe; `d3-mocgiac.md`, `hero.md`, `diep.md`, `e1-approach.md`, `README.md`) | the probe confirms the recipe's steps, size and guidance |
 | W0-2 | Exact runtime contracts: every clip key, frame, cell, anchor and weapon variant for Hero (5 kits), Diệp, Mộc Giác; machine-readable | `cuuvuc-runtime-engineer`, read-only (re-run) | — | `5461191` (game source = `e061704`) | `game/src`, ADR-0011, running build | **done** | lead sanity check: counts match | `docs/06-art/production/contracts/` (`hero.json` 69 keys / 38 clips, `diep.json` 18 / 8, `mocgiac.json` 16; `derive/` regenerates them; two runs byte-identical) | decisions D-1, D-2 below |
-| W0-3 | Atlas contract validator and atomic complete-set trial install for Hero/Diệp (`&hero=`, `&diep=`), with tests | runtime-engineer agent (worktree `agent-ab99fe955760f2500`; resumed with its uncommitted work) | W0-2 (keys from code) | worktree branch | `game/src/core/artTrial.ts`, Boot, art.ts, artDiep.ts | active | — | worktree | QA review after |
-| W1-1 | D3 Mộc Giác repaint: `mg_stomp`, `mg_bleed`, `mg_charge`, `mg_rear`, antler asymmetry across all 16 | asset artist | W0-1, **B-1** | — | D2 pack, D master | todo (waits for the backend probe) | — | — | — |
+| W0-3 | Atlas contract validator and atomic complete-set trial install for Hero/Diệp (`&hero=`, `&diep=`), with tests | runtime-engineer agent (worktree) | W0-2 | `a6014cc` on `worktree-agent-ab99fe955760f2500` | `game/src/core/artTrial.ts`, `characterSets.ts`, Boot, art.ts, artDiep.ts, outline.ts | **review** | `cuuvuc-qa-reviewer` running | producer: trial-checks 101/101; texture-diff vs base 0/0/0, all 5 kits; ci-foe-frames passes | merge if QA passes |
+| W1-1 | D3 Mộc Giác repaint: `mg_stomp`, `mg_bleed`, `mg_charge`, `mg_rear`, antler asymmetry across all 16 | `cuuvuc-asset-artist` (exclusive GPU) | W0-0, W0-1 | — | D2 pack, D master, `packets/d3-mocgiac.md` | active | — | — | — |
 | W1-2 | Hero complete set (all clip keys, sword kit first; then 4 kits) | asset artist | W0-1, W0-2, W0-3, **B-1** | — | approved hero design | todo (waits for the backend probe) | — | — | — |
 | W1-3 | Diệp complete set | asset artist | W0-1, W0-2, W0-3, **B-1** | — | approved Diệp design | todo (waits for the backend probe) | — | — | — |
 | W1-4 | E1 approach transition, x 0–300 (authored, no stretching or mirroring) | environment artist | W0-1, **B-1** | — | E1 master | todo (waits for the backend probe) | — | — | — |
