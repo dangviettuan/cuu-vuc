@@ -6,7 +6,16 @@
  *   A=http://localhost:4181/ B=http://localhost:4173/ node art/trial/texture-diff.cjs          (main vs this branch)
  *   A=http://localhost:4173/ B="http://localhost:4173/?art=trial" node art/trial/texture-diff.cjs   (what the trial swaps)
  *
- * Runtime text canvases (UUID keys) are left out. Exit code 1 if the two differ (when EXPECT=same, the default).
+ *   A=http://localhost:4173/ B="http://localhost:4173/?art=reset-c&chars=b" EXPECT=manifest \
+ *     MANIFEST=public/art/trial/reset-c/trial.json node art/trial/texture-diff.cjs    (exactly what the manifest maps)
+ *
+ * Runtime text canvases (UUID keys) are left out. Exit code 1 when the result is not what was expected:
+ * - `EXPECT=same` (default): no texture added, removed or changed.
+ * - `EXPECT=manifest`: exactly the manifest's changes, per kit. Changed: every mapped key the kit can use (hero keys
+ *   only with their weapon), the outline of each mapped `p_`/`d_` key, and the backdrop layers with `artbg=1`. Added:
+ *   the trial's own textures (`trial:<atlas>`, `trial:arena`). Removed: none. Frames are mapped in every Batch A run,
+ *   and in a Reset C run only with `chars=b`; its atlases load only then too.
+ * - `EXPECT=report`: print the differences, never fail.
  */
 const fs = require("fs");
 const path = require("path");
@@ -14,6 +23,23 @@ const { chromium } = require("playwright-core");
 
 const A = process.env.A, B = process.env.B, EXPECT = process.env.EXPECT || "same";
 const KITS = ["prologue", "kiem", "anh", "linh", "co"];
+const WEAPON = { prologue: "knife", kiem: "sword", anh: "twin", linh: "staff", co: "crossbow" };
+
+/** What B should differ from A by, for one kit, from the trial manifest (EXPECT=manifest). */
+function expected(kit) {
+  const m = JSON.parse(fs.readFileSync(process.env.MANIFEST, "utf8"));
+  const q = new URL(B).searchParams, resetC = m.id === "reset-c", chars = !resetC || q.get("chars") === "b";
+  const changed = new Set(), added = new Set();
+  if (chars) for (const [key, f] of Object.entries(m.frames)) {
+    if (f.weapons && !f.weapons.includes(WEAPON[kit])) continue;
+    changed.add(key);
+    if (/^[pd]_/.test(key)) changed.add(`${key}_ol`);
+  }
+  if (!resetC && q.get("artbg") === "1") for (const b of m.backdrops) changed.add(`bg:${b}`);
+  if (chars) for (const a of m.atlases) added.add(`trial:${a}`);
+  if (m.arena) added.add("trial:arena");
+  return { changed, added };
+}
 
 function chromiumPath() {
   const base = path.join(process.env.HOME, "Library/Caches/ms-playwright");
@@ -32,7 +58,7 @@ async function hashes(page, url) {
     const tm = window.__cuuVuc.textures, out = {};
     for (const key of tm.getTextureKeys()) {
       // runtime textures keyed by a UUID (text canvases) change with timing, not with the art: left out
-      if (key.startsWith("__") || key.startsWith("trial:") || /^[0-9a-f]{8}-[0-9a-f]{4}-/.test(key)) continue;
+      if (key.startsWith("__") || /^[0-9a-f]{8}-[0-9a-f]{4}-/.test(key)) continue;
       const src = tm.get(key).getSourceImage();
       if (!src || !src.width) continue;
       const c = document.createElement("canvas"); c.width = src.width; c.height = src.height;
@@ -55,12 +81,21 @@ async function hashes(page, url) {
     const q = `quick=1&stage=ch1-boss-mocGiac&zoom=1&kit=${kit}`;
     const a = await hashes(page, withQ(A, q)), b = await hashes(page, withQ(B, q));
     const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
-    const changed = keys.filter((k) => a[k] !== b[k]);
-    report[kit] = { textures: keys.length, changed: changed.length, onlyA: keys.filter((k) => !b[k]), onlyB: keys.filter((k) => !a[k]), keys: changed };
-    differ += changed.length;
-    console.log(`${kit.padEnd(8)} ${keys.length} textures, ${changed.length} differ${changed.length ? ": " + changed.slice(0, 60).join(" ") + (changed.length > 60 ? " …" : "") : ""}`);
+    const onlyA = keys.filter((k) => !b[k]), onlyB = keys.filter((k) => !a[k]);
+    const changed = keys.filter((k) => a[k] && b[k] && a[k] !== b[k]);
+    report[kit] = { textures: keys.length, changed: changed.length, onlyA, onlyB, keys: changed };
+    let bad = [];
+    if (EXPECT === "manifest") {
+      const e = expected(kit), miss = (want, got) => [...want].filter((k) => !got.includes(k)), extra = (want, got) => got.filter((k) => !want.has(k));
+      bad = [...miss(e.changed, changed).map((k) => `unchanged ${k}`), ...extra(e.changed, changed).map((k) => `changed ${k}`),
+        ...miss(e.added, onlyB).map((k) => `not added ${k}`), ...extra(e.added, onlyB).map((k) => `added ${k}`), ...onlyA.map((k) => `removed ${k}`)];
+      report[kit].unexpected = bad;
+    } else if (EXPECT === "same") bad = [...changed, ...onlyA, ...onlyB];
+    differ += bad.length;
+    console.log(`${kit.padEnd(8)} ${keys.length} textures, ${changed.length} changed, ${onlyB.length} added, ${onlyA.length} removed` +
+      (EXPECT === "manifest" ? (bad.length ? ` — UNEXPECTED: ${bad.slice(0, 40).join(", ")}` : " — exactly as the manifest says") : bad.length ? `: ${bad.slice(0, 60).join(" ")}` : ""));
   }
   await browser.close();
   if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify({ A, B, report }, null, 1));
-  if (EXPECT === "same" && differ) process.exit(1);
+  if (differ) process.exit(1);
 })().catch((e) => { console.error("FAIL", e); process.exit(1); });

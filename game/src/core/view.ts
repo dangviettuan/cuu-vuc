@@ -28,6 +28,9 @@ function rasterise(t: Phaser.GameObjects.Text): void {
   if (t.style.resolution !== zoom) t.setResolution(zoom);
 }
 
+/** The render zoom: device pixels per view pixel. */
+export const viewZoom = (): number => zoom;
+
 /** Set the render resolution: cameras pick it up on their next frame (`fit`), text is re-rasterised now. */
 export function setViewZoom(z: number): void {
   if (z === zoom) return;

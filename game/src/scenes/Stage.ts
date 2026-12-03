@@ -28,6 +28,7 @@ import { Fighter, Shot } from "../foe";
 import { FOES } from "../data/foes";
 import type { DiepClip } from "../clips";
 import { text } from "../ui/text";
+import { Plate, addArenaPlate, syncPlateFilter } from "../core/arenaPlate";
 import type { UIScene } from "./UI";
 
 /** Arena walls sit *inside* the camera bounds so the hero's drawn sprite (wider than its 10 px body) is never cut off at the edge. */
@@ -80,6 +81,10 @@ export class StageScene extends Phaser.Scene {
   private bg!: Phaser.GameObjects.TileSprite;
   /** Parallax layers and how fast each scrolls against the camera. */
   private backdrop: { ts: Phaser.GameObjects.TileSprite; k: number }[] = [];
+  /** The ground and dirt tiles (visuals only: the colliders are separate rectangles). */
+  private floorArt: Phaser.GameObjects.TileSprite[] = [];
+  /** Art trial Reset C: the arena plate, when on (src/core/arenaPlate.ts). */
+  private plate: Plate | null = null;
   private solids!: Phaser.Physics.Arcade.StaticGroup;
   private walls!: Phaser.Physics.Arcade.StaticGroup;
   private fx!: Fx;
@@ -172,6 +177,7 @@ export class StageScene extends Phaser.Scene {
     this.def = STAGES[sv?.stage ?? FIRST_STAGE] ?? STAGES[FIRST_STAGE];
     const def = this.def, cont = this.mode === "continue" && !!sv;
     this.sim = 0; this.hitstopLeft = 0; this.engaged = false; this.finished = false; this.choosing = false;
+    this.floorArt = []; this.plate = null;
     this.boars = []; this.bushes = []; this.roots = []; this.herbs = []; this.signs = []; this.piglets = []; this.tufts = []; this.motes = []; this.leaves = [];
     this.gone = false;
     this.npcs = new Map(); this.props = new Map(); this.interactables = []; this.cutscene = null; this.skipping = false; this.heroWalk = null; this.leaving = false; this.boss = null;
@@ -255,6 +261,8 @@ export class StageScene extends Phaser.Scene {
 
     this.fx = new Fx(this, 180);
     this.ambience();
+    // Art trial Reset C (`?art=reset-c`): the painted arena in place of the backdrop, ground tiles and tufts (visuals only)
+    this.plate = addArenaPlate(this, def.id, [...this.backdrop.map((b) => b.ts), ...this.floorArt, ...this.tufts]);
 
     // Player.
     this.player = new Player(this, def.start.x, def.groundY);
@@ -472,8 +480,8 @@ export class StageScene extends Phaser.Scene {
   private has(marks?: string[]): boolean { return !marks || marks.every((m) => this.marks.has(m)); }
 
   private platform(x: number, y: number, w: number, h: number, oneWay = false, wood = false): void {
-    this.add.tileSprite(x, y, w, Math.min(h, 16), wood ? "floor_wood" : "ground").setOrigin(0).setDepth(2);
-    if (h > 16) this.add.tileSprite(x, y + 16, w, h - 16, wood ? "floor_under" : "dirt").setOrigin(0).setDepth(2);
+    this.floorArt.push(this.add.tileSprite(x, y, w, Math.min(h, 16), wood ? "floor_wood" : "ground").setOrigin(0).setDepth(2));
+    if (h > 16) this.floorArt.push(this.add.tileSprite(x, y + 16, w, h - 16, wood ? "floor_under" : "dirt").setOrigin(0).setDepth(2));
     const r = this.add.rectangle(x + w / 2, y + h / 2, w, h).setVisible(false);
     this.solids.add(r);
     if (oneWay) {
@@ -1126,6 +1134,7 @@ export class StageScene extends Phaser.Scene {
     if (input.consume("debug")) { this.showDebug = !this.showDebug; this.debugText.setVisible(this.showDebug); }
 
     // Real-time systems (run during hit-stop too).
+    if (this.plate) syncPlateFilter(this.plate);
     this.fx.update(delta);
     this.updateAmbience(time, delta);
     this.shrineAnim?.update(delta);

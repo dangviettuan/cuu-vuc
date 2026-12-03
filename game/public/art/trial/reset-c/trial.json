@@ -1,0 +1,154 @@
+{
+ "id": "reset-c",
+ "status": "trial: Art Reset C (issue #12), not production art. The arena plate is a proposed environment-only Art Bible exception for owner review.",
+ "source": "cuuvuc-art-reset-c.zip, SHA-256 8cf926c10d17b192c1888584e7d371f4b2b6bb874578424cece9764469d2700c",
+ "arena": {
+  "stages": [
+   "ch1-boss-mocGiac"
+  ],
+  "scales": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "groundY": 214,
+  "file": "arena-{n}x.png"
+ },
+ "atlases": [
+  "hero-b",
+  "diep-b"
+ ],
+ "backdrops": [],
+ "charactersNote": "Batch B Hero and Diệp, unchanged, only with &chars=b: one candidate pose per key (the Batch B README's provisional hero mapping; Diệp by pose name). Every other frame of a clip stays generated: these are not complete animation sets.",
+ "frames": {
+  "p_idle0": {
+   "atlas": "hero-b",
+   "frame": "idle",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run0": {
+   "atlas": "hero-b",
+   "frame": "run_contact",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run3": {
+   "atlas": "hero-b",
+   "frame": "run_flight",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_run4": {
+   "atlas": "hero-b",
+   "frame": "run_stride",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_aW1": {
+   "atlas": "hero-b",
+   "frame": "attack_windup",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_aS": {
+   "atlas": "hero-b",
+   "frame": "attack_strike",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_bS": {
+   "atlas": "hero-b",
+   "frame": "rising_strike",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_oW1": {
+   "atlas": "hero-b",
+   "frame": "overhead_windup",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_aR": {
+   "atlas": "hero-b",
+   "frame": "attack_recovery",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_g0": {
+   "atlas": "hero-b",
+   "frame": "guard",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_apex": {
+   "atlas": "hero-b",
+   "frame": "jump",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "p_land0": {
+   "atlas": "hero-b",
+   "frame": "land",
+   "weapons": [
+    "sword"
+   ]
+  },
+  "d_idle0": {
+   "atlas": "diep-b",
+   "frame": "idle"
+  },
+  "d_guard": {
+   "atlas": "diep-b",
+   "frame": "ready"
+  },
+  "d_run0": {
+   "atlas": "diep-b",
+   "frame": "run_0"
+  },
+  "d_run1": {
+   "atlas": "diep-b",
+   "frame": "run_1"
+  },
+  "d_run2": {
+   "atlas": "diep-b",
+   "frame": "run_2"
+  },
+  "d_run3": {
+   "atlas": "diep-b",
+   "frame": "run_3"
+  },
+  "d_thrustW": {
+   "atlas": "diep-b",
+   "frame": "crouch"
+  },
+  "d_thrustA": {
+   "atlas": "diep-b",
+   "frame": "thrust"
+  },
+  "d_thrustR": {
+   "atlas": "diep-b",
+   "frame": "recovery"
+  },
+  "d_sweepW": {
+   "atlas": "diep-b",
+   "frame": "sweep_windup"
+  },
+  "d_hurt": {
+   "atlas": "diep-b",
+   "frame": "hurt"
+  }
+ }
+}

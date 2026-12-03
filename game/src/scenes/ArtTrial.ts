@@ -4,12 +4,17 @@ import { dirtTile, generatedHeroFrames, groundTile, impactFrame, slash } from ".
 import { generatedDiepFrames } from "../artDiep";
 import { mocGiac } from "../artFoes";
 import { MOC_GIAC } from "../data/foes";
-import { TRIAL_DIR, trialCanvas, trialManifest } from "../core/artTrial";
+import { PLATE_KEY, TRIAL_DIR, trialCanvas, trialManifest, trialSet } from "../core/artTrial";
+import { Plate, syncPlateFilter } from "../core/arenaPlate";
+import { viewZoom } from "../core/view";
 import { text } from "../ui/text";
 
 /**
- * Art-trial review scene (`?arttrial=1`, issue #12): the Batch A candidates beside the frames they would replace, in
- * the real renderer, at native size (one art pixel = one game pixel; the canvas zoom is the integer render scale).
+ * Art-trial review scene (issue #12): candidates beside the frames they would replace, in the real renderer, at native
+ * size (one art pixel = one game pixel; the canvas zoom is the integer render scale).
+ * - `?arttrial=1`: Batch A.
+ * - `?arttrial=reset-c`: the Reset C arena plate at the render resolution (`&arenares=N` for another), with the v0.9
+ *   characters and the placeholder boss on it, then the retained Batch B Hero and Diệp, and their provisional keys.
  *
  * ← / → change page (or `&page=N`), B cycles the light (day, night, deep forest, flat grey), the same washes as Stage.
  * Green boxes are hurtboxes, orange ones the attack hitbox on an active frame, the grey line the ground under the feet.
@@ -26,16 +31,19 @@ export class ArtTrialScene extends Phaser.Scene {
   private pages: Page[] = [];
   private scroll: Phaser.GameObjects.TileSprite[] = [];
   private official = false;
+  private groundLine = false;
 
   constructor() { super("ArtTrial"); }
 
+  private plate: Plate | null = null;
+
   preload(): void {
+    if (trialSet() !== "batch-a") return;
     for (const n of ["far", "shafts", "mid", "near", "front"]) this.load.image(`trialbg:${n}`, `${TRIAL_DIR}/bg/thanhmoc_${n}.png`);
   }
 
   create(): void {
     const q = new URLSearchParams(location.search);
-    this.page = Math.max(0, (Number(q.get("page")) || 1) - 1);
     this.light = Math.max(0, LIGHTS.indexOf((q.get("light") ?? "day") as (typeof LIGHTS)[number]));
     this.official = q.get("bgset") === "official";
     const hero = generatedHeroFrames(), diep = generatedDiepFrames();
@@ -50,7 +58,7 @@ export class ArtTrialScene extends Phaser.Scene {
     const diepCols = (cols: [string, string][]) => () => this.compare(cols.map(([key, frame]) => ({
       label: `${key} ← ${frame}`, top: gen(diep, key), bottom: cand("diep", frame), w: 96, h: 80, feet: 76, body: [43, 30, 10, 46],
     })));
-    this.pages = [
+    this.pages = trialSet() === "reset-c" ? this.resetCPages(gen, hero, diep) : [
       { title: "Hero (Kiếm Khách) 1/2: idle, run, stop", draw: heroCols([["p_idle0", "idle"], ["p_idle2", "idle_breath"], ["p_run0", "run_3"], ["p_run1", "run_0"], ["p_run2", "run_1"], ["p_run3", "run_2"]]) },
       { title: "Hero (Kiếm Khách) 2/2: light A, jump, dodge, hurt", draw: heroCols([["p_aW1", "attack_windup"], ["p_aS", "attack_strike"], ["p_aR", "attack_recovery"], ["p_apex", "jump"], ["p_d1", "dodge"], ["p_hurt0", "hurt"]]) },
       { title: "Diệp 1/2", draw: diepCols([["d_idle0", "idle"], ["d_run0", "run_0"], ["d_run2", "run_2"], ["d_guard", "ready"], ["d_thrustW", "crouch"]]) },
@@ -61,12 +69,16 @@ export class ArtTrialScene extends Phaser.Scene {
       { title: "Props (scale against the 48 px hero)", draw: () => this.props(cand) },
       { title: "Parallax (trial layers; O: official)", draw: () => this.parallax(cand) },
     ];
+    // `&page=N`: a whole page number in range (1.5 → 1, 100 → the last page, anything else → 1)
+    const asked = Math.floor(Number(q.get("page")));
+    this.page = Number.isFinite(asked) ? Phaser.Math.Clamp(asked, 1, this.pages.length) - 1 : 0;
     this.layer = this.add.container(0, 0);
     this.input.keyboard?.on("keydown", (e: KeyboardEvent) => {
       if (e.code === "ArrowRight" || e.code === "KeyD") this.page = (this.page + 1) % this.pages.length;
       else if (e.code === "ArrowLeft" || e.code === "KeyA") this.page = (this.page + this.pages.length - 1) % this.pages.length;
       else if (e.code === "KeyB") this.light = (this.light + 1) % LIGHTS.length;
       else if (e.code === "KeyO") this.official = !this.official;
+      else if (e.code === "KeyG") this.groundLine = !this.groundLine;
       else return;
       this.render();
     });
@@ -75,6 +87,7 @@ export class ArtTrialScene extends Phaser.Scene {
   }
 
   update(_t: number, dt: number): void {
+    if (this.plate?.img.active) syncPlateFilter(this.plate);
     for (const [i, ts] of this.scroll.entries()) ts.tilePositionX += (dt / 1000) * 80 * [0.12, 0.2, 0.4, 0.7, 1.15][i];
   }
 
@@ -87,11 +100,13 @@ export class ArtTrialScene extends Phaser.Scene {
     this.layer.removeAll(true); this.scroll = [];
     for (const k of this.children.list.slice()) if (k !== this.layer) k.destroy();
     const p = this.pages[this.page];
-    if (!p.title.startsWith("Parallax")) this.backdrop();
+    this.plate = null;
+    if (!p.title.startsWith("Parallax") && !p.title.startsWith("Arena")) this.backdrop();
     p.draw();
     const m = trialManifest();
     text(this, 4, 2, `${this.page + 1}/${this.pages.length}  ${p.title}   light: ${LIGHTS[this.light]}`, { color: "#f6e7a0", bg: "#0b0d11cc", pad: 2, depth: 50 });
-    text(this, VIEW.width - 2, VIEW.height - 2, `TRIAL ${m?.id ?? "?"}: not production art · ← → page · B light · O official layers`, { size: 8, color: "#0b0d11", bg: "#f6e7a0", pad: 1, ox: 1, oy: 1, depth: 50 });
+    const keys = m?.id === "reset-c" ? "← → page · B light · G ground line" : "← → page · B light · O official layers";
+    text(this, VIEW.width - 2, VIEW.height - 2, `TRIAL ${m?.id ?? "?"}: not production art · ${keys}`, { size: 8, color: "#0b0d11", bg: "#f6e7a0", pad: 1, ox: 1, oy: 1, depth: 50 });
   }
 
   /** The official far layer under the page, with the stage's wash for the chosen light. */
@@ -184,5 +199,70 @@ export class ArtTrialScene extends Phaser.Scene {
     this.add.sprite(200, 214 + 3, cand("hero", "run_3")).setOrigin(0.5, 1).setDepth(10).play("trial-hero-run");
     this.add.sprite(150, 214 + 3, cand("diep", "run_0")).setOrigin(0.5, 1).setDepth(9.6).play("trial-diep-run");
     text(this, 4, 22, this.official ? "official baked layers (v0.9)" : "trial layers: mirrored repeat, experimental", { size: 8, color: "#f6e7a0", bg: "#0b0d11aa", pad: 1, depth: 50 });
+  }
+
+  /* ------------------------------------------------------------------ Reset C */
+
+  private resetCPages(gen: (m: Map<string, HTMLCanvasElement>, k: string) => string, hero: Map<string, HTMLCanvasElement>, diep: Map<string, HTMLCanvasElement>): Page[] {
+    const cand = (atlas: string, frame: string) => this.canvasKey(`cand:${atlas}:${frame}`, trialCanvas(this, atlas, frame)!);
+    const m = trialManifest()!;
+    const pairs = (atlas: string) => Object.entries(m.frames).filter(([, f]) => f.atlas === atlas).map(([k, f]) => [k, f.frame] as [string, string]);
+    const heroCols = (cols: [string, string][]) => () => this.compare(cols.map(([key, frame]) => ({
+      label: `${key} ← ${frame}`, top: gen(hero, key), bottom: cand("hero-b", frame), w: 72, h: 76, feet: 72,
+      body: [31, 28, 10, 44], hit: /^p_aS/.test(key) ? [41, 36, LIGHT[0].reach, 34] : undefined,
+    })));
+    const diepCols = (cols: [string, string][]) => () => this.compare(cols.map(([key, frame]) => ({
+      label: `${key} ← ${frame}`, top: gen(diep, key), bottom: cand("diep-b", frame), w: 96, h: 80, feet: 76, body: [43, 30, 10, 46],
+    })));
+    const h = pairs("hero-b"), d = pairs("diep-b");
+    const v09 = { hero: (i: number) => gen(hero, `p_idle${i}`), diep: (i: number) => gen(diep, `d_idle${i % 2}`), heroN: 6, diepN: 2 };
+    const candB = { hero: () => cand("hero-b", "idle"), diep: () => cand("diep-b", "idle"), heroN: 1, diepN: 1 };
+    return [
+      { title: "Arena plate, as in game", draw: () => this.arena() },
+      { title: "Arena + v0.9 cast", draw: () => { this.arena(); this.cast(v09, true); } },
+      { title: "Arena + Batch B Hero, Diệp", draw: () => { this.arena(); this.cast(candB, false); } },
+      { title: "Hero: v0.9 vs Batch B 1/2", draw: heroCols(h.slice(0, 6)) },
+      { title: "Hero: v0.9 vs Batch B 2/2", draw: heroCols(h.slice(6)) },
+      { title: "Diệp: v0.9 vs Batch B 1/2", draw: diepCols(d.slice(0, 6)) },
+      { title: "Diệp: v0.9 vs Batch B 2/2", draw: diepCols(d.slice(6)) },
+    ];
+  }
+
+  /** The plate exactly as Stage draws it: screen space, 480×270 view pixels, ground line at y 214. */
+  private arena(): void {
+    const L = LIGHTS[this.light];
+    this.cameras.main.setBackgroundColor("#0b0d11");
+    if (!this.textures.exists(PLATE_KEY)) { text(this, 4, 22, "arena plate missing", { color: "#ff8080", depth: 50 }); return; }
+    const src = this.textures.get(PLATE_KEY).getSourceImage();
+    const img = this.add.image(0, 0, PLATE_KEY).setOrigin(0).setDepth(-20).setDisplaySize(VIEW.width, VIEW.height);
+    this.plate = { img, scale: Math.round(src.width / VIEW.width) };
+    syncPlateFilter(this.plate);
+    if (L === "night") this.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x070b18, 0.62).setOrigin(0).setDepth(-4.5);
+    if (L === "deep") this.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0a1a10, 0.55).setOrigin(0).setDepth(-4.5);
+    if (this.groundLine) this.add.rectangle(0, 214, VIEW.width, 1, 0xff40ff, 0.8).setOrigin(0).setDepth(40);
+    const z = viewZoom();
+    text(this, 4, 22, `plate ${src.width}×${src.height} (${this.plate.scale}×) · render zoom ${z} · ${z % this.plate.scale === 0 ? "nearest" : "linear"}${L === "day" ? "" : " · " + L + " wash (approximation)"}`,
+      { size: 8, color: "#f6e7a0", bg: "#0b0d11aa", pad: 1, depth: 50 });
+  }
+
+  /** Hero and Diệp idling on the lane over a dark trunk, the bright clearing and the right-hand roots; the boss at its post. */
+  private cast(c: { hero: (i: number) => string; diep: (i: number) => string; heroN: number; diepN: number }, boss: boolean): void {
+    const ground = 214;
+    const clip = (key: string, frames: string[], ms: number) => {
+      if (this.anims.exists(key)) this.anims.remove(key);
+      this.anims.create({ key, frames: frames.map((f) => ({ key: f })), duration: ms * frames.length, repeat: -1 });
+    };
+    clip("rc-hero", Array.from({ length: c.heroN }, (_, i) => c.hero(i)), 180);
+    clip("rc-diep", Array.from({ length: c.diepN }, (_, i) => c.diep(i)), 400);
+    for (const x of boss ? [70, 200] : [70, 200, 330, 440]) {
+      // where the bodies rest: the hero cell's body ends on row 72, Diệp's on row 76, the boss's on its last row
+      this.add.sprite(x, ground - 72, c.hero(0)).setOrigin(0.5, 0).setDepth(10).play("rc-hero");
+      this.add.sprite(x - 34, ground - 76, c.diep(0)).setOrigin(0.5, 0).setDepth(9.6).play("rc-diep");
+    }
+    if (boss) {
+      const k = this.canvasKey("gen:mg_idle0", mocGiac("idle0").toCanvas());
+      this.add.image(380, ground, k).setOrigin(0.5, 1).setFlipX(true).setDepth(9);
+      text(this, 476, 36, "Mộc Giác: v0.9 placeholder (new art pending)", { size: 8, color: "#0b0d11", bg: "#f6e7a0", pad: 1, ox: 1, depth: 50 });
+    }
   }
 }
