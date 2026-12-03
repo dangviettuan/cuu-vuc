@@ -30,6 +30,14 @@
  *    one warning, no page error. Required keys = the W0-2 contract inventory (SKIP when absent). Wrong flag values (`hero=bogus`,
  *    `hero=`, `hero=C1`, no Reset C) are no set and fetch nothing. And art/trial/validate-atlas.cjs passes valid
  *    fixtures (also in a larger cell) and reports each defect of a broken one.
+ * 11. `&approach=e1a` (the E1 approach plate, W1-4b; only with `?art=reset-c&arena=e1`): the served file is the source
+ *    plate byte for byte and the texture its pixels; in world space over x 0–300 (y 90–360, scroll factor 1, the E1
+ *    plate's depth), edge to edge with the E1 plate at x 300 (no gap, no overlap); together they cover the whole camera
+ *    range (x 0–980), no tuft over them, the v0.9 backdrop and floor only under them, the front layer hidden; the shrine,
+ *    herbs, hero, Diệp and front leaves draw over it; only visuals change (colliders, camera and world bounds, player
+ *    body, ground, shrine/herb/interactable positions as with `&arena=e1`). Plate or trial.json missing, a corrupt plate,
+ *    or the E1 plate fallen back: no approach plate, exactly `&arena=e1` (one warning). Wrong values or combinations
+ *    (`approach=E1A`, `e1b`, empty; no `arena=e1`; `arena=wide`; no Reset C; Batch A): nothing fetched, no change.
  *
  *   GAME_URL=http://localhost:4173/ node art/trial/trial-checks.cjs
  */
@@ -406,6 +414,113 @@ async function characterSetChecks(browser) {
   }
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// 11. the E1 approach plate (`&approach=e1a`)
+
+async function approachChecks(browser) {
+  const SRC = path.join(__dirname, "e1-approach/plate/thanh-moc-approach.png"), PUB = path.join(__dirname, "../../public/art/trial/e1-approach");
+  const man = JSON.parse(fs.readFileSync(path.join(PUB, "trial.json"), "utf8")), sha = (f) => require("crypto").createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+  const pubFile = path.join(PUB, man.approach.file.replace("{n}", "3"));
+  const pubSha = sha(pubFile), srcMan = path.join(__dirname, "e1-approach/plate/manifest.json");
+  check("approach: the served plate has the SHA-256 its trial.json declares", man.approach.sha256[path.basename(pubFile)] === pubSha, pubSha);
+  if (fs.existsSync(SRC) && fs.existsSync(srcMan))
+    check("approach: the served plate is the source plate byte for byte (SHA-256 as the art packet's manifest)",
+      sha(SRC) === pubSha && JSON.parse(fs.readFileSync(srcMan, "utf8")).sha256 === pubSha, sha(SRC));
+  else console.log(`SKIP approach source comparison: ${path.relative(process.cwd(), SRC)} or its manifest not found on this branch`);
+  const src = png.read(pubFile);
+
+  const page = await browser.newPage({ viewport: { width: 1440, height: 810 } });
+  const warns = [], hits = [], errs = [];
+  page.on("console", (m) => { if (m.type() === "warning" && m.text().includes("art trial")) warns.push(m.text()); });
+  page.on("pageerror", (e) => errs.push(e.message));
+  page.on("request", (r) => { if (r.url().includes("/e1-approach/")) hits.push(r.url()); });
+  const BASE = "quick=1&stage=ch1-boss-mocGiac&zoom=3&kit=kiem";
+  const go = async (q) => { warns.length = 0; hits.length = 0; await page.goto(url(`${BASE}${q ? `&${q}` : ""}`)); await stageReady(page); await page.waitForTimeout(200); };
+  /** Everything the plates may hide, and everything that must stay as it was. */
+  const scene = () => page.evaluate(() => {
+    const s = window.__cuuVuc.scene.getScene("Stage"), P = s.plate, r = (i) => i && [i.x, i.y, i.displayWidth, i.displayHeight, i.scrollFactorX, i.depth];
+    return {
+      e1: P ? r(P.img) : null, e1w: P?.img.texture.getSourceImage().width, wide: P?.wide, ap: r(P?.approach?.img), apScale: P?.approach?.scale,
+      apTex: window.__cuuVuc.textures.exists("trial:approach"),
+      tufts: s.tufts.filter((t) => t.visible).map((t) => t.x),
+      backdrop: s.backdrop.map((b) => [b.ts.depth, b.ts.visible]), floor: s.floorArt.map((f) => [f.depth, f.visible]),
+      shrine: [s.shrine.x, s.shrine.y, s.shrine.depth, s.shrine.originX, s.shrine.originY], herbs: s.herbs.map((h) => [h.img.x, h.baseY, h.img.depth]),
+      player: s.player.depth, ally: s.ally ? s.ally.depth : null, leaves: s.leaves.map((l) => l.img.depth), motes: s.motes.map((m) => m.img.depth),
+      inter: s.interactables.map((i) => [i.x, i.y, i.range]),
+    };
+  });
+  const texHash = () => page.evaluate(() => {
+    const t = window.__cuuVuc.textures.get("trial:approach").getSourceImage(), c = document.createElement("canvas"); c.width = t.width; c.height = t.height;
+    const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(t, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let h = 2166136261;
+    for (let i = 0; i < d.length; i++) { h ^= d[i]; h = Math.imul(h, 16777619); }
+    return `${c.width}x${c.height}:${(h >>> 0).toString(16)}`;
+  });
+
+  await go("art=reset-c&arena=e1");
+  const e1a = await arena(page), e1s = await scene();
+  await go("art=reset-c&arena=e1&approach=e1a");
+  const on = await arena(page), ons = await scene(), onHits = [...hits], onErrs = errs.length;
+  const ap = ons.ap, e1 = ons.e1;
+  check("approach=e1a: plate at world x 0–300, y 90–360 (view 0–270), 900×810 texture (3×), scroll factor 1, the E1 plate's depth",
+    !!ap && ap[0] === 0 && ap[1] === 90 && ap[2] === 300 && ap[3] === 270 && ap[4] === 1 && ons.apScale === 3 && !!e1 && ap[5] === e1[5], JSON.stringify({ ap, e1 }));
+  check("approach=e1a: joins the E1 plate at x 300 edge to edge (no gap, no overlap), E1 unchanged (x 300–980, 2040 px)",
+    !!ap && !!e1 && ap[0] + ap[2] === e1[0] && e1[0] === 300 && e1[2] === 680 && ons.e1w === 2040 && JSON.stringify(e1) === JSON.stringify(e1s.e1));
+  {
+    const got = await texHash(), want = fnv(src.w, src.h, src.data);
+    check("approach=e1a: the texture is the source plate's pixels exactly (900×810 RGB)", got === want, `${got} vs ${want}`);
+  }
+  {
+    const cb = on.camBounds, x0 = Math.min(ap[0], e1[0]), x1 = Math.max(ap[0] + ap[2], e1[0] + e1[2]), y0 = Math.max(ap[1], e1[1]), y1 = Math.min(ap[1] + ap[3], e1[1] + e1[3]);
+    check("approach=e1a: the two plates cover the whole camera range (x 0–980, y 90–360) at every scroll", x0 <= cb[0] && x1 >= cb[0] + cb[2] && y0 <= cb[1] && y1 >= cb[1] + cb[3], `plates ${x0}–${x1}×${y0}–${y1}, camera ${JSON.stringify(cb)}`);
+    const depth = ap[5], over = ons.backdrop.filter(([d, v]) => v && d >= depth).length + ons.floor.filter(([d, v]) => v && d >= depth).length;
+    check("approach=e1a: no tuft over the plates (x 0–980), v0.9 backdrop and floor only under them, the front layer hidden",
+      ons.tufts.filter((x) => x >= 0 && x <= 980).length === 0 && over === 0 && ons.backdrop.some(([d, v]) => d > depth && !v), JSON.stringify({ tufts: ons.tufts, backdrop: ons.backdrop, floor: ons.floor }));
+    const front = (d) => d > depth;
+    check("approach=e1a: shrine, herbs, hero, Diệp and the front leaves draw over the plate",
+      front(ons.shrine[2]) && ons.herbs.length === 2 && ons.herbs.every((h) => front(h[2])) && front(ons.player) && ons.ally !== null && front(ons.ally) && ons.leaves.filter(front).length === e1s.leaves.filter((d) => d > e1s.e1[5]).length,
+      JSON.stringify({ shrine: ons.shrine[2], herbs: ons.herbs.map((h) => h[2]), player: ons.player, ally: ons.ally, leaves: ons.leaves }));
+    const sameK = (k) => JSON.stringify(on[k]) === JSON.stringify(e1a[k]);
+    const keys = ["solids", "camBounds", "world", "body", "groundY"];
+    const pos = JSON.stringify([ons.shrine.slice(0, 2), ons.shrine.slice(3), ons.herbs.map((h) => h.slice(0, 2)), ons.inter]) === JSON.stringify([e1s.shrine.slice(0, 2), e1s.shrine.slice(3), e1s.herbs.map((h) => h.slice(0, 2)), e1s.inter]);
+    check("approach=e1a: only visuals change: colliders, camera and world bounds, player body, ground, shrine/herb/interactable positions as with arena=e1",
+      keys.every(sameK) && pos && ons.motes.join() === e1s.motes.join() && ons.leaves.join() === e1s.leaves.join(), keys.filter((k) => !sameK(k)).join(" ") + (pos ? "" : " positions"));
+    check("approach=e1a: no warning, no page error, only its trial.json and plate fetched",
+      warns.length === 0 && onErrs === 0 && onHits.length === 2 && onHits.some((u) => u.endsWith("/trial.json")) && onHits.some((u) => u.endsWith(path.basename(pubFile))), JSON.stringify(onHits));
+  }
+  // fallback: exactly `&arena=e1` (the same scene, no approach texture), one warning
+  const asE1 = (s) => JSON.stringify({ ...s, apTex: undefined }) === JSON.stringify({ ...e1s, apTex: undefined }) && !s.apTex && !s.ap;
+  for (const [what, glob, route] of [
+    ["plate missing", "**/art/trial/e1-approach/*.png", (r) => r.abort()],
+    ["plate corrupt", "**/art/trial/e1-approach/*.png", (r) => r.fulfill({ status: 200, contentType: "image/png", body: Buffer.from("not a png") })],
+    ["plate answered with index.html", "**/art/trial/e1-approach/*.png", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><html></html>" })],
+    ["trial.json missing", "**/art/trial/e1-approach/trial.json", (r) => r.abort()],
+  ]) {
+    await page.route(glob, route);
+    await go("art=reset-c&arena=e1&approach=e1a");
+    const f = await arena(page), fs2 = await scene(), same = ["solids", "camBounds", "world", "body", "groundY"].every((k) => JSON.stringify(f[k]) === JSON.stringify(e1a[k]));
+    check(`approach=e1a, ${what}: exactly arena=e1 (E1 plate, tufts, backdrop, floor, shrine depth 1), one warning, no page error`,
+      asE1(fs2) && same && fs2.shrine[2] === 1 && warns.length === 1 && errs.length === onErrs, `${warns.length} warning(s) ${JSON.stringify(fs2.ap)}`);
+    await page.unrouteAll();
+  }
+  {
+    // the E1 plate itself missing: the Reset C screen plate, no approach plate drawn over it
+    await page.route("**/art/trial/environment-e1/*.png", (r) => r.abort());
+    await go("art=reset-c&arena=e1&approach=e1a");
+    const f = await scene();
+    check("approach=e1a, E1 plate missing: the Reset C screen plate, no approach plate, shrine depth 1", f.wide === false && !f.ap && f.shrine[2] === 1, JSON.stringify({ wide: f.wide, ap: f.ap }));
+    await page.unrouteAll();
+  }
+  // wrong values or combinations: no approach plate, nothing fetched, the scene as without the flag
+  for (const q of ["art=reset-c&arena=e1&approach=E1A", "art=reset-c&arena=e1&approach=e1b", "art=reset-c&arena=e1&approach=", "art=reset-c&approach=e1a",
+    "art=reset-c&arena=wide&approach=e1a", "arena=e1&approach=e1a", "approach=e1a", "art=trial&arena=e1&approach=e1a"]) {
+    const bare = q.replace(/&?approach=[^&]*/, "");
+    await go(bare); const base = await scene();
+    await go(q); const s2 = await scene();
+    check(`?${q}: no approach plate, nothing fetched, the scene as without it`, !s2.ap && !s2.apTex && hits.length === 0 && JSON.stringify(s2) === JSON.stringify(base), `${hits.length} fetched`);
+  }
+  await page.close();
+}
+
 (async () => {
   const browser = await chromium.launch({ executablePath: chromiumPath(), args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 
@@ -652,6 +767,8 @@ async function characterSetChecks(browser) {
     check("hud=bogus, hud without Reset C, hud with Batch A: the default HUD", ["art=reset-c&hud=bogus", "hud=compact", "art=trial&hud=compact"].every((q) => JSON.stringify(runs[q]) === def));
     await page.close();
   }
+
+  await approachChecks(browser);
 
   await characterSetChecks(browser);
 

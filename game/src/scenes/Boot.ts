@@ -9,7 +9,7 @@ import { loadSave, migrateLegacy, newSave } from "../core/save";
 import { isQuick, quickStage } from "../core/mode";
 import { FIRST_STAGE, STAGES } from "../data/stages";
 import { loadFont } from "../ui/text";
-import { PLATE_KEY, artTrial, artTrialScene, backdropUrl, fallBackFromWorldPlate, installTrial, officialBackdropUrl, preloadTrial, queueTrial } from "../core/artTrial";
+import { PLATE_KEY, artTrial, artTrialScene, backdropUrl, checkApproachPlate, fallBackFromWorldPlate, installTrial, officialBackdropUrl, preloadTrial, queueTrial } from "../core/artTrial";
 import { installCharacterSets, preloadCharacterSets, queueCharacterSets } from "../core/characterSets";
 
 /**
@@ -49,7 +49,8 @@ export class BootScene extends Phaser.Scene {
       if (name && file.url !== officialBackdropUrl(name)) { console.warn(`art trial: ${file.url} missing, official layer used`); this.load.image(file.key, officialBackdropUrl(name)); }
     });
     // a complete character set (&hero=, &diep=) goes in before the other trial frames, so it wins over &chars=b
-    const done = () => { for (const a of atlases) this.split(`atlas:${a}`); installCharacterSets(this); installTrial(this); go(); };
+    // an approach plate (&approach=e1a) that did not load or decode is left out (a warning): &arena=e1 as before
+    const done = () => { for (const a of atlases) this.split(`atlas:${a}`); checkApproachPlate(this); installCharacterSets(this); installTrial(this); go(); };
     this.load.once(Phaser.Loader.Events.COMPLETE, () => {
       // a world plate that downloaded but did not decode is dropped without an error event: fall back here too
       if (fallBackFromWorldPlate(this, PLATE_KEY)) { this.load.once(Phaser.Loader.Events.COMPLETE, done); this.load.start(); }

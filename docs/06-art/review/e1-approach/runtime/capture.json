@@ -1,0 +1,350 @@
+{
+ "url": "quick=1&stage=ch1-boss-mocGiac&kit=kiem&seed=7&zoom=<1|3>&art=reset-c&arena=e1[&approach=e1a]",
+ "report": {
+  "s0.e1a.1x": {
+   "cam": 0,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": [
+    0,
+    300
+   ],
+   "hero": 91,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    2.55
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": false
+  },
+  "s100.e1a.1x": {
+   "cam": 100,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": [
+    0,
+    300
+   ],
+   "hero": 300,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    2.55
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s200.e1a.1x": {
+   "cam": 200,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": [
+    0,
+    300
+   ],
+   "hero": 320,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    2.55
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s300.e1a.1x": {
+   "cam": 300,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": [
+    0,
+    300
+   ],
+   "hero": 318,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    2.55
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s0.e1a.3x": {
+   "cam": 0,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": [
+    0,
+    300
+   ],
+   "hero": 89,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    2.55
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": false
+  },
+  "s100.e1a.3x": {
+   "cam": 100,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": [
+    0,
+    300
+   ],
+   "hero": 300,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    2.55
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s200.e1a.3x": {
+   "cam": 200,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": [
+    0,
+    300
+   ],
+   "hero": 318,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    2.55
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s300.e1a.3x": {
+   "cam": 300,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": [
+    0,
+    300
+   ],
+   "hero": 318,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    2.55
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s0.e1.1x": {
+   "cam": 0,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": null,
+   "hero": 89,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    1
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": false
+  },
+  "s100.e1.1x": {
+   "cam": 100,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": null,
+   "hero": 300,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    1
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s200.e1.1x": {
+   "cam": 200,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": null,
+   "hero": 318,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    1
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s300.e1.1x": {
+   "cam": 300,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": null,
+   "hero": 318,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    1
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s0.e1.3x": {
+   "cam": 0,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": null,
+   "hero": 89,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    1
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": false
+  },
+  "s100.e1.3x": {
+   "cam": 100,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": null,
+   "hero": 300,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    1
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s200.e1.3x": {
+   "cam": 200,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": null,
+   "hero": 318,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    1
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  },
+  "s300.e1.3x": {
+   "cam": 300,
+   "e1": [
+    300,
+    980
+   ],
+   "approach": null,
+   "hero": 320,
+   "engaged": false,
+   "shrine": [
+    220,
+    306,
+    1
+   ],
+   "herbs": [
+    120,
+    140
+   ],
+   "debugAssisted": true
+  }
+ },
+ "errors": []
+}

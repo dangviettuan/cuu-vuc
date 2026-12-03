@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { viewZoom } from "./view";
-import { TrialSet, artTrialSet, isArtTrialScene } from "./mode";
+import { TrialSet, approachFlag, artTrialSet, isArtTrialScene } from "./mode";
 
 /**
  * Art trials (issue #12): candidate art, loaded **only** behind a URL flag, for side-by-side review in the real game.
@@ -16,6 +16,9 @@ import { TrialSet, artTrialSet, isArtTrialScene } from "./mode";
  *   key, nothing filled in). `&arena=wide` draws the arena-wide plate instead, in world space (src/core/arenaPlate.ts);
  *   `&arena=e1` the environment E1 plate the same way (x 300–980). If a world plate fails to load or decode, the
  *   screen-space Reset C plate is loaded in its place.
+ *   `&approach=e1a` (only with `&arena=e1`) adds the E1 approach plate beside it, in world space over x 0–300, so the
+ *   walk-in before the arena shows painted ground too (public/art/trial/e1-approach/trial.json). If that plate fails to
+ *   load or decode, or the E1 plate itself fell back, it is left out: exactly `&arena=e1` as before (one warning).
  *   `&boss=d` adds the Batch D Mộc Giác on top, `&boss=d2` the Batch D2 one, `&boss=d3` the D3 candidate (kept side by side for comparison): all 16
  *   `mg_*` frames together, or none (the v0.9 boss stays). Any other `boss` value is no boss trial.
  *   `&hero=<id>` and `&diep=<id>` put a complete authored Hero or Diệp set on: every key the game shows for that
@@ -67,6 +70,30 @@ export function worldArena(): WorldPlate | null {
   return n && !plateFellBack ? manifest?.arena?.[n] ?? null : null;
 }
 let plateFellBack = false;
+
+/** The E1 approach plate (`&approach=e1a`): its own folder and manifest, loaded only with the flag. */
+export interface ApproachManifest { id: string; status: string; approach: WorldPlate & { stages: string[]; joins: "e1" } }
+const APPROACH_DIR = "art/trial/e1-approach";
+export const APPROACH_KEY = "trial:approach";
+let approachManifest: ApproachManifest | null = null;
+/** `&approach=e1a` with `?art=reset-c&arena=e1` (whitelisted, src/core/mode.ts): the approach plate is asked for. */
+export const approachOn = (): boolean => worldArenaName() === "e1" && approachFlag() === "e1a";
+/**
+ * The approach plate to draw beside the E1 plate in `stageId`: only if it was asked for, its manifest and texture are
+ * there and the E1 plate itself is on (not fallen back to the screen-space plate). Otherwise null: `&arena=e1` alone.
+ */
+export function approachPlate(scene: Phaser.Scene, stageId: string): WorldPlate | null {
+  const a = approachManifest?.approach;
+  return approachOn() && a && a.stages.includes(stageId) && worldArena() && scene.textures.exists(APPROACH_KEY) ? a : null;
+}
+/**
+ * Boot, once the load completes: an approach plate that was asked for but is not a texture (missing, or downloaded but
+ * not decoded: Phaser drops those silently) is left out, with one warning. Nothing else changes.
+ */
+export function checkApproachPlate(scene: Phaser.Scene): void {
+  if (!approachOn() || scene.textures.exists(APPROACH_KEY)) return;
+  console.warn(`art trial: approach=e1a ${approachManifest ? "plate" : "trial.json"} missing or unreadable, arena=e1 without it`);
+}
 /**
  * Boot: the world plate did not load (a load error, or a file that did not decode: Phaser drops those silently, so Boot
  * also asks once the load completes); load the screen-space Reset C plate under the same key instead.
@@ -149,6 +176,7 @@ export function preloadTrial(scene: Phaser.Scene): void {
   if (artTrial()) scene.load.json("artTrial", `${trialDir()}/trial.json`);
   const boss = bossSet();
   if (boss) scene.load.json("artTrialBoss", `${boss.dir}/trial.json`);
+  if (approachOn()) scene.load.json("artTrialApproach", `${APPROACH_DIR}/trial.json`);
 }
 
 /**
@@ -176,6 +204,10 @@ export function queueTrial(scene: Phaser.Scene): boolean {
   const boss = bossSet();
   bossManifest = boss ? (scene.cache.json.get("artTrialBoss") as TrialManifest | undefined) ?? null : null;
   if (boss && bossManifest) for (const at of bossManifest.atlases) scene.load.atlas(`trial:${at}`, `${boss.dir}/${at}.png`, `${boss.dir}/${at}.json`);
+  const ap = approachOn() ? (scene.cache.json.get("artTrialApproach") as ApproachManifest | undefined)?.approach : undefined;
+  approachManifest = ap && typeof ap.file === "string" && Array.isArray(ap.stages) && Array.isArray(ap.scales)
+    ? (scene.cache.json.get("artTrialApproach") as ApproachManifest) : null;
+  if (ap && approachManifest) scene.load.image(APPROACH_KEY, `${APPROACH_DIR}/${ap.file.replace("{n}", String(plateScale(ap.scales)))}`);
   return true;
 }
 
