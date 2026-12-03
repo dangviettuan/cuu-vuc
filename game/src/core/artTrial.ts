@@ -1,42 +1,144 @@
 import Phaser from "phaser";
+import { viewZoom } from "./view";
+import { TrialSet, artTrialSet, isArtTrialScene } from "./mode";
 
 /**
- * Art trials (issue #12): candidate art, loaded **only** with `?art=trial`, for side-by-side review in the real game.
- * Nothing here is production art, and without the flag nothing changes: no file is fetched, no texture replaced.
+ * Art trials (issue #12): candidate art, loaded **only** behind a URL flag, for side-by-side review in the real game.
+ * Nothing here is production art, and without a flag nothing changes: no file is fetched, no texture replaced.
  *
- * - `public/art/trial/batch-a/trial.json` (written by `game/art/trial/build.cjs`) maps clip keys to candidate frames.
- *   A key with no candidate is not mapped, so it stays generated: incomplete animations fall back frame by frame.
+ * Two trial sets, never both at once:
+ * - **Batch A** (`?art=trial`, review scene `?arttrial=1`): character, boss-idle, VFX and terrain candidates.
+ *   `&artbg=1` also swaps the five Thanh Mộc backdrop layers for the trial's experimental ones.
+ * - **Reset C** (`?art=reset-c`, review scene `?arttrial=reset-c`): the clean Thanh Mộc arena plate, drawn at the
+ *   render resolution in the Mộc Giác test arena only (src/core/arenaPlate.ts). `&arenares=1…4` picks the plate's
+ *   resolution (default: the render zoom, but the 3× plate at zoom 3 and above). Characters stay as they are unless
+ *   `&chars=b`, which puts the retained Batch B Hero and Diệp poses on their provisional keys (one candidate pose per
+ *   key, nothing filled in). `&arena=wide` draws the arena-wide plate instead, in world space (src/core/arenaPlate.ts);
+ *   `&arena=e1` the environment E1 plate the same way (x 300–980). If a world plate fails to load or decode, the
+ *   screen-space Reset C plate is loaded in its place.
+ *   `&boss=d` adds the Batch D Mộc Giác on top, `&boss=d2` the Batch D2 one (kept side by side for comparison): all 16
+ *   `mg_*` frames together, or none (the v0.9 boss stays). Any other `boss` value is no boss trial.
+ *
+ * Only whitelisted values count (src/core/mode.ts): `?art=foo` or `?arttrial=` is no trial at all.
+ *
+ * Frame maps: `public/art/trial/<set>/trial.json` maps clip keys to candidate frames. A key with no candidate is not
+ * mapped, so it stays generated: incomplete animations fall back frame by frame.
  * - Hero frames name the weapons they were drawn with (`weapons: ["sword"]`). They stand in for a generated frame only
  *   while the hero carries that weapon, through `trialFrame()` in `registerHero`, so `rebuildHero` swaps them in and
  *   out with the class like any generated frame. The other classes keep their own weapons.
  * - Every other mapped key is added as a texture before the generators run, the way authored art is (ADR-0011).
- * - `&artbg=1` also swaps the five Thanh Mộc backdrop layers for the trial's experimental ones.
- * - `?arttrial=1` opens the review scene instead of the title (src/scenes/ArtTrial.ts).
+ *
+ * Every trial file has a fallback: a candidate that fails to load leaves the production texture in place.
  */
 interface TrialFrame { atlas: string; frame: string; weapons?: string[] }
-export interface TrialManifest { id: string; status: string; atlases: string[]; backdrops: string[]; frames: Record<string, TrialFrame> }
+export interface TrialManifest {
+  id: string; status: string; atlases: string[]; backdrops: string[]; frames: Record<string, TrialFrame>;
+  /** Install the frames only if every one of them is there (a boss is never drawn in two styles at once). */
+  requireAll?: boolean;
+  /** The pack draws them facing the other way: each frame is mirrored once at load (lossless; nothing redrawn). */
+  mirror?: boolean;
+  /** Reset C: the locked-arena plate. */
+  arena?: { stages: string[]; scales: number[]; groundY: number; file: string;
+    /** World-aligned plates (`&arena=wide`, `&arena=e1`): from world `x`, `width` view pixels wide. */
+    wide?: WorldPlate; e1?: WorldPlate };
+}
+export type { TrialSet };
+export interface WorldPlate { x: number; width: number; scales: number[]; file: string }
 
 const q = () => (typeof location === "undefined" ? new URLSearchParams() : new URLSearchParams(location.search));
-/** `?art=trial`, or the review scene (which needs the trial art too). */
-export const artTrial = (): boolean => q().get("art") === "trial" || artTrialScene();
-export const artTrialBackdrop = (): boolean => artTrial() && q().get("artbg") === "1";
-export const artTrialScene = (): boolean => q().get("arttrial") === "1";
+const DIRS: Record<TrialSet, string> = { "batch-a": "art/trial/batch-a", "reset-c": "art/trial/reset-c" };
 
-export const TRIAL_DIR = "art/trial/batch-a";
+/** The trial set in use, from `?art=` or the review scene's `?arttrial=` (whitelisted values only). */
+export const trialSet = (): TrialSet | null => artTrialSet();
+/** Any trial set (the game or its review scene). */
+export const artTrial = (): boolean => trialSet() !== null;
+export const artTrialScene = (): boolean => isArtTrialScene();
+/** Reset C with `&arena=wide` or `&arena=e1` (whitelisted): that world-aligned plate's name. */
+export function worldArenaName(): "wide" | "e1" | null {
+  const a = q().get("arena");
+  return trialSet() === "reset-c" && (a === "wide" || a === "e1") ? a : null;
+}
+/** The world plate in use, unless it failed to load (then the screen-space plate stands in). */
+export function worldArena(): WorldPlate | null {
+  const n = worldArenaName();
+  return n && !plateFellBack ? manifest?.arena?.[n] ?? null : null;
+}
+let plateFellBack = false;
+/**
+ * Boot: the world plate did not load (a load error, or a file that did not decode: Phaser drops those silently, so Boot
+ * also asks once the load completes); load the screen-space Reset C plate under the same key instead.
+ */
+export function fallBackFromWorldPlate(scene: Phaser.Scene, fileKey: string): boolean {
+  const a = manifest?.arena;
+  if (fileKey !== PLATE_KEY || !worldArenaName() || plateFellBack || !a || scene.textures.exists(PLATE_KEY)) return false;
+  plateFellBack = true;
+  console.warn(`art trial: arena=${worldArenaName()} plate missing or unreadable, the Reset C plate used`);
+  scene.load.image(PLATE_KEY, `${trialDir()}/${a.file.replace("{n}", String(plateScale()))}`);
+  return true;
+}
+/**
+ * Reset C with `&hud=compact` or `&hud=fade` (whitelisted): a HUD prototype that keeps the counters clear of a boss
+ * crown at the view's top left (src/scenes/UI.ts). The default HUD is untouched without it.
+ */
+export function hudTrial(): "compact" | "fade" | null {
+  const h = q().get("hud");
+  return trialSet() === "reset-c" && (h === "compact" || h === "fade") ? h : null;
+}
+/** Mộc Giác candidates, by `&boss=` value (whitelisted): their folder under public/. */
+const BOSS_SETS: Record<string, { id: string; dir: string }> = { d: { id: "Batch D", dir: "art/trial/batch-d" }, d2: { id: "Batch D2", dir: "art/trial/batch-d2" } };
+/** Reset C with `&boss=d` or `&boss=d2`: that Mộc Giác candidate (null: none, or an unknown value). */
+export function bossSet(): { id: string; dir: string } | null {
+  const b = q().get("boss");
+  return trialSet() === "reset-c" && b && Object.hasOwn(BOSS_SETS, b) ? BOSS_SETS[b] : null;
+}
+export const artTrialBackdrop = (): boolean => trialSet() === "batch-a" && q().get("artbg") === "1";
+/** Reset C: the retained Batch B characters on their provisional keys. */
+const resetCChars = (): boolean => q().get("chars") === "b";
+
+export const TRIAL_DIR = DIRS["batch-a"];
+export const trialDir = (): string => DIRS[trialSet() ?? "batch-a"];
+
 const frames = new Map<string, { canvas: HTMLCanvasElement; weapons?: string[] }>();
 let manifest: TrialManifest | null = null;
+let bossManifest: TrialManifest | null = null;
+let bossOn = false;
 export const trialManifest = (): TrialManifest | null => manifest;
+export const trialBossManifest = (): TrialManifest | null => bossManifest;
+/** The boss candidate's frames are in (all of them). */
+export const trialBossInstalled = (): boolean => bossOn;
 
-/** Boot.preload: the trial's manifest. */
+/** Boot.preload: the trial's manifest (and the boss candidate's). */
 export function preloadTrial(scene: Phaser.Scene): void {
-  if (artTrial()) scene.load.json("artTrial", `${TRIAL_DIR}/trial.json`);
+  if (artTrial()) scene.load.json("artTrial", `${trialDir()}/trial.json`);
+  const boss = bossSet();
+  if (boss) scene.load.json("artTrialBoss", `${boss.dir}/trial.json`);
 }
 
-/** Boot.create: queue the trial's atlases (returns true if anything was queued). */
+/**
+ * The arena plate's resolution: `&arenares=N`, else the render zoom, but at most 3: the 4× plate is upsampled from
+ * the master and shows no more detail at zoom 4 than the 3× plate (docs/06-art/review/reset-c, Performance).
+ */
+export function plateScale(scales = manifest?.arena?.scales ?? [1, 2, 3, 4]): number {
+  const asked = Number(q().get("arenares"));
+  const want = Number.isInteger(asked) && asked > 0 ? asked : Math.min(3, Math.round(viewZoom()));
+  return scales.reduce((best, s) => (Math.abs(s - want) < Math.abs(best - want) ? s : best), scales[0]);
+}
+export const PLATE_KEY = "trial:arena";
+
+/** Boot.create: queue the trial's files (returns true if anything was queued). */
 export function queueTrial(scene: Phaser.Scene): boolean {
   manifest = artTrial() ? (scene.cache.json.get("artTrial") as TrialManifest | undefined) ?? null : null;
   if (!manifest) return false;
-  for (const a of manifest.atlases) scene.load.atlas(`trial:${a}`, `${TRIAL_DIR}/${a}.png`, `${TRIAL_DIR}/${a}.json`);
+  const dir = trialDir();
+  // Reset C loads its characters only when they are asked for, or for the review scene, which shows them side by side
+  if (trialSet() === "batch-a" || resetCChars() || artTrialScene())
+    for (const a of manifest.atlases) scene.load.atlas(`trial:${a}`, `${dir}/${a}.png`, `${dir}/${a}.json`);
+  const a = manifest.arena, wide = worldArena();
+  if (wide) scene.load.image(PLATE_KEY, `${dir}/${wide.file.replace("{n}", String(plateScale(wide.scales)))}`);
+  else if (a) scene.load.image(PLATE_KEY, `${dir}/${a.file.replace("{n}", String(plateScale()))}`);
+  const boss = bossSet();
+  bossManifest = boss ? (scene.cache.json.get("artTrialBoss") as TrialManifest | undefined) ?? null : null;
+  if (boss && bossManifest) for (const at of bossManifest.atlases) scene.load.atlas(`trial:${at}`, `${boss.dir}/${at}.png`, `${boss.dir}/${at}.json`);
   return true;
 }
 
@@ -51,17 +153,41 @@ export function trialCanvas(scene: Phaser.Scene, atlas: string, frame: string): 
 }
 
 /**
- * Boot.create, after the atlases loaded and before the generators: resolves the frame map. Keys without a weapon
+ * Boot.create, after the files loaded and before the generators: resolves the frame map. Keys without a weapon
  * filter become textures now (the generators then skip them); hero keys wait for `trialFrame()`.
  */
 export function installTrial(scene: Phaser.Scene): void {
-  if (!manifest) return;
-  for (const [key, f] of Object.entries(manifest.frames)) {
-    const c = trialCanvas(scene, f.atlas, f.frame);
+  if (bossManifest) bossOn = install(scene, bossManifest);
+  if (!manifest || (trialSet() === "reset-c" && !resetCChars())) return;
+  install(scene, manifest);
+}
+
+/** Map one manifest's frames (see installTrial); with `requireAll`, all of them or none. Returns whether any went in. */
+function install(scene: Phaser.Scene, m: TrialManifest): boolean {
+  if (m.requireAll) {
+    const missing = Object.values(m.frames).filter((f) => !trialCanvas(scene, f.atlas, f.frame));
+    if (missing.length) {
+      console.warn(`art trial ${m.id}: ${missing.length} of ${Object.keys(m.frames).length} frames missing (${missing.slice(0, 4).map((f) => f.frame).join(", ")}…), none used`);
+      return false;
+    }
+  }
+  let any = false;
+  for (const [key, f] of Object.entries(m.frames)) {
+    const c = m.mirror ? mirrored(trialCanvas(scene, f.atlas, f.frame)) : trialCanvas(scene, f.atlas, f.frame);
     if (!c) { console.warn(`art trial: ${f.atlas}/${f.frame} missing, ${key} stays generated`); continue; }
     if (f.weapons) frames.set(key, { canvas: c, weapons: f.weapons });
     else if (!scene.textures.exists(key)) scene.textures.addCanvas(key, c);
+    any = true;
   }
+  return any;
+}
+
+/** The same pixels, left for right. */
+function mirrored(src: HTMLCanvasElement | null): HTMLCanvasElement | null {
+  if (!src) return null;
+  const c = document.createElement("canvas"); c.width = src.width; c.height = src.height;
+  const g = c.getContext("2d")!; g.translate(src.width, 0); g.scale(-1, 1); g.drawImage(src, 0, 0);
+  return c;
 }
 
 /** A fresh copy of the trial frame for `key` while the hero carries `weapon`, or null (draw the generated one). */
@@ -76,5 +202,6 @@ export function trialFrame(key: string, weapon: string): HTMLCanvasElement | nul
 
 /** The URL for a backdrop layer: the trial's experimental layer with `&artbg=1`, else the baked one. */
 export function backdropUrl(name: string): string {
-  return artTrialBackdrop() && manifest?.backdrops.includes(name) ? `${TRIAL_DIR}/bg/${name}.png` : `art/bg/${name}.png`;
+  return artTrialBackdrop() && manifest?.backdrops.includes(name) ? `${TRIAL_DIR}/bg/${name}.png` : officialBackdropUrl(name);
 }
+export const officialBackdropUrl = (name: string): string => `art/bg/${name}.png`;

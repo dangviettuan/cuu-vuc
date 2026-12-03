@@ -1,0 +1,2759 @@
+{
+ "set": "batch-d2",
+ "url": "quick=1&stage=ch1-boss-mocGiac&kit=kiem&seed=7&art=reset-c&boss=d2&arena=wide",
+ "fixture": false,
+ "debugAssisted": [
+  "each move started once after a free fight",
+  "hero moved to the arena's right end",
+  "boss HP set to 55% and 28%",
+  "finishing hit",
+  "hero HP held at 60"
+ ],
+ "installed": true,
+ "states": {
+  "mg_idle0": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "idle"
+   ]
+  },
+  "mg_idle1": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "idle"
+   ]
+  },
+  "mg_walk0": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "walk"
+   ]
+  },
+  "mg_walk1": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "walk"
+   ]
+  },
+  "mg_walk2": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "walk"
+   ]
+  },
+  "mg_walk3": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "walk"
+   ]
+  },
+  "mg_low": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "sweep / fury: tell, active, recovery",
+    "charge: tell, active"
+   ]
+  },
+  "mg_sweep": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "sweep / fury: tell, active, recovery"
+   ]
+  },
+  "mg_rear": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "roots: tell, active"
+   ]
+  },
+  "mg_stomp": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "roots: tell, active"
+   ]
+  },
+  "mg_charge": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "charge: tell, active"
+   ]
+  },
+  "mg_bleed": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "bleed (phase 2)"
+   ]
+  },
+  "mg_bow": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "recognition beat (phase 3)"
+   ]
+  },
+  "mg_hurt": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "hurt"
+   ]
+  },
+  "mg_stun": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "stun / stagger"
+   ]
+  },
+  "mg_down": {
+   "source": "candidate (generated candidate)",
+   "usedBy": [
+    "defeat"
+   ]
+  }
+ },
+ "stills": {
+  "arena-locks.1x": [],
+  "mg_walk2.1x": [],
+  "mg_idle1.1x": [],
+  "tell-mg_low.1x": [],
+  "mg_idle0.1x": [],
+  "active-mg_low.1x": [],
+  "mg_hurt.1x": [],
+  "active-mg_charge.1x": [],
+  "mg_walk0.1x": [],
+  "tell-mg_rear.1x": [],
+  "mg_stun.1x": [],
+  "camera-right-end.1x": [],
+  "mg_walk2.right-end.1x": [],
+  "tell-mg_low.right-end.1x": [],
+  "mg_low.right-end.1x": [],
+  "active-mg_charge.right-end.1x": [],
+  "mg_idle1.right-end.1x": [],
+  "active-mg_low.right-end.1x": [],
+  "mg_walk0.right-end.1x": [],
+  "mg_walk1.right-end.1x": [],
+  "tell-mg_rear.right-end.1x": [],
+  "tell-mg_bleed.right-end.1x": [],
+  "mg_idle0.right-end.1x": [],
+  "active-mg_rear.right-end.1x": [],
+  "mg_walk3.right-end.1x": [],
+  "mg_bow.right-end.1x": [],
+  "mg_hurt.right-end.1x": [],
+  "arena-locks.3x": [
+   "arena-locks.3x.antlers.png",
+   "arena-locks.3x.head.png",
+   "arena-locks.3x.torso.png",
+   "arena-locks.3x.legs.png"
+  ],
+  "mg_walk2.3x": [
+   "mg_walk2.3x.antlers.png",
+   "mg_walk2.3x.head.png",
+   "mg_walk2.3x.torso.png",
+   "mg_walk2.3x.legs.png"
+  ],
+  "mg_idle1.3x": [
+   "mg_idle1.3x.antlers.png",
+   "mg_idle1.3x.head.png",
+   "mg_idle1.3x.torso.png",
+   "mg_idle1.3x.legs.png"
+  ],
+  "tell-mg_low.3x": [
+   "tell-mg_low.3x.antlers.png",
+   "tell-mg_low.3x.head.png",
+   "tell-mg_low.3x.torso.png",
+   "tell-mg_low.3x.legs.png"
+  ],
+  "mg_idle0.3x": [
+   "mg_idle0.3x.antlers.png",
+   "mg_idle0.3x.head.png",
+   "mg_idle0.3x.torso.png",
+   "mg_idle0.3x.legs.png"
+  ],
+  "active-mg_low.3x": [
+   "active-mg_low.3x.antlers.png",
+   "active-mg_low.3x.head.png",
+   "active-mg_low.3x.torso.png",
+   "active-mg_low.3x.legs.png"
+  ],
+  "active-mg_charge.3x": [
+   "active-mg_charge.3x.antlers.png",
+   "active-mg_charge.3x.head.png",
+   "active-mg_charge.3x.torso.png",
+   "active-mg_charge.3x.legs.png"
+  ],
+  "mg_walk0.3x": [
+   "mg_walk0.3x.antlers.png",
+   "mg_walk0.3x.head.png",
+   "mg_walk0.3x.torso.png",
+   "mg_walk0.3x.legs.png"
+  ],
+  "tell-mg_rear.3x": [
+   "tell-mg_rear.3x.antlers.png",
+   "tell-mg_rear.3x.head.png",
+   "tell-mg_rear.3x.torso.png",
+   "tell-mg_rear.3x.legs.png"
+  ],
+  "mg_stun.3x": [
+   "mg_stun.3x.antlers.png",
+   "mg_stun.3x.head.png",
+   "mg_stun.3x.torso.png",
+   "mg_stun.3x.legs.png"
+  ],
+  "active-mg_sweep.3x": [
+   "active-mg_sweep.3x.antlers.png",
+   "active-mg_sweep.3x.head.png",
+   "active-mg_sweep.3x.torso.png",
+   "active-mg_sweep.3x.legs.png"
+  ],
+  "camera-right-end.3x": [
+   "camera-right-end.3x.antlers.png",
+   "camera-right-end.3x.head.png",
+   "camera-right-end.3x.torso.png",
+   "camera-right-end.3x.legs.png"
+  ],
+  "mg_walk2.right-end.3x": [
+   "mg_walk2.right-end.3x.antlers.png",
+   "mg_walk2.right-end.3x.head.png",
+   "mg_walk2.right-end.3x.torso.png",
+   "mg_walk2.right-end.3x.legs.png"
+  ],
+  "tell-mg_low.right-end.3x": [
+   "tell-mg_low.right-end.3x.antlers.png",
+   "tell-mg_low.right-end.3x.head.png",
+   "tell-mg_low.right-end.3x.torso.png",
+   "tell-mg_low.right-end.3x.legs.png"
+  ],
+  "mg_low.right-end.3x": [
+   "mg_low.right-end.3x.antlers.png",
+   "mg_low.right-end.3x.head.png",
+   "mg_low.right-end.3x.torso.png",
+   "mg_low.right-end.3x.legs.png"
+  ],
+  "active-mg_charge.right-end.3x": [
+   "active-mg_charge.right-end.3x.antlers.png",
+   "active-mg_charge.right-end.3x.head.png",
+   "active-mg_charge.right-end.3x.torso.png",
+   "active-mg_charge.right-end.3x.legs.png"
+  ],
+  "mg_idle1.right-end.3x": [
+   "mg_idle1.right-end.3x.antlers.png",
+   "mg_idle1.right-end.3x.head.png",
+   "mg_idle1.right-end.3x.torso.png",
+   "mg_idle1.right-end.3x.legs.png"
+  ],
+  "active-mg_low.right-end.3x": [
+   "active-mg_low.right-end.3x.antlers.png",
+   "active-mg_low.right-end.3x.head.png",
+   "active-mg_low.right-end.3x.torso.png",
+   "active-mg_low.right-end.3x.legs.png"
+  ],
+  "mg_walk0.right-end.3x": [
+   "mg_walk0.right-end.3x.antlers.png",
+   "mg_walk0.right-end.3x.head.png",
+   "mg_walk0.right-end.3x.torso.png",
+   "mg_walk0.right-end.3x.legs.png"
+  ],
+  "mg_walk1.right-end.3x": [
+   "mg_walk1.right-end.3x.antlers.png",
+   "mg_walk1.right-end.3x.head.png",
+   "mg_walk1.right-end.3x.torso.png",
+   "mg_walk1.right-end.3x.legs.png"
+  ],
+  "active-mg_sweep.right-end.3x": [
+   "active-mg_sweep.right-end.3x.antlers.png",
+   "active-mg_sweep.right-end.3x.head.png",
+   "active-mg_sweep.right-end.3x.torso.png",
+   "active-mg_sweep.right-end.3x.legs.png"
+  ],
+  "tell-mg_bleed.3x": [
+   "tell-mg_bleed.3x.antlers.png",
+   "tell-mg_bleed.3x.head.png",
+   "tell-mg_bleed.3x.torso.png",
+   "tell-mg_bleed.3x.legs.png"
+  ],
+  "mg_bow.3x": [
+   "mg_bow.3x.antlers.png",
+   "mg_bow.3x.head.png",
+   "mg_bow.3x.torso.png",
+   "mg_bow.3x.legs.png"
+  ],
+  "mg_hurt.right-end.3x": [
+   "mg_hurt.right-end.3x.antlers.png",
+   "mg_hurt.right-end.3x.head.png",
+   "mg_hurt.right-end.3x.torso.png",
+   "mg_hurt.right-end.3x.legs.png"
+  ]
+ },
+ "clips": {
+  "idle.left-end": [
+   5.33,
+   6.98
+  ],
+  "walk.left-end": [
+   5.13,
+   7.2
+  ],
+  "walk.right-end": [
+   55.71,
+   56.76
+  ],
+  "sweep.left-end": [
+   17.68,
+   20.35
+  ],
+  "sweep.right-end": [
+   38.16,
+   40.48
+  ],
+  "charge.left-end": [
+   6.58,
+   10.08
+  ],
+  "charge.right-end": [
+   40.33,
+   43.59
+  ],
+  "roots": [
+   15,
+   17.61
+  ],
+  "bleed": [
+   43.44,
+   46.04
+  ],
+  "stun": [
+   31.96,
+   33.71
+  ],
+  "bow": [
+   56.18,
+   60.78
+  ],
+  "down": [
+   60.34,
+   62.94
+  ]
+ },
+ "log": [
+  {
+   "t": 1.55,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 0,
+   "flip": true
+  },
+  {
+   "t": 1.68,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1,
+   "cam": 0,
+   "flip": true
+  },
+  {
+   "t": 2,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 0,
+   "flip": true
+  },
+  {
+   "t": 2.31,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1,
+   "cam": 0,
+   "flip": true
+  },
+  {
+   "t": 2.64,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 0,
+   "flip": true
+  },
+  {
+   "t": 2.96,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1,
+   "cam": 0,
+   "flip": true
+  },
+  {
+   "t": 3.28,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 0,
+   "flip": true
+  },
+  {
+   "t": 3.6,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1,
+   "cam": 14,
+   "flip": true
+  },
+  {
+   "t": 3.91,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 42,
+   "flip": true
+  },
+  {
+   "t": 4.23,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1,
+   "cam": 72,
+   "flip": true
+  },
+  {
+   "t": 4.56,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 4.88,
+   "state": "dormant",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 5.2,
+   "state": "dormant",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 5.33,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 5.45,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 5.58,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 5.71,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 5.85,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 5.98,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 6.1,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 6.23,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 6.36,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 6.5,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 6.63,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 6.75,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 6.88,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 6.98,
+   "state": "tell",
+   "frame": "mg_walk0",
+   "move": "charge",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 7,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 7.85,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 7.86,
+   "state": "active",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 8.76,
+   "state": "recover",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 8.78,
+   "state": "recover",
+   "frame": "mg_idle1",
+   "move": "charge",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 9.68,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 9.7,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 9.75,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 9.91,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 10.23,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 10.45,
+   "state": "tell",
+   "frame": "mg_idle1",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 10.46,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 11.18,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 11.26,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 11.5,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 11.51,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 12.15,
+   "state": "recover",
+   "frame": "mg_hurt",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 12.16,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 12.21,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 12.23,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 12.35,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 12.48,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 12.61,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 12.75,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 12.88,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 12.98,
+   "state": "tell",
+   "frame": "mg_walk1",
+   "move": "roots",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 13,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 13.65,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 13.66,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1,
+   "cam": 300,
+   "flip": true
+  },
+  {
+   "t": 13.86,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1,
+   "cam": 304,
+   "flip": true
+  },
+  {
+   "t": 13.88,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1,
+   "cam": 305,
+   "flip": true
+  },
+  {
+   "t": 14.58,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 321,
+   "flip": true
+  },
+  {
+   "t": 14.6,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 321,
+   "flip": false
+  },
+  {
+   "t": 14.71,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1,
+   "cam": 322,
+   "flip": false
+  },
+  {
+   "t": 14.85,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1,
+   "cam": 323,
+   "flip": false
+  },
+  {
+   "t": 14.98,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 1,
+   "cam": 324,
+   "flip": false
+  },
+  {
+   "t": 15.11,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 325,
+   "flip": false
+  },
+  {
+   "t": 15.13,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1,
+   "cam": 325,
+   "flip": false
+  },
+  {
+   "t": 15.4,
+   "state": "tell",
+   "frame": "mg_hurt",
+   "move": "roots",
+   "phase": 1,
+   "cam": 324,
+   "flip": false
+  },
+  {
+   "t": 15.41,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1,
+   "cam": 323,
+   "flip": false
+  },
+  {
+   "t": 16.16,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 16.18,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 16.38,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 16.4,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 16.45,
+   "state": "recover",
+   "frame": "mg_hurt",
+   "move": "roots",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 16.51,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 17.21,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 17.23,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 17.35,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 17.56,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 17.61,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 17.83,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 17.84,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 18.01,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 18.08,
+   "state": "tell",
+   "frame": "mg_walk0",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 18.1,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 18.81,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 18.9,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 19.13,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 19.15,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 19.3,
+   "state": "recover",
+   "frame": "mg_hurt",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 19.35,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 19.86,
+   "state": "recover",
+   "frame": "mg_hurt",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 19.91,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 19.95,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 19.96,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 20.08,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 20.21,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 20.35,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 20.36,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 20.65,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 20.76,
+   "state": "tell",
+   "frame": "mg_walk1",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 20.78,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 21.5,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 21.51,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 21.75,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 21.76,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 22.03,
+   "state": "recover",
+   "frame": "mg_hurt",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 22.08,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 22.51,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 22.53,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 22.59,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 22.81,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 22.84,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 23.01,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 23.13,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 1,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 23.16,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 23.26,
+   "state": "tell",
+   "frame": "mg_hurt",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 23.28,
+   "state": "tell",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 24.03,
+   "state": "active",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 24.24,
+   "state": "recover",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 24.26,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 25.01,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 25.03,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 25.63,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 25.71,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 25.95,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 25.96,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 26.55,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 26.56,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 26.68,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 26.84,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 26.96,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 27.09,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 27.19,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 27.91,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 27.99,
+   "state": "active",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 2,
+   "cam": 300,
+   "flip": false
+  },
+  {
+   "t": 28.89,
+   "state": "recover",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 2,
+   "cam": 377,
+   "flip": false
+  },
+  {
+   "t": 28.91,
+   "state": "recover",
+   "frame": "mg_idle1",
+   "move": "charge",
+   "phase": 2,
+   "cam": 381,
+   "flip": false
+  },
+  {
+   "t": 29.66,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 29.68,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 29.8,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 29.93,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 30.06,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 30.2,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 30.28,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 30.83,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 30.84,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 31.04,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 31.06,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 31.71,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 31.73,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 31.84,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 31.86,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 32.03,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 32.15,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 32.28,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 32.36,
+   "state": "stun",
+   "frame": "mg_stun",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 33.31,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 33.33,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 33.38,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 33.7,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 2,
+   "cam": 417,
+   "flip": false
+  },
+  {
+   "t": 33.96,
+   "state": "tell",
+   "frame": "mg_walk0",
+   "move": "charge",
+   "phase": 2,
+   "cam": 439,
+   "flip": false
+  },
+  {
+   "t": 33.98,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 2,
+   "cam": 459,
+   "flip": false
+  },
+  {
+   "t": 34.7,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 34.71,
+   "state": "active",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 35.68,
+   "state": "recover",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 35.7,
+   "state": "recover",
+   "frame": "mg_idle1",
+   "move": "charge",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 36.44,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 36.46,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 36.58,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 36.59,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 36.91,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 37.09,
+   "state": "tell",
+   "frame": "mg_idle1",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 37.11,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 37.66,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 37.68,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 37.88,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 37.9,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 38.54,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 38.56,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 39.16,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 39.24,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 39.48,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 39.49,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 40.08,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 40.4,
+   "state": "idle",
+   "frame": "mg_idle1",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 40.71,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 40.73,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 41.45,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "charge",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 41.46,
+   "state": "active",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 42.43,
+   "state": "recover",
+   "frame": "mg_charge",
+   "move": "charge",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 42.44,
+   "state": "recover",
+   "frame": "mg_idle1",
+   "move": "charge",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 43.19,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 43.21,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 43.33,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 43.46,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 43.59,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 43.73,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 43.84,
+   "state": "tell",
+   "frame": "mg_walk0",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 43.86,
+   "state": "tell",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 44.61,
+   "state": "active",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 44.88,
+   "state": "recover",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 44.9,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 45.64,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 45.69,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 45.81,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 45.94,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 46.08,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 46.21,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 46.3,
+   "state": "tell",
+   "frame": "mg_walk0",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 46.31,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 46.91,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 46.93,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 47.16,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 47.18,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 47.76,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": true
+  },
+  {
+   "t": 47.78,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 47.89,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 48.03,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 48.16,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 48.29,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 48.41,
+   "state": "tell",
+   "frame": "mg_walk0",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 48.43,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 49.03,
+   "state": "active",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 49.04,
+   "state": "active",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 49.28,
+   "state": "recover",
+   "frame": "mg_sweep",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 49.29,
+   "state": "recover",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 49.88,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 49.89,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 50.01,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 50.14,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 50.28,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 50.41,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 50.53,
+   "state": "tell",
+   "frame": "mg_walk1",
+   "move": "roots2",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 50.54,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots2",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 51.04,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots2",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 51.06,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots2",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 51.31,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots2",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 51.33,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots2",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 51.95,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 51.96,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 52.08,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 52.21,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 52.43,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 52.49,
+   "state": "idle",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 52.69,
+   "state": "tell",
+   "frame": "mg_hurt",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 52.71,
+   "state": "tell",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 53.26,
+   "state": "active",
+   "frame": "mg_rear",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 53.28,
+   "state": "active",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 53.48,
+   "state": "recover",
+   "frame": "mg_stomp",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 53.49,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "roots",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 54.14,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 54.16,
+   "state": "tell",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 54.91,
+   "state": "active",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 55.13,
+   "state": "recover",
+   "frame": "mg_bleed",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 55.14,
+   "state": "recover",
+   "frame": "mg_idle0",
+   "move": "bleed",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 55.89,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 55.91,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 56.03,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 56.16,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 56.29,
+   "state": "idle",
+   "frame": "mg_walk3",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 56.43,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 56.54,
+   "state": "tell",
+   "frame": "mg_walk0",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 56.56,
+   "state": "tell",
+   "frame": "mg_low",
+   "move": "sweep",
+   "phase": 2,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 56.58,
+   "state": "beat",
+   "frame": "mg_bow",
+   "move": null,
+   "phase": 3,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 60.38,
+   "state": "idle",
+   "frame": "mg_idle0",
+   "move": null,
+   "phase": 3,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 60.39,
+   "state": "idle",
+   "frame": "mg_walk0",
+   "move": null,
+   "phase": 3,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 60.51,
+   "state": "idle",
+   "frame": "mg_walk1",
+   "move": null,
+   "phase": 3,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 60.64,
+   "state": "idle",
+   "frame": "mg_walk2",
+   "move": null,
+   "phase": 3,
+   "cam": 480,
+   "flip": false
+  },
+  {
+   "t": 60.74,
+   "state": "down",
+   "frame": "mg_hurt",
+   "move": null,
+   "phase": 3,
+   "cam": 487,
+   "flip": false
+  },
+  {
+   "t": 61.04,
+   "state": "down",
+   "frame": "mg_down",
+   "move": null,
+   "phase": 3,
+   "cam": 500,
+   "flip": false
+  }
+ ],
+ "errors": []
+}

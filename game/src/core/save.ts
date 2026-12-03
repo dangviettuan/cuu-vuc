@@ -9,7 +9,7 @@
  * Stored in localStorage under `cuu-vuc-save`. The pre-save build wrote flags to `cuu-vuc-flags`; they are imported.
  */
 import { FlagName, FlagValue, checkFlag } from "./flags";
-import { isQuick } from "./mode";
+import { isArtTrial, isQuick } from "./mode";
 
 export interface SaveData {
   v: 1;
@@ -34,8 +34,10 @@ export interface SaveData {
   machAn?: string[];
 }
 
-/** Quick mode (playtest tools) keeps its throwaway save apart from the player's. */
-const KEY = isQuick() ? "cuu-vuc-save-quick" : "cuu-vuc-save";
+/** Quick mode (playtest tools) and art trials (review builds) keep their saves apart from the player's. */
+const KEY = isQuick() ? "cuu-vuc-save-quick" : isArtTrial() ? "cuu-vuc-save-trial" : "cuu-vuc-save";
+/** The storage key this run reads and writes (tests seed and check saves through it). */
+export const SAVE_KEY = KEY;
 const LEGACY_FLAGS = "cuu-vuc-flags";
 export const NAME_MAX = 16;
 

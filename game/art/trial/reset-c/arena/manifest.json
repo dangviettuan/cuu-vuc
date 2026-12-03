@@ -1,0 +1,68 @@
+{
+  "status": "art candidate; static locked-camera arena only",
+  "logicalSize": [
+    480,
+    270
+  ],
+  "groundY": 214,
+  "sourceCrop": [
+    0,
+    0,
+    1672,
+    864
+  ],
+  "recommendedScale": 3,
+  "scales": {
+    "1": {
+      "image": "arena-1x.png",
+      "back": "back-1x.png",
+      "ground": "ground-1x.png",
+      "pixelSize": [
+        480,
+        270
+      ]
+    },
+    "2": {
+      "image": "arena-2x.png",
+      "back": "back-2x.png",
+      "ground": "ground-2x.png",
+      "pixelSize": [
+        960,
+        540
+      ]
+    },
+    "3": {
+      "image": "arena-3x.png",
+      "back": "back-3x.png",
+      "ground": "ground-3x.png",
+      "pixelSize": [
+        1440,
+        810
+      ]
+    },
+    "4": {
+      "image": "arena-4x.png",
+      "back": "back-4x.png",
+      "ground": "ground-4x.png",
+      "pixelSize": [
+        1920,
+        1080
+      ]
+    }
+  },
+  "render": {
+    "origin": [
+      0,
+      0
+    ],
+    "displaySize": [
+      480,
+      270
+    ],
+    "repeat": false,
+    "parallax": false,
+    "physicsChanged": false
+  },
+  "palettePolicy": "Proposed environment-only exception: preserve original RGB; do not quantize without visual approval",
+  "boss": "Reference only; not a runtime asset"
+}

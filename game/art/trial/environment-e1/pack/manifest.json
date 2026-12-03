@@ -1,0 +1,43 @@
+{
+  "status": "trial-candidate-not-approved",
+  "source_size": [
+    1881,
+    836
+  ],
+  "world_bounds": {
+    "x_start": 300,
+    "x_end_exclusive": 980,
+    "y_start": 0,
+    "height": 270
+  },
+  "logical_size": [
+    680,
+    270
+  ],
+  "texture_size": [
+    2040,
+    810
+  ],
+  "density": 3,
+  "file": "runtime/thanh-moc-arena-e1-3x.png",
+  "ground_y_logical_approx": 214,
+  "source_ground_y_estimate": 624,
+  "transform": {
+    "uniform_scale": 1.0845295055821371,
+    "resized_size": [
+      2040,
+      907
+    ],
+    "crop_box": [
+      0,
+      35,
+      2040,
+      845
+    ]
+  },
+  "notes": [
+    "Ground line estimated visually; verify against collision and existing terrain in engine.",
+    "No parallax separation, native 3x detail claim, physics/camera changes, or production approval.",
+    "Approach before x=300 remains outside this plate."
+  ]
+}

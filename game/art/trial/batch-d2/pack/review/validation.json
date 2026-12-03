@@ -1,0 +1,488 @@
+{
+  "scale": 0.84,
+  "checks": {
+    "exact_16_keys": true,
+    "unique_rgba": true,
+    "binary_alpha": true,
+    "all_nonempty": true,
+    "baseline_269": true,
+    "height_hard_limit_214": true,
+    "standing_height_target_205": true,
+    "runtime_tested": false,
+    "visual_approved": false
+  },
+  "frames": [
+    {
+      "key": "mg_idle0",
+      "source_bbox": [
+        42,
+        27,
+        326,
+        254
+      ],
+      "left_facing_bbox": [
+        77,
+        79,
+        316,
+        270
+      ],
+      "right_facing_bbox": [
+        84,
+        79,
+        323,
+        270
+      ],
+      "height": 191,
+      "top": 79,
+      "opaque_pixels": 22561,
+      "sha256_rgba": "a28397717146de380d3a46206379a805f5ae8dd24e69d39b6e57cb92de4fcf15",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_idle1",
+      "source_bbox": [
+        404,
+        27,
+        688,
+        254
+      ],
+      "left_facing_bbox": [
+        77,
+        79,
+        316,
+        270
+      ],
+      "right_facing_bbox": [
+        84,
+        79,
+        323,
+        270
+      ],
+      "height": 191,
+      "top": 79,
+      "opaque_pixels": 22647,
+      "sha256_rgba": "56e49d9d6ca25594eed11c6e7c2a2ff7f4b0dd2528f8a396bf2dc42f2cf58492",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_walk0",
+      "source_bbox": [
+        763,
+        28,
+        1052,
+        253
+      ],
+      "left_facing_bbox": [
+        72,
+        81,
+        315,
+        270
+      ],
+      "right_facing_bbox": [
+        85,
+        81,
+        328,
+        270
+      ],
+      "height": 189,
+      "top": 81,
+      "opaque_pixels": 22016,
+      "sha256_rgba": "8d76fea2aafad24357c3c2c4e5c2211d7347d2859162aa86105c1b99fa1436c2",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_walk1",
+      "source_bbox": [
+        1122,
+        33,
+        1409,
+        253
+      ],
+      "left_facing_bbox": [
+        78,
+        85,
+        319,
+        270
+      ],
+      "right_facing_bbox": [
+        81,
+        85,
+        322,
+        270
+      ],
+      "height": 185,
+      "top": 85,
+      "opaque_pixels": 20514,
+      "sha256_rgba": "4fec6596a3473fb5e692d781972eac65142d2d960f335a143e4c5a9021410849",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_walk2",
+      "source_bbox": [
+        39,
+        301,
+        325,
+        519
+      ],
+      "left_facing_bbox": [
+        72,
+        87,
+        312,
+        270
+      ],
+      "right_facing_bbox": [
+        88,
+        87,
+        328,
+        270
+      ],
+      "height": 183,
+      "top": 87,
+      "opaque_pixels": 21790,
+      "sha256_rgba": "ab8912de6823e5305fde8cf434231c53b785340177e2a91f27d0d013b66f9e0e",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_walk3",
+      "source_bbox": [
+        400,
+        305,
+        686,
+        520
+      ],
+      "left_facing_bbox": [
+        78,
+        89,
+        318,
+        270
+      ],
+      "right_facing_bbox": [
+        82,
+        89,
+        322,
+        270
+      ],
+      "height": 181,
+      "top": 89,
+      "opaque_pixels": 20740,
+      "sha256_rgba": "3aff1eb4d922a02e8b6e6e15741bb7d020a42ab0d6c394fb890379fda17eb834",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_low",
+      "source_bbox": [
+        741,
+        316,
+        1046,
+        520
+      ],
+      "left_facing_bbox": [
+        62,
+        99,
+        318,
+        270
+      ],
+      "right_facing_bbox": [
+        82,
+        99,
+        338,
+        270
+      ],
+      "height": 171,
+      "top": 99,
+      "opaque_pixels": 20877,
+      "sha256_rgba": "13589f2ef7566a6f89c30ef5b546cdb4cdaf493bc93bae01faca59b7c72fb8a6",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_sweep",
+      "source_bbox": [
+        1096,
+        344,
+        1421,
+        520
+      ],
+      "left_facing_bbox": [
+        52,
+        122,
+        325,
+        270
+      ],
+      "right_facing_bbox": [
+        75,
+        122,
+        348,
+        270
+      ],
+      "height": 148,
+      "top": 122,
+      "opaque_pixels": 22028,
+      "sha256_rgba": "685f5e5d205f1bfac82e416ecb1428e8a9c37875e412f4a5e5935b28f0f8e335",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_rear",
+      "source_bbox": [
+        76,
+        547,
+        289,
+        799
+      ],
+      "left_facing_bbox": [
+        121,
+        58,
+        300,
+        270
+      ],
+      "right_facing_bbox": [
+        100,
+        58,
+        279,
+        270
+      ],
+      "height": 212,
+      "top": 58,
+      "opaque_pixels": 17058,
+      "sha256_rgba": "9f657b0401d03587589762462bd9cf0caac38e33f0cfb14f3ed6162e5ffd7a46",
+      "height_target_205": false,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_stomp",
+      "source_bbox": [
+        383,
+        578,
+        675,
+        794
+      ],
+      "left_facing_bbox": [
+        70,
+        89,
+        315,
+        270
+      ],
+      "right_facing_bbox": [
+        85,
+        89,
+        330,
+        270
+      ],
+      "height": 181,
+      "top": 89,
+      "opaque_pixels": 20791,
+      "sha256_rgba": "88fc0fab555479e7524665d44c17b98b9da709c06bfb45192b52d47705158873",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_charge",
+      "source_bbox": [
+        723,
+        618,
+        1066,
+        786
+      ],
+      "left_facing_bbox": [
+        103,
+        129,
+        391,
+        270
+      ],
+      "right_facing_bbox": [
+        9,
+        129,
+        297,
+        270
+      ],
+      "height": 141,
+      "top": 129,
+      "opaque_pixels": 18880,
+      "sha256_rgba": "51f677dc72ce9456e8fb05c596f25e84896faf08f56e702d10f66c77cc4c85a2",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_bleed",
+      "source_bbox": [
+        1125,
+        575,
+        1410,
+        794
+      ],
+      "left_facing_bbox": [
+        75,
+        86,
+        314,
+        270
+      ],
+      "right_facing_bbox": [
+        86,
+        86,
+        325,
+        270
+      ],
+      "height": 184,
+      "top": 86,
+      "opaque_pixels": 21001,
+      "sha256_rgba": "bae6b915cd9877137e716fae2d961ed647f712fbec6dd85fd0e7080f02025afd",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_bow",
+      "source_bbox": [
+        30,
+        877,
+        328,
+        1057
+      ],
+      "left_facing_bbox": [
+        58,
+        119,
+        308,
+        270
+      ],
+      "right_facing_bbox": [
+        92,
+        119,
+        342,
+        270
+      ],
+      "height": 151,
+      "top": 119,
+      "opaque_pixels": 19218,
+      "sha256_rgba": "793d79b6598c67ce0ebc343185daef9763bd9fcf2515468c3125e51029ab96a6",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_hurt",
+      "source_bbox": [
+        426,
+        826,
+        674,
+        1057
+      ],
+      "left_facing_bbox": [
+        91,
+        76,
+        299,
+        270
+      ],
+      "right_facing_bbox": [
+        101,
+        76,
+        309,
+        270
+      ],
+      "height": 194,
+      "top": 76,
+      "opaque_pixels": 20101,
+      "sha256_rgba": "144f88f28bceadedc0893cd0f1179e6c105d1e74a8bf8d89fef90166a7dca60b",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_stun",
+      "source_bbox": [
+        732,
+        881,
+        1040,
+        1055
+      ],
+      "left_facing_bbox": [
+        59,
+        124,
+        318,
+        270
+      ],
+      "right_facing_bbox": [
+        82,
+        124,
+        341,
+        270
+      ],
+      "height": 146,
+      "top": 124,
+      "opaque_pixels": 19082,
+      "sha256_rgba": "920978a9935f2b5c4ad8bc72219b3fb41640ba71285ff9f14d4693e0be0663ec",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    },
+    {
+      "key": "mg_down",
+      "source_bbox": [
+        1095,
+        954,
+        1420,
+        1057
+      ],
+      "left_facing_bbox": [
+        49,
+        183,
+        321,
+        270
+      ],
+      "right_facing_bbox": [
+        79,
+        183,
+        351,
+        270
+      ],
+      "height": 87,
+      "top": 183,
+      "opaque_pixels": 15708,
+      "sha256_rgba": "83e48ebd686e2495b9d5ac70c328feace614438942413e9199e63c057a972764",
+      "height_target_205": true,
+      "height_hard_limit_214": true,
+      "baseline_y": 269,
+      "status": "candidate; registration and animation require in-game validation"
+    }
+  ],
+  "limitations": [
+    "dominant alpha component retained, isolated particles removed",
+    "all positions proposed, not measured in engine",
+    "native 1x atlas, 3x is upscale",
+    "exact antler topology and hoof continuity not guaranteed",
+    "hitbox overlays illustrative from documented contract, verify engine",
+    "environment not included"
+  ]
+}

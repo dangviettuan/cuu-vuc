@@ -9,7 +9,7 @@ import { loadSave, migrateLegacy, newSave } from "../core/save";
 import { isQuick, quickStage } from "../core/mode";
 import { FIRST_STAGE, STAGES } from "../data/stages";
 import { loadFont } from "../ui/text";
-import { artTrialScene, backdropUrl, installTrial, preloadTrial, queueTrial } from "../core/artTrial";
+import { PLATE_KEY, artTrial, artTrialScene, backdropUrl, fallBackFromWorldPlate, installTrial, officialBackdropUrl, preloadTrial, queueTrial } from "../core/artTrial";
 
 /**
  * Boot: everything the session needs once, before the first screen.
@@ -20,8 +20,9 @@ import { artTrialScene, backdropUrl, installTrial, preloadTrial, queueTrial } fr
  * 2. **Generated greybox art** and the hero's outline textures.
  * 3. **The pixel font** (VT323, Vietnamese glyphs), so no text is drawn in a fallback font.
  * 4. **The save** (and the one-time import of pre-save flags).
- * Art trials (`?art=trial`, src/core/artTrial.ts) load candidate atlases on top, before the generators; without the
- * flag nothing extra is fetched.
+ * Art trials (`?art=trial`, `?art=reset-c`, src/core/artTrial.ts) load candidate files on top, before the generators;
+ * without a flag nothing extra is fetched. A candidate backdrop that fails to load falls back to the official layer. The
+ * review scene (`?arttrial=…`) opens before the save is touched, and trial runs never migrate legacy data.
  * Then it launches the UI layer and opens the title screen, or the stage directly in quick mode (`?quick=1`, used by
  * the playtest tools: a throwaway save, no title).
  */
@@ -39,7 +40,18 @@ export class BootScene extends Phaser.Scene {
     for (const a of atlases) this.load.atlas(`atlas:${a}`, `art/${a}.png`, `art/${a}.json`);
     // Parallax backdrop layers baked from vector drafts (game/art/bake.cjs), each its own texture: `bg:<name>`
     for (const b of backdrops) this.load.image(`bg:${b}`, backdropUrl(b));
-    this.load.once(Phaser.Loader.Events.COMPLETE, () => { for (const a of atlases) this.split(`atlas:${a}`); installTrial(this); go(); });
+    // a trial layer that fails to load: the official one instead (queued into the same load)
+    this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, (file: Phaser.Loader.File) => {
+      if (fallBackFromWorldPlate(this, file.key)) return; // a world plate missing or unreadable: the Reset C plate
+      const name = file.key.startsWith("bg:") ? file.key.slice(3) : null;
+      if (name && file.url !== officialBackdropUrl(name)) { console.warn(`art trial: ${file.url} missing, official layer used`); this.load.image(file.key, officialBackdropUrl(name)); }
+    });
+    const done = () => { for (const a of atlases) this.split(`atlas:${a}`); installTrial(this); go(); };
+    this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+      // a world plate that downloaded but did not decode is dropped without an error event: fall back here too
+      if (fallBackFromWorldPlate(this, PLATE_KEY)) { this.load.once(Phaser.Loader.Events.COMPLETE, done); this.load.start(); }
+      else done();
+    });
     this.load.start();
   }
 
@@ -52,13 +64,14 @@ export class BootScene extends Phaser.Scene {
     buildOutlines(this, "p_");
     buildOutlines(this, "d_", [10, 14, 12, 220]); // Diệp keeps a silhouette over any ground, like him
     await loadFont();
+    // the review scene never touches the save (nor the legacy flags)
+    if (artTrialScene()) { this.scene.start("ArtTrial"); return; }
     if (isQuick()) {
       const st = quickStage(), stage = st && STAGES[st] ? st : FIRST_STAGE;
       const sv = newSave("Thử nghiệm", stage);
       if (stage !== FIRST_STAGE) { sv.herbCap = 2; } // arriving later in the Prologue: the two S1 herbs are in the pouch
     }
-    else { loadSave(); migrateLegacy(); }
-    if (artTrialScene()) { this.scene.start("ArtTrial"); return; }
+    else { loadSave(); if (!artTrial()) migrateLegacy(); }
     this.scene.launch("UI");
     if (isQuick()) this.scene.start("Stage", { mode: "quick" });
     else this.scene.start("Title");

@@ -1,0 +1,21 @@
+PASS Ngự Linh: the kit loads (the strip names Phong Linh and Mộc Linh) {"kit":"I kết ấn · giữ I+J: Phong Linh · giữ I+K: Mộc Linh · Q thảo dược"}
+PASS Ngự Linh: a timed ward cancels even an unparryable hit and repays Linh (40 → 15) {"r":"warded","lost":0,"linh":15}
+PASS Ngự Linh: the ward is his perfect defence: Rễ Giữ binds the boar beside him {"hp":60,"bound":true,"state":"wander","x":328}
+PASS Ngự Linh: Phong Linh borrows 25, its gust lands on the boar and blows the net away {"linh":25,"boarHp":[60,54],"nets":0}
+PASS Ngự Linh: Mộc Linh borrows 35 and roots the enemy in front {"linh":[25,59],"bound":1}
+PASS Ngự Linh: over-borrowed (past 60), a herb heals half {"heal":[18,35]}
+PASS Ngự Linh: the debt repays itself over time {"before":59,"after":48}
+PASS Ngự Linh: Trả Nợ spends the whole debt on one heavy blow (more than a full heavy's 44) {"linh":0,"dealt":73}
+PASS Ngự Linh: Độc Đằng held by roots is open (11 of 30 through the vines; all 30 while bound) {"closed":11,"bound":30}
+PASS two interleaved swings land once each (10, not 60) {"lost":10}
+PASS Cơ Sư: the kit loads with full parts (the strip names Nỏ Ba) {"strip":"I đặt bẫy · giữ K tụ lực: Nỏ Ba · Q thảo dược · E tương tác · Esc tạm dừng","parts":4}
+PASS Cơ Sư: J fires a bolt that strikes the boar from 170 px {"hp":[60,53],"dist":156}
+PASS Cơ Sư: I sets a clamp trap for one part {"x":250,"hp":100,"state":"move","linh":0,"parts":3,"traps":1,"bolts":0}
+PASS Cơ Sư: a boar stepping on the primed trap is clamped: bound and wounded {"sprung":true,"bound":true,"wound":14}
+PASS Cơ Sư: a full-charge K is Nỏ Ba: a part spent, bolts in the air {"parts":[3,2],"bolts":2,"state":"move"}
+PASS Cơ Sư: with no parts left, I sets nothing {"x":120,"hp":100,"state":"move","linh":0,"parts":0,"traps":1,"bolts":0}
+PASS Cơ Sư: a beaten enemy leaves a part {"parts":1}
+PASS Cơ Sư: a trap where Độc Đằng's low sweep lands catches it and opens the vine {"sprung":true,"state":"stun","open":true}
+PASS no console errors {"errors":[]}
+
+all steps passed

@@ -1,0 +1,305 @@
+{
+ "gpu": true,
+ "uncapped": false,
+ "secs": 15,
+ "at": "2026-12-03T05:26:04.013Z",
+ "rows": [
+  {
+   "zoom": 1,
+   "plate": "none (v0.9)",
+   "plateOn": false,
+   "canvas": "480×270",
+   "frames": 900,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.11,
+    "p95": 0.17
+   },
+   "memoryMB": {
+    "browserRss": 409.5,
+    "jsHeap": 51,
+    "textures": 27.7,
+    "plate": 0
+   },
+   "loadMs": 774,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  },
+  {
+   "zoom": 1,
+   "plate": "1x",
+   "plateOn": true,
+   "canvas": "480×270",
+   "frames": 897,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.15,
+    "p95": 0.23
+   },
+   "memoryMB": {
+    "browserRss": 403.3,
+    "jsHeap": 52.3,
+    "textures": 28.2,
+    "plate": 0.5
+   },
+   "loadMs": 717,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  },
+  {
+   "zoom": 1,
+   "plate": "4x",
+   "plateOn": true,
+   "canvas": "480×270",
+   "frames": 925,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.13,
+    "p95": 0.22
+   },
+   "memoryMB": {
+    "browserRss": 388.4,
+    "jsHeap": 49.3,
+    "textures": 35.6,
+    "plate": 7.9
+   },
+   "loadMs": 755,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  },
+  {
+   "zoom": 2,
+   "plate": "none (v0.9)",
+   "plateOn": false,
+   "canvas": "960×540",
+   "frames": 921,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.12,
+    "p95": 0.18
+   },
+   "memoryMB": {
+    "browserRss": 403.2,
+    "jsHeap": 49.9,
+    "textures": 28.1,
+    "plate": 0
+   },
+   "loadMs": 739,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  },
+  {
+   "zoom": 2,
+   "plate": "2x",
+   "plateOn": true,
+   "canvas": "960×540",
+   "frames": 919,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.14,
+    "p95": 0.21
+   },
+   "memoryMB": {
+    "browserRss": 387,
+    "jsHeap": 50.3,
+    "textures": 30,
+    "plate": 2
+   },
+   "loadMs": 794,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  },
+  {
+   "zoom": 3,
+   "plate": "none (v0.9)",
+   "plateOn": false,
+   "canvas": "1440×810",
+   "frames": 913,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.12,
+    "p95": 0.17
+   },
+   "memoryMB": {
+    "browserRss": 377.4,
+    "jsHeap": 48.8,
+    "textures": 28.7,
+    "plate": 0
+   },
+   "loadMs": 711,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  },
+  {
+   "zoom": 3,
+   "plate": "3x",
+   "plateOn": true,
+   "canvas": "1440×810",
+   "frames": 898,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.18,
+    "p95": 0.3
+   },
+   "memoryMB": {
+    "browserRss": 404.6,
+    "jsHeap": 49.7,
+    "textures": 33.1,
+    "plate": 4.4
+   },
+   "loadMs": 749,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  },
+  {
+   "zoom": 3,
+   "plate": "4x",
+   "plateOn": true,
+   "canvas": "1440×810",
+   "frames": 915,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.17,
+    "p95": 0.24
+   },
+   "memoryMB": {
+    "browserRss": 396.1,
+    "jsHeap": 50.2,
+    "textures": 36.6,
+    "plate": 7.9
+   },
+   "loadMs": 775,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  },
+  {
+   "zoom": 4,
+   "plate": "none (v0.9)",
+   "plateOn": false,
+   "canvas": "1920×1080",
+   "frames": 926,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.21,
+    "p95": 0.27
+   },
+   "memoryMB": {
+    "browserRss": 402.9,
+    "jsHeap": 48.9,
+    "textures": 29.5,
+    "plate": 0
+   },
+   "loadMs": 742,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  },
+  {
+   "zoom": 4,
+   "plate": "3x",
+   "plateOn": true,
+   "canvas": "1920×1080",
+   "frames": 899,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.2,
+    "p95": 0.27
+   },
+   "memoryMB": {
+    "browserRss": 404.3,
+    "jsHeap": 51.8,
+    "textures": 33.6,
+    "plate": 4.4
+   },
+   "loadMs": 709,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  },
+  {
+   "zoom": 4,
+   "plate": "4x",
+   "plateOn": true,
+   "canvas": "1920×1080",
+   "frames": 920,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.8,
+    "over20": 0
+   },
+   "stageUpdateMs": {
+    "p50": 0.19,
+    "p95": 0.26
+   },
+   "memoryMB": {
+    "browserRss": 403.3,
+    "jsHeap": 51.2,
+    "textures": 37.4,
+    "plate": 7.9
+   },
+   "loadMs": 872,
+   "errors": [],
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+  }
+ ]
+}

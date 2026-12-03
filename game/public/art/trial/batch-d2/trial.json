@@ -1,0 +1,108 @@
+{
+  "id": "batch-d2",
+  "status": "candidate only; not production",
+  "contract": {
+    "cell": [
+      400,
+      270
+    ],
+    "feet": "y=269",
+    "facing": "right after one lossless flip",
+    "hurtbox": [
+      107,
+      170,
+      150,
+      100
+    ],
+    "rule": "all 16 or fallback"
+  },
+  "atlases": [
+    "mocgiac-batch-d2"
+  ],
+  "backdrops": [],
+  "requireAll": true,
+  "frames": {
+    "mg_idle0": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_idle0",
+      "kind": "generated candidate"
+    },
+    "mg_idle1": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_idle1",
+      "kind": "generated candidate"
+    },
+    "mg_walk0": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_walk0",
+      "kind": "generated candidate"
+    },
+    "mg_walk1": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_walk1",
+      "kind": "generated candidate"
+    },
+    "mg_walk2": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_walk2",
+      "kind": "generated candidate"
+    },
+    "mg_walk3": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_walk3",
+      "kind": "generated candidate"
+    },
+    "mg_low": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_low",
+      "kind": "generated candidate"
+    },
+    "mg_sweep": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_sweep",
+      "kind": "generated candidate"
+    },
+    "mg_rear": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_rear",
+      "kind": "generated candidate"
+    },
+    "mg_stomp": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_stomp",
+      "kind": "generated candidate"
+    },
+    "mg_charge": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_charge",
+      "kind": "generated candidate"
+    },
+    "mg_bleed": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_bleed",
+      "kind": "generated candidate"
+    },
+    "mg_bow": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_bow",
+      "kind": "generated candidate"
+    },
+    "mg_hurt": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_hurt",
+      "kind": "generated candidate"
+    },
+    "mg_stun": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_stun",
+      "kind": "generated candidate"
+    },
+    "mg_down": {
+      "atlas": "mocgiac-batch-d2",
+      "frame": "mg_down",
+      "kind": "generated candidate"
+    }
+  },
+  "mirror": true,
+  "mirrorNote": "Source left-facing; mirror once at load, same as Batch D."
+}

@@ -1,0 +1,116 @@
+{
+ "gpu": false,
+ "uncapped": false,
+ "secs": 15,
+ "at": "2026-12-03T05:31:40.216Z",
+ "rows": [
+  {
+   "zoom": 1,
+   "plate": "none (v0.9)",
+   "plateOn": false,
+   "canvas": "480×270",
+   "frames": 901,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 33.4,
+    "over20": 3
+   },
+   "stageUpdateMs": {
+    "p50": 0.07,
+    "p95": 0.1
+   },
+   "memoryMB": {
+    "browserRss": 464,
+    "jsHeap": 52.2,
+    "textures": 27.7,
+    "plate": 0
+   },
+   "loadMs": 1023,
+   "errors": [],
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "zoom": 1,
+   "plate": "1x",
+   "plateOn": true,
+   "canvas": "480×270",
+   "frames": 918,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 50,
+    "over20": 4
+   },
+   "stageUpdateMs": {
+    "p50": 0.09,
+    "p95": 0.15
+   },
+   "memoryMB": {
+    "browserRss": 433.8,
+    "jsHeap": 53.9,
+    "textures": 28.2,
+    "plate": 0.5
+   },
+   "loadMs": 1009,
+   "errors": [],
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "zoom": 3,
+   "plate": "none (v0.9)",
+   "plateOn": false,
+   "canvas": "1440×810",
+   "frames": 754,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 66.7,
+    "over20": 142
+   },
+   "stageUpdateMs": {
+    "p50": 0.07,
+    "p95": 0.13
+   },
+   "memoryMB": {
+    "browserRss": 545,
+    "jsHeap": 49.9,
+    "textures": 28.7,
+    "plate": 0
+   },
+   "loadMs": 1019,
+   "errors": [],
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+   "zoom": 3,
+   "plate": "3x",
+   "plateOn": true,
+   "canvas": "1440×810",
+   "frames": 908,
+   "frameMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 33.3,
+    "max": 50,
+    "over20": 14
+   },
+   "stageUpdateMs": {
+    "p50": 0.07,
+    "p95": 0.1
+   },
+   "memoryMB": {
+    "browserRss": 536.8,
+    "jsHeap": 51.2,
+    "textures": 33.1,
+    "plate": 4.4
+   },
+   "loadMs": 1024,
+   "errors": [],
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  }
+ ]
+}

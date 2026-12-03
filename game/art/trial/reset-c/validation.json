@@ -1,0 +1,43 @@
+{
+  "arena": {
+    "1": {
+      "size": [
+        480,
+        270
+      ],
+      "opaque": true,
+      "groundY_px": 214,
+      "splitReconstructsExactly": true
+    },
+    "2": {
+      "size": [
+        960,
+        540
+      ],
+      "opaque": true,
+      "groundY_px": 428,
+      "splitReconstructsExactly": true
+    },
+    "3": {
+      "size": [
+        1440,
+        810
+      ],
+      "opaque": true,
+      "groundY_px": 642,
+      "splitReconstructsExactly": true
+    },
+    "4": {
+      "size": [
+        1920,
+        1080
+      ],
+      "opaque": true,
+      "groundY_px": 856,
+      "splitReconstructsExactly": true
+    }
+  },
+  "runtimeTested": false,
+  "bossProductionApproved": false,
+  "characterAtlasesReused": true
+}

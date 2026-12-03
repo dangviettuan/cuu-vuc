@@ -1,0 +1,60 @@
+PASS S1: boots at the start of the trail {"x":60}
+PASS S1: runs right {"x":124.7}
+PASS S1: jumps {"vy":-114}
+PASS S1: light attacks clear the brush {"brushHp":0}
+PASS S1: herb pickup adds to the pouch {"herbs":1}
+PASS S1: the shrine lights and refills the pouch {"lit":true,"herbs":1}
+PASS S1: walking on into the village leaves the stage (narration card) {"id":"prologue-s1","x":1595,"cut":null,"narr":true,"dlg":false,"paused":false}
+PASS S1 → S2: arrives at the village with the pouch carried over {"stage":"prologue-s2","herbCap":1}
+PASS S2: the opening plays {"id":"prologue-s2","x":40,"cut":"s2.open","narr":false,"dlg":true,"paused":false}
+PASS S2: looking into the well starts the scene {"id":"prologue-s2","x":525,"cut":"s2.well","narr":false,"dlg":true,"paused":false}
+PASS S2 → S3: the scene ends at lunch {"id":"prologue-s3","x":72,"cut":"s3.open","narr":false,"dlg":false,"paused":false}
+PASS S3: the opening plays {"id":"prologue-s3","x":72,"cut":"s3.open","narr":false,"dlg":true,"paused":false}
+PASS S3: the opening ends and the hero is free {"id":"prologue-s3","x":72,"cut":null,"narr":false,"dlg":false,"paused":false}
+PASS S3: interact beside the table shows a line {"id":"prologue-s3","x":72,"cut":null,"narr":false,"dlg":true,"paused":false}
+PASS S3: talking to the Father starts the scene {"id":"prologue-s3","x":196,"cut":"s3.main","narr":false,"dlg":true,"paused":false}
+PASS S3: skipping from the pause menu ends the scene in its cards {"id":"prologue-s3","x":330,"cut":null,"narr":true,"dlg":false,"paused":false}
+PASS S3 → S4: the card leads to the afternoon {"id":"prologue-s4","x":150,"cut":"s4.open","narr":false,"dlg":true,"paused":false}
+PASS S4: the opening plays {"id":"prologue-s4","x":150,"cut":"s4.open","narr":false,"dlg":true,"paused":false}
+PASS S4: skipping the opening still drops the wounded bird in the yard {"id":"prologue-s4","x":150,"cut":null,"narr":false,"dlg":false,"paused":false,"birdShown":true}
+PASS S4: talking to the headman brings the four men back {"id":"prologue-s4","x":1097,"cut":"s4.men","narr":false,"dlg":true,"paused":false}
+PASS S4: a skip stops at the choice (C1) {"cut":"s4.men","menu":true}
+PASS S4: choice 2 saves PRO_VILLAGE_TOLD = false {"c1":false}
+PASS S4 → S5: the cards lead home at night {"id":"prologue-s5","x":50,"cut":"s5.open","narr":false,"dlg":true,"paused":false}
+PASS S5: the Father's room is shut at first {"id":"prologue-s5","x":219,"cut":null,"narr":false,"dlg":false,"paused":false}
+PASS S5: bolting the door and taking the knife bring the sound; the room opens {"marks":["bolt","knife","room"]}
+PASS S5: the search ends in the half Mạch Ấn, saved {"narr":true,"items":["halfMachAn"]}
+PASS S5 → S6: on into the village {"id":"prologue-s6","x":44,"cut":"s6.open","narr":false,"dlg":true,"paused":false}
+PASS S6: panicked animals run through the village {"runners":[668]}
+PASS S6 (C1 kept): bà Dần's porch is down, ông Dần under the frame {"id":"prologue-s6","x":743,"cut":"s6.trapped","narr":false,"dlg":false,"paused":false,"ong":"lie","frame":true}
+PASS S6: the rooted boar turns on him {"boars":[{"x":880,"state":"notice","hp":64,"maxHp":64,"facing":-1,"anim":"paw","alive":true}]}
+PASS S6: beaten, it bolts (it does not die) {"state":"flee"}
+PASS S6: the square, then the cards {"id":"prologue-s6","x":1100,"cut":null,"narr":true,"dlg":false,"paused":false}
+PASS S6 → S7: the gate breaks {"id":"prologue-s7","x":60,"cut":null,"narr":false,"dlg":false,"paused":false}
+PASS S6 (C1 told): the house stands, ông Dần is on his feet {"id":"prologue-s6","x":743,"cut":"s6.ready","narr":false,"dlg":false,"paused":false,"ong":"idle","frame":false}
+PASS S7: resting at the shrine refills the pouch and saves {"lit":true,"herbs":2,"checkpoint":"s7-shrine"}
+PASS S7: the arena locks and the boss wakes {"engaged":true,"boss":"idle"}
+PASS S7: holding I guards (block) {"state":"block"}
+PASS S7: death respawns at the shrine with the boss reset {"x":560,"engaged":false,"bossHp":260,"herbs":2}
+PASS S7: Nanh Rễ down opens the C2 choice {"boss":"down"}
+PASS S7: choice 1 saves PRO_SOW_SPARED = true {"flag":true}
+PASS S7 → S8: after the choice, the aftermath at the square {"id":"prologue-s8","x":300,"cut":"s8.open","narr":false,"dlg":false,"paused":false}
+PASS S8: the roots stay shut before the Father's satchel {"id":"prologue-s8","x":1284,"cut":null,"narr":false,"dlg":true,"paused":false,"marks":["rootsEarly"]}
+PASS S8: speaking to the keeper saves PRO_KEEPER_HINT {"hint":true}
+PASS S8: the spare satchel grows the pouch and is saved {"cap0":2,"cap":3,"items":["spareSatchel"]}
+PASS S8: the roots part for the half Mạch Ấn and the way opens {"id":"prologue-s8","x":1445,"cut":null,"narr":true,"dlg":false,"paused":false}
+PASS S8: on into the forest, to the station {"id":"prologue-s8-station","x":40,"cut":"s8.forest","narr":false,"dlg":true,"paused":false}
+PASS S8: every clue read, then the rod: PRO_STATION_READ, the rod kept, on into Chapter I {"read":true,"items":["spareSatchel","thirdRod"],"stage":"ch1-road"}
+PASS S8: taking the rod without reading the ground leaves PRO_STATION_READ unset {}
+PASS Ch. I: standing in poison mist poisons him (and he picked up antidotes) {"poisoned":true,"hp":98,"anti":2}
+PASS Ch. I: Q while poisoned takes an antidote and cures it {"poisoned":false,"anti":1}
+PASS Ch. I: a perfect defence with Rễ Giữ binds the enemy beside him {"bound":true,"state":"move","reGiu":true,"kit":false}
+PASS Ch. I: Diệp joins the fight and her spear lands {"states":["engage","thrust"],"boarHp":53,"boarHp0":60}
+PASS Ch. I: Diệp knocked down goes down, not dead {"state":"down","hp":0,"active":true}
+PASS Ch. I enemies: a parried cut staggers; a rush can't be parried; a net holds; a beaten operative runs; a pod's burst leaves poison {"parry":"parried","opStun":"stun","rush":"hit","net":"hit","snared":"snared","opAfter":"flee","cloud":true}
+PASS Ch. I boss docDang: wakes, its rule holds, its defeat opens the arena and plays the outcome {"engaged":true,"awake":true,"closed":11,"open":30,"down":true,"cut":"test.bossDown","engagedAfter":false}
+PASS Ch. I boss hung: wakes, its rule holds, its defeat opens the arena and plays the outcome {"engaged":true,"awake":true,"feinted":true,"down":true,"cut":"test.bossDown","engagedAfter":false}
+PASS Ch. I boss mocGiac: wakes, its rule holds, its defeat opens the arena and plays the outcome {"engaged":true,"awake":true,"beat":"beat","phase":3,"down":true,"cut":"test.bossDown","engagedAfter":false}
+PASS no console errors {"errors":[]}
+
+all steps passed

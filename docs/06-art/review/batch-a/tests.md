@@ -1,6 +1,6 @@
 # Test results: Batch A trial
 
-Run on 2026-12-03 against branch `art/batch-a-trial` (commit `07d9fdb`), production build (`npm run build`, `vite preview`), headless Chromium with SwiftShader as in CI. The same suites as `.github/workflows/ci.yml`, run twice: as the default game, and with `art=trial` on every URL.
+Run on 2026-12-03 against branch `art/batch-a-trial` (commit `07d9fdb`; the PR head `421d75f` changes only these two files under `docs/`, so `game/` is byte-identical to the tested tree: `git diff --stat 07d9fdb 421d75f -- game/` is empty), production build (`npm run build`, `vite preview`), headless Chromium with SwiftShader as in CI. The same suites as `.github/workflows/ci.yml`, run twice: as the default game, and with `art=trial` on every URL.
 
 | Suite | Default | Trial (`art=trial`) |
 |---|---|---|

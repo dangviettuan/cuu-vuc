@@ -5,6 +5,9 @@
  * the hero to the shrine so the save can be tested without replaying the tutorial.
  *
  * Usage: GAME_URL=http://localhost:4173/ node playtest/ci-shell.cjs   (exit code 1 on any failure)
+ *
+ * Saves go through the key the game reports (`__cuuVucSaveKey`): an art-trial URL (`art=reset-c`…) keeps its own save.
+ * In such a run the player's save and the legacy flags are seeded first and must come out byte-identical.
  */
 process.env.TITLE = "1"; // keep the real boot flow (see harness.cjs withQuick)
 const { launch } = require("./harness.cjs");
@@ -20,8 +23,13 @@ const { launch } = require("./harness.cjs");
   const until = async (fn, ms = 4000) => { const t = Date.now(); let v; while (Date.now() - t < ms) { v = await fn(); if (v) return v; await page.waitForTimeout(60); } return v; };
   const key = async (k, hold = 50) => { await page.keyboard.down(k); await page.waitForTimeout(hold); await page.keyboard.up(k); await page.waitForTimeout(120); };
 
-  // Fresh start: no save, no settings.
-  await page.evaluate(() => { localStorage.clear(); });
+  // Fresh start: no save, no settings. In an art-trial run, the player's own save and the legacy flags are there and
+  // must not be read, migrated or written.
+  const PLAYER = { "cuu-vuc-save": JSON.stringify({ v: 1, name: "Player", stage: "ch1-trail", createdAt: 1, updatedAt: 2, checkpoint: null, herbCap: 2, taken: [], flags: {}, done: [], items: [] }),
+    "cuu-vuc-flags": JSON.stringify({ PROLOGUE_DONE: true }) };
+  const saveKey = await page.evaluate(() => window.__cuuVucSaveKey);
+  const trialRun = saveKey === "cuu-vuc-save-trial";
+  await page.evaluate((seed) => { localStorage.clear(); if (seed) for (const [k, v] of Object.entries(seed)) localStorage.setItem(k, v); }, trialRun ? PLAYER : null);
   await page.reload({ waitUntil: "load" });
   let scenes = await until(async () => { const a = await active(); return a.includes("Title") ? a : null; }, 8000);
   step("boots to the title screen", !!scenes && scenes.includes("Title"), { scenes });
@@ -113,7 +121,7 @@ const { launch } = require("./harness.cjs");
   step("gamepad X swings", !!padSwing, {});
 
   // A v0.6 save that finished the Prologue at the station: Continue now opens Chapter I.
-  await page.evaluate(() => { const s = window.__cuuVucSave(); localStorage.setItem("cuu-vuc-save", JSON.stringify({ ...s, stage: "prologue-s8-station", checkpoint: null, done: [...s.done, "prologue-s8-station"] })); });
+  await page.evaluate(() => { const s = window.__cuuVucSave(); localStorage.setItem(window.__cuuVucSaveKey, JSON.stringify({ ...s, stage: "prologue-s8-station", checkpoint: null, done: [...s.done, "prologue-s8-station"] })); });
   await page.reload(); await page.waitForTimeout(1500);
   scenes = await until(async () => { const a = await active(); return a.includes("Title") ? a : null; });
   await key("Enter");
@@ -121,6 +129,11 @@ const { launch } = require("./harness.cjs");
   const ch1 = await page.evaluate(() => window.__cuuVuc.scene.getScene("Stage").def.id);
   step("a finished v0.6 Prologue save continues into Chapter I", ch1 === "ch1-road", { stage: ch1 });
 
+  if (trialRun) {
+    const now = await page.evaluate((keys) => Object.fromEntries(keys.map((k) => [k, localStorage.getItem(k)])), Object.keys(PLAYER));
+    const same = Object.keys(PLAYER).filter((k) => now[k] === PLAYER[k]);
+    step("art trial: the player's save and legacy flags are byte-identical", same.length === 2, { key: saveKey, identical: same });
+  }
   step("no console errors", ctx.log.errors.length === 0, { errors: ctx.log.errors.slice(0, 5) });
   await ctx.browser.close();
   console.log(fails.length ? `\n${fails.length} step(s) failed` : "\nall steps passed");

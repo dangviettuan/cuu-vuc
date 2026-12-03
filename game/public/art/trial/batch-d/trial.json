@@ -1,0 +1,123 @@
+{
+ "id": "batch-d",
+ "status": "trial: Batch D Mộc Giác candidate v0.1 (issue #12), not production art. 16 generated poses; the full set has no visual or in-game approval.",
+ "source": "cuuvuc-art-batch-d.zip, SHA-256 7c0749eaf919d8ebb5a28365c3ef0e98aeddef258ee8b55f609fe317000c2175 (runtime/mocgiac-batch-d.png + .json, unchanged)",
+ "contract": {
+  "cell": [
+   400,
+   270
+  ],
+  "feet": "last row (y 269), the body resting there",
+  "facing": "right (the game flips it to face the hero)",
+  "hurtbox": "[w 150, h 100, x 107, y 170] in the cell, unchanged",
+  "atlas": "mocgiac-batch-d.png + mocgiac-batch-d.json (Phaser hash JSON), frame names exactly the 16 mg_* keys",
+  "states": {
+   "mg_idle0": "idle",
+   "mg_idle1": "idle (breath)",
+   "mg_walk0": "walk",
+   "mg_walk1": "walk",
+   "mg_walk2": "walk",
+   "mg_walk3": "walk",
+   "mg_low": "sweep and charge tell (head low, antlers forward)",
+   "mg_sweep": "antler sweep, active: the hitbox runs from 60 px inside the body front to 90 px past it, 44 px high from the feet",
+   "mg_rear": "roots tell (rearing)",
+   "mg_stomp": "roots, active (stomp)",
+   "mg_charge": "charge, active: the hitbox runs from 20 px inside the body front to 40 px past it, 70 px high",
+   "mg_bleed": "phase 2 vein burst (tell and active)",
+   "mg_bow": "phase 3 recognition beat (head lowered to his chest)",
+   "mg_hurt": "hit",
+   "mg_stun": "staggered / parried",
+   "mg_down": "collapsed (defeat)"
+  },
+  "rule": "all 16 frames or none: a missing frame keeps the whole v0.9 boss"
+ },
+ "atlases": [
+  "mocgiac-batch-d"
+ ],
+ "backdrops": [],
+ "requireAll": true,
+ "frames": {
+  "mg_idle0": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_idle0",
+   "kind": "generated candidate"
+  },
+  "mg_idle1": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_idle1",
+   "kind": "generated candidate"
+  },
+  "mg_walk0": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_walk0",
+   "kind": "generated candidate"
+  },
+  "mg_walk1": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_walk1",
+   "kind": "generated candidate"
+  },
+  "mg_walk2": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_walk2",
+   "kind": "generated candidate"
+  },
+  "mg_walk3": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_walk3",
+   "kind": "generated candidate"
+  },
+  "mg_low": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_low",
+   "kind": "generated candidate"
+  },
+  "mg_sweep": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_sweep",
+   "kind": "generated candidate"
+  },
+  "mg_rear": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_rear",
+   "kind": "generated candidate"
+  },
+  "mg_stomp": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_stomp",
+   "kind": "generated candidate"
+  },
+  "mg_charge": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_charge",
+   "kind": "generated candidate"
+  },
+  "mg_bleed": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_bleed",
+   "kind": "generated candidate"
+  },
+  "mg_bow": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_bow",
+   "kind": "generated candidate"
+  },
+  "mg_hurt": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_hurt",
+   "kind": "generated candidate"
+  },
+  "mg_stun": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_stun",
+   "kind": "generated candidate"
+  },
+  "mg_down": {
+   "atlas": "mocgiac-batch-d",
+   "frame": "mg_down",
+   "kind": "generated candidate"
+  }
+ },
+ "mirror": true,
+ "mirrorNote": "The pack draws Mộc Giác facing left; the game draws boss frames facing right and mirrors them toward the hero. Each frame is mirrored once at load (a lossless flip of the delivered pixels), so it faces the hero in the fight. No pixel is redrawn, shifted or scaled."
+}

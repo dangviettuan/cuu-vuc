@@ -1,0 +1,41 @@
+{
+ "A": "http://localhost:4181/",
+ "B": "http://localhost:4182/",
+ "report": {
+  "prologue": {
+   "textures": 739,
+   "changed": 0,
+   "onlyA": [],
+   "onlyB": [],
+   "keys": []
+  },
+  "kiem": {
+   "textures": 739,
+   "changed": 0,
+   "onlyA": [],
+   "onlyB": [],
+   "keys": []
+  },
+  "anh": {
+   "textures": 739,
+   "changed": 0,
+   "onlyA": [],
+   "onlyB": [],
+   "keys": []
+  },
+  "linh": {
+   "textures": 739,
+   "changed": 0,
+   "onlyA": [],
+   "onlyB": [],
+   "keys": []
+  },
+  "co": {
+   "textures": 739,
+   "changed": 0,
+   "onlyA": [],
+   "onlyB": [],
+   "keys": []
+  }
+ }
+}

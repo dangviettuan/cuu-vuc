@@ -1,0 +1,149 @@
+{
+ "report": {
+  "approach.d2.1x": {
+   "cam": 41,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 269,
+   "boss": 780
+  },
+  "left-end.d2.1x": {
+   "cam": 300,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 342,
+   "boss": 777
+  },
+  "right-end.d2.1x": {
+   "cam": 480,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 930,
+   "boss": 752
+  },
+  "defeat.d2.1x": {
+   "cam": 500,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 939,
+   "boss": 877
+  },
+  "approach.d2.3x": {
+   "cam": 32,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 260,
+   "boss": 780
+  },
+  "left-end.d2.3x": {
+   "cam": 300,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 335,
+   "boss": 780
+  },
+  "right-end.d2.3x": {
+   "cam": 480,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 930,
+   "boss": 765
+  },
+  "defeat.d2.3x": {
+   "cam": 500,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 939,
+   "boss": 877
+  },
+  "approach.v09.1x": {
+   "cam": 40,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 268,
+   "boss": 780
+  },
+  "left-end.v09.1x": {
+   "cam": 300,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 343,
+   "boss": 777
+  },
+  "right-end.v09.1x": {
+   "cam": 480,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 930,
+   "boss": 752
+  },
+  "defeat.v09.1x": {
+   "cam": 500,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 939,
+   "boss": 877
+  },
+  "approach.v09.3x": {
+   "cam": 41,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 269,
+   "boss": 780
+  },
+  "left-end.v09.3x": {
+   "cam": 300,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 342,
+   "boss": 777
+  },
+  "right-end.v09.3x": {
+   "cam": 480,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 930,
+   "boss": 773
+  },
+  "defeat.v09.3x": {
+   "cam": 500,
+   "plate": [
+    300,
+    980
+   ],
+   "hero": 939,
+   "boss": 877
+  }
+ },
+ "errors": []
+}
