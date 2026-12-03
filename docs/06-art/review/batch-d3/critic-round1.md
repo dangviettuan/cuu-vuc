@@ -227,3 +227,70 @@ Severity: P0 blocks, P1 blocks, P2 is polish.
 ```
 
 No candidate asset, game source or producer file was edited by this review.
+
+## Cycle 2 key gate
+
+- **Candidate:** `game/art/trial/batch-d3/c2/key/mg_idle0.png`, seed 202, SHA-256 `6b1aaff8…bd39213` as recorded in `c2/key/provenance.json`.
+- **Alternates:** seeds 201 and 203 in `c2/alternates/`.
+- **Reviewer:** the same independent critic as round 1. I did not produce, select or post-process these frames.
+
+### Ruling: **APPROVE WITH NOTES.** Seed 202 is the antler key for phase B
+
+The charred antler now reads as an antler and as the living antler's peer at 1× and 3×, in both facings, at both E1 camera ends:
+- one beam springs from behind the ear, runs back and lifts;
+- four tall, ash-edged, amber-cracked tines break the silhouette well above the back.
+
+That fixes the round-1 identity fault (the thin twig). It is still lighter than M-MG's charred rack: smooth single tines, no sub-forks, and the beam tapers from 5–7 px to 3 px. That is an accepted 1× simplification under the "lower and wider" reconciliation, not a blocker.
+
+**How I checked.**
+- I composited the key into the real build (`localhost:4181`, E1, `boss=d3`). The frame was mirrored once like the trial loader, set on the paused boss, and shot at 1× and 3×, facing left at the left camera end and facing right at the right end. D2, round 1, 202, 201 and 203 were shot side by side. These stills are synthetic: scene paused, texture set.
+- I also re-measured from the frames myself.
+
+### The producer's claims, checked
+
+| Claim | My finding |
+|---|---|
+| 0 px changed outside the antler mask compared with D2 | **Confirmed.** 0 outside the round-1 `mg_idle0` polyline; 5,407 changed inside (rows 79–146, columns 77–268) |
+| The living antler is round 1's, pixel for pixel | **Confirmed in effect.** Columns below x 130: 4 px differ; below x 150: 20 px, where the charred tine sits behind. No visible change |
+| A thick beam back, with 4 tall tines at rows 82–85 | **Partly true.** There are 4 tines, but their tips are at rows 82, 85, 88 and 96 (pack x ≈ 200, 166, 258, 229); only two reach 82–85. The beam's vertical run is 5–7 px near the skull and 3–5 px at the tail end, against 4–6 px in round 1. The gain is mostly height and tine length, not beam mass |
+| Charred/living area 0.46 | Reproduced as a proxy, but **the proxy is not meaningful** (see ruling 2). My dark-class count of the charred antler rose only from 857 to 995 px |
+| The left strip is about 6 px | **Confirmed:** 6 px (columns 193–198). The right strip is 4 px (239–242). The spec for both is ≤ 3. Neither is within 24 of #C8323C |
+| Binary alpha, feet on 269, top row 81 | Confirmed |
+
+### Rulings
+
+1. **Verdict: APPROVE WITH NOTES.** Phase B may start from 202. The notes below are binding.
+   - **N1, topology lock = 202 as drawn.**
+     - Charred: one beam from behind the ear, then four primary tines in this order from the skull: tall at x ≈ 166, tallest at x ≈ 200, shorter at x ≈ 229, tall at x ≈ 258, plus the two strips hanging from the beam.
+     - Living: round 1's, unchanged.
+     - Never add, drop or fork tines in any other frame.
+   - **N2.** In head-down and rotated frames (`low`, `sweep`, `bow`, `stun`, `down`, `charge`, `stomp`, `bleed`), the charred antler rotates with the skull. It never lies along the spine or appears to grow from the back: that is the round-1 `mg_bow` fault, and 201/203's failure mode.
+   - **N3.** Keep the ash-grey top edges. At the left camera end the tines sit on E1's dark canopy, and the ash edge is what separates them.
+   - **N4.** Do not regenerate or "enlarge" the key further. The r2 and r3 attempts got worse (logs, tubes, white bone). Any later change to the key re-opens this gate.
+2. **The 0.6 area proxy is the wrong test. Retire it.**
+   - It does not track what matters. Any colour-class or region split I tried ranks the rejected round-1 twig, at 0.61–0.89, **above** 202, at 0.42–0.78, because round 1's sprawling twig and wide strips count as area.
+   - The test for phase B is structural, measured on a hand mask of the charred antler, plus the critic's 1× read. In every head-up frame (`idle`, `walk`, `rear`, `hurt`, `bleed`, and `stomp` if its head is up):
+     - a. the four tines and their order per N1 are all visible, allowing for occlusion by the living antler;
+     - b. the charred tine tips rise **≥ 30 px above the back line** beneath them, and the tallest tip is **within 8 px of the living antler's top row** (202: tip at 82, living top at 84);
+     - c. the beam is **≥ 5 px thick** over its first third at 1×;
+     - d. the charred crown's bounding width is ≥ the living crown's and its height ≥ 0.7× the living crown's;
+     - e. rigid frames (`idle1`, `walk0`–`3`) copy the key's antler layer unchanged after the head translation (the method round 1 already proved).
+
+     Head-down frames are judged on N1 and N2 by eye. Area is reported for information only.
+3. **The 6 px strip: P2, not blocking this gate. It must be closed before phase B is reviewed.**
+   - Fix it once, in the key's antler layer, before propagation. Both strips go to ≤ 3 px wide, the left one now 6 px and the right 4 px. Otherwise the rigid copy carries the fault into `idle1` and `walk0`–`3`.
+   - The strips hang in free air between the beam and the back, so narrowing them by removal only (no new pixels) is enough.
+   - Unfixed at phase B review, it stays a P2 on every head-up key.
+4. **201 and 203 do not beat 202 at 1×.**
+   - **203** has the most mass, but its beam runs horizontally at the height of the back. At 1× it reads as a comb lying on the spine. Its rear end is clipped flat with a hard vertical edge (visible at 3×), and it reaches over the haunch.
+   - **201** is a long, thin whip. Its rear half droops below the back line behind the rump, with a hard vertical cut mid-beam, so it reads as a branch draped over the animal, not an antler.
+   - **202** is the only one with antler anatomy: rising from the skull, beam back and up, tines up.
+
+### Evidence (cycle 2; 440 KB total)
+
+| File | Shows |
+|---|---|
+| `critic-round1/c2-key-1x-e1.leftend-L.rightend-R.d2-r1-202-201-203.png` | In-game 1× on E1. Top row: left camera end, facing left. Bottom row: right end, facing right. Columns: D2, round-1 key, 202, 201, 203 |
+| `critic-round1/c2-key-3x-crown.202L-202R.203L-201L.png` | In-game 3× crowns: 202 in both facings; 203 (spine comb, clipped end) and 201 (drooping whip, cut) facing left |
+
+The producer's sheets in `sheets/c2/` agree with these composites.
