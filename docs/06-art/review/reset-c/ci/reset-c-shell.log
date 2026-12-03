@@ -1,0 +1,20 @@
+PASS boots to the title screen {"scenes":["Title","UI"]}
+PASS New game opens name entry {"scenes":["NameEntry","UI"]}
+PASS an empty name is refused {"msg":"Hãy nhập một cái tên."}
+PASS the name is saved (Unicode) and the stage starts {"name":"Nguyễn Văn Ặn"}
+PASS the name field is removed after entry {"inputs":0}
+PASS Esc pauses the stage {}
+PASS difficulty changes, is saved and applies live {"difficulty":"story","windowBonus":67}
+PASS rebinding light to U is saved {"light":["KeyU"]}
+PASS Esc backs out of the menus and resumes {"paused":false}
+PASS the rebound key swings {}
+PASS resting at the shrine saves the checkpoint {"checkpoint":"s1-shrine"}
+PASS pause → title stops the stage {"scenes":["Title","UI"]}
+PASS Continue resumes at the lit shrine {"x":1440,"lit":true,"mode":"continue"}
+PASS gamepad Start pauses, and prompts switch to buttons {"paused":true,"strip":"←/→ chạy · A nhảy · X chém · Y giữ: chém"}
+PASS gamepad B backs out of pause {"paused":false}
+PASS gamepad X swings {}
+FAIL a finished v0.6 Prologue save continues into Chapter I {"stage":"prologue-s1"}
+PASS no console errors {"errors":[]}
+
+1 step(s) failed

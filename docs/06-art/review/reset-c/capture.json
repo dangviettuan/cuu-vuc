@@ -1,0 +1,114 @@
+{
+ "gpu": true,
+ "stills": {
+  "before.1x": {
+   "plate": false,
+   "frames": [
+    "tell",
+    "active"
+   ]
+  },
+  "after.1x": {
+   "plate": true,
+   "frames": [
+    "tell",
+    "active"
+   ]
+  },
+  "after-chars.1x": {
+   "plate": true,
+   "frames": [
+    "tell",
+    "active"
+   ]
+  },
+  "before.3x": {
+   "plate": false,
+   "frames": [
+    "tell",
+    "active"
+   ]
+  },
+  "after.3x": {
+   "plate": true,
+   "frames": [
+    "tell",
+    "active"
+   ]
+  },
+  "after-chars.3x": {
+   "plate": true,
+   "frames": [
+    "tell",
+    "active"
+   ]
+  },
+  "before.4x": {
+   "plate": false,
+   "frames": [
+    "tell",
+    "active"
+   ]
+  },
+  "after.4x": {
+   "plate": true,
+   "frames": [
+    "tell",
+    "active"
+   ]
+  },
+  "after-chars.4x": {
+   "plate": true,
+   "frames": [
+    "tell",
+    "active"
+   ]
+  }
+ },
+ "video": {
+  "before": {
+   "camScrollX": [
+    0,
+    385
+   ],
+   "states": [
+    "dormant",
+    "idle",
+    "tell",
+    "active",
+    "recover",
+    "beat"
+   ]
+  },
+  "after": {
+   "camScrollX": [
+    227,
+    386
+   ],
+   "states": [
+    "dormant",
+    "idle",
+    "tell",
+    "active",
+    "recover",
+    "beat",
+    "down"
+   ]
+  },
+  "after-chars": {
+   "camScrollX": [
+    0,
+    386
+   ],
+   "states": [
+    "dormant",
+    "idle",
+    "tell",
+    "active",
+    "recover",
+    "beat"
+   ]
+  }
+ },
+ "errors": []
+}
