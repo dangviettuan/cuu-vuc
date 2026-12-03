@@ -67,7 +67,24 @@ export class Fighter extends Enemy {
     return p;
   }
   private speedK(): number { return this.def.phaseSpeed?.[this.phase - 1] ?? 1; }
-  private enter(s: FoeState): void { this.state = s; this.enterAt(); if (s !== "tell") flash(this, false); this.setBlendMode(Phaser.BlendModes.NORMAL); }
+  private enter(s: FoeState): void {
+    this.state = s; this.enterAt(); if (s !== "tell") flash(this, false); this.setBlendMode(Phaser.BlendModes.NORMAL);
+    this.poseFor(s);
+  }
+  /**
+   * Presentation only: show the new state's frame the moment the state changes. tick() sets the frame for the current
+   * state *before* the state can change, so without this the old frame stayed up until the next tick that ran: a tell
+   * pose into the strike's active window (by a frame, or for a whole hit-stop or scene freeze, up to ~90 ms), the
+   * previous idle/walk frame into a tell, the active pose into recovery. Timings, damage, hitboxes and the AI are not
+   * touched: the frame tick() would set on its next run, set now.
+   */
+  private poseFor(s: FoeState): void {
+    const m = this.move;
+    if (s === "tell" && m) this.pose(m.frames.tell);
+    else if (s === "active" && m) this.pose(m.frames.active);
+    else if (s === "recover" && m) this.pose(m.frames.recovery);
+    else if (s === "stun" || s === "stagger") this.pose(this.def.frames.stun);
+  }
   /** Hold one drawing (a move's tell, strike or recovery frame), as a cached one-frame clip so the animator agrees. */
   private pose(key: string): void {
     let c = Fighter.held.get(key);

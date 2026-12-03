@@ -4,6 +4,7 @@
 # The shell test (game/playtest/ci-shell.cjs) walks the real boot flow: title, name entry, pause, options, Continue.
 # The class test (game/playtest/ci-classes.cjs) checks the Ngự Linh and Cơ Sư kits' rules.
 # The Chapter I test (game/playtest/ci-ch1.cjs) walks I-1 → I-7 once per class, across the three C1 outcomes.
+# The boss-frame test (game/playtest/ci-foe-frames.cjs) drives Mộc Giác's tick by hand: the right frame on every state change.
 name: CI
 
 on:
@@ -60,6 +61,10 @@ jobs:
         env:
           GAME_URL: http://localhost:4173/
           NO_WEBGL: "1"
+      - name: Boss frames on state change (presentation only; timings and hits unchanged)
+        run: node playtest/ci-foe-frames.cjs
+        env:
+          GAME_URL: http://localhost:4173/
       - name: Chapter I end to end — Kiếm Khách, Sẻ handed over (the prose's branch)
         run: node playtest/ci-ch1.cjs
         env:
