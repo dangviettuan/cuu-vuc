@@ -1,0 +1,16 @@
+date: 2026-12-03T17:31:19Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_sweep-top104-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/prompt.txt --width 1200 --height 512 --steps 4 --seed 45 46 47 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/keep_sweep2_s4_{seed}.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:19<00:57, 19.26s/it] 50%|█████     | 2/4 [00:58<01:01, 30.78s/it] 75%|███████▌  | 3/4 [01:34<00:33, 33.20s/it]100%|██████████| 4/4 [02:02<00:00, 31.19s/it]100%|██████████| 4/4 [02:02<00:00, 30.57s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/keep_sweep2_s4_45_seed_45.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/keep_sweep2_s4_45_seed_45.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:32<01:36, 32.15s/it] 50%|█████     | 2/4 [01:09<01:10, 35.46s/it] 75%|███████▌  | 3/4 [01:53<00:39, 39.12s/it]100%|██████████| 4/4 [02:32<00:00, 39.14s/it]100%|██████████| 4/4 [02:32<00:00, 38.14s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/keep_sweep2_s4_46_seed_46.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/keep_sweep2_s4_46_seed_46.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:41<02:03, 41.03s/it] 50%|█████     | 2/4 [01:26<01:27, 43.87s/it] 75%|███████▌  | 3/4 [02:02<00:40, 40.05s/it]100%|██████████| 4/4 [02:33<00:00, 36.47s/it]100%|██████████| 4/4 [02:33<00:00, 38.35s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/keep_sweep2_s4_47_seed_47.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_sweep2/keep_sweep2_s4_47_seed_47.png
+Peak MLX memory: 13.90 GB
+elapsed_s: 436

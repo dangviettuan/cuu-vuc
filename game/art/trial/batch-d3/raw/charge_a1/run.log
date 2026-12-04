@@ -1,0 +1,20 @@
+date: 2026-12-03T15:23:37Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_charge-top121-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/prompt.txt --width 1200 --height 448 --steps 4 --seed 61 62 63 64 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_{seed}.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:34<01:43, 34.57s/it] 50%|█████     | 2/4 [01:36<01:41, 50.68s/it] 75%|███████▌  | 3/4 [02:25<00:49, 49.95s/it]100%|██████████| 4/4 [03:12<00:00, 48.80s/it]100%|██████████| 4/4 [03:12<00:00, 48.16s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_61_seed_61.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_61_seed_61.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:41<02:05, 41.93s/it] 50%|█████     | 2/4 [02:01<02:08, 64.29s/it] 75%|███████▌  | 3/4 [02:59<01:01, 61.42s/it]100%|██████████| 4/4 [04:07<00:00, 63.71s/it]100%|██████████| 4/4 [04:07<00:00, 61.77s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_62_seed_62.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_62_seed_62.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:54<02:42, 54.17s/it] 50%|█████     | 2/4 [01:45<01:45, 52.73s/it] 75%|███████▌  | 3/4 [02:37<00:52, 52.08s/it]100%|██████████| 4/4 [03:31<00:00, 53.09s/it]100%|██████████| 4/4 [03:31<00:00, 52.96s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_63_seed_63.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_63_seed_63.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:34<01:44, 34.79s/it] 50%|█████     | 2/4 [01:20<01:22, 41.33s/it] 75%|███████▌  | 3/4 [02:12<00:45, 45.96s/it]100%|██████████| 4/4 [02:52<00:00, 43.71s/it]100%|██████████| 4/4 [02:52<00:00, 43.11s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_64_seed_64.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_64_seed_64.png
+Peak MLX memory: 14.23 GB
+elapsed_s: 834

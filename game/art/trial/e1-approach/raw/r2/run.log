@@ -1,0 +1,20 @@
+lock acquired 2026-12-03T18:59:52Z waited_s=0
+date: 2026-12-03T18:59:52Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1440-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/prompt.txt --width 1440 --height 816 --steps 4 --guidance 1.0 --seed 101 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/r2_s101.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:15<00:46, 15.61s/it] 50%|█████     | 2/4 [00:58<01:03, 31.84s/it] 75%|███████▌  | 3/4 [01:49<00:40, 40.31s/it]100%|██████████| 4/4 [02:25<00:00, 38.77s/it]100%|██████████| 4/4 [02:25<00:00, 36.41s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/r2_s101.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/r2_s101.png
+Peak MLX memory: 10.05 GB
+seed 101 rc=0 elapsed_s: 150
+lock released 2026-12-03T19:02:22Z
+lock acquired 2026-12-03T19:02:22Z waited_s=0
+date: 2026-12-03T19:02:22Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1440-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/prompt.txt --width 1440 --height 816 --steps 4 --guidance 1.0 --seed 202 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/r2_s202.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:19<00:57, 19.11s/it] 50%|█████     | 2/4 [00:59<01:03, 31.84s/it] 75%|███████▌  | 3/4 [01:46<00:38, 38.67s/it]100%|██████████| 4/4 [02:30<00:00, 40.79s/it]100%|██████████| 4/4 [02:30<00:00, 37.68s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/r2_s202.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/r2_s202.png
+Peak MLX memory: 10.05 GB
+lock released 2026-12-03T19:04:57Z
+NOTE 2026-12-03T19:05:02Z: loop stopped by operator (TERM) after seed 202 completed; seed 303 not run. Reason: 1440-wide canvas is downscaled by mflux to <=1MP reference (1360x768), causing ~1% scale/registration drift; switched to 1280x816.

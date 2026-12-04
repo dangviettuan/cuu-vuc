@@ -1,0 +1,155 @@
+{
+ "asset": "mocgiac",
+ "key": "mg_bleed",
+ "packet": "docs/06-art/production/packets/d3-mocgiac.md (D3-MG r1) @ SC-1",
+ "method": "full repaint (generated), whole-pixel translation (+4,0) to put the centroid in 180-195; detached floating sap drops deleted (largest component kept)",
+ "revision": 1,
+ "notes": "attempt 2; MAINONLY removed 2 detached components (23 px). Ember delta vs D3 idle0 = 801 (<900 target)",
+ "seeds_tried": [
+  "bleed_a1: 71 strongest glow (ember 1399) but purple hide, moss lost, 31% of glow <18 deg (kept as alternate work/bleed_a1/final_71.png)",
+  "72 ember 606",
+  "73 ember 735",
+  "74 ember 601",
+  "bleed_a2: 75 ember 720",
+  "76 ember 465",
+  "77 ember 746 + floating red squiggle",
+  "78 chosen"
+ ],
+ "generation": {
+  "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), revision e7b7dc27",
+  "runner": "mflux 0.24.0 (mflux-generate-flux2-edit)",
+  "quantize": 8,
+  "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_bleed-top84-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/bleed_a2/prompt.txt --width 1200 --height 560 --steps 4 --seed 75 76 77 78 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/bleed_a2/bleed_a2_s4_{seed}.png",
+  "conf_sidecar": [
+   "game/art/trial/batch-d3/raw/bleed_a2/bleed_a2_s4_78_seed_78.metadata.json",
+   "60a5372665ab06e35698eef8be1fa8aebdd70e23f169e7ff9d0e4840ceb0b7e8"
+  ],
+  "inputs": [
+   {
+    "slot": 1,
+    "path": "game/art/trial/batch-d3/inputs/in-mg_bleed-top84-k3.png",
+    "sha256": "e406deb675b3467a55ae967cc67c024eb3ba7f15506c705b2eb8f987298c5be3",
+    "derived_by": "rows 84..269 NN x3 onto 1200x560 #FF00FF, top pad 2"
+   },
+   {
+    "slot": 2,
+    "path": "game/art/trial/batch-d3/inputs/in-master.png",
+    "sha256": "631119c1b021386208e6339ba95ca6eed0327987020dc4fe74443de6007551de",
+    "derived_by": "alpha>127 over #FF00FF"
+   },
+   {
+    "slot": 3,
+    "path": "game/art/trial/batch-d3/inputs/in-antlerkey-k3.png",
+    "sha256": "bf2ae714f7c73885f0fc0cdec97e7700f89b1c7704ba3843a5fbc3819195c7e2",
+    "derived_by": "antler key composite NN x3 on 1200x816 #FF00FF pad 6"
+   }
+  ],
+  "prompt_file": "game/art/trial/batch-d3/raw/bleed_a2/prompt.txt",
+  "prompt_file_sha256": "804af8f81b28c0ba60001c688d3046a67aab47c45501a2d187d05aa2368771c8",
+  "negative_prompt": null,
+  "seed": 78,
+  "steps": 4,
+  "guidance": 1.0,
+  "width": 1200,
+  "height": 560,
+  "lora": "none",
+  "generation_time_seconds": 220.81,
+  "created_at": "2026-12-04T00:31:12.264072",
+  "raw_output": "game/art/trial/batch-d3/raw/bleed_a2/bleed_a2_s4_78_seed_78.png",
+  "raw_output_sha256": "00502e7545ab9ac6327f133ab7df1f8317e31581c3546515554d0fc062c299d8"
+ },
+ "post": [
+  {
+   "step": "cutout",
+   "tool": "tools/d3lib.py cutout_kx",
+   "what": "chroma key of the #FF00FF family (min(R,B)-G>55, |R-B|<80, max>60; covers the darker vignette), edge despill by mean of clean 8-neighbours (3 passes)"
+  },
+  {
+   "step": "crop+downscale",
+   "tool": "tools/d3lib.py downscale_top",
+   "what": "drop top pad rows, nearest-neighbour /3 (centre sample of each 3x3 block); canvas top = cell row 84; binary alpha (>=128)"
+  },
+  {
+   "step": "islands",
+   "what": "detached opaque components < 4 px removed"
+  },
+  {
+   "step": "translate",
+   "what": "whole-pixel translation [4, 0]"
+  }
+ ],
+ "manual_edits": [],
+ "visual_self_check": "repaint: open black-sap cracks lit amber-orange across neck, shoulder, flank, legs; >=6 attached sap drips; mouth open; rune visible; brown hide and moss kept; back not visibly hunched; 20% of glow pixels are below 18 deg hue (red-orange); 2 strips; style crisper than keep-frames",
+ "d2_reference": {
+  "path": "game/art/trial/batch-d2/pack/frames/mg_bleed.png",
+  "sha256": "a3343cddc916ac52caa114cddd6470a7deee8380d60013b9888f809ccd44c372"
+ },
+ "final": {
+  "path": "game/art/trial/batch-d3/frames/mg_bleed.png",
+  "sha256": "40ff80e1d96ea1c9a090d33c530462d197c3e0c3b6e61932844392d55174e1f1",
+  "size": [
+   400,
+   270
+  ],
+  "colours": 20249,
+  "bbox_pack": [
+   56,
+   84,
+   318,
+   269
+  ]
+ },
+ "measurements": {
+  "top_row": 84,
+  "height": 186,
+  "bottom_row": 269,
+  "front_tex": 343,
+  "rear_tex": 81,
+  "centroid_tex": 194.0,
+  "opaque_px": 23154,
+  "contacts_269_tex": [
+   [
+    217,
+    234
+   ]
+  ],
+  "ember": 943,
+  "dark": 4583,
+  "reserved_within24": 0,
+  "sat_red_px": 364,
+  "colours": 20249,
+  "row0_opaque": false,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "hooves_tex": [
+   [
+    91,
+    115,
+    266
+   ],
+   [
+    150,
+    178,
+    264
+   ],
+   [
+    208,
+    234,
+    269
+   ],
+   [
+    244,
+    272,
+    267
+   ]
+  ],
+  "iou_vs_idle0": 0.592,
+  "changed_px_vs_d2": 27320
+ },
+ "date": "2026-12-03",
+ "operator": "cuuvuc-asset-artist (Claude, W1-1)",
+ "rights": "generated locally from project-owned references; model Apache-2.0",
+ "review": "pending (independent critic); not self-approved"
+}

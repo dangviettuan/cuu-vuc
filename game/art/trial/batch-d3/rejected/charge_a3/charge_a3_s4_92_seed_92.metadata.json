@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 92,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 448,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 203.58,
+    "created_at": "2026-12-04T01:04:24.488900",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-mg_low-top121-k3.png",
+    "image_paths": [
+        "inputs/in-mg_low-top121-k3.png",
+        "inputs/in-master.png",
+        "inputs/in-antlerkey-k3.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. The creature in the first image has lowered its head to charge; redraw it bursting into a head-down battering charge toward the left. Keep exactly the same size of creature and the same body length as in the first image, keep it facing left.\nIt must be exactly the same creature as in the second image: same wolfish deer head, amber eyes, pale grey-cream mane, bark-grain hide, old-moss blanket with small white flowers, tan shelf fungi, grey stone shoulder plate with the glowing cream-gold spiral rune, smaller stone haunch plate, grey stone cloven hooves, tufted tail.\nExactly two antlers, drawn like the antlers in the third image: the NEAR antler is alive, mossy wood with green leaf clusters and small white five-petal flowers; the FAR antler is dead, bare charcoal-black wood with thin amber cracks and exactly two narrow faded rust-brown cloth strips. One living green flowering antler and one dead black antler.\nPose: a gathered gallop, body bunched and compact, back rounded. Both hind legs are swung forward UNDER the belly, driving. Exactly one front hoof is planted on the ground below the chest; the other three legs are off the ground. The head stays low at chest height with the antler crown lowered and thrust forward like a battering ram. Exactly four legs and one tail. The whole creature fits inside the image.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

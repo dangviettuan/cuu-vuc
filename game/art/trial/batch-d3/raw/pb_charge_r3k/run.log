@@ -1,0 +1,18 @@
+lock_wait_s: 721
+date: 2026-12-03T21:38:35Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_charge-top120-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_charge_r3k/prompt.txt --width 1200 --height 464 --steps 4 --seed 427 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_charge_r3k/pb_charge_r3k_s4_427.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_charge_r3k/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:19<00:57, 19.12s/it] 50%|█████     | 2/4 [01:04<01:09, 34.59s/it] 75%|███████▌  | 3/4 [01:37<00:33, 33.94s/it]100%|██████████| 4/4 [02:12<00:00, 34.23s/it]100%|██████████| 4/4 [02:12<00:00, 33.10s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_charge_r3k/pb_charge_r3k_s4_427.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_charge_r3k/pb_charge_r3k_s4_427.png
+Peak MLX memory: 10.30 GB
+seed 427 rc 0 elapsed_s: 136
+lock_wait_s: 0
+date: 2026-12-03T21:40:51Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_charge-top120-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_charge_r3k/prompt.txt --width 1200 --height 464 --steps 4 --seed 428 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_charge_r3k/pb_charge_r3k_s4_428.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_charge_r3k/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:18<00:55, 18.51s/it] 50%|█████     | 2/4 [00:58<01:01, 30.94s/it] 75%|███████▌  | 3/4 [01:37<00:34, 34.78s/it]100%|██████████| 4/4 [02:10<00:00, 34.09s/it]100%|██████████| 4/4 [02:10<00:00, 32.64s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_charge_r3k/pb_charge_r3k_s4_428.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_charge_r3k/pb_charge_r3k_s4_428.png
+Peak MLX memory: 10.30 GB
+seed 428 rc 0 elapsed_s: 134

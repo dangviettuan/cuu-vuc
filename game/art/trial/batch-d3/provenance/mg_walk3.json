@@ -1,0 +1,140 @@
+{
+ "asset": "mocgiac",
+ "key": "mg_walk3",
+ "packet": "docs/06-art/production/packets/d3-mocgiac.md (D3-MG r1) @ SC-1",
+ "method": "D2 frame + antler-key layer moved rigidly with the head (whole-pixel translation), inside the translated idle0 mask",
+ "revision": 1,
+ "notes": "no generation for this frame; same antler drawing as the key",
+ "seeds_tried": [],
+ "generation": {
+  "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), revision e7b7dc27",
+  "runner": "mflux 0.24.0 (mflux-generate-flux2-edit)",
+  "quantize": 8,
+  "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_idle0-top79-k3.png inputs/in-master-antlers.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey3/prompt.txt --width 1200 --height 576 --steps 4 --seed 31 32 33 34 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey3/antlerkey3_s4_{seed}.png",
+  "conf_sidecar": [
+   "game/art/trial/batch-d3/raw/antlerkey3/antlerkey3_s4_34_seed_34.metadata.json",
+   "e0115b946ef8142d1e3d12708d1725dbd0549dfd8c32310523d2358d05c4d1d3"
+  ],
+  "inputs": [
+   {
+    "slot": 1,
+    "path": "game/art/trial/batch-d3/inputs/in-mg_idle0-top79-k3.png",
+    "sha256": "a726488140aa73b255c346b45761f1add65204739438defb5cc225dcc1acfbce",
+    "derived_by": "rows 79..269 NN x3 onto 1200x576 #FF00FF, top pad 3 (canvas row 3 = cell row 79)"
+   },
+   {
+    "slot": 2,
+    "path": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+    "sha256": "61fdeef3872653a1ff919b8ea71c6b1dff00a3c1335872901cd5c6e3d7f01343",
+    "derived_by": "alpha>127 over #FF00FF, crop 900x560 at (0,0) (SC-1 §1)"
+   }
+  ],
+  "prompt_file": "game/art/trial/batch-d3/raw/antlerkey3/prompt.txt",
+  "prompt_file_sha256": "1017d0d218de04a8f89de05f5cc111233a87cf088455c73de41d7c1d628da285",
+  "negative_prompt": null,
+  "seed": 34,
+  "steps": 4,
+  "guidance": 1.0,
+  "width": 1200,
+  "height": 576,
+  "lora": "none",
+  "generation_time_seconds": 187.01,
+  "created_at": "2026-12-03T20:49:44.468592",
+  "raw_output": "game/art/trial/batch-d3/raw/antlerkey3/antlerkey3_s4_34_seed_34.png",
+  "raw_output_sha256": "2fe058cff2a70c83514d7702cccb9a2e1e91950745627b160fcb5adb39d6ae1c"
+ },
+ "antler_source": "frames/mg_idle0.png antler layer",
+ "post": [
+  {
+   "step": "cutout",
+   "tool": "tools/d3lib.py cutout_kx",
+   "what": "chroma key of the #FF00FF family (min(R,B)-G>55, |R-B|<80, max>60; covers the darker vignette), edge despill by mean of clean 8-neighbours (3 passes)"
+  },
+  {
+   "step": "crop+downscale",
+   "tool": "tools/d3lib.py downscale_top",
+   "what": "drop top pad rows, nearest-neighbour /3 (centre sample of each 3x3 block); canvas top = cell row 79; binary alpha (>=128)"
+  },
+  {
+   "step": "islands",
+   "what": "detached opaque components < 4 px removed"
+  },
+  {
+   "step": "rigid antler transfer",
+   "tool": "tools/rigid.py",
+   "offset": [
+    1,
+    5
+   ],
+   "what": "antler-key layer (pixels of the key inside the idle0 mask) translated by the head offset found by registering D2 idle0 head to this D2 head; pasted inside the translated mask; outside = D2 bytes"
+  }
+ ],
+ "manual_edits": [],
+ "visual_self_check": "same antler drawing (dx +1, dy +5)",
+ "d2_reference": {
+  "path": "game/art/trial/batch-d2/pack/frames/mg_walk3.png",
+  "sha256": "30c6947218cdfa5516cec1c1a94523b0d5027962b92bcc2e6963434bdb919e71"
+ },
+ "final": {
+  "path": "game/art/trial/batch-d3/frames/mg_walk3.png",
+  "sha256": "ce4938dcb09999304091c70c13b02152662bf2f93de279a4710203a7dade405c",
+  "size": [
+   400,
+   270
+  ],
+  "colours": 18205,
+  "bbox_pack": [
+   80,
+   85,
+   317,
+   269
+  ]
+ },
+ "measurements": {
+  "top_row": 85,
+  "height": 185,
+  "bottom_row": 269,
+  "front_tex": 319,
+  "rear_tex": 82,
+  "centroid_tex": 182.2,
+  "opaque_px": 20869,
+  "contacts_269_tex": [
+   [
+    113,
+    126
+   ],
+   [
+    228,
+    240
+   ]
+  ],
+  "ember": 92,
+  "dark": 568,
+  "reserved_within24": 0,
+  "sat_red_px": 144,
+  "colours": 18205,
+  "row0_opaque": false,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "hooves_tex": [
+   [
+    100,
+    137,
+    269
+   ],
+   [
+    215,
+    252,
+    269
+   ]
+  ],
+  "iou_vs_idle0": 0.72,
+  "changed_px_vs_d2": 5225
+ },
+ "date": "2026-12-03",
+ "operator": "cuuvuc-asset-artist (Claude, W1-1)",
+ "rights": "generated locally from project-owned references; model Apache-2.0",
+ "review": "pending (independent critic); not self-approved"
+}

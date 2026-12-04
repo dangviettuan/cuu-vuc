@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 74,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 560,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 226.83,
+    "created_at": "2026-12-03T22:51:41.577209",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-mg_bleed-top84-k3.png",
+    "image_paths": [
+        "inputs/in-mg_bleed-top84-k3.png",
+        "inputs/in-master.png",
+        "inputs/in-antlerkey-k3.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. The creature is wounded from inside: its black veins burst open. Keep its size, keep it facing left, keep all four hooves on the same ground row.\nIt must be exactly the same creature as in the second image: same wolfish deer head, amber eyes, pale grey-cream mane, bark-grain hide, old-moss blanket with small white flowers, tan shelf fungi, grey stone shoulder plate with the glowing cream-gold spiral rune, smaller stone haunch plate, grey stone cloven hooves, tufted tail. Do not add, remove, resize or restyle any part.\nExactly two antlers, drawn like the third image. The NEAR antler is alive: twisting mossy wood with green leaves and small white five-petal flowers. The FAR antler is dead: bare charcoal-black branching wood with thin amber cracks and two narrow faded rust-brown cloth strips. Do not swap the sides. Do not add or remove antlers.\nChange the pose: braced and convulsing in pain, all four legs planted and splayed a little wider, the back hunched up, the head held low and twisted, mouth open.\nThe hide is split by wide open cracks across the neck, shoulder, flank, haunch and legs. The cracks are filled with black tar-like sap, and their edges glow with burning orange-amber heat as if burned from inside. Thick jets and drips of black sap burst out of the cracks, at least six of them, short and attached to the body. The sap is black, not red. The glow is orange and amber, not red. The spiral rune on the shoulder plate stays visible. Exactly four legs and one tail.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

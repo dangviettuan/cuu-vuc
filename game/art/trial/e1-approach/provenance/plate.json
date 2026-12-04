@@ -1,0 +1,270 @@
+{
+ "asset": "thanh-moc-approach",
+ "packet": "docs/06-art/production/packets/e1-approach.md (E1-APP r1) under SC-1",
+ "task": "W1-4",
+ "status": "candidate, NOT approved; needs independent cuuvuc-art-review",
+ "final": {
+  "path": "game/art/trial/e1-approach/plate/thanh-moc-approach.png",
+  "sha256": "bb8e11574532912935f1fcbe779942c065fbb6b28e0e94d96ea7d74fdbc9372a",
+  "size": [
+   900,
+   810
+  ],
+  "mode": "RGB",
+  "colours": 202280,
+  "world_span": "x 0..300, view y 0..270 (world y 90..360) at 3x; rightmost column 899 continues E1-RT column 0",
+  "scroll_factor": 1,
+  "density": "3x full RGB (exception E-1, pending owner)"
+ },
+ "scale_chain": "generated natively at 1280x816 output (3x canvas: 1 logical px = 3 output px by construction, E1-RT pixels used 1:1 in the conditioning canvas); crop only; no resampling at any step",
+ "generation": {
+  "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+  "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+  "quantize": 8,
+  "steps": 4,
+  "guidance": 1.0,
+  "seed": 202,
+  "width": 1280,
+  "height": 816,
+  "lora": "none",
+  "negative_prompt": "none (not used; FLUX.2 klein distilled at guidance 1.0)",
+  "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 202 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s202.png",
+  "run_dir": "raw/r3",
+  "prompt_file": "prompts/r3.prompt.txt",
+  "prompt_sha256": "8a8f493a8de4df6775ebae8728fb75e6980cc0eb072ce4bbc782f041a3603bd5",
+  "prompt": "Edit the first image. The left part of the image, a flat empty dark grey-green area covering about the left seventy percent, is unpainted canvas. Paint a new forest scene only inside that empty area, so that it continues the painted forest on the right seamlessly, with no visible edge. Keep the painted right part exactly as it is: the same pixels, position, size and colours; do not move, redraw, add or remove anything there, keep its stone lantern, carved stone disc, red cloth strips and red flowers exactly where they are.\nIn the new left part, in the same detailed hand-painted pixel-art style, palette and lighting: the giant mossy tree trunk and its buttress roots that touch the left edge of the painted part continue leftward, and its outer roots rise and arch over the path like a natural gate, with a calm, dim, mossy clearing beneath the arch. Further left, a darker, denser old forest of knotted trunks and roots, with a few yellowing leaves with dark veins on low branches, dappled light spots on the ground, misty teal haze between far trunks. One soft light from far above. Dark canopy foliage and hanging vines along the top. Strict side view, as in a 2D side-scrolling game: the bright flat green grass walking lane is a straight horizontal band that continues at exactly the same height across the whole width, never a path receding into the distance, with only moss, grass and small flat stones on it, and dark ferns and grey stones below it in the foreground.\nThe new part contains no people, no animals, no buildings, no lanterns, no shrine, no banners, no cloth, no red flowers, no text and no border.\n",
+  "raw": "raw/r3/r3_s202.png",
+  "raw_sha256": "5a4aeccde83872dfaf01cd0a9ff532182e191762e98e401702d116dea1b782ac",
+  "sidecar": "raw/r3/r3_s202.metadata.json",
+  "gpu_seconds": 133,
+  "created_at": "2026-12-04T02:09:22.538755"
+ },
+ "inputs": [
+  {
+   "slot": 1,
+   "role": "base canvas (conditioning only, never shipped)",
+   "path": "game/art/trial/e1-approach/inputs/canvas-1280-flat.png",
+   "sha256": "51f792865f45772ddc26c922ef420e67b9db41518fa0a4cb30baa027cc6cde2c",
+   "derived_by": "tools/build_canvas.py <E1-RT> inputs/canvas-1280-flat.png 1280 : 1280x816 flat #2a3a30; columns 904..1279 rows 3..812 = E1-RT columns 0..375 (pixel copy, context only); rows 0..2 and 813..815 edge-replicated. 1280x816 = 1,044,480 px <= mflux MAX_REFERENCE_AREA 1024*1024, so the reference is not resized and output/reference register 1:1"
+  },
+  {
+   "ref": "E1-RT",
+   "path": "game/public/art/trial/environment-e1/thanh-moc-arena-e1-3x.png",
+   "sha256": "057f543504d6ac5f86f23230bdd6e15d2c6f49a6ab2b6b67f36b858c1b929c1b",
+   "use": "source of the canvas context strip; seam target (column 0); colour-match target"
+  }
+ ],
+ "refs_not_used": {
+  "E1-M (slot 2)": "not used: a second reference adds tokens/memory and the canvas already carries E1 colour and materials; not tested",
+  "RC-DIR (slot 3)": "not used"
+ },
+ "post": [
+  {
+   "step": 1,
+   "op": "crop",
+   "params": "x=4 y=3 w=900 h=810 (equivalent: ffmpeg -vf crop=900:810:4:3)",
+   "out": "plate/intermediate/thanh-moc-approach.precolour.png",
+   "out_sha256": "b1f342e20031fdfc72b11dc661d99bf5e308e139fe1cc6612e29d9d5832b98ab"
+  },
+  {
+   "step": 2,
+   "op": "whole-plate per-channel colour match (mean/std transfer)",
+   "fit_on": "raw cols 904..1279 rows 3..812 vs E1-RT cols 0..375 rows 0..809",
+   "gain_rgb": [
+    1.075687,
+    1.052322,
+    0.954673
+   ],
+   "offset_rgb": [
+    0.842934,
+    -2.029546,
+    2.962115
+   ],
+   "formula": "out = clip(rint(in * gain + offset), 0, 255) per channel, every pixel",
+   "geometry_change": "none",
+   "out": "plate/thanh-moc-approach.png",
+   "out_sha256": "bb8e11574532912935f1fcbe779942c065fbb6b28e0e94d96ea7d74fdbc9372a"
+  }
+ ],
+ "manual_edits": [],
+ "measurements": {
+  "seam_vs_E1_col0": {
+   "definition": {
+    "bandmean": "mean over R,G,B of |mean(approach col 899, 8 rows) - mean(E1 col 0, same 8 rows)|",
+    "pixelwise": "mean over 8 rows and R,G,B of |approach col 899 - E1 col 0|",
+    "reference_e1_col1_vs_col0": "the same metrics for E1 column 1 vs E1 column 0 (what a seamless neighbour scores)"
+   },
+   "bandmean": {
+    "mean": 9.56,
+    "max": 30.54,
+    "bands_over_16": 17,
+    "bands_over_32": 0
+   },
+   "pixelwise": {
+    "mean": 12.86,
+    "max": 37.04,
+    "bands_over_16": 30,
+    "bands_over_32": 4
+   },
+   "reference_E1_col1_vs_col0": {
+    "bandmean_mean": 4.05,
+    "bandmean_max": 22.46,
+    "pixelwise_mean": 6.73,
+    "pixelwise_max": 35.12
+   },
+   "before_colour_match": {
+    "bandmean_mean": 10.17,
+    "bandmean_max": 32.79,
+    "bands_over_32": 1
+   },
+   "table": "sheets/approach.seam-table.json",
+   "plot": "sheets/approach.seam-plot.png"
+  },
+  "lane": {
+   "structural_top": "the undergrowth/lane boundary sits on row 642 across the approach (sheets/approach.lane-check.png, debug-guides); at the seam it meets E1 lane top within ~2 rows",
+   "bright_band": "the bright lane band starts ~10-12 rows lower (rows ~652-657) than E1 (rows ~640-645): a darker shadowed-grass fringe occupies rows 642-652 in the approach",
+   "luminance_profile_rows_633_663": {
+    "633": {
+     "approach_cols_600_899": 70.8,
+     "approach_cols_850_899": 74.7,
+     "e1_cols_0_49": 64.6
+    },
+    "636": {
+     "approach_cols_600_899": 71.8,
+     "approach_cols_850_899": 64.8,
+     "e1_cols_0_49": 74.7
+    },
+    "639": {
+     "approach_cols_600_899": 77.1,
+     "approach_cols_850_899": 75.3,
+     "e1_cols_0_49": 98.0
+    },
+    "642": {
+     "approach_cols_600_899": 85.1,
+     "approach_cols_850_899": 87.3,
+     "e1_cols_0_49": 128.8
+    },
+    "645": {
+     "approach_cols_600_899": 86.2,
+     "approach_cols_850_899": 95.0,
+     "e1_cols_0_49": 148.7
+    },
+    "648": {
+     "approach_cols_600_899": 90.2,
+     "approach_cols_850_899": 99.8,
+     "e1_cols_0_49": 118.9
+    },
+    "651": {
+     "approach_cols_600_899": 105.1,
+     "approach_cols_850_899": 95.4,
+     "e1_cols_0_49": 114.0
+    },
+    "654": {
+     "approach_cols_600_899": 141.1,
+     "approach_cols_850_899": 120.0,
+     "e1_cols_0_49": 130.6
+    },
+    "657": {
+     "approach_cols_600_899": 157.1,
+     "approach_cols_850_899": 148.9,
+     "e1_cols_0_49": 133.2
+    },
+    "660": {
+     "approach_cols_600_899": 161.1,
+     "approach_cols_850_899": 178.3,
+     "e1_cols_0_49": 156.0
+    },
+    "663": {
+     "approach_cols_600_899": 167.3,
+     "approach_cols_850_899": 164.4,
+     "e1_cols_0_49": 171.0
+    }
+   },
+   "step_detector": {
+    "detector": "row of max luminance step (8 rows below minus 8 above), 15-col smoothing, search 600-690",
+    "approach_cols_0_899": {
+     "median": 654,
+     "p10": 639,
+     "p90": 676,
+     "per_60col_median": [
+      667,
+      662,
+      684,
+      654,
+      665,
+      674,
+      654,
+      665,
+      646,
+      651,
+      651,
+      653,
+      653,
+      654,
+      654
+     ]
+    },
+    "e1_cols_0_299": {
+     "median": 639,
+     "p10": 604,
+     "p90": 644
+    },
+    "approach_cols_870_899_median": 657
+   }
+  },
+  "red": {
+   "sc1_red_family_pixels": 325,
+   "columns": [
+    857,
+    899
+   ],
+   "rows": [
+    526,
+    588
+   ],
+   "within_20px_of_col_899": 142,
+   "outside_allowed_zone": 183,
+   "what": "the lily bloom cut at the seam (E1 lilies at E1 cols 0..60, rows 510..600) is completed leftward; petals and dark rust leaves reach column 857",
+   "within_24_of_C8323C": 0,
+   "before_colour_match": {
+    "pixels": 167,
+    "within_zone": 53,
+    "outside_zone": 114,
+    "leftmost_col": 860
+   }
+  },
+  "copy_check": {
+   "col899_exact_equal_to_E1_col0_fraction": 0.0,
+   "max_fraction_of_any_plate_col_860_899_exactly_equal_to_any_E1_col_0_375": 0.0025
+  }
+ },
+ "checks_vs_packet": {
+  "size_900x810": true,
+  "seam_bandmean_mean_le_16": true,
+  "seam_no_band_over_32": true,
+  "no_characters_ui_text_frames": "none seen on inspection",
+  "no_baked_shrine_steps_offerings": "none seen on inspection",
+  "no_new_banners_or_cloth": "none seen on inspection",
+  "no_duplicated_E1_landmarks": "no lantern, disc or banner in the approach (on inspection)",
+  "new_light_sources": "none seen"
+ },
+ "known_defects": [
+  "Red: in the final plate 325 px fall in the SC-1 red family (hue 345-15, sat >= 0.55), columns 857-899, rows 526-588 - the completed lily bloom and rust leaves. 142 are inside the 20-px zone the packet allows, 183 (columns 857-879) are outside it. Before the colour match the counts were 167 / 53 inside / 114 outside: the R gain 1.076 pushes extra petal pixels over the saturation threshold. No pixel within 24 of #C8323C.",
+  "Lane: bright band starts ~10-12 rows below row 642 (dark grass fringe 642-652), so the lane reads ~3-4 logical px lower/darker than E1 for the first rows; structural edge is on 642.",
+  "Roots on the lane: the leftmost tree's root feet spread down into the lane at x 0-110 logical (rows 642-690); no colliders, but they read as solid near the hero start (x 60).",
+  "Rendering density: near the seam the approach is smoother/less crisp than E1 (E1-RT was upscaled 1.0845 from its master; the approach is native) - visible at 3x zoom in the canopy gap rows 150-330.",
+  "Shrine backdrop: the footprint (cols 564-756, rows 462-648) holds the base of the root arch - mid-dark but busier than \"calm\"; needs the runtime still with the v0.9 shrine to judge.",
+  "Packet section 5 master (>=1980 wide, E1 cols 0..1079 as context) not made: the lead capped images at ~1.3 MP and mflux downscales any reference over 1 MP, which broke registration (r1/r2). Master = raw 1280x816 (E1 context cols 0..375).",
+  "Packet layers (far/mid/lane/fg RGBA, hand-masked) not delivered: needs hand masking; not done by code.",
+  "Runtime stills with shrine/herbs/hero/Diep need the runtime engineer's trial flag; only plate composites and labelled debug guides are provided."
+ ],
+ "deviations_from_packet": [
+  "Backend FLUX.2 [klein] 4B (lead-verified) instead of the Qwen-Image-Edit recipe; 4 steps, guidance 1.0, no negative prompt",
+  "Canvas 1280x816 instead of 1984x816 (see known defects)",
+  "Whole-plate colour match (lead-allowed, logged) applied"
+ ],
+ "rights": "generated locally from project-owned references (E1-RT); model FLUX.2 [klein] 4B Apache-2.0",
+ "date": "2026-12-04",
+ "operator": "cuuvuc-asset-artist (W1-4)",
+ "review": "pending"
+}

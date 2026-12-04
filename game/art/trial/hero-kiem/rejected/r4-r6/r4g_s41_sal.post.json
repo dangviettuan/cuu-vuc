@@ -1,0 +1,293 @@
+{
+ "raw": "raw/r4g/r4g_s41.png",
+ "raw_sha256": "3e524478a68a1835d21b702bcda1eba3776bb622f9ae55eba8e349455f69f31e",
+ "downscale": "sal",
+ "steps": [
+  {
+   "step": "cutout 12x (magenta key + edge despill, tools/hk.py)",
+   "out_sha256": "9a668dafa428d7af17759bf61425ee2a199469eda1f346637e8f6b0a9508c7ed"
+  },
+  {
+   "step": "sal integer downscale /12 -> 1x (/4 -> 3x source); binary alpha; islands <4 removed",
+   "islands_removed": []
+  },
+  {
+   "step": "whole-pixel translation in the 128x116 cell",
+   "dx": -1,
+   "dy": -2
+  },
+  {
+   "step": "D-3 palette map (tools/pal.py): nearest ramp colour in Lab (L weight 0.6) over 11 materials x (light, base, dark); thread #C8323C only for saturated red inside the wrist box; silhouette-edge px -> material outline step except top-facing light px (rim kept)",
+   "thread_box": [
+    56,
+    70,
+    70,
+    84
+   ],
+   "thread_px": [
+    [
+     56,
+     70
+    ],
+    [
+     56,
+     71
+    ],
+    [
+     56,
+     72
+    ],
+    [
+     57,
+     72
+    ],
+    [
+     56,
+     74
+    ],
+    [
+     57,
+     74
+    ],
+    [
+     57,
+     75
+    ],
+    [
+     61,
+     75
+    ],
+    [
+     63,
+     76
+    ],
+    [
+     63,
+     79
+    ]
+   ],
+   "red_outside_box_mapped": 9,
+   "edge_to_outline": 123,
+   "top_rim_light_kept": 1,
+   "material_counts": {
+    "hair": 234,
+    "skin": 64,
+    "coat": 84,
+    "tunic": 0,
+    "belt": 22,
+    "strap": 34,
+    "satchel": 0,
+    "trousers": 51,
+    "wraps": 0,
+    "boots": 3,
+    "steel": 18,
+    "thread": 10
+   },
+   "palette": {
+    "hair": {
+     "light": "#5e574c",
+     "base": "#1f1a19",
+     "dark": "#1a1615",
+     "outline": "#1a1615"
+    },
+    "skin": {
+     "light": "#e0b692",
+     "base": "#d9a27c",
+     "dark": "#946e54",
+     "outline": "#624938"
+    },
+    "coat": {
+     "light": "#7d886b",
+     "base": "#4b5f45",
+     "dark": "#33412f",
+     "outline": "#222b1f"
+    },
+    "tunic": {
+     "light": "#a98f6b",
+     "base": "#8a6a45",
+     "dark": "#5e482f",
+     "outline": "#3e301f"
+    },
+    "belt": {
+     "light": "#7c6954",
+     "base": "#4a3424",
+     "dark": "#322318",
+     "outline": "#211710"
+    },
+    "strap": {
+     "light": "#8a7156",
+     "base": "#5e3f27",
+     "dark": "#402b1b",
+     "outline": "#2a1c12"
+    },
+    "satchel": {
+     "light": "#9e805f",
+     "base": "#7a5534",
+     "dark": "#533a23",
+     "outline": "#372617"
+    },
+    "trousers": {
+     "light": "#756e5e",
+     "base": "#3f3a33",
+     "dark": "#2b2723",
+     "outline": "#1c1a17"
+    },
+    "wraps": {
+     "light": "#bfb18f",
+     "base": "#a99a78",
+     "dark": "#736952",
+     "outline": "#4c4536"
+    },
+    "boots": {
+     "light": "#716251",
+     "base": "#3a2a20",
+     "dark": "#271d16",
+     "outline": "#1c140f"
+    },
+    "steel": {
+     "light": "#cacdc4",
+     "base": "#b9c2c4",
+     "dark": "#7e8485",
+     "outline": "#535758"
+    }
+   }
+  }
+ ],
+ "cut3x_sha256": "e423de7e3bfbcf8fd0d80322d6217587a84ad1a5fb733d74dc4789639ca3915b",
+ "pre_map_sha256": "e54c8a1569932f8b237dcc614f342e5d58033010f173cb72f51c3430d6beacbb",
+ "frame_sha256": "9942af76a585c4d9c5655584869579b8c471ceb1bb8e09667fb243012b00b5f1",
+ "measure": {
+  "cell": [
+   128,
+   116
+  ],
+  "anchor": [
+   64,
+   100
+  ],
+  "bbox": [
+   53,
+   51,
+   68,
+   100
+  ],
+  "top_row": 51,
+  "bottom_row": 100,
+  "height": 50,
+  "sole_row_opaque_cols": [
+   62,
+   65
+  ],
+  "feet_centre_x": 64.0,
+  "body_box_cell": [
+   59,
+   56,
+   10,
+   44
+  ],
+  "body_box_coverage": 0.855,
+  "body_rows_with_pixels_in_box": 44,
+  "opaque_px": 520,
+  "opaque_outside_box": 144,
+  "x_extent": [
+   53,
+   68
+  ],
+  "margin_ok": true,
+  "reserved_within24_px": 10,
+  "reserved_within24_at": [
+   [
+    56,
+    70
+   ],
+   [
+    56,
+    71
+   ],
+   [
+    56,
+    72
+   ],
+   [
+    57,
+    72
+   ],
+   [
+    56,
+    74
+   ],
+   [
+    57,
+    74
+   ],
+   [
+    57,
+    75
+   ],
+   [
+    61,
+    75
+   ],
+   [
+    63,
+    76
+   ],
+   [
+    63,
+    79
+   ]
+  ],
+  "sat_red_px": 10,
+  "sat_red_at": [
+   [
+    56,
+    70
+   ],
+   [
+    56,
+    71
+   ],
+   [
+    56,
+    72
+   ],
+   [
+    57,
+    72
+   ],
+   [
+    56,
+    74
+   ],
+   [
+    57,
+    74
+   ],
+   [
+    57,
+    75
+   ],
+   [
+    61,
+    75
+   ],
+   [
+    63,
+    76
+   ],
+   [
+    63,
+    79
+   ]
+  ],
+  "colours": 23,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "islands": [
+   520
+  ],
+  "mean_luma": 75.0
+ }
+}

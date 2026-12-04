@@ -1,0 +1,399 @@
+{
+ "asset": "thanh-moc-approach",
+ "packet": "docs/06-art/production/packets/e1-approach.md (E1-APP r1, SC-1)",
+ "total_gpu_seconds": 2123,
+ "runs": [
+  {
+   "job": "r1",
+   "seed": 101,
+   "raw": "raw/r1/r1_s101.png",
+   "raw_sha256": "7d32f11150afe502c8d76729d1ab3ac679d65fa8e4a1d929c3b4d0e51c65a0ed",
+   "sidecar": "raw/r1/r1_s101.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1440,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r1/prompt.txt",
+   "prompt_sha256": "f0667d37c6c9ef84d793488327e32cf188bc27e04a5e62b37f5a34ba97efb9a9",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1440-flat.png",
+     "sha256": "57cf8430655bf453e66dd594f8e88c26e3d67f8b78e51a32e2d2cca9b33a1cea"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1440-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r1/prompt.txt --width 1440 --height 816 --steps 4 --guidance 1.0 --seed 101 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r1/r1_s101.png",
+   "gpu_seconds": 160,
+   "created_at": "2026-12-04T01:52:43.708259",
+   "verdict": "rejected: E1 context redrawn and shifted (1440-wide reference downscaled by mflux to 1360x768, ~1% scale drift); lantern deleted; red lilies added deep in approach; seam 19 bands > 32"
+  },
+  {
+   "job": "r1",
+   "seed": 202,
+   "raw": "raw/r1/r1_s202.png",
+   "raw_sha256": "36ab6e5afbb8fc2191305a1842287e50d34aca1a64962d7913c1f9660ac3aa75",
+   "sidecar": "raw/r1/r1_s202.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1440,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r1/prompt.txt",
+   "prompt_sha256": "f0667d37c6c9ef84d793488327e32cf188bc27e04a5e62b37f5a34ba97efb9a9",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1440-flat.png",
+     "sha256": "57cf8430655bf453e66dd594f8e88c26e3d67f8b78e51a32e2d2cca9b33a1cea"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1440-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r1/prompt.txt --width 1440 --height 816 --steps 4 --guidance 1.0 --seed 202 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r1/r1_s202.png",
+   "gpu_seconds": 208,
+   "created_at": "2026-12-04T01:56:13.459711",
+   "verdict": "rejected: same registration drift; lane recedes in perspective; red lily in approach; seam 24 bands > 32"
+  },
+  {
+   "job": "r1",
+   "seed": 303,
+   "raw": "raw/r1/r1_s303.png",
+   "raw_sha256": "590a4ab9263217583fa18bb8d332cb99ebbbbda47d9d697bec5f04346b8ac974",
+   "sidecar": "raw/r1/r1_s303.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1440,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r1/prompt.txt",
+   "prompt_sha256": "f0667d37c6c9ef84d793488327e32cf188bc27e04a5e62b37f5a34ba97efb9a9",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1440-flat.png",
+     "sha256": "57cf8430655bf453e66dd594f8e88c26e3d67f8b78e51a32e2d2cca9b33a1cea"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1440-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r1/prompt.txt --width 1440 --height 816 --steps 4 --guidance 1.0 --seed 303 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r1/r1_s303.png",
+   "gpu_seconds": 213,
+   "created_at": "2026-12-04T01:59:45.400435",
+   "verdict": "rejected: same registration drift; perspective path; seam 26 bands > 32"
+  },
+  {
+   "job": "r2",
+   "seed": 101,
+   "raw": "raw/r2/r2_s101.png",
+   "raw_sha256": "22b393f1204bf7ed8e18a89e4adf4011c7c67d3d8e398a73806cf24a57a8ba35",
+   "sidecar": "raw/r2/r2_s101.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1440,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r2/prompt.txt",
+   "prompt_sha256": "6b53c336fe8850514d9e30d727cecf3e4fa1bf68a374f68f7aff5a743964a5b6",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1440-flat.png",
+     "sha256": "57cf8430655bf453e66dd594f8e88c26e3d67f8b78e51a32e2d2cca9b33a1cea"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1440-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/prompt.txt --width 1440 --height 816 --steps 4 --guidance 1.0 --seed 101 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/r2_s101.png",
+   "gpu_seconds": 150,
+   "created_at": "2026-12-04T02:02:21.963189",
+   "verdict": "rejected: registration drift (1440 canvas); red lilies at approach cols ~800-900; seam 22 bands > 32"
+  },
+  {
+   "job": "r2",
+   "seed": 202,
+   "raw": "raw/r2/r2_s202.png",
+   "raw_sha256": "be725266919768f6fcf9e7b85abd844da47fe49769fbd7b4b6ae396bd775f465",
+   "sidecar": "raw/r2/r2_s202.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1440,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r2/prompt.txt",
+   "prompt_sha256": "6b53c336fe8850514d9e30d727cecf3e4fa1bf68a374f68f7aff5a743964a5b6",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1440-flat.png",
+     "sha256": "57cf8430655bf453e66dd594f8e88c26e3d67f8b78e51a32e2d2cca9b33a1cea"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1440-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/prompt.txt --width 1440 --height 816 --steps 4 --guidance 1.0 --seed 202 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r2/r2_s202.png",
+   "gpu_seconds": 153,
+   "created_at": "2026-12-04T02:04:57.309193",
+   "verdict": "rejected: registration drift (1440 canvas); loop stopped after this seed when the cause was found"
+  },
+  {
+   "job": "r3",
+   "seed": 101,
+   "raw": "raw/r3/r3_s101.png",
+   "raw_sha256": "0cb570bd052afe4424d3817217edf40ac2c35e37442e0347e1540204ef9c0a58",
+   "sidecar": "raw/r3/r3_s101.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1280,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r3/prompt.txt",
+   "prompt_sha256": "8a8f493a8de4df6775ebae8728fb75e6980cc0eb072ce4bbc782f041a3603bd5",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1280-flat.png",
+     "sha256": "51f792865f45772ddc26c922ef420e67b9db41518fa0a4cb30baa027cc6cde2c"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 101 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s101.png",
+   "gpu_seconds": 127,
+   "created_at": "2026-12-04T02:07:09.103770",
+   "verdict": "rejected: duplicated stone lantern and red banner in approach (E1 landmarks), red flowers from col 767; seam 12 bands > 32"
+  },
+  {
+   "job": "r3",
+   "seed": 202,
+   "raw": "raw/r3/r3_s202.png",
+   "raw_sha256": "5a4aeccde83872dfaf01cd0a9ff532182e191762e98e401702d116dea1b782ac",
+   "sidecar": "raw/r3/r3_s202.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1280,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r3/prompt.txt",
+   "prompt_sha256": "8a8f493a8de4df6775ebae8728fb75e6980cc0eb072ce4bbc782f041a3603bd5",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1280-flat.png",
+     "sha256": "51f792865f45772ddc26c922ef420e67b9db41518fa0a4cb30baa027cc6cde2c"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 202 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s202.png",
+   "gpu_seconds": 133,
+   "created_at": "2026-12-04T02:09:22.538755",
+   "verdict": "CHOSEN: side-view lane, root arch, darker Rung Sau edge with yellowing leaves, no duplicated landmark; seam after whole-plate colour match: band-mean 9.56, max 30.54, 0 bands > 32. Known defects listed in provenance/plate.json"
+  },
+  {
+   "job": "r3",
+   "seed": 303,
+   "raw": "raw/r3/r3_s303.png",
+   "raw_sha256": "343622bd6892920371bd4708e1273e5bcfec97a545d387d1dffe87987da554a4",
+   "sidecar": "raw/r3/r3_s303.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1280,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r3/prompt.txt",
+   "prompt_sha256": "8a8f493a8de4df6775ebae8728fb75e6980cc0eb072ce4bbc782f041a3603bd5",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1280-flat.png",
+     "sha256": "51f792865f45772ddc26c922ef420e67b9db41518fa0a4cb30baa027cc6cde2c"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 303 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s303.png",
+   "gpu_seconds": 149,
+   "created_at": "2026-12-04T02:11:51.329156",
+   "verdict": "rejected: lane recedes as a clearing (not side view); seam 3 bands > 32 (max 83.7)"
+  },
+  {
+   "job": "r4",
+   "seed": 101,
+   "raw": "raw/r4/r4_s101.png",
+   "raw_sha256": "27c9d0cc403b5818d378a9b98d43622da4b716241bea32a132ab632cd4ac4377",
+   "sidecar": "raw/r4/r4_s101.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 928,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r4/prompt.txt",
+   "prompt_sha256": "932cf8161408d598d539c0588f4a4a930673fa0188623c9ad71d40c143d0dcc9",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-928-strip24.png",
+     "sha256": "1ebd9756d4093cc48a3eedfaacee66bc456f1db14c8405e23f746246c5652192"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-928-strip24.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/prompt.txt --width 928 --height 816 --steps 4 --guidance 1.0 --seed 101 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/r4_s101.png",
+   "gpu_seconds": 129,
+   "created_at": "2026-12-04T02:24:01.908200",
+   "verdict": "rejected: 24-column E1 strip context was overpainted (model ignored it); seam 58 bands > 32; red at col 79. Narrow-context method dropped"
+  },
+  {
+   "job": "r4",
+   "seed": 202,
+   "raw": "raw/r4/r4_s202.png",
+   "raw_sha256": "2ea334101d0e2f0e5b6a2df601ea01aedf36b1b23e90eae12f150c379dda1ddb",
+   "sidecar": "raw/r4/r4_s202.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 928,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r4/prompt.txt",
+   "prompt_sha256": "932cf8161408d598d539c0588f4a4a930673fa0188623c9ad71d40c143d0dcc9",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-928-strip24.png",
+     "sha256": "1ebd9756d4093cc48a3eedfaacee66bc456f1db14c8405e23f746246c5652192"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-928-strip24.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/prompt.txt --width 928 --height 816 --steps 4 --guidance 1.0 --seed 202 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/r4_s202.png",
+   "gpu_seconds": 120,
+   "created_at": "2026-12-04T02:26:04.818603",
+   "verdict": "rejected: kept the 24-col strip and scores band-mean 9.3 (max 46.1, 1 band > 32), but structurally discontinuous: a different trunk ends in a hard vertical edge at the strip, and the rendering is flatter/cartoonier than E1. Shows the colour metric alone is not sufficient"
+  },
+  {
+   "job": "r5",
+   "seed": 404,
+   "raw": "raw/r5/r5_s404.png",
+   "raw_sha256": "16a2a566d6e7f61010150855c0b7018841476b13cf43f55d686da3d991029b3d",
+   "sidecar": "raw/r5/r5_s404.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1280,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r5/prompt.txt",
+   "prompt_sha256": "2ea11e8296d43ba7900c72be53d8dc74f6e1aaf1b3ed620b80acd592ad9628c3",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1280-flat.png",
+     "sha256": "51f792865f45772ddc26c922ef420e67b9db41518fa0a4cb30baa027cc6cde2c"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r5/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 404 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r5/r5_s404.png",
+   "gpu_seconds": 158,
+   "created_at": "2026-12-04T02:28:44.540599",
+   "verdict": "rejected: lane recedes into a clearing, big root crosses the lane; seam 3 bands > 32 (max 43.3)"
+  },
+  {
+   "job": "r5",
+   "seed": 505,
+   "raw": "raw/r5/r5_s505.png",
+   "raw_sha256": "c3740a93e170bf4671c96040bfca9931722dce1c10dc0bdf46639564eaa84440",
+   "sidecar": "raw/r5/r5_s505.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1280,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r5/prompt.txt",
+   "prompt_sha256": "2ea11e8296d43ba7900c72be53d8dc74f6e1aaf1b3ed620b80acd592ad9628c3",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1280-flat.png",
+     "sha256": "51f792865f45772ddc26c922ef420e67b9db41518fa0a4cb30baa027cc6cde2c"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r5/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 505 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r5/r5_s505.png",
+   "gpu_seconds": 131,
+   "created_at": "2026-12-04T02:40:21.532869",
+   "verdict": "rejected: receding clearing; seam 7 bands > 32 (max 123.4)"
+  },
+  {
+   "job": "r5",
+   "seed": 606,
+   "raw": "raw/r5/r5_s606.png",
+   "raw_sha256": "2c02d32f12c7a91c3d4fef43a29f4bdcd0f62cd0b82414ab84b33b7a0a68044a",
+   "sidecar": "raw/r5/r5_s606.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1280,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r5/prompt.txt",
+   "prompt_sha256": "2ea11e8296d43ba7900c72be53d8dc74f6e1aaf1b3ed620b80acd592ad9628c3",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1280-flat.png",
+     "sha256": "51f792865f45772ddc26c922ef420e67b9db41518fa0a4cb30baa027cc6cde2c"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r5/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 606 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r5/r5_s606.png",
+   "gpu_seconds": 135,
+   "created_at": "2026-12-04T02:53:43.107389",
+   "verdict": "rejected: duplicated stone lantern, banner and lilies in approach; seam 4 bands > 32"
+  },
+  {
+   "job": "r5",
+   "seed": 707,
+   "raw": "raw/r5/r5_s707.png",
+   "raw_sha256": "423147cc7df3a80e83121037d81eb4cad2694ebad537b3101d3acad33183bd7e",
+   "sidecar": "raw/r5/r5_s707.metadata.json",
+   "model": "black-forest-labs/FLUX.2-klein-4B (FLUX.2 [klein] 4B, Apache-2.0, snapshot rev e7b7dc27f91deacad38e78976d1f2b499d76a294)",
+   "runner": "mflux 0.24.0 mflux-generate-flux2-edit",
+   "quantize": 8,
+   "steps": 4,
+   "guidance": 1.0,
+   "width": 1280,
+   "height": 816,
+   "negative_prompt": null,
+   "lora": "none",
+   "prompt_file": "raw/r5/prompt.txt",
+   "prompt_sha256": "2ea11e8296d43ba7900c72be53d8dc74f6e1aaf1b3ed620b80acd592ad9628c3",
+   "inputs": [
+    {
+     "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/inputs/canvas-1280-flat.png",
+     "sha256": "51f792865f45772ddc26c922ef420e67b9db41518fa0a4cb30baa027cc6cde2c"
+    }
+   ],
+   "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r5/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 707 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r5/r5_s707.png",
+   "gpu_seconds": 157,
+   "created_at": "2026-12-04T02:59:25.146346",
+   "verdict": "rejected: root on the lane at left; seam 7 bands > 32 (max 56.0)"
+  }
+ ]
+}

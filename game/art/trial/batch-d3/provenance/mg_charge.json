@@ -1,0 +1,150 @@
+{
+ "asset": "mocgiac",
+ "key": "mg_charge",
+ "packet": "docs/06-art/production/packets/d3-mocgiac.md (D3-MG r1) @ SC-1",
+ "method": "full repaint (generated), whole-pixel translation (0,+5) to plant the lowest hoof on 269",
+ "revision": 1,
+ "notes": "FAILED key after 3 attempts: front 333 (>296), centroid 199.8 (>195); not a gathered gallop; only one strip clearly visible",
+ "seeds_tried": [
+  "charge_a1 (base D2 charge, canvas top 121): 61 body too long (front 326, rear 44); 62 both antlers black, rear 42; 63 both antlers black, no strips; 64 chosen",
+  "charge_a2 (box x 100-339): 65-68 creature shrunk to ~0.72x scale (rejected: body scale)",
+  "charge_a3 (base D2 low): 91 crown/strip clipped, centroid 202.9; 92 floating strip, centroid 210.7; 93 both antlers black, crown clipped; 94 rear 16, body too long"
+ ],
+ "generation": {
+  "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), revision e7b7dc27",
+  "runner": "mflux 0.24.0 (mflux-generate-flux2-edit)",
+  "quantize": 8,
+  "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_charge-top121-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/prompt.txt --width 1200 --height 448 --steps 4 --seed 61 62 63 64 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_{seed}.png",
+  "conf_sidecar": [
+   "game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_64_seed_64.metadata.json",
+   "6d795eef9259fd38e83e047d684ec728f9a3945c324e5e3f891e00e826b4889e"
+  ],
+  "inputs": [
+   {
+    "slot": 1,
+    "path": "game/art/trial/batch-d3/inputs/in-mg_charge-top121-k3.png",
+    "sha256": "6bd5d06b6eb2c33fb2abdce69dea7378d86fcf9df295a2e0d92401a7f285c5d6",
+    "derived_by": "rows 121..269 NN x3 onto 1200x448 #FF00FF, top pad 1"
+   },
+   {
+    "slot": 2,
+    "path": "game/art/trial/batch-d3/inputs/in-master.png",
+    "sha256": "631119c1b021386208e6339ba95ca6eed0327987020dc4fe74443de6007551de",
+    "derived_by": "alpha>127 over #FF00FF"
+   },
+   {
+    "slot": 3,
+    "path": "game/art/trial/batch-d3/inputs/in-antlerkey-k3.png",
+    "sha256": "bf2ae714f7c73885f0fc0cdec97e7700f89b1c7704ba3843a5fbc3819195c7e2",
+    "derived_by": "antler key composite NN x3 on 1200x816 #FF00FF pad 6"
+   }
+  ],
+  "prompt_file": "game/art/trial/batch-d3/raw/charge_a1/prompt.txt",
+  "prompt_file_sha256": "c2c7bfcefe2ce1634e27127f22375822a2000c394ee518f6565857a79c797986",
+  "negative_prompt": null,
+  "seed": 64,
+  "steps": 4,
+  "guidance": 1.0,
+  "width": 1200,
+  "height": 448,
+  "lora": "none",
+  "generation_time_seconds": 174.06,
+  "created_at": "2026-12-03T22:37:31.131378",
+  "raw_output": "game/art/trial/batch-d3/raw/charge_a1/charge_a1_s4_64_seed_64.png",
+  "raw_output_sha256": "66dd346234e2135adc0858b0f3276b6f54619cf1a2f4c0f1b327a22ba91b59db"
+ },
+ "post": [
+  {
+   "step": "cutout",
+   "tool": "tools/d3lib.py cutout_kx",
+   "what": "chroma key of the #FF00FF family (min(R,B)-G>55, |R-B|<80, max>60; covers the darker vignette), edge despill by mean of clean 8-neighbours (3 passes)"
+  },
+  {
+   "step": "crop+downscale",
+   "tool": "tools/d3lib.py downscale_top",
+   "what": "drop top pad rows, nearest-neighbour /3 (centre sample of each 3x3 block); canvas top = cell row 121; binary alpha (>=128)"
+  },
+  {
+   "step": "islands",
+   "what": "detached opaque components < 4 px removed"
+  },
+  {
+   "step": "translate",
+   "what": "whole-pixel translation [0, 5]"
+  }
+ ],
+ "manual_edits": [],
+ "visual_self_check": "FAILED: head-low lunge, not a gathered gallop; body too long; living antler brown with flowers; only one strip clearly visible; style mismatch with keep-frames",
+ "d2_reference": {
+  "path": "game/art/trial/batch-d2/pack/frames/mg_charge.png",
+  "sha256": "7d4e05c11dbf8aeae867b649ebe47de8350ead147ccb54fb00a12c195e794117"
+ },
+ "final": {
+  "path": "game/art/trial/batch-d3/frames/mg_charge.png",
+  "sha256": "a6c2a0e5ee41462724d429173ace3b249a8a73df306dab1d3284636ca5fd14f7",
+  "size": [
+   400,
+   270
+  ],
+  "colours": 14802,
+  "bbox_pack": [
+   66,
+   131,
+   326,
+   269
+  ]
+ },
+ "measurements": {
+  "top_row": 131,
+  "height": 139,
+  "bottom_row": 269,
+  "front_tex": 333,
+  "rear_tex": 73,
+  "centroid_tex": 199.8,
+  "opaque_px": 16138,
+  "contacts_269_tex": [
+   [
+    218,
+    222
+   ]
+  ],
+  "ember": 279,
+  "dark": 1188,
+  "reserved_within24": 0,
+  "sat_red_px": 92,
+  "colours": 14802,
+  "row0_opaque": false,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "hooves_tex": [
+   [
+    73,
+    92,
+    261
+   ],
+   [
+    116,
+    134,
+    260
+   ],
+   [
+    201,
+    227,
+    269
+   ],
+   [
+    233,
+    289,
+    266
+   ]
+  ],
+  "iou_vs_idle0": 0.387,
+  "changed_px_vs_d2": 24474
+ },
+ "date": "2026-12-03",
+ "operator": "cuuvuc-asset-artist (Claude, W1-1)",
+ "rights": "generated locally from project-owned references; model Apache-2.0",
+ "review": "pending (independent critic); not self-approved"
+}

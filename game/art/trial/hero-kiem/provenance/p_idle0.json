@@ -1,0 +1,367 @@
+{
+ "asset": "hero",
+ "kit": "kiem",
+ "weapon": "sword",
+ "key": "p_idle0",
+ "role": "set master (W1-2 step 1), repaint cycle 2 (critic round 1: REPAINT)",
+ "packet": "docs/06-art/production/packets/hero.md (HERO r1) @ SC-1; lead decisions D-2 (cell), D-3 (palette map)",
+ "revision": 2,
+ "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0)",
+ "model_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+ "runner": "mflux 0.24.0 (mflux-generate-flux2-edit)",
+ "quantize": 8,
+ "steps": 4,
+ "guidance": 1.0,
+ "width": 576,
+ "height": 624,
+ "seed": 63,
+ "round": 6,
+ "lora": "none",
+ "negative_prompt": "none (guidance 1.0)",
+ "seeds_tried": {
+  "r1": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "r2": [
+   12,
+   21,
+   22,
+   23
+  ],
+  "r3": [
+   21,
+   31,
+   32,
+   33
+  ],
+  "r4": [
+   41,
+   42
+  ],
+  "r4g": [
+   41,
+   42
+  ],
+  "r5": [
+   51,
+   52,
+   53,
+   54
+  ],
+  "r6": [
+   61,
+   62,
+   63,
+   64
+  ]
+ },
+ "generation_chain": [
+  "r1_s13 (round-1 recipe: slot 1 = procedural p_idle0 x12 NN, slot 2 = RC-DIR crop)",
+  "r4_s41 (slot 1 = r1_s13 raw)",
+  "r5_s53 (slot 1 = r4_s41 raw)",
+  "r6_s63 (slot 1 = r5_s53 raw)"
+ ],
+ "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-r5s53-raw.png inputs/in-rcdir-hero.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r6/prompt.txt --width 576 --height 624 --steps 4 --guidance 1.0 --seed 63 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r6/r6_s63.png",
+ "conf_sidecar": {
+  "path": "game/art/trial/hero-kiem/raw/r6/r6_s63.metadata.json",
+  "sha256": "c6afc8548263bd8b6ed38a3f3682b9cc9c54c82842ef162d7d1826d7882d7bfd"
+ },
+ "inputs": [
+  {
+   "slot": 1,
+   "role": "base canvas: previous generated round (r5_s53 raw), model input only",
+   "path": "game/art/trial/hero-kiem/inputs/in-r5s53-raw.png",
+   "sha256": "d293ba3d18e55bc1f8ee12de637848263ddfda7768e4a52a0b6d171d69c223c2",
+   "derived_by": "byte copy of raw/r5/r5_s53.png"
+  },
+  {
+   "slot": 2,
+   "role": "rendering quality only (RC-DIR hero crop)",
+   "path": "game/art/trial/hero-kiem/inputs/in-rcdir-hero.png",
+   "sha256": "d44aebeed247356e582b0b2a650a4619c5b2258dbcbca32f9818364a731b50df",
+   "derived_by": "PIL crop (268,555,500,752) of docs/06-art/review/reset-c/reference/approved-direction.png @ ec81c0aa..."
+  }
+ ],
+ "upstream_inputs": [
+  {
+   "slot": 1,
+   "role": "r5 base",
+   "path": "game/art/trial/hero-kiem/inputs/in-r4s41-raw.png",
+   "sha256": "67813f3af2b3ef56030da26179640673b1f202ccb44e1185895611acd2ab67b6",
+   "derived_by": "byte copy of raw/r4/r4_s41.png"
+  },
+  {
+   "slot": 1,
+   "role": "r4 base",
+   "path": "game/art/trial/hero-kiem/inputs/in-r1s13-raw.png",
+   "sha256": "fbc4844bb935f6f90b1f9365866b2d6e587b361ab586a6de044c1f0538c0cdde",
+   "derived_by": "byte copy of raw/r1/r1_s13.png"
+  },
+  {
+   "slot": 1,
+   "role": "r4g base (rejected branch)",
+   "path": "game/art/trial/hero-kiem/inputs/in-r1s13-grey.png",
+   "sha256": "670110a6f628e1a4966aa33aad6254865cda76d01f792a10d8df9fef4779c504",
+   "derived_by": "luma of the r1_s13 12x cutout on #FF00FF"
+  },
+  {
+   "slot": 1,
+   "role": "r1 base",
+   "path": "game/art/trial/hero-kiem/inputs/in-base-p_idle0-k12.png",
+   "sha256": "185bc92100726f4d34c5660d097502ede192f7273e00c03c638e1bbdf2ab175d",
+   "derived_by": "procedural in-game kiem p_idle0, window cols 12-59 rows 24-75, NN x12 on #FF00FF"
+  }
+ ],
+ "prompt": "Edit the first image. Keep the same young man in the same pose, at exactly the same size and position on the canvas, side view facing right, head top at the top of the canvas and boots on the same ground row. Redraw him as finished, detailed hand-painted pixel art for a small side-scrolling game sprite, where the key accessories are drawn slightly oversized so they stay readable when the sprite is shrunk to 48 pixels tall.\nHis knee-length open field coat is a muted grey-green (#4b5f45), a soft sage green with a clear green tint, worn open over a tan tunic (#8a6a45). He is a lean, ordinary young man: dark hair (#1f1a19) loosely tied back into a short tail, a few stray strands at the front, an open face with a clear dark eye under a dark brow and slightly tired look, skin #d9a27c.\nDraw these accessories large and high-contrast:\n- the sheathed sword at his hip, its blade hidden inside the scabbard: the near hand rests on the hilt, which has a THICK bright brass crossguard bar (as wide as his hand is long and clearly thicker than a finger) and a short dark grip with a round pommel pointing forward and up above the fist; the dark brown scabbard trails back and down behind his legs to about knee level;\n- a BROAD brown leather strap (#5e3f27), about as wide as two fingers, running in a clear straight diagonal from the near shoulder across the chest down to the small brown satchel (#7a5534) at his back hip;\n- a wide dark brown belt (#4a3424) with a small buckle around the waist;\n- the near arm inside the coat sleeve, the elbow slightly bent, a pale cuff at the wrist;\n- a thick red thread (#c8323c) wound twice around the near wrist just above the fist; it is the only red on him;\n- dark trousers (#3f3a33), pale cloth leg wraps (#a99a78) on both shins, and both dark brown boots (#3a2a20), slightly staggered;\n- a thin warm pale rim light on the top of the hair and the shoulders.\nUse the second image only for the shading quality. Do not copy its costume or pose: no red head ribbon, no red sash, no baggy trousers, no armour, no other red.\nLit only from directly above: lit top planes on the hair, shoulders and upper coat, a darker grey-green coat shadow on the undersides and inside the hem.\nPlain flat solid magenta background (#FF00FF) everywhere outside the figure. No ground, no cast shadow, no floor line, no text, no border.",
+ "prompt_file": {
+  "path": "game/art/trial/hero-kiem/prompts/r6.prompt.txt",
+  "sha256": "7838e570c2c2f3ed6e1cc28001cc92af313e096bdc2f10faa99f8fcc5beff707"
+ },
+ "raw_output": {
+  "path": "game/art/trial/hero-kiem/raw/r6/r6_s63.png",
+  "sha256": "5c38f3b77c971aa2461b15be19816a1058a464af6f2ddac3939bcb5af745411a",
+  "size": [
+   576,
+   624
+  ]
+ },
+ "scale_chain": "generated at 12 canvas px per logical px; 12x cutout kept; 3x source = block-mode /4; 1x = block-mode /12. Not native 3x art.",
+ "post": [
+  {
+   "step": "cutout 12x (magenta key + edge despill, tools/hk.py)",
+   "out_sha256": "8e60fbfe8295cdd84b428c83a4de8bb1b27d5a31f812ee1daa72351a4558aead"
+  },
+  {
+   "step": "mode integer downscale /12 -> 1x (/4 -> 3x source); binary alpha; islands <4 removed",
+   "islands_removed": []
+  },
+  {
+   "step": "whole-pixel translation in the 128x116 cell",
+   "dx": -1,
+   "dy": -2
+  },
+  {
+   "step": "D-3 palette map (tools/pal.py): nearest ramp colour in Lab (L weight 0.6) over 11 materials x (light, base, dark); thread #C8323C only for saturated red inside the wrist box; silhouette-edge px -> material outline step except top-facing light px (rim kept)",
+   "thread_box": [
+    56,
+    70,
+    70,
+    84
+   ],
+   "thread_px": [
+    [
+     62,
+     77
+    ]
+   ],
+   "red_outside_box_mapped": 0,
+   "edge_to_outline": 124,
+   "top_rim_light_kept": 1,
+   "material_counts": {
+    "hair": 224,
+    "skin": 42,
+    "coat": 78,
+    "tunic": 25,
+    "belt": 5,
+    "strap": 43,
+    "satchel": 13,
+    "trousers": 45,
+    "wraps": 9,
+    "boots": 3,
+    "steel": 42,
+    "thread": 1
+   },
+   "palette": {
+    "hair": {
+     "light": "#5e574c",
+     "base": "#1f1a19",
+     "dark": "#1a1615",
+     "outline": "#1a1615"
+    },
+    "skin": {
+     "light": "#e0b692",
+     "base": "#d9a27c",
+     "dark": "#946e54",
+     "outline": "#624938"
+    },
+    "coat": {
+     "light": "#7d886b",
+     "base": "#4b5f45",
+     "dark": "#33412f",
+     "outline": "#222b1f"
+    },
+    "tunic": {
+     "light": "#a98f6b",
+     "base": "#8a6a45",
+     "dark": "#5e482f",
+     "outline": "#3e301f"
+    },
+    "belt": {
+     "light": "#7c6954",
+     "base": "#4a3424",
+     "dark": "#322318",
+     "outline": "#211710"
+    },
+    "strap": {
+     "light": "#8a7156",
+     "base": "#5e3f27",
+     "dark": "#402b1b",
+     "outline": "#2a1c12"
+    },
+    "satchel": {
+     "light": "#9e805f",
+     "base": "#7a5534",
+     "dark": "#533a23",
+     "outline": "#372617"
+    },
+    "trousers": {
+     "light": "#756e5e",
+     "base": "#3f3a33",
+     "dark": "#2b2723",
+     "outline": "#1c1a17"
+    },
+    "wraps": {
+     "light": "#bfb18f",
+     "base": "#a99a78",
+     "dark": "#736952",
+     "outline": "#4c4536"
+    },
+    "boots": {
+     "light": "#716251",
+     "base": "#3a2a20",
+     "dark": "#271d16",
+     "outline": "#1c140f"
+    },
+    "steel": {
+     "light": "#cacdc4",
+     "base": "#b9c2c4",
+     "dark": "#7e8485",
+     "outline": "#535758"
+    }
+   }
+  },
+  {
+   "step": "D-3 palette map, cluster form (tools/pal2.py): k-means 16 clusters in Lab (seed 0) of the pre-map 1x frame; each cluster (and, where one cluster spans materials, a region rule) assigned a canon material ramp step; contour-line pixels take the outline step of their neighbouring material; silhouette edge -> material outline step (coloured, never black)",
+   "clusters": "game/art/trial/hero-kiem/maps/r6_s63_mode.clusters.json",
+   "clusters_sha256": "46dc77359fbf3ab456c22069fd54b5ac64436b60042e91cdd56063052b616395",
+   "assignment": "game/art/trial/hero-kiem/maps/r6_s63_mode.assign.json",
+   "assignment_sha256": "e5ea435091db357c60241e161dc8bd9b6b78bd4c29e4d7c87b4ddf471efb938b",
+   "edge_to_outline": 41,
+   "palette": {
+    "hair": {
+     "light": "#5e574c",
+     "base": "#1f1a19",
+     "dark": "#1a1615",
+     "outline": "#1a1615"
+    },
+    "skin": {
+     "light": "#e0b692",
+     "base": "#d9a27c",
+     "dark": "#946e54",
+     "outline": "#624938"
+    },
+    "coat": {
+     "light": "#7d886b",
+     "base": "#4b5f45",
+     "dark": "#33412f",
+     "outline": "#222b1f"
+    },
+    "tunic": {
+     "light": "#a98f6b",
+     "base": "#8a6a45",
+     "dark": "#5e482f",
+     "outline": "#3e301f"
+    },
+    "belt": {
+     "light": "#7c6954",
+     "base": "#4a3424",
+     "dark": "#322318",
+     "outline": "#211710"
+    },
+    "strap": {
+     "light": "#8a7156",
+     "base": "#5e3f27",
+     "dark": "#402b1b",
+     "outline": "#2a1c12"
+    },
+    "satchel": {
+     "light": "#9e805f",
+     "base": "#7a5534",
+     "dark": "#533a23",
+     "outline": "#372617"
+    },
+    "trousers": {
+     "light": "#756e5e",
+     "base": "#3f3a33",
+     "dark": "#2b2723",
+     "outline": "#1c1a17"
+    },
+    "wraps": {
+     "light": "#bfb18f",
+     "base": "#a99a78",
+     "dark": "#736952",
+     "outline": "#4c4536"
+    },
+    "boots": {
+     "light": "#716251",
+     "base": "#3a2a20",
+     "dark": "#271d16",
+     "outline": "#1c140f"
+    },
+    "steel": {
+     "light": "#cacdc4",
+     "base": "#b9c2c4",
+     "dark": "#7e8485",
+     "outline": "#535758"
+    }
+   }
+  }
+ ],
+ "key_threshold_note": "HK_KEY_T=30: r6 backgrounds were washed-out lilac (min(R,B)-G 38-58), the default 55 keyed only part of them",
+ "manual_edits": [],
+ "procedural_additions": "none: no pixel was placed, moved, or removed by hand or by code beyond cutout, integer reduction, islands <4 px (none here) and the palette map",
+ "source": {
+  "cut3x": {
+   "path": "game/art/trial/hero-kiem/source/p_idle0.cut3x.png",
+   "sha256": "b61ae0e4171ecc37a42711e5318d8be0e03046396cee2487e88b3cc919cf8953",
+   "size": [
+    384,
+    348
+   ],
+   "note": "cleaned cutout before the palette map"
+  },
+  "cut12x": {
+   "path": "game/art/trial/hero-kiem/source/p_idle0.cut12x.png",
+   "sha256": "8e60fbfe8295cdd84b428c83a4de8bb1b27d5a31f812ee1daa72351a4558aead"
+  },
+  "pre_map_1x": {
+   "path": "game/art/trial/hero-kiem/source/p_idle0.pre-map.png",
+   "sha256": "7d5202dc960343fc1ac242cb9b542d74683b0cf2ae04614f252ae8cbec735b4a"
+  }
+ },
+ "final": {
+  "path": "game/art/trial/hero-kiem/frames/p_idle0.png",
+  "sha256": "27d3a787fc428b13bc151df0672ebd08d8aab3889d12997f22c04bc8e83768cb",
+  "size": [
+   128,
+   116
+  ],
+  "cell": [
+   128,
+   116
+  ],
+  "anchor": [
+   64,
+   100
+  ],
+  "colours": 30
+ },
+ "selfcheck": "game/art/trial/hero-kiem/provenance/p_idle0.selfcheck.json",
+ "date": "2026-12-03",
+ "operator": "cuuvuc-asset-artist (W1-2 step 1, cycle 2)",
+ "rights": "generated locally from project-owned references; model Apache-2.0",
+ "review": "pending (independent review required; not self-approved)"
+}

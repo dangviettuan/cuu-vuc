@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 47,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 512,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 155.16,
+    "created_at": "2026-12-04T00:38:34.734212",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-mg_sweep-top104-k3.png",
+    "image_paths": [
+        "inputs/in-mg_sweep-top104-k3.png",
+        "inputs/in-master-antlers.png",
+        "inputs/in-antlerkey-k3.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Keep the creature in the first image exactly as it is: same pose, same size, same position, same head, body, legs, mane, plates, fungi and colours. Change ONLY the two antlers.\nRedraw the two antlers exactly like the antlers in the third image: the same shape, the same branching, the same size and the same materials, only turned and tilted together with the head as it is in the first image. Use the second image only for materials.\nThe NEAR antler, in front, is alive: twisting mossy brown wood with green leaf clusters and five or more small white five-petal flowers with gold centres. The FAR antler, behind, is dead: bare charcoal-black wood with ash-grey highlights on its upper edges and thin glowing amber cracks, with two narrow faded rust-brown cloth strips hanging from it. Exactly two antlers and two cloth strips. Do not swap the sides. Nothing grows from the back, the tail or the rump.\nThe whole creature, including every antler tip, must fit inside the image.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

@@ -1,0 +1,30 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 101,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 816,
+    "width": 1440,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 155.28,
+    "created_at": "2026-12-04T01:52:43.708259",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/canvas-1440-flat.png",
+    "image_paths": [
+        "inputs/canvas-1440-flat.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Extend the forest scene of the image to the LEFT. The flat dark grey-green area on the left is empty canvas: paint it completely as a continuous continuation of the painted scene on the right, which must stay exactly as it is, in the same place and the same size. Same detailed hand-painted pixel-art style, palette and lighting as the right part: one soft light from far above, misty teal background between the trunks. The giant mossy tree trunk and its buttress roots at the right continue leftward and rise and arch over the path to form a natural gate of roots, with a calm, dim, mossy clearing under the arch. Further left a darker, denser old forest with knotted trunks and roots and some yellowing leaves with dark veins on low branches, dappled spots of light on the ground. A continuous flat bright green grassy walking lane at exactly the same height as on the right, crossing the whole image, with dark ferns and grey stones below it in the foreground. Dark canopy foliage and hanging vines at the top. No people, no animals, no buildings, no lanterns, no shrine, no banners, no cloth, no red flowers, no text, no border, no frame.",
+    "negative_prompt": null
+}

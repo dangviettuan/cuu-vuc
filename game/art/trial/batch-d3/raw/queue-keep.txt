@@ -1,0 +1,6 @@
+keep_low|512|prompts/keepframe.prompt.txt|41 42 43 44|inputs/in-mg_low-top100-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png
+keep_hurt|576|prompts/keepframe.prompt.txt|41 42 43 44|inputs/in-mg_hurt-top78-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png
+keep_bow|448|prompts/keepframe.prompt.txt|41 42 43 44|inputs/in-mg_bow-top121-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png
+keep_sweep|432|prompts/keepframe.prompt.txt|41 42 43 44|inputs/in-mg_sweep-top126-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png
+keep_stun|432|prompts/keepframe.prompt.txt|41 42 43 44|inputs/in-mg_stun-top126-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png
+keep_down|352|prompts/keepframe.prompt.txt|41 42 43 44|inputs/in-mg_down-top153-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png

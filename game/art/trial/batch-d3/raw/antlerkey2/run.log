@@ -1,0 +1,20 @@
+date: 2026-12-03T13:26:31Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_idle0-k3.png inputs/in-master-antlers.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/prompt.txt --width 1200 --height 816 --steps 4 --seed 21 22 23 24 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/antlerkey2_s4_{seed}.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:29<01:28, 29.56s/it] 50%|█████     | 2/4 [01:28<01:34, 47.00s/it] 75%|███████▌  | 3/4 [02:13<00:45, 45.97s/it]100%|██████████| 4/4 [02:59<00:00, 45.82s/it]100%|██████████| 4/4 [02:59<00:00, 44.79s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/antlerkey2_s4_21_seed_21.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/antlerkey2_s4_21_seed_21.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [01:00<03:02, 60.95s/it] 50%|█████     | 2/4 [01:53<01:52, 56.15s/it] 75%|███████▌  | 3/4 [02:46<00:54, 54.57s/it]100%|██████████| 4/4 [03:38<00:00, 53.57s/it]100%|██████████| 4/4 [03:38<00:00, 54.62s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/antlerkey2_s4_22_seed_22.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/antlerkey2_s4_22_seed_22.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:52<02:37, 52.41s/it] 50%|█████     | 2/4 [01:30<01:27, 43.90s/it] 75%|███████▌  | 3/4 [02:07<00:40, 40.60s/it]100%|██████████| 4/4 [02:49<00:00, 41.47s/it]100%|██████████| 4/4 [02:49<00:00, 42.46s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/antlerkey2_s4_23_seed_23.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/antlerkey2_s4_23_seed_23.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [01:05<03:16, 65.65s/it] 50%|█████     | 2/4 [01:47<01:42, 51.46s/it] 75%|███████▌  | 3/4 [02:21<00:43, 43.47s/it]100%|██████████| 4/4 [03:17<00:00, 48.50s/it]100%|██████████| 4/4 [03:17<00:00, 49.34s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/antlerkey2_s4_24_seed_24.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey2/antlerkey2_s4_24_seed_24.png
+Peak MLX memory: 13.67 GB
+elapsed_s: 778

@@ -1,0 +1,184 @@
+{
+ "asset": "mocgiac",
+ "key": "mg_down",
+ "packet": "docs/06-art/production/packets/d3-mocgiac.md (D3-MG r1) @ SC-1",
+ "method": "D2 frame + generated antler edit inside the antler mask",
+ "revision": 1,
+ "notes": "",
+ "seeds_tried": [
+  "keep_down (canvas top 153): 41 crown raised; 42 living antler coral-red; 43 charred antler raised as a whole tree over the body; 44 crown raised, extra strip",
+  "keep_down2 (canvas top 179, prompt: antlers lie low): 45 living antler reddish",
+  "46 chosen",
+  "47 two charred pieces (three antlers)"
+ ],
+ "generation": {
+  "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), revision e7b7dc27",
+  "runner": "mflux 0.24.0 (mflux-generate-flux2-edit)",
+  "quantize": 8,
+  "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_down-top183-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/prompt.txt --width 1200 --height 272 --steps 4 --seed 45 46 47 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/keep_down2_s4_{seed}.png",
+  "conf_sidecar": [
+   "game/art/trial/batch-d3/raw/keep_down2/keep_down2_s4_46_seed_46.metadata.json",
+   "e787fd0a5e69286ce4462ba32516d58516cab541406dbcde7f0ebee42e8837cd"
+  ],
+  "inputs": [
+   {
+    "slot": 1,
+    "path": "game/art/trial/batch-d3/inputs/in-mg_down-top183-k3.png",
+    "sha256": "df6935f627f20e8a5f8ee7b2a8b47fc101ab91da0146ea99c095741ee461ddda",
+    "derived_by": "rows 183..269 NN x3 onto 1200x272 #FF00FF, top pad 11"
+   },
+   {
+    "slot": 2,
+    "path": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+    "sha256": "61fdeef3872653a1ff919b8ea71c6b1dff00a3c1335872901cd5c6e3d7f01343",
+    "derived_by": "alpha>127 over #FF00FF, crop 900x560 at (0,0) (SC-1 §1)"
+   },
+   {
+    "slot": 3,
+    "path": "game/art/trial/batch-d3/inputs/in-antlerkey-k3.png",
+    "sha256": "bf2ae714f7c73885f0fc0cdec97e7700f89b1c7704ba3843a5fbc3819195c7e2",
+    "derived_by": "antler key composite NN x3 on 1200x816 #FF00FF pad 6"
+   }
+  ],
+  "prompt_file": "game/art/trial/batch-d3/raw/keep_down2/prompt.txt",
+  "prompt_file_sha256": "7ddf8a291e32e390d9dfd942843f52fa6242ac91215aa5d430c7840fef4c9235",
+  "negative_prompt": null,
+  "seed": 46,
+  "steps": 4,
+  "guidance": 1.0,
+  "width": 1200,
+  "height": 272,
+  "lora": "none",
+  "generation_time_seconds": 153.66,
+  "created_at": "2026-12-04T00:43:26.756676",
+  "raw_output": "game/art/trial/batch-d3/raw/keep_down2/keep_down2_s4_46_seed_46.png",
+  "raw_output_sha256": "304080e54f5717e8f143a6f718f7a0d63c1576a9658085e44c41f5383a808c9d"
+ },
+ "post": [
+  {
+   "step": "cutout",
+   "tool": "tools/d3lib.py cutout_kx",
+   "what": "chroma key of the #FF00FF family (min(R,B)-G>55, |R-B|<80, max>60; covers the darker vignette), edge despill by mean of clean 8-neighbours (3 passes)"
+  },
+  {
+   "step": "crop+downscale",
+   "tool": "tools/d3lib.py downscale_top",
+   "what": "drop top pad rows, nearest-neighbour /3 (centre sample of each 3x3 block); canvas top = cell row 183; binary alpha (>=128)"
+  },
+  {
+   "step": "islands",
+   "what": "detached opaque components < 4 px removed"
+  },
+  {
+   "step": "antler-mask composite",
+   "tool": "tools/compose.py",
+   "mask_polyline_pack": [
+    [
+     40,
+     250
+    ],
+    [
+     90,
+     244
+    ],
+    [
+     120,
+     236
+    ],
+    [
+     145,
+     233
+    ],
+    [
+     167,
+     237
+    ],
+    [
+     172,
+     205
+    ],
+    [
+     200,
+     200
+    ],
+    [
+     300,
+     196
+    ]
+   ],
+   "what": "pixels strictly above the polyline come from the generated/antler-key layer; all others are the D2 frame bytes"
+  }
+ ],
+ "manual_edits": [],
+ "visual_self_check": "both antlers low on the body; living antler keeps flowers and leaves; charred black, 2 strips",
+ "d2_reference": {
+  "path": "game/art/trial/batch-d2/pack/frames/mg_down.png",
+  "sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef"
+ },
+ "final": {
+  "path": "game/art/trial/batch-d3/frames/mg_down.png",
+  "sha256": "ebadf5c52dff185a5b2fef6ca429f287e123118cfa1c0d46da7ec80cc8fc2df4",
+  "size": [
+   400,
+   270
+  ],
+  "colours": 14341,
+  "bbox_pack": [
+   49,
+   183,
+   320,
+   269
+  ]
+ },
+ "measurements": {
+  "top_row": 183,
+  "height": 87,
+  "bottom_row": 269,
+  "front_tex": 350,
+  "rear_tex": 79,
+  "centroid_tex": 212.2,
+  "opaque_px": 15788,
+  "contacts_269_tex": [
+   [
+    266,
+    270
+   ],
+   [
+    275,
+    276
+   ],
+   [
+    279,
+    279
+   ]
+  ],
+  "ember": 106,
+  "dark": 652,
+  "reserved_within24": 0,
+  "sat_red_px": 105,
+  "colours": 14341,
+  "row0_opaque": false,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "hooves_tex": [
+   [
+    79,
+    331,
+    269
+   ],
+   [
+    341,
+    350,
+    247
+   ]
+  ],
+  "iou_vs_idle0": 0.208,
+  "changed_px_vs_d2": 4399
+ },
+ "date": "2026-12-03",
+ "operator": "cuuvuc-asset-artist (Claude, W1-1)",
+ "rights": "generated locally from project-owned references; model Apache-2.0",
+ "review": "pending (independent critic); not self-approved"
+}

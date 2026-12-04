@@ -1,0 +1,30 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 101,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 816,
+    "width": 1440,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 148.19,
+    "created_at": "2026-12-04T02:02:21.963189",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/canvas-1440-flat.png",
+    "image_paths": [
+        "inputs/canvas-1440-flat.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. The left part of the image, a flat empty dark grey-green area covering about the left sixty percent, is unpainted canvas. Paint a new forest scene only inside that empty area, so that it continues the painted forest on the right seamlessly, with no visible edge. Keep the painted right part exactly as it is: the same pixels, position, size and colours; do not move, redraw, add or remove anything there, keep its stone lantern, carved stone disc, red cloth strips and red flowers exactly where they are.\nIn the new left part, in the same detailed hand-painted pixel-art style, palette and lighting: the giant mossy tree trunk and its buttress roots that touch the left edge of the painted part continue leftward, and its outer roots rise and arch over the path like a natural gate, with a calm, dim, mossy clearing beneath the arch. Further left, a darker, denser old forest of knotted trunks and roots, with a few yellowing leaves with dark veins on low branches, dappled light spots on the ground, misty teal haze between far trunks. One soft light from far above. Dark canopy foliage and hanging vines along the top. The bright flat green grass walking lane continues at exactly the same height across the whole width, with only moss, grass and small flat stones on it, and dark ferns and grey stones below it in the foreground.\nThe new part contains no people, no animals, no buildings, no lanterns, no shrine, no banners, no cloth, no red flowers, no text and no border.",
+    "negative_prompt": null
+}

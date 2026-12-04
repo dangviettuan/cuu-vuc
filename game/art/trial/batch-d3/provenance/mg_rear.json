@@ -1,0 +1,141 @@
+{
+ "asset": "mocgiac",
+ "key": "mg_rear",
+ "packet": "docs/06-art/production/packets/d3-mocgiac.md (D3-MG r1) @ SC-1",
+ "method": "full repaint (generated), whole-pixel translation only",
+ "revision": 1,
+ "notes": "attempt 1",
+ "seeds_tried": [
+  "51 forehoof near ground (row 265)",
+  "52 forehoof lifted only 24 px",
+  "53 chosen",
+  "54 three cloth strips"
+ ],
+ "generation": {
+  "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), revision e7b7dc27",
+  "runner": "mflux 0.24.0 (mflux-generate-flux2-edit)",
+  "quantize": 8,
+  "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_rear-top73-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/rear_a1/prompt.txt --width 1200 --height 592 --steps 4 --seed 51 52 53 54 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/rear_a1/rear_a1_s4_{seed}.png",
+  "conf_sidecar": [
+   "game/art/trial/batch-d3/raw/rear_a1/rear_a1_s4_53_seed_53.metadata.json",
+   "5e00a6f2066889a7260ad7188402382b520bbb79e2a46619d1734a1a433f1811"
+  ],
+  "inputs": [
+   {
+    "slot": 1,
+    "path": "game/art/trial/batch-d3/inputs/in-mg_rear-top73-k3.png",
+    "sha256": "2a2545a52eb62a5e020804e9a05d8e128a2ba376d748ff239c559ee6b6000231",
+    "derived_by": "rows 73..269 NN x3 onto 1200x592 #FF00FF, top pad 1"
+   },
+   {
+    "slot": 2,
+    "path": "game/art/trial/batch-d3/inputs/in-master.png",
+    "sha256": "631119c1b021386208e6339ba95ca6eed0327987020dc4fe74443de6007551de",
+    "derived_by": "alpha>127 over #FF00FF"
+   },
+   {
+    "slot": 3,
+    "path": "game/art/trial/batch-d3/inputs/in-antlerkey-k3.png",
+    "sha256": "bf2ae714f7c73885f0fc0cdec97e7700f89b1c7704ba3843a5fbc3819195c7e2",
+    "derived_by": "antler key composite NN x3 on 1200x816 #FF00FF pad 6"
+   }
+  ],
+  "prompt_file": "game/art/trial/batch-d3/raw/rear_a1/prompt.txt",
+  "prompt_file_sha256": "0c1837fb6cd484f327a916b500a8705a67351e8ed43143b5f92b9f94ca236881",
+  "negative_prompt": null,
+  "seed": 53,
+  "steps": 4,
+  "guidance": 1.0,
+  "width": 1200,
+  "height": 592,
+  "lora": "none",
+  "generation_time_seconds": 210.16,
+  "created_at": "2026-12-03T22:20:32.841483",
+  "raw_output": "game/art/trial/batch-d3/raw/rear_a1/rear_a1_s4_53_seed_53.png",
+  "raw_output_sha256": "f53f96508440addb3e1d4ba0efdbdf75b38ed54ee3844e09397e5de9a269c0c6"
+ },
+ "post": [
+  {
+   "step": "cutout",
+   "tool": "tools/d3lib.py cutout_kx",
+   "what": "chroma key of the #FF00FF family (min(R,B)-G>55, |R-B|<80, max>60; covers the darker vignette), edge despill by mean of clean 8-neighbours (3 passes)"
+  },
+  {
+   "step": "crop+downscale",
+   "tool": "tools/d3lib.py downscale_top",
+   "what": "drop top pad rows, nearest-neighbour /3 (centre sample of each 3x3 block); canvas top = cell row 73; binary alpha (>=128)"
+  },
+  {
+   "step": "islands",
+   "what": "detached opaque components < 4 px removed"
+  },
+  {
+   "step": "translate",
+   "what": "whole-pixel translation [0, 1]"
+  }
+ ],
+ "manual_edits": [],
+ "visual_self_check": "repaint: forelegs folded and lifted, hinds planted, head upright (not tilted back as the brief asks); charred antler large and black with amber cracks, 2 strips; body leaner and crisper than D2 (style mismatch with the keep-frames); a few tips touch the canvas top (row 73)",
+ "d2_reference": {
+  "path": "game/art/trial/batch-d2/pack/frames/mg_rear.png",
+  "sha256": "6bfd5e16f306f67725ee8eca26b13101799cb79121d70117e6238c5c80da8c5f"
+ },
+ "final": {
+  "path": "game/art/trial/batch-d3/frames/mg_rear.png",
+  "sha256": "6454ca7679ffa47b1dabf661bedf590b1ef1e769489aa18d2b7842ffa5f6d67c",
+  "size": [
+   400,
+   270
+  ],
+  "colours": 12169,
+  "bbox_pack": [
+   123,
+   74,
+   296,
+   269
+  ]
+ },
+ "measurements": {
+  "top_row": 74,
+  "height": 196,
+  "bottom_row": 269,
+  "front_tex": 276,
+  "rear_tex": 103,
+  "centroid_tex": 177.9,
+  "opaque_px": 12717,
+  "contacts_269_tex": [
+   [
+    133,
+    148
+   ]
+  ],
+  "ember": 129,
+  "dark": 1385,
+  "reserved_within24": 0,
+  "sat_red_px": 107,
+  "colours": 12169,
+  "row0_opaque": false,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "hooves_tex": [
+   [
+    126,
+    148,
+    269
+   ],
+   [
+    160,
+    194,
+    265
+   ]
+  ],
+  "iou_vs_idle0": 0.382,
+  "changed_px_vs_d2": 19790
+ },
+ "date": "2026-12-03",
+ "operator": "cuuvuc-asset-artist (Claude, W1-1)",
+ "rights": "generated locally from project-owned references; model Apache-2.0",
+ "review": "pending (independent critic); not self-approved"
+}

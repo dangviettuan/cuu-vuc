@@ -1,0 +1,16 @@
+{
+ "r1_s101": "rejected: E1 context redrawn and shifted (1440-wide reference downscaled by mflux to 1360x768, ~1% scale drift); lantern deleted; red lilies added deep in approach; seam 19 bands > 32",
+ "r1_s202": "rejected: same registration drift; lane recedes in perspective; red lily in approach; seam 24 bands > 32",
+ "r1_s303": "rejected: same registration drift; perspective path; seam 26 bands > 32",
+ "r2_s101": "rejected: registration drift (1440 canvas); red lilies at approach cols ~800-900; seam 22 bands > 32",
+ "r2_s202": "rejected: registration drift (1440 canvas); loop stopped after this seed when the cause was found",
+ "r3_s101": "rejected: duplicated stone lantern and red banner in approach (E1 landmarks), red flowers from col 767; seam 12 bands > 32",
+ "r3_s202": "CHOSEN: side-view lane, root arch, darker Rung Sau edge with yellowing leaves, no duplicated landmark; seam after whole-plate colour match: band-mean 9.56, max 30.54, 0 bands > 32. Known defects listed in provenance/plate.json",
+ "r3_s303": "rejected: lane recedes as a clearing (not side view); seam 3 bands > 32 (max 83.7)",
+ "r4_s101": "rejected: 24-column E1 strip context was overpainted (model ignored it); seam 58 bands > 32; red at col 79. Narrow-context method dropped",
+ "r4_s202": "rejected: kept the 24-col strip and scores band-mean 9.3 (max 46.1, 1 band > 32), but structurally discontinuous: a different trunk ends in a hard vertical edge at the strip, and the rendering is flatter/cartoonier than E1. Shows the colour metric alone is not sufficient",
+ "r5_s404": "rejected: lane recedes into a clearing, big root crosses the lane; seam 3 bands > 32 (max 43.3)",
+ "r5_s505": "rejected: receding clearing; seam 7 bands > 32 (max 123.4)",
+ "r5_s606": "rejected: duplicated stone lantern, banner and lilies in approach; seam 4 bands > 32",
+ "r5_s707": "rejected: root on the lane at left; seam 7 bands > 32 (max 56.0)"
+}

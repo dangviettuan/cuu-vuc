@@ -1,0 +1,108 @@
+{
+  "id": "batch-d3",
+  "status": "candidate only; not production; pending independent review",
+  "contract": {
+    "cell": [
+      400,
+      270
+    ],
+    "feet": "y=269",
+    "facing": "right after one lossless flip",
+    "hurtbox": [
+      107,
+      170,
+      150,
+      100
+    ],
+    "rule": "all 16 or fallback"
+  },
+  "atlases": [
+    "mocgiac-batch-d3"
+  ],
+  "backdrops": [],
+  "requireAll": true,
+  "frames": {
+    "mg_idle0": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_idle0",
+      "kind": "D2 frame + generated antler edit, masked composite (candidate)"
+    },
+    "mg_idle1": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_idle1",
+      "kind": "D2 frame + generated antler-key layer, rigid translation (candidate)"
+    },
+    "mg_walk0": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_walk0",
+      "kind": "D2 frame + generated antler-key layer, rigid translation (candidate)"
+    },
+    "mg_walk1": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_walk1",
+      "kind": "D2 frame + generated antler-key layer, rigid translation (candidate)"
+    },
+    "mg_walk2": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_walk2",
+      "kind": "D2 frame + generated antler-key layer, rigid translation (candidate)"
+    },
+    "mg_walk3": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_walk3",
+      "kind": "D2 frame + generated antler-key layer, rigid translation (candidate)"
+    },
+    "mg_low": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_low",
+      "kind": "D2 frame + generated antler edit, masked composite (candidate)"
+    },
+    "mg_sweep": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_sweep",
+      "kind": "D2 frame + generated antler edit, masked composite (candidate)"
+    },
+    "mg_rear": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_rear",
+      "kind": "generated repaint, FLUX.2 klein 4B (candidate)"
+    },
+    "mg_stomp": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_stomp",
+      "kind": "generated repaint, FLUX.2 klein 4B (candidate) - FAILED producer self-check"
+    },
+    "mg_charge": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_charge",
+      "kind": "generated repaint, FLUX.2 klein 4B (candidate) - FAILED producer self-check"
+    },
+    "mg_bleed": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_bleed",
+      "kind": "generated repaint, FLUX.2 klein 4B (candidate)"
+    },
+    "mg_bow": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_bow",
+      "kind": "D2 frame + generated antler edit, masked composite (candidate)"
+    },
+    "mg_hurt": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_hurt",
+      "kind": "D2 frame + generated antler edit, masked composite (candidate)"
+    },
+    "mg_stun": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_stun",
+      "kind": "D2 frame + generated antler edit, masked composite (candidate)"
+    },
+    "mg_down": {
+      "atlas": "mocgiac-batch-d3",
+      "frame": "mg_down",
+      "kind": "D2 frame + generated antler edit, masked composite (candidate)"
+    }
+  },
+  "mirror": true,
+  "mirrorNote": "Source left-facing; mirror once at load, same as Batch D and D2."
+}

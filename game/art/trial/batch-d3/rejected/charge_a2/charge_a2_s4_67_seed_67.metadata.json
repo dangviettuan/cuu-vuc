@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 67,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 448,
+    "width": 720,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 153.23,
+    "created_at": "2026-12-04T00:13:57.997330",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-mg_charge-box121-x100-k3.png",
+    "image_paths": [
+        "inputs/in-mg_charge-box121-x100-k3.png",
+        "inputs/in-master.png",
+        "inputs/in-antlerkey-k3.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Redraw the creature as a short, compact, bunched galloping charge toward the left that fits ENTIRELY inside the image: the antler tips, the muzzle, all four legs and the tail are all inside the frame, nothing is cut off at any edge. Keep the same size of creature as the first image; make the pose shorter, not the creature smaller.\nIt must be exactly the same creature as in the second image: same wolfish deer head, amber eyes, pale grey-cream mane, bark-grain hide, old-moss blanket with small white flowers, tan shelf fungi, grey stone shoulder plate with the glowing cream-gold spiral rune, smaller stone haunch plate, grey stone cloven hooves, tufted tail.\nExactly two antlers, drawn like the antlers in the third image. The NEAR antler is alive: mossy wood with green leaves and small white five-petal flowers. The FAR antler is dead: bare charcoal-black wood with thin amber cracks and exactly two narrow faded rust-brown cloth strips. One living green flowering antler and one dead black antler, never two of the same kind.\nPose: a gathered gallop. The back is rounded and short. Both hind legs are swung far forward UNDER the belly, hooves close behind the front legs, driving. One front hoof is planted on the ground under the head; the other front leg is lifted. The head is held low and forward at chest height, and the antler crown is lowered forward like a battering ram. Exactly four legs and one tail.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

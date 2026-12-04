@@ -1,0 +1,20 @@
+date: 2026-12-03T18:11:35Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-d3rear-top95-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/prompt.txt --width 1200 --height 528 --steps 4 --seed 101 102 103 104 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_{seed}.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:25<01:15, 25.05s/it] 50%|█████     | 2/4 [01:16<01:20, 40.50s/it] 75%|███████▌  | 3/4 [02:02<00:43, 43.16s/it]100%|██████████| 4/4 [02:50<00:00, 44.83s/it]100%|██████████| 4/4 [02:50<00:00, 42.52s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_101_seed_101.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_101_seed_101.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:39<01:58, 39.51s/it] 50%|█████     | 2/4 [01:32<01:35, 47.64s/it] 75%|███████▌  | 3/4 [02:15<00:45, 45.59s/it]100%|██████████| 4/4 [03:04<00:00, 46.88s/it]100%|██████████| 4/4 [03:04<00:00, 46.22s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_102_seed_102.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_102_seed_102.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:48<02:24, 48.09s/it] 50%|█████     | 2/4 [01:53<01:56, 58.38s/it] 75%|███████▌  | 3/4 [02:55<01:00, 60.15s/it]100%|██████████| 4/4 [03:45<00:00, 56.15s/it]100%|██████████| 4/4 [03:45<00:00, 56.49s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_103_seed_103.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_103_seed_103.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:36<01:49, 36.38s/it] 50%|█████     | 2/4 [01:21<01:22, 41.29s/it] 75%|███████▌  | 3/4 [02:04<00:42, 42.41s/it]100%|██████████| 4/4 [02:49<00:00, 43.36s/it]100%|██████████| 4/4 [02:49<00:00, 42.42s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_104_seed_104.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_104_seed_104.png
+Peak MLX memory: 14.40 GB
+elapsed_s: 760
