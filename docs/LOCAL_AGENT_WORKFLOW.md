@@ -9,23 +9,23 @@ Goal: keep Codex signed in with ChatGPT as the lead, and use Ollama models as in
 $env:OLLAMA_VULKAN = "1"
 $env:OLLAMA_IGPU_ENABLE = "1"
 $env:OLLAMA_NUM_PARALLEL = "1"
-$env:OLLAMA_CONTEXT_LENGTH = "8192"
+$env:OLLAMA_CONTEXT_LENGTH = "16384"
 ollama serve
 ```
 Open another PowerShell and pull `gpt-oss:20b` and/or `mimo-v2.6`. Later try `qwen3-coder:30b` or `qwen3.8:27b` when memory allows. Use `ollama ps` to verify where inference runs and the loaded context. Set context conservatively and increase only after measuring. Do not expose unauthenticated Ollama to the internet.
 3. In WSL: `curl -fsS http://127.0.0.1:11434/api/tags`. If loopback fails, use WSL mirrored networking (supported Windows 11/WSL versions) or run both clients natively on Windows; do not disable security protections just to connect. After changing WSL configuration, restart WSL when safe. Never use a cloud-tag model.
-4. From a clean project worktree, smoke test in WSL:
+4. Use an isolated Codex home. Keep it free of lead MCP, skills, and hosted credentials. A folder named `codex-local-worker/` or `.codex-local-worker/` in the repo is Git-ignored. Alternatively use `~/.codex-local-worker`; to reuse a home from another worktree, export `LOCAL_WORKER_CODEX_HOME` with its absolute path before starting the lead. From a clean project worktree, smoke test in WSL:
 ```bash
-codex exec --oss --local-provider ollama -m gpt-oss:20b --sandbox read-only "Read README.md and tell me the game engine. Do not edit."
+LOCAL_WORKER_SANDBOX=read-only bash tools/local-worker.sh gpt-oss:20b "Read README.md and tell me the game engine. Do not edit."
 ```
-If this fails, check Codex/Ollama CLI versions, local model availability, endpoint access and model API/tool compatibility. The OSS flag is supported, but each model's tool behavior must be validated on the installed versions. An alternative worker harness is OpenCode with a discovered Ollama model (e.g. `opencode run --model ollama/mimo-v2.6 "Read README.md and report the game engine"`); before using it for edits, isolate the workspace and configure tool permissions, avoiding blanket auto-approval.
+If this fails, check Codex/Ollama CLI versions, local model availability, endpoint access and model API/tool compatibility. The runner points explicitly to the local Ollama Responses API, uses 16K context, low reasoning and disabled web search. Set LOCAL_WORKER_CONTEXT only if Ollama is configured with sufficient context. If the request unexpectedly contains many tokens, check that the isolated home does not inherit lead MCP or skills. The OSS flag is supported, but each model's tool behavior must be validated on the installed versions. An alternative worker harness is OpenCode with a discovered Ollama model (e.g. `opencode run --model ollama/mimo-v2.6 "Read README.md and report the game engine"`); before using it for edits, isolate the workspace and configure tool permissions, avoiding blanket auto-approval.
 
 ## Lead workflow
 Start ordinary `codex` in the repository (without --oss) and ask it to follow AGENTS.md. It calls the script via its shell. Local loopback or nested execution may require an ordinary approval in the parent sandbox; never use --yolo to bypass this. If the lead is hosted-only, it cannot see the laptop's localhost; use the local CLI.
 
 Use an isolated clean worktree with dependencies installed, or a clean dedicated task branch. One task at a time. Example:
 ```bash
-bash tools/local-worker.sh gpt-oss:20b 'Goal: identify the existing playtest entrypoints and propose one bounded test task. Allowed changes: none. Read README.md and game/playtest only. Return observations and exact paths.'
+LOCAL_WORKER_SANDBOX=read-only bash tools/local-worker.sh gpt-oss:20b 'Goal: identify the existing playtest entrypoints and propose one bounded test task. Allowed changes: none. Read README.md and game/playtest only. Return observations and exact paths.'
 ```
 For a pure read-only worker use `LOCAL_WORKER_SANDBOX=read-only` before invoking the script. For an edit task specify the permitted files, acceptance checks, and no unrelated changes. The runner times out after 25m by default and prohibits concurrent local runs through a lock. It does not commit or merge, nor verify that the model followed its instructions; the lead must inspect the actual diff and test results.
 
