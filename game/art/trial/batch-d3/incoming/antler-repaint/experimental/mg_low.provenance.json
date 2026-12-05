@@ -1,0 +1,32 @@
+{
+  "output_sha256": "e8a36a4243d2e0385fb0276a0b64553b73112f8f566b1873f6a5435e81820623",
+  "status": "experimental_only_not_accepted",
+  "raw_input": "game/art/trial/batch-d3/incoming/antler-repaint/inputs/mg_low_antler_candidate.png",
+  "raw_input_sha256": "954f105af3a76890a1ee31b5bf889325c015a8990b94881aec4728722a565de9",
+  "raw_origin": "ChatGPT hosted image generation",
+  "model_revision": null,
+  "seed": null,
+  "license": "not recorded; confirmation required",
+  "d2_pose": "game/art/trial/batch-d2/pack/frames/mg_low.png",
+  "d2_pose_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+  "mask": "game/art/trial/batch-d3/incoming/masks/mg_low.mask.png",
+  "mask_sha256": "321d00051bb65445ff81feb46e6a04358882b49fdd1a6bf1e53f6a1e08d93eb1",
+  "registration": {
+    "method": "uniform nearest-neighbor resize to 400x270; integer translation minimizing binary alpha XOR outside verified mask; search dx/dy -24..24",
+    "dx": -1,
+    "dy": 1,
+    "outside_mask_alpha_xor": 1016,
+    "outside_mask_alpha_iou": 0.9412,
+    "next_best": {
+      "xor": 1028,
+      "dx": 0,
+      "dy": 1
+    },
+    "opaque_pixels_clipped_by_translation": 0
+  },
+  "normalization": "uniform nearest-neighbor resize 1526x1030 to 400x270; whole-pixel translation; alpha threshold >=128 then binary; transparent RGB zero",
+  "composite": "candidate RGBA replaces D2 only where mask alpha is 255",
+  "outside_mask_changed_pixels": 0,
+  "inside_mask_changed_pixels": 5784,
+  "visual_status": "unreviewed; experimental candidate differs from locked antler key and requires art review"
+}

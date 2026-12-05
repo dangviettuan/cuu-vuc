@@ -1,0 +1,32 @@
+{
+  "output_sha256": "d5eb4a27ffd533f4dce7213fb83a66085f905c451cafc75cca926c22610f4332",
+  "status": "experimental_only_not_accepted",
+  "raw_input": "game/art/trial/batch-d3/incoming/antler-repaint/inputs/mg_stun_antler_candidate.png",
+  "raw_input_sha256": "ca240d2afa759beaec505b409b335982c9842efceda1d9496d95e404f8e83570",
+  "raw_origin": "ChatGPT hosted image generation",
+  "model_revision": null,
+  "seed": null,
+  "license": "not recorded; confirmation required",
+  "d2_pose": "game/art/trial/batch-d2/pack/frames/mg_stun.png",
+  "d2_pose_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
+  "mask": "game/art/trial/batch-d3/incoming/masks/mg_stun.mask.png",
+  "mask_sha256": "36392545ddb99fbf8b4fa4d55170231f6ddb16763a3e27095a999c16e93ac568",
+  "registration": {
+    "method": "uniform nearest-neighbor resize to 400x270; integer translation minimizing binary alpha XOR outside verified mask; search dx/dy -24..24",
+    "dx": 0,
+    "dy": 1,
+    "outside_mask_alpha_xor": 400,
+    "outside_mask_alpha_iou": 0.9733,
+    "next_best": {
+      "xor": 569,
+      "dx": -1,
+      "dy": 1
+    },
+    "opaque_pixels_clipped_by_translation": 0
+  },
+  "normalization": "uniform nearest-neighbor resize 1526x1030 to 400x270; whole-pixel translation; alpha threshold >=128 then binary; transparent RGB zero",
+  "composite": "candidate RGBA replaces D2 only where mask alpha is 255",
+  "outside_mask_changed_pixels": 0,
+  "inside_mask_changed_pixels": 5467,
+  "visual_status": "unreviewed; experimental candidate differs from locked antler key and requires art review"
+}

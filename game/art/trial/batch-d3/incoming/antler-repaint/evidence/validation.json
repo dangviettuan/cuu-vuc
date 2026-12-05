@@ -1,0 +1,172 @@
+{
+  "frames_dir": "game/art/trial/batch-d3/incoming/antler-repaint/experimental",
+  "required_keys": [
+    "mg_idle0",
+    "mg_idle1",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3",
+    "mg_low",
+    "mg_sweep",
+    "mg_rear",
+    "mg_stomp",
+    "mg_charge",
+    "mg_bleed",
+    "mg_bow",
+    "mg_hurt",
+    "mg_stun",
+    "mg_down"
+  ],
+  "missing_keys": [
+    "mg_bleed",
+    "mg_charge",
+    "mg_hurt",
+    "mg_idle0",
+    "mg_idle1",
+    "mg_rear",
+    "mg_stomp",
+    "mg_sweep",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3"
+  ],
+  "unexpected_keys": [],
+  "frames": {
+    "mg_bow": {
+      "path": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_bow.png",
+      "sha256": "0ec30e6ad552add298fadb5168d928a96a15134707f28a4aabafbe44f17c6af9",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        58,
+        112,
+        307,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 3,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_down": {
+      "path": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_down.png",
+      "sha256": "819699adedbdd016290fb5c699db46054e0360afbfe0e16bec6bc3255962bd9a",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        47,
+        177,
+        320,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 0,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_low": {
+      "path": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_low.png",
+      "sha256": "e8a36a4243d2e0385fb0276a0b64553b73112f8f566b1873f6a5435e81820623",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        61,
+        102,
+        317,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 1,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_stun": {
+      "path": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_stun.png",
+      "sha256": "d5eb4a27ffd533f4dce7213fb83a66085f905c451cafc75cca926c22610f4332",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        58,
+        119,
+        317,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 0,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    }
+  },
+  "mask_preservation": {
+    "mg_bow": {
+      "failures": []
+    },
+    "mg_down": {
+      "failures": []
+    },
+    "mg_low": {
+      "failures": []
+    },
+    "mg_stun": {
+      "failures": []
+    }
+  },
+  "provenance": {
+    "mg_bow": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_bow.provenance.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "0ec30e6ad552add298fadb5168d928a96a15134707f28a4aabafbe44f17c6af9",
+      "actual_sha256": "0ec30e6ad552add298fadb5168d928a96a15134707f28a4aabafbe44f17c6af9"
+    },
+    "mg_down": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_down.provenance.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "819699adedbdd016290fb5c699db46054e0360afbfe0e16bec6bc3255962bd9a",
+      "actual_sha256": "819699adedbdd016290fb5c699db46054e0360afbfe0e16bec6bc3255962bd9a"
+    },
+    "mg_low": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_low.provenance.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "e8a36a4243d2e0385fb0276a0b64553b73112f8f566b1873f6a5435e81820623",
+      "actual_sha256": "e8a36a4243d2e0385fb0276a0b64553b73112f8f566b1873f6a5435e81820623"
+    },
+    "mg_stun": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_stun.provenance.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "d5eb4a27ffd533f4dce7213fb83a66085f905c451cafc75cca926c22610f4332",
+      "actual_sha256": "d5eb4a27ffd533f4dce7213fb83a66085f905c451cafc75cca926c22610f4332"
+    }
+  },
+  "mechanical_failures": [],
+  "blockers": [
+    "mg_bow: confirm source origin/model/license/input provenance",
+    "mg_down: confirm source origin/model/license/input provenance",
+    "mg_low: confirm source origin/model/license/input provenance",
+    "mg_stun: confirm source origin/model/license/input provenance"
+  ],
+  "visual_review_required": [
+    "silhouette/anatomy",
+    "antler topology and side assignment",
+    "pose readability",
+    "rear-to-stomp continuity"
+  ],
+  "overall": "BLOCKED"
+}
