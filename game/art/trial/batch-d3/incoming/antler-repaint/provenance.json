@@ -1,0 +1,66 @@
+{
+  "mg_bow": {
+    "raw_file": "inputs/mg_bow_antler_candidate.png",
+    "sha256": "88499e9c5215f7fa5e61bfeaa99d81d2d80bf52025b64270ab5df276f036ddc5",
+    "size": [
+      1526,
+      1030
+    ],
+    "mode": "RGBA",
+    "d2_pose_sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0",
+    "c2_key_sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480",
+    "origin": "ChatGPT hosted image generation",
+    "date": "2026-12-05",
+    "seed": null,
+    "model_revision": null,
+    "status": "unregistered raw art candidate; not accepted"
+  },
+  "mg_down": {
+    "raw_file": "inputs/mg_down_antler_candidate.png",
+    "sha256": "727d42b7539473a9397275d0270da101b9e4dd47a4af51a6d4e9d9c742568b52",
+    "size": [
+      1526,
+      1030
+    ],
+    "mode": "RGBA",
+    "d2_pose_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
+    "c2_key_sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480",
+    "origin": "ChatGPT hosted image generation",
+    "date": "2026-12-05",
+    "seed": null,
+    "model_revision": null,
+    "status": "unregistered raw art candidate; not accepted"
+  },
+  "mg_low": {
+    "raw_file": "inputs/mg_low_antler_candidate.png",
+    "sha256": "954f105af3a76890a1ee31b5bf889325c015a8990b94881aec4728722a565de9",
+    "size": [
+      1526,
+      1030
+    ],
+    "mode": "RGBA",
+    "d2_pose_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+    "c2_key_sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480",
+    "origin": "ChatGPT hosted image generation",
+    "date": "2026-12-05",
+    "seed": null,
+    "model_revision": null,
+    "status": "unregistered raw art candidate; not accepted"
+  },
+  "mg_stun": {
+    "raw_file": "inputs/mg_stun_antler_candidate.png",
+    "sha256": "ca240d2afa759beaec505b409b335982c9842efceda1d9496d95e404f8e83570",
+    "size": [
+      1526,
+      1030
+    ],
+    "mode": "RGBA",
+    "d2_pose_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
+    "c2_key_sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480",
+    "origin": "ChatGPT hosted image generation",
+    "date": "2026-12-05",
+    "seed": null,
+    "model_revision": null,
+    "status": "unregistered raw art candidate; not accepted"
+  }
+}
