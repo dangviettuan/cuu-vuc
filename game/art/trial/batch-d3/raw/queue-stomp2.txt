@@ -1,0 +1,1 @@
+stomp_a2|528|prompts/stomp2.prompt.txt|85 86 87 88|inputs/in-d3rear-box95-x64-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png|1008

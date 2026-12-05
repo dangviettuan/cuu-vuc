@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 78,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 560,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 220.81,
+    "created_at": "2026-12-04T00:31:12.264072",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-mg_bleed-top84-k3.png",
+    "image_paths": [
+        "inputs/in-mg_bleed-top84-k3.png",
+        "inputs/in-master.png",
+        "inputs/in-antlerkey-k3.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. The creature is wounded from inside: its black veins burst open. Keep its size, keep it facing left, keep all four hooves on the same ground row.\nIt must be exactly the same creature as in the second image: same wolfish deer head, amber eyes, pale grey-cream mane, brown bark-grain hide, the thick old-moss blanket on the back with small white flowers, tan shelf fungi, grey stone shoulder plate with the glowing cream-gold spiral rune, smaller stone haunch plate, grey stone cloven hooves, tufted tail. Keep the same brown and moss-green colours as the first image. Do not add, remove, resize or restyle any part.\nExactly two antlers, drawn like the third image: the NEAR antler alive, mossy wood with green leaves and small white five-petal flowers; the FAR antler dead, bare charcoal-black wood with thin amber cracks and exactly two narrow faded rust-brown cloth strips.\nChange the pose: braced and convulsing in pain, all four legs planted and splayed a little wider, the back arched and hunched upward, the head dropped low and twisted, mouth open.\nThe hide is split by wide open cracks across the neck, shoulder, flank, haunch and legs. The cracks are filled with black tar-like sap, and their edges glow with golden amber and orange heat, as if burned from inside; the glow is amber-gold and orange, never red or pink. Thick black sap bursts out of the cracks in at least six short jets and drips that stay attached to the body; no loose drops in the air. The spiral rune on the shoulder plate stays visible. Exactly four legs and one tail.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

@@ -1,0 +1,7 @@
+Edit the first image. Keep the creature in the first image exactly as it is: same pose, same size, same position, same head, body, legs, mane, plates, fungi and colours. Change ONLY the two antlers, and keep them the SAME SIZE and in the SAME PLACE as the antlers in the first image: small, low and wide, no taller and no longer than they are now. The whole creature, including every antler tip, must fit inside the image, below its top edge.
+Use the second image only for the antlers' materials and branching style.
+The NEAR antler, in front, rises up and forward over the face: alive, twisting mossy brown wood with green leaf clusters and five or more small white five-petal flowers with gold centres.
+The FAR antler, behind, sweeps back over the shoulders toward the tail and forks upward into five bare branching tines: dead, charcoal-black wood with ash-grey highlights on its upper edges and thin glowing amber cracks. It is thick and clearly visible, about as large as the living antler, not a thin twig. Two narrow faded rust-brown cloth strips hang from its lower beam; they are thin and do not cover the antler.
+Do not swap the sides. Do not add or remove antlers.
+Detailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.
+Plain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.

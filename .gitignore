@@ -1,0 +1,3 @@
+# Local-only Codex worker state (never version sessions or credentials)
+/codex-local-worker/
+/.codex-local-worker/

@@ -1,0 +1,78 @@
+{
+  "source_commit": "81f6ca537515ac2e5dfe3637c68ecb6cb4bc267f",
+  "canvas": [
+    400,
+    270
+  ],
+  "masks": {
+    "mg_low": {
+      "source": "game/art/trial/batch-d2/pack/frames/mg_low.png",
+      "source_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+      "mask": "game/art/trial/batch-d3/incoming/masks/mg_low.mask.png",
+      "mask_sha256": "321d00051bb65445ff81feb46e6a04358882b49fdd1a6bf1e53f6a1e08d93eb1",
+      "editable_pixels": 12565,
+      "checks": {
+        "mask_sha256_matches_manifest": true,
+        "d2_source_sha256_matches_manifest": true,
+        "canvas_400x270": true,
+        "binary_alpha": true,
+        "editable_count_matches_manifest": true,
+        "matches_declared_polygon": true,
+        "import_copy_sha256_matches": true
+      },
+      "pass": true
+    },
+    "mg_bow": {
+      "source": "game/art/trial/batch-d2/pack/frames/mg_bow.png",
+      "source_sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0",
+      "mask": "game/art/trial/batch-d3/incoming/masks/mg_bow.mask.png",
+      "mask_sha256": "1961b34793a808fb86bc1eff88f27fb9b043c95ba0e512164a9d36b1a06e956a",
+      "editable_pixels": 10334,
+      "checks": {
+        "mask_sha256_matches_manifest": true,
+        "d2_source_sha256_matches_manifest": true,
+        "canvas_400x270": true,
+        "binary_alpha": true,
+        "editable_count_matches_manifest": true,
+        "matches_declared_polygon": true,
+        "import_copy_sha256_matches": true
+      },
+      "pass": true
+    },
+    "mg_stun": {
+      "source": "game/art/trial/batch-d2/pack/frames/mg_stun.png",
+      "source_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
+      "mask": "game/art/trial/batch-d3/incoming/masks/mg_stun.mask.png",
+      "mask_sha256": "36392545ddb99fbf8b4fa4d55170231f6ddb16763a3e27095a999c16e93ac568",
+      "editable_pixels": 11812,
+      "checks": {
+        "mask_sha256_matches_manifest": true,
+        "d2_source_sha256_matches_manifest": true,
+        "canvas_400x270": true,
+        "binary_alpha": true,
+        "editable_count_matches_manifest": true,
+        "matches_declared_polygon": true,
+        "import_copy_sha256_matches": true
+      },
+      "pass": true
+    },
+    "mg_down": {
+      "source": "game/art/trial/batch-d2/pack/frames/mg_down.png",
+      "source_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
+      "mask": "game/art/trial/batch-d3/incoming/masks/mg_down.mask.png",
+      "mask_sha256": "e0642fb4c72bd95e6b742e168697ee0214a0255b5091a6e773f996f0b680ea2a",
+      "editable_pixels": 8859,
+      "checks": {
+        "mask_sha256_matches_manifest": true,
+        "d2_source_sha256_matches_manifest": true,
+        "canvas_400x270": true,
+        "binary_alpha": true,
+        "editable_count_matches_manifest": true,
+        "matches_declared_polygon": true,
+        "import_copy_sha256_matches": true
+      },
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

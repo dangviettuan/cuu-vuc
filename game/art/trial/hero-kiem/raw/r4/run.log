@@ -1,0 +1,20 @@
+lock acquired 2026-12-03T19:50:03Z waited_s=1488
+date: 2026-12-03T19:50:03Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-r1s13-raw.png inputs/in-rcdir-hero.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r4/prompt.txt --width 576 --height 624 --steps 4 --guidance 1.0 --seed 41 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r4/r4_s41.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r4/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:08<00:23,  7.98s/it] 50%|█████     | 2/4 [00:09<00:08,  4.42s/it] 75%|███████▌  | 3/4 [00:11<00:03,  3.06s/it]100%|██████████| 4/4 [00:12<00:00,  2.42s/it]100%|██████████| 4/4 [00:12<00:00,  3.20s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r4/r4_s41.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r4/r4_s41.png
+Peak MLX memory: 9.10 GB
+seed 41 rc=0 elapsed_s: 16
+lock released 2026-12-03T19:50:19Z
+lock acquired 2026-12-03T19:50:19Z waited_s=0
+date: 2026-12-03T19:50:19Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-r1s13-raw.png inputs/in-rcdir-hero.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r4/prompt.txt --width 576 --height 624 --steps 4 --guidance 1.0 --seed 42 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r4/r4_s42.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r4/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:07<00:22,  7.65s/it] 50%|█████     | 2/4 [00:10<00:09,  4.88s/it] 75%|███████▌  | 3/4 [00:12<00:03,  3.46s/it]100%|██████████| 4/4 [00:13<00:00,  2.72s/it]100%|██████████| 4/4 [00:13<00:00,  3.48s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r4/r4_s42.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r4/r4_s42.png
+Peak MLX memory: 9.10 GB
+seed 42 rc=0 elapsed_s: 16
+lock released 2026-12-03T19:50:35Z

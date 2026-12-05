@@ -1,0 +1,107 @@
+{
+  "frames_dir": "/tmp/cuuvuc-d3-candidate-validation/frames",
+  "required_keys": [
+    "mg_idle0",
+    "mg_idle1",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3",
+    "mg_low",
+    "mg_sweep",
+    "mg_rear",
+    "mg_stomp",
+    "mg_charge",
+    "mg_bleed",
+    "mg_bow",
+    "mg_hurt",
+    "mg_stun",
+    "mg_down"
+  ],
+  "missing_keys": [
+    "mg_bleed",
+    "mg_bow",
+    "mg_down",
+    "mg_hurt",
+    "mg_idle0",
+    "mg_idle1",
+    "mg_low",
+    "mg_stomp",
+    "mg_stun",
+    "mg_sweep",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3"
+  ],
+  "unexpected_keys": [],
+  "frames": {
+    "mg_charge": {
+      "path": "/tmp/cuuvuc-d3-candidate-validation/frames/mg_charge.png",
+      "sha256": "41895df87c01661e313c1d6040922b20a6349c4eb599789016420be5afd53a7b",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        107,
+        120,
+        324,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 0,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_rear": {
+      "path": "/tmp/cuuvuc-d3-candidate-validation/frames/mg_rear.png",
+      "sha256": "c3575b4369a4ffbcb180e413cb243fd7e65abbbf8db52372cec3b7b9d8f579f8",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        128,
+        72,
+        287,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 0,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    }
+  },
+  "mask_preservation": {},
+  "provenance": {
+    "mg_charge": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "/tmp/cuuvuc-d3-candidate-validation/provenance/mg_charge.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "41895df87c01661e313c1d6040922b20a6349c4eb599789016420be5afd53a7b",
+      "actual_sha256": "41895df87c01661e313c1d6040922b20a6349c4eb599789016420be5afd53a7b"
+    },
+    "mg_rear": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "/tmp/cuuvuc-d3-candidate-validation/provenance/mg_rear.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "c3575b4369a4ffbcb180e413cb243fd7e65abbbf8db52372cec3b7b9d8f579f8",
+      "actual_sha256": "c3575b4369a4ffbcb180e413cb243fd7e65abbbf8db52372cec3b7b9d8f579f8"
+    }
+  },
+  "mechanical_failures": [],
+  "blockers": [
+    "mg_charge: confirm source origin/model/license/input provenance",
+    "mg_rear: confirm source origin/model/license/input provenance"
+  ],
+  "visual_review_required": [
+    "silhouette/anatomy",
+    "antler topology and side assignment",
+    "pose readability",
+    "rear-to-stomp continuity"
+  ],
+  "overall": "BLOCKED"
+}

@@ -13,6 +13,7 @@ import { onSettings, settings } from "./core/settings";
 import { SAVE_KEY, save } from "./core/save";
 import { patchCameras, setViewZoom } from "./core/view";
 import { KIT, VIEW, WORLD } from "./tuning";
+import { CHARACTER_KINDS, HERO_WEAPONS, characterContract, characterSetInstalled, requiredKeys } from "./core/characterSets";
 
 // ADR-0008 / ADR-0009: Phaser 4, 480×270 logical resolution, pixel art.
 // Renderer: WebGL when the browser supports it, otherwise Canvas (AUTO). Tint-based effects have Canvas fallbacks (render.ts).
@@ -75,3 +76,5 @@ onSettings((s) => { setVolume(s.volume); setMusicVolume(s.music); applyScale(); 
 (window as unknown as { __cuuVucSave: typeof save }).__cuuVucSave = save;
 (window as unknown as { __cuuVucSaveKey: string }).__cuuVucSaveKey = SAVE_KEY;
 (window as unknown as { __cuuVucMusic: typeof music }).__cuuVucMusic = music;
+// Read-only: the keys and frame contract a complete character set must meet (game/art/trial/validate-atlas.cjs).
+(window as unknown as { __cuuVucCharacterSets: object }).__cuuVucCharacterSets = { kinds: CHARACTER_KINDS, weapons: HERO_WEAPONS, required: requiredKeys, contract: characterContract, installed: characterSetInstalled };

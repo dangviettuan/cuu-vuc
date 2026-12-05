@@ -1,0 +1,30 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 202,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 816,
+    "width": 928,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 120.5,
+    "created_at": "2026-12-04T02:26:04.818603",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/canvas-928-strip24.png",
+    "image_paths": [
+        "inputs/canvas-928-strip24.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Almost the whole image is a flat empty dark grey-green area: unpainted canvas. Only a narrow painted strip at the very right edge is finished: it is the left edge of an existing forest painting, and it must stay exactly as it is, the same pixels, position and colours. Paint the empty area as the continuation of that strip to the left, so that strip and new painting join with no visible edge: every shape that touches the strip (canopy leaves and hanging vines at the top, the mossy bark of a giant tree trunk and its roots in the middle, the bright grass lane, the dark ferns at the bottom) continues smoothly into the new painting at the same height and colour.\nThe new painting, in a detailed hand-painted pixel-art style with soft painterly shading: an ancient forest in strict side view, as in a 2D side-scrolling game. Near the right edge the giant mossy trunk of the great tree widens, and its huge outer buttress roots rise and arch over the path like a natural gate of roots, with a calm, dim, mossy clearing beneath the arch. Further left, a darker, denser old forest of knotted trunks and roots, a few yellowing leaves with dark veins on low branches, dappled light spots on the ground, misty teal haze between far trunks. One soft light from far above. Dark canopy foliage and hanging vines along the top. A bright flat green grass walking lane, a straight horizontal band at exactly the height of the lane in the strip, crossing the whole width, with only moss, grass and small flat stones on it; dark ferns and grey stones below it in the foreground.\nNo people, no animals, no buildings, no lanterns, no shrine, no stone disc, no banners, no cloth, no red flowers, no text, no border, no frame.",
+    "negative_prompt": null
+}

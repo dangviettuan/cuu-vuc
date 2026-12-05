@@ -1,0 +1,174 @@
+{
+  "base_commit": "81f6ca5",
+  "python": {
+    "executable": "~/.venvs/cuuvuc-art/bin/python",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "normalization": {
+    "rear_v2": "PASS",
+    "charge": "PASS"
+  },
+  "rear_packet_mechanics": {
+    "size_400x270": true,
+    "binary_alpha": true,
+    "transparent_rgb_zero": true,
+    "crown_clearance_top_row_ge72": true,
+    "crown_within_canvas": true,
+    "forehooves_lowest_row_le229": true,
+    "hind_hooves_planted_near269_far_ge266": true,
+    "ground_baseline_row269": true,
+    "sprite_within_bounds": true,
+    "body_centroid_170_195": true,
+    "front_le300": true,
+    "silhouette_iou_vs_c2_key_le045": true,
+    "edge_red_contamination_removed": true,
+    "no_reserved_red_within24": true,
+    "no_saturated_red": true
+  },
+  "rear_ribbons": {
+    "count_visually_confirmed": 2,
+    "normalized_bounds_xyxy": [
+      [
+        229,
+        113,
+        233,
+        127
+      ],
+      [
+        255,
+        109,
+        258,
+        127
+      ]
+    ],
+    "width_px": [
+      4,
+      3
+    ],
+    "length_px": [
+      14,
+      18
+    ],
+    "packet_width_limit_px": 3,
+    "packet_length_limit_px": 30,
+    "both_survive_normalization": true,
+    "within_size_targets": false,
+    "visual_review": "two distinct muted-rust strips remain attached to charred antler; first reads 4 px wide and exceeds target, second is 3 px wide"
+  },
+  "charge_packet_geometry": {
+    "size_400x270": true,
+    "binary_alpha": true,
+    "transparent_rgb_zero": true,
+    "front_le296": true,
+    "centroid_176_195": true,
+    "rear_ge60": true,
+    "exactly_one_hoof_contact": true,
+    "top_ge120": true,
+    "ground_baseline269": true,
+    "no_reserved_red_within24": true,
+    "no_saturated_red": true,
+    "lead_antler_or_muzzle_inside_charge_box_rows200_269": true,
+    "front_in_charge_box_rows200_269": 272,
+    "lead_front_inside_charge_box": true
+  },
+  "charge_geometry_pass": true,
+  "mask_validation": {
+    "source_commit": "81f6ca537515ac2e5dfe3637c68ecb6cb4bc267f",
+    "canvas": [
+      400,
+      270
+    ],
+    "masks": {
+      "mg_low": {
+        "source": "game/art/trial/batch-d2/pack/frames/mg_low.png",
+        "source_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+        "mask": "game/art/trial/batch-d3/incoming/masks/mg_low.mask.png",
+        "mask_sha256": "321d00051bb65445ff81feb46e6a04358882b49fdd1a6bf1e53f6a1e08d93eb1",
+        "editable_pixels": 12565,
+        "checks": {
+          "mask_sha256_matches_manifest": true,
+          "d2_source_sha256_matches_manifest": true,
+          "canvas_400x270": true,
+          "binary_alpha": true,
+          "editable_count_matches_manifest": true,
+          "matches_declared_polygon": true,
+          "import_copy_sha256_matches": true
+        },
+        "pass": true
+      },
+      "mg_bow": {
+        "source": "game/art/trial/batch-d2/pack/frames/mg_bow.png",
+        "source_sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0",
+        "mask": "game/art/trial/batch-d3/incoming/masks/mg_bow.mask.png",
+        "mask_sha256": "1961b34793a808fb86bc1eff88f27fb9b043c95ba0e512164a9d36b1a06e956a",
+        "editable_pixels": 10334,
+        "checks": {
+          "mask_sha256_matches_manifest": true,
+          "d2_source_sha256_matches_manifest": true,
+          "canvas_400x270": true,
+          "binary_alpha": true,
+          "editable_count_matches_manifest": true,
+          "matches_declared_polygon": true,
+          "import_copy_sha256_matches": true
+        },
+        "pass": true
+      },
+      "mg_stun": {
+        "source": "game/art/trial/batch-d2/pack/frames/mg_stun.png",
+        "source_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
+        "mask": "game/art/trial/batch-d3/incoming/masks/mg_stun.mask.png",
+        "mask_sha256": "36392545ddb99fbf8b4fa4d55170231f6ddb16763a3e27095a999c16e93ac568",
+        "editable_pixels": 11812,
+        "checks": {
+          "mask_sha256_matches_manifest": true,
+          "d2_source_sha256_matches_manifest": true,
+          "canvas_400x270": true,
+          "binary_alpha": true,
+          "editable_count_matches_manifest": true,
+          "matches_declared_polygon": true,
+          "import_copy_sha256_matches": true
+        },
+        "pass": true
+      },
+      "mg_down": {
+        "source": "game/art/trial/batch-d2/pack/frames/mg_down.png",
+        "source_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
+        "mask": "game/art/trial/batch-d3/incoming/masks/mg_down.mask.png",
+        "mask_sha256": "e0642fb4c72bd95e6b742e168697ee0214a0255b5091a6e773f996f0b680ea2a",
+        "editable_pixels": 8859,
+        "checks": {
+          "mask_sha256_matches_manifest": true,
+          "d2_source_sha256_matches_manifest": true,
+          "canvas_400x270": true,
+          "binary_alpha": true,
+          "editable_count_matches_manifest": true,
+          "matches_declared_polygon": true,
+          "import_copy_sha256_matches": true
+        },
+        "pass": true
+      }
+    },
+    "all_pass": true
+  },
+  "visual_comparisons": [
+    "game/art/trial/batch-d3/incoming/evidence/rear-v2-normalization-comparison.png",
+    "game/art/trial/batch-d3/incoming/evidence/rear-v2-antler-ribbon-detail.png",
+    "game/art/trial/batch-d3/incoming/evidence/charge-geometry-comparison.png"
+  ],
+  "accepted_assets_modified": false,
+  "prior_rear_candidate_sha256": "45fccb9d1c802daab52f05448dc290a5500c19666c9d3d7a440a8a073c82ec00",
+  "candidate_validator": {
+    "overall": "BLOCKED",
+    "candidate_mechanical_failures": [],
+    "missing_full_set_keys": 14,
+    "provenance_confirmation": "human review required"
+  },
+  "tests": {
+    "command": "~/.venvs/cuuvuc-art/bin/python -m unittest discover -s game/art/trial/batch-d3/tests -p test_validate_c2.py -v",
+    "result": "PASS, 9/9"
+  },
+  "previous_rear_candidate_sha256": "45fccb9d1c802daab52f05448dc290a5500c19666c9d3d7a440a8a073c82ec00",
+  "approved_assets_changed": false,
+  "promotion_or_atlas": "none"
+}

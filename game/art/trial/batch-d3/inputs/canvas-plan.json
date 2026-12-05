@@ -1,0 +1,62 @@
+{
+ "mg_low": {
+  "H": 512,
+  "top": 100,
+  "pad": 2,
+  "input": "game/art/trial/batch-d3/inputs/in-mg_low-top100-k3.png"
+ },
+ "mg_sweep": {
+  "H": 432,
+  "top": 126,
+  "pad": 0,
+  "input": "game/art/trial/batch-d3/inputs/in-mg_sweep-top126-k3.png"
+ },
+ "mg_bow": {
+  "H": 448,
+  "top": 121,
+  "pad": 1,
+  "input": "game/art/trial/batch-d3/inputs/in-mg_bow-top121-k3.png"
+ },
+ "mg_hurt": {
+  "H": 576,
+  "top": 78,
+  "pad": 0,
+  "input": "game/art/trial/batch-d3/inputs/in-mg_hurt-top78-k3.png"
+ },
+ "mg_stun": {
+  "H": 432,
+  "top": 126,
+  "pad": 0,
+  "input": "game/art/trial/batch-d3/inputs/in-mg_stun-top126-k3.png"
+ },
+ "mg_down": {
+  "H": 352,
+  "top": 153,
+  "pad": 1,
+  "input": "game/art/trial/batch-d3/inputs/in-mg_down-top153-k3.png"
+ },
+ "mg_rear": {
+  "H": 592,
+  "top": 73,
+  "pad": 1,
+  "input": "game/art/trial/batch-d3/inputs/in-mg_rear-top73-k3.png"
+ },
+ "mg_stomp": {
+  "H": 512,
+  "top": 100,
+  "pad": 2,
+  "input": "game/art/trial/batch-d3/inputs/in-mg_stomp-top100-k3.png"
+ },
+ "mg_charge": {
+  "H": 448,
+  "top": 121,
+  "pad": 1,
+  "input": "game/art/trial/batch-d3/inputs/in-mg_charge-top121-k3.png"
+ },
+ "mg_bleed": {
+  "H": 560,
+  "top": 84,
+  "pad": 2,
+  "input": "game/art/trial/batch-d3/inputs/in-mg_bleed-top84-k3.png"
+ }
+}

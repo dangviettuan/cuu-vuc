@@ -1,0 +1,38 @@
+{
+ "raw": {
+  "path": "raw/r3/r3_s202.png",
+  "sha256": "5a4aeccde83872dfaf01cd0a9ff532182e191762e98e401702d116dea1b782ac"
+ },
+ "e1rt": {
+  "path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/public/art/trial/environment-e1/thanh-moc-arena-e1-3x.png",
+  "sha256": "057f543504d6ac5f86f23230bdd6e15d2c6f49a6ab2b6b67f36b858c1b929c1b"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "op": "crop",
+   "params": "x=4 y=3 w=900 h=810 (equivalent: ffmpeg -vf crop=900:810:4:3)",
+   "out": "plate/intermediate/thanh-moc-approach.precolour.png",
+   "out_sha256": "b1f342e20031fdfc72b11dc661d99bf5e308e139fe1cc6612e29d9d5832b98ab"
+  },
+  {
+   "step": 2,
+   "op": "whole-plate per-channel colour match (mean/std transfer)",
+   "fit_on": "raw cols 904..1279 rows 3..812 vs E1-RT cols 0..375 rows 0..809",
+   "gain_rgb": [
+    1.075687,
+    1.052322,
+    0.954673
+   ],
+   "offset_rgb": [
+    0.842934,
+    -2.029546,
+    2.962115
+   ],
+   "formula": "out = clip(rint(in * gain + offset), 0, 255) per channel, every pixel",
+   "geometry_change": "none",
+   "out": "plate/thanh-moc-approach.png",
+   "out_sha256": "bb8e11574532912935f1fcbe779942c065fbb6b28e0e94d96ea7d74fdbc9372a"
+  }
+ ]
+}

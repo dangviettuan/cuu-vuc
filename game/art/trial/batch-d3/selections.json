@@ -1,0 +1,522 @@
+{
+ "mg_idle0": {
+  "method": "D2 frame + generated antler-key layer inside the antler mask (antler key)",
+  "job": "antlerkey3",
+  "raw": "raw/antlerkey3/antlerkey3_s4_34_seed_34.png",
+  "top": 79,
+  "mask": [
+   [
+    30,
+    140
+   ],
+   [
+    100,
+    132
+   ],
+   [
+    106,
+    127
+   ],
+   [
+    140,
+    125
+   ],
+   [
+    160,
+    132
+   ],
+   [
+    175,
+    140
+   ],
+   [
+    240,
+    142
+   ],
+   [
+    290,
+    150
+   ],
+   [
+    360,
+    150
+   ]
+  ],
+  "seeds_tried": [
+   "antlerkey s4 11-14 (attempt 1: crown at master scale, top rows 0-10)",
+   "antlerkey2 s4 21-24 (attempt 2: top rows 10-20)",
+   "antlerkey3 s4 31-34 (attempt 3, canvas top = cell row 79): 31 three strips + split charred beam; 32 charred trunk grows out of the back; 33 three antlers; 34 chosen",
+   "antlerkey3 s8 34 (steps-8 comparison: grew a charred tree from the rump; rejected)"
+  ],
+  "notes": "Antler key. Charred antler stays near D2 footprint; charred/living area proxy 0.38 (packet >=0.6: FAIL).",
+  "visual": "2 antlers, sides correct; living: green leaf clusters, ~7 flowers; charred: black with ash edges and amber cracks, ~6 tips, 2 rust strips not covering it; charred antler stays near D2 footprint (small: proxy area 0.38x living). Antler key: 3 attempts used, best candidate taken."
+ },
+ "mg_idle1": {
+  "method": "D2 frame + antler-key layer moved rigidly with the head (whole-pixel translation), inside the translated idle0 mask",
+  "job": "antlerkey3",
+  "raw": "raw/antlerkey3/antlerkey3_s4_34_seed_34.png",
+  "top": 79,
+  "rigid": [
+   0,
+   -2
+  ],
+  "antler_source": "frames/mg_idle0.png antler layer",
+  "seeds_tried": [],
+  "notes": "no generation for this frame; same antler drawing as the key",
+  "visual": "same antler drawing as idle0 (rigid); seam-free; top 78 is 1 px above the >=79 limit (head registered 2 px higher in D2)"
+ },
+ "mg_walk0": {
+  "method": "D2 frame + antler-key layer moved rigidly with the head (whole-pixel translation), inside the translated idle0 mask",
+  "job": "antlerkey3",
+  "raw": "raw/antlerkey3/antlerkey3_s4_34_seed_34.png",
+  "top": 79,
+  "rigid": [
+   -4,
+   6
+  ],
+  "antler_source": "frames/mg_idle0.png antler layer",
+  "seeds_tried": [],
+  "notes": "no generation for this frame; same antler drawing as the key",
+  "visual": "same antler drawing as idle0, moved with the head (dx -4, dy +6)"
+ },
+ "mg_walk1": {
+  "method": "D2 frame + antler-key layer moved rigidly with the head (whole-pixel translation), inside the translated idle0 mask",
+  "job": "antlerkey3",
+  "raw": "raw/antlerkey3/antlerkey3_s4_34_seed_34.png",
+  "top": 79,
+  "rigid": [
+   3,
+   5
+  ],
+  "antler_source": "frames/mg_idle0.png antler layer",
+  "seeds_tried": [],
+  "notes": "no generation for this frame; same antler drawing as the key",
+  "visual": "same antler drawing (dx +3, dy +5)"
+ },
+ "mg_walk2": {
+  "method": "D2 frame + antler-key layer moved rigidly with the head (whole-pixel translation), inside the translated idle0 mask",
+  "job": "antlerkey3",
+  "raw": "raw/antlerkey3/antlerkey3_s4_34_seed_34.png",
+  "top": 79,
+  "rigid": [
+   -6,
+   6
+  ],
+  "antler_source": "frames/mg_idle0.png antler layer",
+  "seeds_tried": [],
+  "notes": "no generation for this frame; same antler drawing as the key",
+  "visual": "same antler drawing (dx -6, dy +6)"
+ },
+ "mg_walk3": {
+  "method": "D2 frame + antler-key layer moved rigidly with the head (whole-pixel translation), inside the translated idle0 mask",
+  "job": "antlerkey3",
+  "raw": "raw/antlerkey3/antlerkey3_s4_34_seed_34.png",
+  "top": 79,
+  "rigid": [
+   1,
+   5
+  ],
+  "antler_source": "frames/mg_idle0.png antler layer",
+  "seeds_tried": [],
+  "notes": "no generation for this frame; same antler drawing as the key",
+  "visual": "same antler drawing (dx +1, dy +5)"
+ },
+ "mg_low": {
+  "method": "D2 frame + generated antler edit inside the antler mask",
+  "job": "keep_low",
+  "raw": "raw/keep_low/keep_low_s4_42_seed_42.png",
+  "top": 100,
+  "mask": [
+   [
+    50,
+    182
+   ],
+   [
+    92,
+    176
+   ],
+   [
+    100,
+    168
+   ],
+   [
+    135,
+    164
+   ],
+   [
+    150,
+    157
+   ],
+   [
+    160,
+    150
+   ],
+   [
+    200,
+    146
+   ],
+   [
+    250,
+    150
+   ],
+   [
+    300,
+    152
+   ]
+  ],
+  "seeds_tried": [
+   "41 ok",
+   "42 chosen",
+   "43 strips merged",
+   "44"
+  ],
+  "notes": "",
+  "visual": "2 strips, black charred antler, ~6 flowers; living antler less leafy than D2; crown tips touch the canvas top (row 100): slight flat cut on 1-2 tips"
+ },
+ "mg_rear": {
+  "method": "full repaint (generated), whole-pixel translation only",
+  "job": "rear_a1",
+  "raw": "raw/rear_a1/rear_a1_s4_53_seed_53.png",
+  "top": 73,
+  "translate": [
+   0,
+   1
+  ],
+  "seeds_tried": [
+   "51 forehoof near ground (row 265)",
+   "52 forehoof lifted only 24 px",
+   "53 chosen",
+   "54 three cloth strips"
+  ],
+  "notes": "attempt 1",
+  "visual": "repaint: forelegs folded and lifted, hinds planted, head upright (not tilted back as the brief asks); charred antler large and black with amber cracks, 2 strips; body leaner and crisper than D2 (style mismatch with the keep-frames); a few tips touch the canvas top (row 73)"
+ },
+ "mg_hurt": {
+  "method": "D2 frame + generated antler edit inside the antler mask",
+  "job": "keep_hurt",
+  "raw": "raw/keep_hurt/keep_hurt_s4_44_seed_44.png",
+  "top": 78,
+  "mask": [
+   [
+    80,
+    114
+   ],
+   [
+    112,
+    112
+   ],
+   [
+    120,
+    110
+   ],
+   [
+    145,
+    108
+   ],
+   [
+    160,
+    118
+   ],
+   [
+    175,
+    128
+   ],
+   [
+    190,
+    138
+   ],
+   [
+    230,
+    147
+   ],
+   [
+    275,
+    147
+   ]
+  ],
+  "seeds_tried": [
+   "41 living antler turned red",
+   "42 living antler bare brown",
+   "43 living antler bare brown",
+   "44 chosen"
+  ],
+  "notes": "",
+  "visual": "2 strips; living antler green with ~6 flowers; charred black, small (proxy 0.43x); a few tips touch the canvas top (row 78)"
+ },
+ "mg_bleed": {
+  "method": "full repaint (generated), whole-pixel translation (+4,0) to put the centroid in 180-195; detached floating sap drops deleted (largest component kept)",
+  "job": "bleed_a2",
+  "raw": "raw/bleed_a2/bleed_a2_s4_78_seed_78.png",
+  "top": 84,
+  "translate": [
+   4,
+   0
+  ],
+  "seeds_tried": [
+   "bleed_a1: 71 strongest glow (ember 1399) but purple hide, moss lost, 31% of glow <18 deg (kept as alternate work/bleed_a1/final_71.png)",
+   "72 ember 606",
+   "73 ember 735",
+   "74 ember 601",
+   "bleed_a2: 75 ember 720",
+   "76 ember 465",
+   "77 ember 746 + floating red squiggle",
+   "78 chosen"
+  ],
+  "notes": "attempt 2; MAINONLY removed 2 detached components (23 px). Ember delta vs D3 idle0 = 801 (<900 target)",
+  "visual": "repaint: open black-sap cracks lit amber-orange across neck, shoulder, flank, legs; >=6 attached sap drips; mouth open; rune visible; brown hide and moss kept; back not visibly hunched; 20% of glow pixels are below 18 deg hue (red-orange); 2 strips; style crisper than keep-frames"
+ },
+ "mg_bow": {
+  "method": "D2 frame + generated antler edit inside the antler mask",
+  "job": "keep_bow",
+  "raw": "raw/keep_bow/keep_bow_s4_44_seed_44.png",
+  "top": 121,
+  "mask": [
+   [
+    40,
+    240
+   ],
+   [
+    92,
+    240
+   ],
+   [
+    96,
+    180
+   ],
+   [
+    150,
+    165
+   ],
+   [
+    155,
+    150
+   ],
+   [
+    200,
+    148
+   ],
+   [
+    204,
+    178
+   ],
+   [
+    239,
+    178
+   ],
+   [
+    243,
+    150
+   ],
+   [
+    300,
+    150
+   ]
+  ],
+  "seeds_tried": [
+   "41 charred curve rises from the rump",
+   "42 living antler bare brown wood",
+   "43 three or more strips",
+   "44 chosen"
+  ],
+  "notes": "mask column x 204-239 extends to row 178 so the two strips are not cut",
+  "visual": "2 strips; living antler arches forward and down as a canopy with ~7 flowers, more brown wood than leaf; charred beam lies over the shoulders"
+ },
+ "mg_sweep": {
+  "method": "D2 frame + generated antler edit inside the antler mask",
+  "job": "keep_sweep2",
+  "raw": "raw/keep_sweep2/keep_sweep2_s4_45_seed_45.png",
+  "top": 104,
+  "mask": [
+   [
+    40,
+    250
+   ],
+   [
+    98,
+    248
+   ],
+   [
+    102,
+    225
+   ],
+   [
+    115,
+    210
+   ],
+   [
+    140,
+    205
+   ],
+   [
+    150,
+    185
+   ],
+   [
+    160,
+    170
+   ],
+   [
+    205,
+    165
+   ],
+   [
+    220,
+    160
+   ],
+   [
+    260,
+    160
+   ]
+  ],
+  "seeds_tried": [
+   "keep_sweep (canvas top 126, tines clipped flat): 41 floating strip, 42 living antler red, 43 ok but clipped, 44 one strip",
+   "keep_sweep2 (canvas top 104): 45 chosen",
+   "46 charred antler brown + strip at the face",
+   "47 third antler"
+  ],
+  "notes": "",
+  "visual": "2 strips, black charred antler with amber cracks, tines unclipped; living antler leads down by the muzzle with flowers"
+ },
+ "mg_stun": {
+  "method": "D2 frame + generated antler edit inside the antler mask",
+  "job": "keep_stun",
+  "raw": "raw/keep_stun/keep_stun_s4_43_seed_43.png",
+  "top": 126,
+  "mask": [
+   [
+    40,
+    190
+   ],
+   [
+    88,
+    185
+   ],
+   [
+    95,
+    175
+   ],
+   [
+    130,
+    170
+   ],
+   [
+    150,
+    175
+   ],
+   [
+    165,
+    178
+   ],
+   [
+    195,
+    180
+   ],
+   [
+    215,
+    182
+   ],
+   [
+    230,
+    180
+   ],
+   [
+    245,
+    172
+   ],
+   [
+    290,
+    170
+   ]
+  ],
+  "seeds_tried": [
+   "41 ok, fewer flowers",
+   "42 living antler bare",
+   "43 chosen",
+   "44 ok"
+  ],
+  "notes": "",
+  "visual": "2 strips; living antler ~5 flowers; charred black"
+ },
+ "mg_down": {
+  "method": "D2 frame + generated antler edit inside the antler mask",
+  "job": "keep_down2",
+  "raw": "raw/keep_down2/keep_down2_s4_46_seed_46.png",
+  "top": 183,
+  "mask": [
+   [
+    40,
+    250
+   ],
+   [
+    90,
+    244
+   ],
+   [
+    120,
+    236
+   ],
+   [
+    145,
+    233
+   ],
+   [
+    167,
+    237
+   ],
+   [
+    172,
+    205
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    300,
+    196
+   ]
+  ],
+  "seeds_tried": [
+   "keep_down (canvas top 153): 41 crown raised; 42 living antler coral-red; 43 charred antler raised as a whole tree over the body; 44 crown raised, extra strip",
+   "keep_down2 (canvas top 179, prompt: antlers lie low): 45 living antler reddish",
+   "46 chosen",
+   "47 two charred pieces (three antlers)"
+  ],
+  "notes": "",
+  "visual": "both antlers low on the body; living antler keeps flowers and leaves; charred black, 2 strips"
+ },
+ "mg_stomp": {
+  "method": "full repaint (generated), no translation needed",
+  "job": "stomp_a3",
+  "raw": "raw/stomp_a3/stomp_a3_s4_101_seed_101.png",
+  "top": 95,
+  "translate": [
+   0,
+   0
+  ],
+  "seeds_tried": [
+   "stomp_a1 (base D2 stomp, slot 3 = D3 rear): 81-84 antlers both black/bare or weak living antler, bodies too long (front 339-359), hinds at tex 70-107 not under the rear",
+   "stomp_a2 (base D3 rear boxed to pack x>=64): 85-88 stretched trot, centroid 153-164, no impact",
+   "stomp_a3 (base D3 rear, top 95, minimal-edit wording): 101 chosen; 102 head up, no contact; 103 standing; 104 three strips"
+  ],
+  "notes": "FAILED key after 3 attempts: reads as a forward stride, not an impact; forward forehoof 8 px off the ground; no shoulder compression; centroid 188.6 (<195)",
+  "visual": "identity holds (2 strips, living antler green with ~7 flowers, charred black with amber cracks); pose: near foreleg reaching forward, head mid-height; no compression; leaner than D2; style crisper than keep-frames"
+ },
+ "mg_charge": {
+  "method": "full repaint (generated), whole-pixel translation (0,+5) to plant the lowest hoof on 269",
+  "job": "charge_a1",
+  "raw": "raw/charge_a1/charge_a1_s4_64_seed_64.png",
+  "top": 121,
+  "translate": [
+   0,
+   5
+  ],
+  "seeds_tried": [
+   "charge_a1 (base D2 charge, canvas top 121): 61 body too long (front 326, rear 44); 62 both antlers black, rear 42; 63 both antlers black, no strips; 64 chosen",
+   "charge_a2 (box x 100-339): 65-68 creature shrunk to ~0.72x scale (rejected: body scale)",
+   "charge_a3 (base D2 low): 91 crown/strip clipped, centroid 202.9; 92 floating strip, centroid 210.7; 93 both antlers black, crown clipped; 94 rear 16, body too long"
+  ],
+  "notes": "FAILED key after 3 attempts: front 333 (>296), centroid 199.8 (>195); not a gathered gallop; only one strip clearly visible",
+  "visual": "FAILED: head-low lunge, not a gathered gallop; body too long; living antler brown with flowers; only one strip clearly visible; style mismatch with keep-frames"
+ }
+}

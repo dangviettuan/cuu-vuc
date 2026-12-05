@@ -1,0 +1,31 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 61,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 624,
+    "width": 576,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 14.6,
+    "created_at": "2026-12-04T02:59:52.580633",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-r5s53-raw.png",
+    "image_paths": [
+        "inputs/in-r5s53-raw.png",
+        "inputs/in-rcdir-hero.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Keep the same young man in the same pose, at exactly the same size and position on the canvas, side view facing right, head top at the top of the canvas and boots on the same ground row. Redraw him as finished, detailed hand-painted pixel art for a small side-scrolling game sprite, where the key accessories are drawn slightly oversized so they stay readable when the sprite is shrunk to 48 pixels tall.\nHis knee-length open field coat is a muted grey-green (#4b5f45), a soft sage green with a clear green tint, worn open over a tan tunic (#8a6a45). He is a lean, ordinary young man: dark hair (#1f1a19) loosely tied back into a short tail, a few stray strands at the front, an open face with a clear dark eye under a dark brow and slightly tired look, skin #d9a27c.\nDraw these accessories large and high-contrast:\n- the sheathed sword at his hip, its blade hidden inside the scabbard: the near hand rests on the hilt, which has a THICK bright brass crossguard bar (as wide as his hand is long and clearly thicker than a finger) and a short dark grip with a round pommel pointing forward and up above the fist; the dark brown scabbard trails back and down behind his legs to about knee level;\n- a BROAD brown leather strap (#5e3f27), about as wide as two fingers, running in a clear straight diagonal from the near shoulder across the chest down to the small brown satchel (#7a5534) at his back hip;\n- a wide dark brown belt (#4a3424) with a small buckle around the waist;\n- the near arm inside the coat sleeve, the elbow slightly bent, a pale cuff at the wrist;\n- a thick red thread (#c8323c) wound twice around the near wrist just above the fist; it is the only red on him;\n- dark trousers (#3f3a33), pale cloth leg wraps (#a99a78) on both shins, and both dark brown boots (#3a2a20), slightly staggered;\n- a thin warm pale rim light on the top of the hair and the shoulders.\nUse the second image only for the shading quality. Do not copy its costume or pose: no red head ribbon, no red sash, no baggy trousers, no armour, no other red.\nLit only from directly above: lit top planes on the hair, shoulders and upper coat, a darker grey-green coat shadow on the undersides and inside the hem.\nPlain flat solid magenta background (#FF00FF) everywhere outside the figure. No ground, no cast shadow, no floor line, no text, no border.",
+    "negative_prompt": null
+}

@@ -1,0 +1,226 @@
+{
+ "game/art/trial/batch-d3/inputs/in-mg_idle0-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_idle0.png",
+  "from_sha256": "92f46d6d75abeb5427d2bb6164581b7817d1156c750cb3916bf1ca92e94eccd3",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "a95aa7eff14d42a71fed28ed97b4f01ce2f2a0d669159cbf2d789292ce4ee861"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_idle1-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_idle1.png",
+  "from_sha256": "50290b39b8851a247005982f7fd30645dcd50c2d9fd2552d62b6f7960daf8e5a",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "e53facefe127501d4e2b4af04b9ad5da26a1fbbbc613478ef92f518c56699a8a"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_walk0-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_walk0.png",
+  "from_sha256": "0d3e3aa4d4b4848bc6880ebce41160a41f2c240d85010f4a77c571ff7269670d",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "6f9e9773fbb2123585c4c42eefafba7255ca61a071984d27afe0f5a2c5fa6cb3"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_walk1-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_walk1.png",
+  "from_sha256": "6f85bd0b40ae27177cb0fbb8a876e3f143658b2435854146730fe41017f44f31",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "0f4d28d5418776ffdcba1b45d5799fb74fe3df5db44c32cdf2a756ad93975119"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_walk2-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_walk2.png",
+  "from_sha256": "62193eb00d1494ac7ad124b5854ff776037d38effced42a530b416625a33830b",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "713a0af81d01d88ab72fcfe8f7501052248623881b13bc716c2481b47c70c0fb"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_walk3-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_walk3.png",
+  "from_sha256": "30c6947218cdfa5516cec1c1a94523b0d5027962b92bcc2e6963434bdb919e71",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "fc8b79b2de11239b999ba346c65eefae29a8b43d6634b41182139db05d2fa2d7"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_low-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_low.png",
+  "from_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "44aff36fd539f407b95764265dfed8405f82139f9d164814d6f8670ef4352d6c"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_sweep-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_sweep.png",
+  "from_sha256": "501529f37cf5d99b3307908668ba4a1e939bf41ac3786d96ddef6cfeee70f415",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "e838f5b84781ccf808bd4dd8896710d7949ec44f1c815d98d27fdb4f0b11b73f"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_rear-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_rear.png",
+  "from_sha256": "6bfd5e16f306f67725ee8eca26b13101799cb79121d70117e6238c5c80da8c5f",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "cab8e6e5d2ce2c284b06235f3598dbae77e7984233b66dcc8acedb15deb68ba2"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_stomp-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_stomp.png",
+  "from_sha256": "6807f2cd58495ee40df569e88b6d75a6270024a390b30271a433b820b53f4138",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "710c106ffeaf5c2dafd588d7469e1ce45e5397f58276779dccdd53193f612a26"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_charge-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_charge.png",
+  "from_sha256": "7d4e05c11dbf8aeae867b649ebe47de8350ead147ccb54fb00a12c195e794117",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "eced748844fa9a4469bd4595d5fb16006afa53bc36c0e6bfdb82aa378863683c"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_bleed-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_bleed.png",
+  "from_sha256": "a3343cddc916ac52caa114cddd6470a7deee8380d60013b9888f809ccd44c372",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "c9c3a3f01c101bd8eba908f4c674142c254a81bbbe50c9ace154c9ea34b45b9d"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_bow-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_bow.png",
+  "from_sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "cf4e998fffa5b2386053a370687029405186d959bb80f6c85bffd3458df31090"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_hurt-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_hurt.png",
+  "from_sha256": "5fbf92df86d0502064a6622bda776c391f40c101ff224501e15a08dfabb43fe4",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "1233abbfd88a46ec592208d51f9a149f29d5d824214afdec2300b9c1d6c889b4"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_stun-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_stun.png",
+  "from_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "949914979e600a3790c11b9e6845383e359f733b0b5c3583d772b9908c2ca871"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_down-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_down.png",
+  "from_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
+  "op": "NN x3, paste at (0,6) on #FF00FF 1200x816",
+  "sha256": "4c0c427696ee3f987e54c82d63ff5e55d3d8ceb0290e043e512364107ac993b8"
+ },
+ "game/art/trial/batch-d3/inputs/in-master.png": {
+  "from": "game/art/trial/batch-d/pack/source/mocgiac-master.png",
+  "from_sha256": "64e60327045b092fbb7441d565be7936574de1d3bd9982fb54dfd5c9a7b7ecc2",
+  "op": "alpha>127 over #FF00FF",
+  "sha256": "631119c1b021386208e6339ba95ca6eed0327987020dc4fe74443de6007551de"
+ },
+ "game/art/trial/batch-d3/inputs/in-master-antlers.png": {
+  "from": "game/art/trial/batch-d/pack/source/mocgiac-master.png",
+  "from_sha256": "64e60327045b092fbb7441d565be7936574de1d3bd9982fb54dfd5c9a7b7ecc2",
+  "op": "alpha>127 over #FF00FF, crop 900x560 at (0,0) (SC-1 \u00a71)",
+  "sha256": "61fdeef3872653a1ff919b8ea71c6b1dff00a3c1335872901cd5c6e3d7f01343"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_idle0-top79-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_idle0.png",
+  "from_sha256": "92f46d6d75abeb5427d2bb6164581b7817d1156c750cb3916bf1ca92e94eccd3",
+  "op": "rows 79..269 NN x3 onto 1200x576 #FF00FF, top pad 3 (canvas row 3 = cell row 79)",
+  "sha256": "a726488140aa73b255c346b45761f1add65204739438defb5cc225dcc1acfbce"
+ },
+ "game/art/trial/batch-d3/inputs/in-antlerkey-k3.png": {
+  "from": "work/antlerkey3/key_idle0_composite.png",
+  "op": "antler key composite NN x3 on 1200x816 #FF00FF pad 6",
+  "sha256": "bf2ae714f7c73885f0fc0cdec97e7700f89b1c7704ba3843a5fbc3819195c7e2"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_low-top100-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_low.png",
+  "from_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+  "op": "rows 100..269 NN x3 onto 1200x512 #FF00FF, top pad 2",
+  "sha256": "78054a7e1257e8a2355866f8090ef8c9a6a244d80079631eb681dd2e909bb2d2"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_sweep-top126-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_sweep.png",
+  "from_sha256": "501529f37cf5d99b3307908668ba4a1e939bf41ac3786d96ddef6cfeee70f415",
+  "op": "rows 126..269 NN x3 onto 1200x432 #FF00FF, top pad 0",
+  "sha256": "7a3d1ca781afd8a4833d4c84397d103b5343c97ec5b7bfdc5e08f5de67e0f82b"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_bow-top121-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_bow.png",
+  "from_sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0",
+  "op": "rows 121..269 NN x3 onto 1200x448 #FF00FF, top pad 1",
+  "sha256": "8d0466e78bc3c1155399bc12bff2036b9e7ce29185eb4891b4611818894874de"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_hurt-top78-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_hurt.png",
+  "from_sha256": "5fbf92df86d0502064a6622bda776c391f40c101ff224501e15a08dfabb43fe4",
+  "op": "rows 78..269 NN x3 onto 1200x576 #FF00FF, top pad 0",
+  "sha256": "f306ca70feec8e77bef40a5552d59195011b1e82eff10e8f2d52dd83a4afa273"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_stun-top126-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_stun.png",
+  "from_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
+  "op": "rows 126..269 NN x3 onto 1200x432 #FF00FF, top pad 0",
+  "sha256": "a3a35eabbb720e906a2179823250f1097a6cd1a1f55fe9aa094dc54910e16b00"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_down-top153-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_down.png",
+  "from_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
+  "op": "rows 153..269 NN x3 onto 1200x352 #FF00FF, top pad 1",
+  "sha256": "f535adb44dd4edee8bde1126136d5b57a120933c542e66f4de3f23d2a575cdea"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_rear-top73-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_rear.png",
+  "from_sha256": "6bfd5e16f306f67725ee8eca26b13101799cb79121d70117e6238c5c80da8c5f",
+  "op": "rows 73..269 NN x3 onto 1200x592 #FF00FF, top pad 1",
+  "sha256": "2a2545a52eb62a5e020804e9a05d8e128a2ba376d748ff239c559ee6b6000231"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_stomp-top100-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_stomp.png",
+  "from_sha256": "6807f2cd58495ee40df569e88b6d75a6270024a390b30271a433b820b53f4138",
+  "op": "rows 100..269 NN x3 onto 1200x512 #FF00FF, top pad 2",
+  "sha256": "e0e08da17563aef25a2fbaca9d5ca98f1baf78bdeac742bf6def3f857791a93a"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_charge-top121-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_charge.png",
+  "from_sha256": "7d4e05c11dbf8aeae867b649ebe47de8350ead147ccb54fb00a12c195e794117",
+  "op": "rows 121..269 NN x3 onto 1200x448 #FF00FF, top pad 1",
+  "sha256": "6bd5d06b6eb2c33fb2abdce69dea7378d86fcf9df295a2e0d92401a7f285c5d6"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_bleed-top84-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_bleed.png",
+  "from_sha256": "a3343cddc916ac52caa114cddd6470a7deee8380d60013b9888f809ccd44c372",
+  "op": "rows 84..269 NN x3 onto 1200x560 #FF00FF, top pad 2",
+  "sha256": "e406deb675b3467a55ae967cc67c024eb3ba7f15506c705b2eb8f987298c5be3"
+ },
+ "game/art/trial/batch-d3/inputs/in-d3rear-k3.png": {
+  "from": "frames/mg_rear.png (D3 rear, chosen seed 53)",
+  "op": "NN x3 on 1200x816 #FF00FF pad 6",
+  "sha256": "0e7e16a5193bb540835af54a181dedeb3ff8a7eb80ca1b219d6b0f7f0ce4a964"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_charge-box121-x100-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_charge.png",
+  "from_sha256": "7d4e05c11dbf8aeae867b649ebe47de8350ead147ccb54fb00a12c195e794117",
+  "op": "rows 121..269, pack cols 100..339 NN x3 onto 720x448 #FF00FF, top pad 1",
+  "sha256": "3d356d76f5c96656215a2882440197975be987782933667cd04743e977b125a4"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_sweep-top104-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_sweep.png",
+  "from_sha256": "501529f37cf5d99b3307908668ba4a1e939bf41ac3786d96ddef6cfeee70f415",
+  "op": "rows 104..269 NN x3 onto 1200x512 #FF00FF, top pad 14",
+  "sha256": "b2c5d778d6984d1963b74513536676b3047d886fe3e9abc9b97d65675dac196d"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_down-top183-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_down.png",
+  "from_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
+  "op": "rows 183..269 NN x3 onto 1200x272 #FF00FF, top pad 11",
+  "sha256": "df6935f627f20e8a5f8ee7b2a8b47fc101ab91da0146ea99c095741ee461ddda"
+ },
+ "game/art/trial/batch-d3/inputs/in-d3rear-box95-x64-k3.png": {
+  "from": "frames/mg_rear.png (D3 rear)",
+  "op": "rows 95..269, pack cols 64..399 NN x3 onto 1008x528 #FF00FF, top pad 3",
+  "sha256": "12a0a2367d566a7e0df5c75a4a93f6bc3958061638b3c5b0dd170fad10ad2ae8"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_low-top121-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_low.png",
+  "from_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+  "op": "rows 121..269 NN x3 onto 1200x448 #FF00FF, top pad 1 (crown above row 121 cropped)",
+  "sha256": "3c76a9552bc10f9be7ece9bb36f59e89fab361d36fe6e673745cf77c31473d65"
+ },
+ "game/art/trial/batch-d3/inputs/in-mg_low-top95-k3.png": {
+  "from": "game/art/trial/batch-d2/pack/frames/mg_low.png",
+  "from_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+  "op": "rows 95..269 NN x3 onto 1200x528 #FF00FF, top pad 3",
+  "sha256": "a39a996c0967289bd8002a014fbc3f644c2d09762575074ca7a50387bf06e8e4"
+ },
+ "game/art/trial/batch-d3/inputs/in-d3rear-top95-k3.png": {
+  "from": "frames/mg_rear.png (D3 rear)",
+  "op": "rows 95..269 NN x3 onto 1200x528 #FF00FF, top pad 3",
+  "sha256": "0685f26d17306eb748dbc4fa33bf51cb0aa1039beb8b3057e7e09278e55f2bd2"
+ }
+}

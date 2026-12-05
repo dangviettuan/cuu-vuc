@@ -1,0 +1,209 @@
+{
+ "raw": "raw/r4/r4_s41.png",
+ "raw_sha256": "67813f3af2b3ef56030da26179640673b1f202ccb44e1185895611acd2ab67b6",
+ "downscale": "sal",
+ "steps": [
+  {
+   "step": "cutout 12x (magenta key + edge despill, tools/hk.py)",
+   "out_sha256": "c896c92896e37d0bcfeb95a3a8078077aee5a4fe4ba24163ecea7699f9d6acf2"
+  },
+  {
+   "step": "sal integer downscale /12 -> 1x (/4 -> 3x source); binary alpha; islands <4 removed",
+   "islands_removed": []
+  },
+  {
+   "step": "whole-pixel translation in the 128x116 cell",
+   "dx": -1,
+   "dy": -2
+  },
+  {
+   "step": "D-3 palette map (tools/pal.py): nearest ramp colour in Lab (L weight 0.6) over 11 materials x (light, base, dark); thread #C8323C only for saturated red inside the wrist box; silhouette-edge px -> material outline step except top-facing light px (rim kept)",
+   "thread_box": [
+    56,
+    70,
+    70,
+    84
+   ],
+   "thread_px": [
+    [
+     61,
+     75
+    ],
+    [
+     63,
+     76
+    ],
+    [
+     62,
+     77
+    ]
+   ],
+   "red_outside_box_mapped": 4,
+   "edge_to_outline": 123,
+   "top_rim_light_kept": 1,
+   "material_counts": {
+    "hair": 272,
+    "skin": 43,
+    "coat": 2,
+    "tunic": 0,
+    "belt": 9,
+    "strap": 47,
+    "satchel": 5,
+    "trousers": 118,
+    "wraps": 5,
+    "boots": 0,
+    "steel": 17,
+    "thread": 3
+   },
+   "palette": {
+    "hair": {
+     "light": "#5e574c",
+     "base": "#1f1a19",
+     "dark": "#1a1615",
+     "outline": "#1a1615"
+    },
+    "skin": {
+     "light": "#e0b692",
+     "base": "#d9a27c",
+     "dark": "#946e54",
+     "outline": "#624938"
+    },
+    "coat": {
+     "light": "#7d886b",
+     "base": "#4b5f45",
+     "dark": "#33412f",
+     "outline": "#222b1f"
+    },
+    "tunic": {
+     "light": "#a98f6b",
+     "base": "#8a6a45",
+     "dark": "#5e482f",
+     "outline": "#3e301f"
+    },
+    "belt": {
+     "light": "#7c6954",
+     "base": "#4a3424",
+     "dark": "#322318",
+     "outline": "#211710"
+    },
+    "strap": {
+     "light": "#8a7156",
+     "base": "#5e3f27",
+     "dark": "#402b1b",
+     "outline": "#2a1c12"
+    },
+    "satchel": {
+     "light": "#9e805f",
+     "base": "#7a5534",
+     "dark": "#533a23",
+     "outline": "#372617"
+    },
+    "trousers": {
+     "light": "#756e5e",
+     "base": "#3f3a33",
+     "dark": "#2b2723",
+     "outline": "#1c1a17"
+    },
+    "wraps": {
+     "light": "#bfb18f",
+     "base": "#a99a78",
+     "dark": "#736952",
+     "outline": "#4c4536"
+    },
+    "boots": {
+     "light": "#716251",
+     "base": "#3a2a20",
+     "dark": "#271d16",
+     "outline": "#1c140f"
+    },
+    "steel": {
+     "light": "#cacdc4",
+     "base": "#b9c2c4",
+     "dark": "#7e8485",
+     "outline": "#535758"
+    }
+   }
+  }
+ ],
+ "cut3x_sha256": "95dd3156196185a75d65c7d1efda61725fcdc89bcb97e138b828c02de6483b0f",
+ "pre_map_sha256": "c884b77714b762528ee247d7c9794cfabfab3ba0221e092fa59a317ec70b5229",
+ "frame_sha256": "50befde3f85f1a5adb64ab9279debe6c34231a61da4d529a66b4a9aa9f44f4a6",
+ "measure": {
+  "cell": [
+   128,
+   116
+  ],
+  "anchor": [
+   64,
+   100
+  ],
+  "bbox": [
+   53,
+   51,
+   68,
+   100
+  ],
+  "top_row": 51,
+  "bottom_row": 100,
+  "height": 50,
+  "sole_row_opaque_cols": [
+   62,
+   65
+  ],
+  "feet_centre_x": 64.0,
+  "body_box_cell": [
+   59,
+   56,
+   10,
+   44
+  ],
+  "body_box_coverage": 0.855,
+  "body_rows_with_pixels_in_box": 44,
+  "opaque_px": 521,
+  "opaque_outside_box": 145,
+  "x_extent": [
+   53,
+   68
+  ],
+  "margin_ok": true,
+  "reserved_within24_px": 3,
+  "reserved_within24_at": [
+   [
+    61,
+    75
+   ],
+   [
+    63,
+    76
+   ],
+   [
+    62,
+    77
+   ]
+  ],
+  "sat_red_px": 3,
+  "sat_red_at": [
+   [
+    61,
+    75
+   ],
+   [
+    63,
+    76
+   ],
+   [
+    62,
+    77
+   ]
+  ],
+  "colours": 24,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "islands": [
+   521
+  ],
+  "mean_luma": 64.5
+ }
+}

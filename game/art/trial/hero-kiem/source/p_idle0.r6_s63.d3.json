@@ -1,0 +1,333 @@
+{
+ "pre": "work4/r6_s63_mode.pre.png",
+ "pre_sha256": "7d5202dc960343fc1ac242cb9b542d74683b0cf2ae04614f252ae8cbec735b4a",
+ "clusters": "maps/r6_s63_mode.clusters.json",
+ "assignment": {
+  "_thread_box": [
+   62,
+   76,
+   63,
+   77
+  ],
+  "0": [
+   [
+    "hair",
+    "base",
+    [
+     66,
+     56,
+     66,
+     56
+    ]
+   ],
+   [
+    "line",
+    "outline",
+    null
+   ]
+  ],
+  "1": [
+   [
+    "hair",
+    "base",
+    [
+     0,
+     0,
+     127,
+     61
+    ]
+   ],
+   [
+    "boots",
+    "dark",
+    [
+     0,
+     94,
+     127,
+     115
+    ]
+   ],
+   [
+    "belt",
+    "dark",
+    null
+   ]
+  ],
+  "2": [
+   [
+    "hair",
+    "base",
+    [
+     0,
+     0,
+     127,
+     61
+    ]
+   ],
+   [
+    "trousers",
+    "base",
+    null
+   ]
+  ],
+  "3": [
+   [
+    "thread",
+    "base",
+    [
+     63,
+     76,
+     63,
+     76
+    ]
+   ],
+   [
+    "satchel",
+    "dark",
+    [
+     53,
+     68,
+     58,
+     77
+    ]
+   ],
+   [
+    "belt",
+    "base",
+    [
+     52,
+     76,
+     61,
+     93
+    ]
+   ],
+   [
+    "strap",
+    "base",
+    null
+   ]
+  ],
+  "4": [
+   [
+    "satchel",
+    "base",
+    [
+     53,
+     68,
+     58,
+     78
+    ]
+   ],
+   [
+    "boots",
+    "base",
+    [
+     0,
+     94,
+     127,
+     115
+    ]
+   ],
+   [
+    "strap",
+    "base",
+    null
+   ]
+  ],
+  "5": [
+   [
+    "coat",
+    "dark",
+    null
+   ]
+  ],
+  "6": [
+   [
+    "thread",
+    "base",
+    [
+     62,
+     77,
+     62,
+     77
+    ]
+   ],
+   [
+    "skin",
+    "dark",
+    null
+   ]
+  ],
+  "7": [
+   [
+    "coat",
+    "base",
+    null
+   ]
+  ],
+  "8": [
+   [
+    "steel",
+    "base",
+    null
+   ]
+  ],
+  "9": [
+   [
+    "wraps",
+    "dark",
+    [
+     0,
+     89,
+     127,
+     115
+    ]
+   ],
+   [
+    "coat",
+    "light",
+    [
+     0,
+     0,
+     127,
+     70
+    ]
+   ],
+   [
+    "coat",
+    "base",
+    null
+   ]
+  ],
+  "10": [
+   [
+    "tunic",
+    "dark",
+    null
+   ]
+  ],
+  "11": [
+   [
+    "coat",
+    "base",
+    null
+   ]
+  ],
+  "12": [
+   [
+    "skin",
+    "dark",
+    null
+   ]
+  ],
+  "13": [
+   [
+    "tunic",
+    "base",
+    null
+   ]
+  ],
+  "14": [
+   [
+    "wraps",
+    "base",
+    null
+   ]
+  ],
+  "15": [
+   [
+    "wraps",
+    "light",
+    [
+     0,
+     89,
+     127,
+     115
+    ]
+   ],
+   [
+    "skin",
+    "base",
+    null
+   ]
+  ],
+  "_notes": {
+   "thread": "the two generated red pixels at the wrist: (63,76) rgb(104,6,2) and (62,77) rgb(166,58,28)",
+   "eye": "(66,56) generated near-black eye pixel -> hair base instead of line",
+   "guard": "cluster 8 (generated brass guard, 2 px) -> steel base #b9c2c4 (shared palette) for contrast; packet gives no guard colour",
+   "coat light": "cluster 9 (the generation's lighter coat pixels) is the light step only in rows <=70 (upper coat)",
+   "wraps": "rows >=89: clusters 9/15 there are leg-wrap shading"
+  }
+ },
+ "edge_to_outline": 41,
+ "top_rim_light_kept": 0,
+ "palette": {
+  "hair": {
+   "light": "#5e574c",
+   "base": "#1f1a19",
+   "dark": "#1a1615",
+   "outline": "#1a1615"
+  },
+  "skin": {
+   "light": "#e0b692",
+   "base": "#d9a27c",
+   "dark": "#946e54",
+   "outline": "#624938"
+  },
+  "coat": {
+   "light": "#7d886b",
+   "base": "#4b5f45",
+   "dark": "#33412f",
+   "outline": "#222b1f"
+  },
+  "tunic": {
+   "light": "#a98f6b",
+   "base": "#8a6a45",
+   "dark": "#5e482f",
+   "outline": "#3e301f"
+  },
+  "belt": {
+   "light": "#7c6954",
+   "base": "#4a3424",
+   "dark": "#322318",
+   "outline": "#211710"
+  },
+  "strap": {
+   "light": "#8a7156",
+   "base": "#5e3f27",
+   "dark": "#402b1b",
+   "outline": "#2a1c12"
+  },
+  "satchel": {
+   "light": "#9e805f",
+   "base": "#7a5534",
+   "dark": "#533a23",
+   "outline": "#372617"
+  },
+  "trousers": {
+   "light": "#756e5e",
+   "base": "#3f3a33",
+   "dark": "#2b2723",
+   "outline": "#1c1a17"
+  },
+  "wraps": {
+   "light": "#bfb18f",
+   "base": "#a99a78",
+   "dark": "#736952",
+   "outline": "#4c4536"
+  },
+  "boots": {
+   "light": "#716251",
+   "base": "#3a2a20",
+   "dark": "#271d16",
+   "outline": "#1c140f"
+  },
+  "steel": {
+   "light": "#cacdc4",
+   "base": "#b9c2c4",
+   "dark": "#7e8485",
+   "outline": "#535758"
+  }
+ },
+ "out_sha256": "27d3a787fc428b13bc151df0672ebd08d8aab3889d12997f22c04bc8e83768cb"
+}

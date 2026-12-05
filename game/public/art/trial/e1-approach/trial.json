@@ -1,0 +1,21 @@
+{
+ "id": "e1-approach",
+ "status": "trial-candidate-not-approved: the E1 approach plate (W1-4b), not production art. Like the E1 plate, a full-RGB painted plate: a proposed environment-only Art Bible exception for owner review. Only with ?art=reset-c&arena=e1&approach=e1a.",
+ "source": "game/art/trial/e1-approach/plate/thanh-moc-approach.png, unchanged (SHA-256 bb8e11574532912935f1fcbe779942c065fbb6b28e0e94d96ea7d74fdbc9372a); provenance: game/art/trial/e1-approach/provenance/plate.json, plate/manifest.json",
+ "approach": {
+  "stages": [
+   "ch1-boss-mocGiac"
+  ],
+  "x": 0,
+  "width": 300,
+  "scales": [
+   3
+  ],
+  "file": "thanh-moc-approach-{n}x.png",
+  "sha256": {
+   "thanh-moc-approach-3x.png": "bb8e11574532912935f1fcbe779942c065fbb6b28e0e94d96ea7d74fdbc9372a"
+  },
+  "joins": "e1",
+  "note": "900×810 texture = 300×270 view px at 3×: world x 0–300 (exclusive), view y 0–270 (world y 90–360), scroll factor 1, the E1 plate's depth; its column 899 continues E1 column 0 at world x 300 (edge to edge, no overlap, no blend). Ground lane top at view y 214. Not baked in: the shrine (x 220), the herbs (x 120, 140), the hero (start x 60). Only a 3× export: at zoom 1 and 2 it is filtered down."
+ }
+}

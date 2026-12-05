@@ -1,0 +1,20 @@
+date: 2026-12-03T14:58:15Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_low-top100-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/prompt.txt --width 1200 --height 512 --steps 4 --seed 41 42 43 44 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/keep_low_s4_{seed}.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:21<01:05, 21.83s/it] 50%|█████     | 2/4 [01:06<01:10, 35.12s/it] 75%|███████▌  | 3/4 [01:48<00:38, 38.44s/it]100%|██████████| 4/4 [02:27<00:00, 38.53s/it]100%|██████████| 4/4 [02:27<00:00, 36.83s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/keep_low_s4_41_seed_41.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/keep_low_s4_41_seed_41.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:35<01:46, 35.58s/it] 50%|█████     | 2/4 [01:17<01:18, 39.37s/it] 75%|███████▌  | 3/4 [01:59<00:40, 40.39s/it]100%|██████████| 4/4 [02:49<00:00, 44.16s/it]100%|██████████| 4/4 [02:49<00:00, 42.29s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/keep_low_s4_42_seed_42.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/keep_low_s4_42_seed_42.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:46<02:19, 46.38s/it] 50%|█████     | 2/4 [01:36<01:36, 48.43s/it] 75%|███████▌  | 3/4 [02:28<00:50, 50.00s/it]100%|██████████| 4/4 [03:10<00:00, 46.83s/it]100%|██████████| 4/4 [03:10<00:00, 47.52s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/keep_low_s4_43_seed_43.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/keep_low_s4_43_seed_43.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:32<01:36, 32.01s/it] 50%|█████     | 2/4 [01:18<01:21, 40.67s/it] 75%|███████▌  | 3/4 [02:08<00:44, 44.71s/it]100%|██████████| 4/4 [03:00<00:00, 47.84s/it]100%|██████████| 4/4 [03:00<00:00, 45.22s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/keep_low_s4_44_seed_44.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_low/keep_low_s4_44_seed_44.png
+Peak MLX memory: 13.90 GB
+elapsed_s: 697

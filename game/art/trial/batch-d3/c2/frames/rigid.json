@@ -1,0 +1,44 @@
+{
+ "mg_idle1": {
+  "dx": 0,
+  "dy": -2,
+  "cost": 263950,
+  "outside_changed": 0
+ },
+ "mg_walk0": {
+  "dx": -4,
+  "dy": 6,
+  "cost": 319890,
+  "outside_changed": 0
+ },
+ "mg_walk1": {
+  "dx": 3,
+  "dy": 5,
+  "cost": 341057,
+  "outside_changed": 0
+ },
+ "mg_walk2": {
+  "dx": -6,
+  "dy": 6,
+  "cost": 327234,
+  "outside_changed": 0
+ },
+ "mg_walk3": {
+  "dx": 1,
+  "dy": 5,
+  "cost": 312633,
+  "outside_changed": 0
+ },
+ "mg_low": {
+  "dx": 12,
+  "dy": 1,
+  "cost": 907891,
+  "outside_changed": 0
+ },
+ "mg_stun": {
+  "dx": -2,
+  "dy": -1,
+  "cost": 999934,
+  "outside_changed": 0
+ }
+}

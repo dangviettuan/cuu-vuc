@@ -1,0 +1,3 @@
+rear_a1|592|prompts/rear.prompt.txt|51 52 53 54|inputs/in-mg_rear-top73-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png
+charge_a1|448|prompts/charge.prompt.txt|61 62 63 64|inputs/in-mg_charge-top121-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png
+bleed_a1|560|prompts/bleed.prompt.txt|71 72 73 74|inputs/in-mg_bleed-top84-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png

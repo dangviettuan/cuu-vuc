@@ -1,0 +1,30 @@
+lock acquired 2026-12-03T19:05:02Z waited_s=0
+date: 2026-12-03T19:05:02Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 101 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s101.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:15<00:46, 15.65s/it] 50%|█████     | 2/4 [00:53<00:56, 28.47s/it] 75%|███████▌  | 3/4 [01:25<00:30, 30.46s/it]100%|██████████| 4/4 [02:02<00:00, 33.03s/it]100%|██████████| 4/4 [02:02<00:00, 30.73s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s101.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s101.png
+Peak MLX memory: 10.36 GB
+seed 101 rc=0 elapsed_s: 127
+lock released 2026-12-03T19:07:09Z
+lock acquired 2026-12-03T19:07:09Z waited_s=0
+date: 2026-12-03T19:07:09Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 202 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s202.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:19<00:58, 19.48s/it] 50%|█████     | 2/4 [01:01<01:04, 32.47s/it] 75%|███████▌  | 3/4 [01:31<00:31, 31.61s/it]100%|██████████| 4/4 [02:09<00:00, 33.92s/it]100%|██████████| 4/4 [02:09<00:00, 32.27s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s202.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s202.png
+Peak MLX memory: 10.36 GB
+seed 202 rc=0 elapsed_s: 133
+lock released 2026-12-03T19:09:22Z
+lock acquired 2026-12-03T19:09:22Z waited_s=0
+date: 2026-12-03T19:09:22Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-1280-flat.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/prompt.txt --width 1280 --height 816 --steps 4 --guidance 1.0 --seed 303 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s303.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:13<00:41, 13.84s/it] 50%|█████     | 2/4 [01:01<01:07, 33.86s/it] 75%|███████▌  | 3/4 [01:45<00:38, 38.20s/it]100%|██████████| 4/4 [02:24<00:00, 38.56s/it]100%|██████████| 4/4 [02:24<00:00, 36.05s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s303.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r3/r3_s303.png
+Peak MLX memory: 10.36 GB
+seed 303 rc=0 elapsed_s: 149
+lock released 2026-12-03T19:11:51Z

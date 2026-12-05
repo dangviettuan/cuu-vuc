@@ -1,0 +1,194 @@
+{
+ "asset": "mocgiac",
+ "key": "mg_bow",
+ "packet": "docs/06-art/production/packets/d3-mocgiac.md (D3-MG r1) @ SC-1",
+ "method": "D2 frame + generated antler edit inside the antler mask",
+ "revision": 1,
+ "notes": "mask column x 204-239 extends to row 178 so the two strips are not cut",
+ "seeds_tried": [
+  "41 charred curve rises from the rump",
+  "42 living antler bare brown wood",
+  "43 three or more strips",
+  "44 chosen"
+ ],
+ "generation": {
+  "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), revision e7b7dc27",
+  "runner": "mflux 0.24.0 (mflux-generate-flux2-edit)",
+  "quantize": 8,
+  "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_bow-top121-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_bow/prompt.txt --width 1200 --height 448 --steps 4 --seed 41 42 43 44 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_bow/keep_bow_s4_{seed}.png",
+  "conf_sidecar": [
+   "game/art/trial/batch-d3/raw/keep_bow/keep_bow_s4_44_seed_44.metadata.json",
+   "6dd3d7a25d68072e95a17973fcccd802f385b7a64ea71df7359a95dcdffbd428"
+  ],
+  "inputs": [
+   {
+    "slot": 1,
+    "path": "game/art/trial/batch-d3/inputs/in-mg_bow-top121-k3.png",
+    "sha256": "8d0466e78bc3c1155399bc12bff2036b9e7ce29185eb4891b4611818894874de",
+    "derived_by": "rows 121..269 NN x3 onto 1200x448 #FF00FF, top pad 1"
+   },
+   {
+    "slot": 2,
+    "path": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+    "sha256": "61fdeef3872653a1ff919b8ea71c6b1dff00a3c1335872901cd5c6e3d7f01343",
+    "derived_by": "alpha>127 over #FF00FF, crop 900x560 at (0,0) (SC-1 §1)"
+   },
+   {
+    "slot": 3,
+    "path": "game/art/trial/batch-d3/inputs/in-antlerkey-k3.png",
+    "sha256": "bf2ae714f7c73885f0fc0cdec97e7700f89b1c7704ba3843a5fbc3819195c7e2",
+    "derived_by": "antler key composite NN x3 on 1200x816 #FF00FF pad 6"
+   }
+  ],
+  "prompt_file": "game/art/trial/batch-d3/raw/keep_bow/prompt.txt",
+  "prompt_file_sha256": "0c469a73dc2b92512aa9c63c9f7137dd7ca627f7c4158c0f9b11ceeaf29bc589",
+  "negative_prompt": null,
+  "seed": 44,
+  "steps": 4,
+  "guidance": 1.0,
+  "width": 1200,
+  "height": 448,
+  "lora": "none",
+  "generation_time_seconds": 161.72,
+  "created_at": "2026-12-03T23:17:09.020683",
+  "raw_output": "game/art/trial/batch-d3/raw/keep_bow/keep_bow_s4_44_seed_44.png",
+  "raw_output_sha256": "9a63fed6d18d7341950d5b7f8fd056c6e3bd15d99fb0ac47df53bb706c08132f"
+ },
+ "post": [
+  {
+   "step": "cutout",
+   "tool": "tools/d3lib.py cutout_kx",
+   "what": "chroma key of the #FF00FF family (min(R,B)-G>55, |R-B|<80, max>60; covers the darker vignette), edge despill by mean of clean 8-neighbours (3 passes)"
+  },
+  {
+   "step": "crop+downscale",
+   "tool": "tools/d3lib.py downscale_top",
+   "what": "drop top pad rows, nearest-neighbour /3 (centre sample of each 3x3 block); canvas top = cell row 121; binary alpha (>=128)"
+  },
+  {
+   "step": "islands",
+   "what": "detached opaque components < 4 px removed"
+  },
+  {
+   "step": "antler-mask composite",
+   "tool": "tools/compose.py",
+   "mask_polyline_pack": [
+    [
+     40,
+     240
+    ],
+    [
+     92,
+     240
+    ],
+    [
+     96,
+     180
+    ],
+    [
+     150,
+     165
+    ],
+    [
+     155,
+     150
+    ],
+    [
+     200,
+     148
+    ],
+    [
+     204,
+     178
+    ],
+    [
+     239,
+     178
+    ],
+    [
+     243,
+     150
+    ],
+    [
+     300,
+     150
+    ]
+   ],
+   "what": "pixels strictly above the polyline come from the generated/antler-key layer; all others are the D2 frame bytes"
+  }
+ ],
+ "manual_edits": [],
+ "visual_self_check": "2 strips; living antler arches forward and down as a canopy with ~7 flowers, more brown wood than leaf; charred beam lies over the shoulders",
+ "d2_reference": {
+  "path": "game/art/trial/batch-d2/pack/frames/mg_bow.png",
+  "sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0"
+ },
+ "final": {
+  "path": "game/art/trial/batch-d3/frames/mg_bow.png",
+  "sha256": "40bd1f38d1cc064daa8c20de4c5e7903a5f740dbbbcf30ad4947300d2cf6ded7",
+  "size": [
+   400,
+   270
+  ],
+  "colours": 16729,
+  "bbox_pack": [
+   59,
+   121,
+   307,
+   269
+  ]
+ },
+ "measurements": {
+  "top_row": 121,
+  "height": 149,
+  "bottom_row": 269,
+  "front_tex": 340,
+  "rear_tex": 92,
+  "centroid_tex": 206.5,
+  "opaque_px": 19076,
+  "contacts_269_tex": [
+   [
+    209,
+    225
+   ]
+  ],
+  "ember": 108,
+  "dark": 828,
+  "reserved_within24": 0,
+  "sat_red_px": 175,
+  "colours": 16729,
+  "row0_opaque": false,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "hooves_tex": [
+   [
+    104,
+    129,
+    268
+   ],
+   [
+    141,
+    170,
+    266
+   ],
+   [
+    199,
+    227,
+    269
+   ],
+   [
+    236,
+    263,
+    267
+   ]
+  ],
+  "iou_vs_idle0": 0.536,
+  "changed_px_vs_d2": 6030
+ },
+ "date": "2026-12-03",
+ "operator": "cuuvuc-asset-artist (Claude, W1-1)",
+ "rights": "generated locally from project-owned references; model Apache-2.0",
+ "review": "pending (independent critic); not self-approved"
+}

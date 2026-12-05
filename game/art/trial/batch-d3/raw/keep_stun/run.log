@@ -1,0 +1,20 @@
+date: 2026-12-03T16:29:59Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_stun-top126-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/prompt.txt --width 1200 --height 432 --steps 4 --seed 41 42 43 44 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/keep_stun_s4_{seed}.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:27<01:23, 27.68s/it] 50%|█████     | 2/4 [01:26<01:31, 45.85s/it] 75%|███████▌  | 3/4 [02:11<00:45, 45.64s/it]100%|██████████| 4/4 [02:57<00:00, 45.69s/it]100%|██████████| 4/4 [02:57<00:00, 44.35s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/keep_stun_s4_41_seed_41.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/keep_stun_s4_41_seed_41.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:36<01:48, 36.29s/it] 50%|█████     | 2/4 [01:24<01:26, 43.02s/it] 75%|███████▌  | 3/4 [02:18<00:48, 48.43s/it]100%|██████████| 4/4 [03:02<00:00, 46.48s/it]100%|██████████| 4/4 [03:02<00:00, 45.59s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/keep_stun_s4_42_seed_42.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/keep_stun_s4_42_seed_42.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:32<01:37, 32.65s/it] 50%|█████     | 2/4 [01:21<01:24, 42.42s/it] 75%|███████▌  | 3/4 [01:58<00:39, 39.89s/it]100%|██████████| 4/4 [02:37<00:00, 39.36s/it]100%|██████████| 4/4 [02:37<00:00, 39.34s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/keep_stun_s4_43_seed_43.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/keep_stun_s4_43_seed_43.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:44<02:13, 44.55s/it] 50%|█████     | 2/4 [01:31<01:31, 45.92s/it] 75%|███████▌  | 3/4 [02:22<00:48, 48.36s/it]100%|██████████| 4/4 [03:11<00:00, 48.71s/it]100%|██████████| 4/4 [03:11<00:00, 47.99s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/keep_stun_s4_44_seed_44.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_stun/keep_stun_s4_44_seed_44.png
+Peak MLX memory: 13.73 GB
+elapsed_s: 719

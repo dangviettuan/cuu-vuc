@@ -1,0 +1,90 @@
+{
+ "raw": "raw/r2/r2_s23.png",
+ "raw_sha256": "ff57444060598f46acb7330ad95a2b30d5d6f846588cc1162bf93cb0924ff6dc",
+ "steps": [
+  {
+   "step": "cutout 12x: key = magenta family ((min(R,B)-G)>55 & |R-B|<80 & max(R,B)>60); despill edge tint ((min(R,B)-G)>25) from clean 8-neighbours, 3 passes",
+   "out_sha256": "a0057c8992046e3523e823916acbb57a03f61a1a7defa3e81957b4ec2ab53a70"
+  },
+  {
+   "step": "block-mode integer downscale of the 12x cutout: /4 -> 3x source, /12 -> 1x (dominant colour bin per block, 4 bits/channel, output = mean of that bin; opaque if block coverage >= 50%, binary alpha); islands <4 px removed at 1x",
+   "islands_removed": []
+  },
+  {
+   "step": "whole-pixel translation in the 128x116 cell",
+   "dx": 0,
+   "dy": -1
+  }
+ ],
+ "cut3x_sha256": "ab34df38ed70e165cb29e136ae0a25713095b437d4aeb58d1fe8f822e06fd25f",
+ "frame_sha256": "8fbc95f35d8db8858c703391ddf8adacfde4d5f2d1a4a7ac63a70ba5e1bb276b",
+ "measure": {
+  "cell": [
+   128,
+   116
+  ],
+  "anchor": [
+   64,
+   100
+  ],
+  "bbox": [
+   54,
+   52,
+   70,
+   100
+  ],
+  "top_row": 52,
+  "bottom_row": 100,
+  "height": 49,
+  "sole_row_opaque_cols": [
+   60,
+   66
+  ],
+  "feet_centre_x": 63.5,
+  "body_box_cell": [
+   59,
+   56,
+   10,
+   44
+  ],
+  "body_box_coverage": 0.92,
+  "body_rows_with_pixels_in_box": 44,
+  "opaque_px": 569,
+  "opaque_outside_box": 164,
+  "x_extent": [
+   54,
+   70
+  ],
+  "margin_ok": true,
+  "reserved_within24_px": 0,
+  "reserved_within24_at": [],
+  "sat_red_px": 4,
+  "sat_red_at": [
+   [
+    59,
+    77
+   ],
+   [
+    57,
+    78
+   ],
+   [
+    58,
+    78
+   ],
+   [
+    59,
+    78
+   ]
+  ],
+  "colours": 483,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "islands": [
+   569
+  ],
+  "mean_luma": 60.0
+ }
+}

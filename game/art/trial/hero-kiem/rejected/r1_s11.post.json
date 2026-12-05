@@ -1,0 +1,126 @@
+{
+ "raw": "raw/r1/r1_s11.png",
+ "raw_sha256": "d31ee7c67da7ee43a39965afcc1608dc7d7fda2249e09ca8ea9814392d61cf1d",
+ "steps": [
+  {
+   "step": "cutout 12x: key = magenta family ((min(R,B)-G)>55 & |R-B|<80 & max(R,B)>60); despill edge tint ((min(R,B)-G)>25) from clean 8-neighbours, 3 passes",
+   "out_sha256": "e85005240defbfe8956d0984fc0c76d0a67d1078548e59ad330e41c42eb54c9c"
+  },
+  {
+   "step": "block-mode integer downscale of the 12x cutout: /4 -> 3x source, /12 -> 1x (dominant colour bin per block, 4 bits/channel, output = mean of that bin; opaque if block coverage >= 50%, binary alpha); islands <4 px removed at 1x",
+   "islands_removed": []
+  },
+  {
+   "step": "whole-pixel translation in the 128x116 cell",
+   "dx": -2,
+   "dy": -2
+  }
+ ],
+ "cut3x_sha256": "fad27cf4c9a7f451e8d28c7cca9f4a37b256298dec2b8c4857280fa96ef5b771",
+ "frame_sha256": "a1ed6d2afa78a5ddb41e9e51b3c2d3ea291a3256a897a9150a707a99e70e9df2",
+ "measure": {
+  "cell": [
+   128,
+   116
+  ],
+  "anchor": [
+   64,
+   100
+  ],
+  "bbox": [
+   52,
+   51,
+   67,
+   100
+  ],
+  "top_row": 51,
+  "bottom_row": 100,
+  "height": 50,
+  "sole_row_opaque_cols": [
+   62,
+   65
+  ],
+  "feet_centre_x": 64.0,
+  "body_box_cell": [
+   59,
+   56,
+   10,
+   44
+  ],
+  "body_box_coverage": 0.718,
+  "body_rows_with_pixels_in_box": 44,
+  "opaque_px": 502,
+  "opaque_outside_box": 186,
+  "x_extent": [
+   52,
+   67
+  ],
+  "margin_ok": true,
+  "reserved_within24_px": 0,
+  "reserved_within24_at": [],
+  "sat_red_px": 13,
+  "sat_red_at": [
+   [
+    65,
+    64
+   ],
+   [
+    65,
+    65
+   ],
+   [
+    65,
+    66
+   ],
+   [
+    64,
+    67
+   ],
+   [
+    63,
+    69
+   ],
+   [
+    62,
+    70
+   ],
+   [
+    56,
+    71
+   ],
+   [
+    62,
+    71
+   ],
+   [
+    56,
+    72
+   ],
+   [
+    65,
+    74
+   ],
+   [
+    66,
+    74
+   ],
+   [
+    55,
+    75
+   ],
+   [
+    57,
+    75
+   ]
+  ],
+  "colours": 391,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "islands": [
+   502
+  ],
+  "mean_luma": 74.7
+ }
+}

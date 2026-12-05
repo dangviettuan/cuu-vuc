@@ -1,0 +1,1 @@
+charge_a3|448|prompts/charge3.prompt.txt|91 92 93 94|inputs/in-mg_low-top121-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png

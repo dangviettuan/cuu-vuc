@@ -1,0 +1,154 @@
+{
+ "raw": "raw/r1/r1_s14.png",
+ "raw_sha256": "828a29db9bbe0bfc29f103a4ce6c6204ab82bc2ec2306e3b9b438bd07486747b",
+ "steps": [
+  {
+   "step": "cutout 12x: key = magenta family ((min(R,B)-G)>55 & |R-B|<80 & max(R,B)>60); despill edge tint ((min(R,B)-G)>25) from clean 8-neighbours, 3 passes",
+   "out_sha256": "9017c195becb96c3c5b32bb127dc5846448cebc6a35eb3d6a6ad51ff888fb878"
+  },
+  {
+   "step": "block-mode integer downscale of the 12x cutout: /4 -> 3x source, /12 -> 1x (dominant colour bin per block, 4 bits/channel, output = mean of that bin; opaque if block coverage >= 50%, binary alpha); islands <4 px removed at 1x",
+   "islands_removed": []
+  },
+  {
+   "step": "whole-pixel translation in the 128x116 cell",
+   "dx": 0,
+   "dy": -3
+  }
+ ],
+ "cut3x_sha256": "377d062567c911f73af31f9d2900281d09c55fc5e57cdef572ed72d344e46b0d",
+ "frame_sha256": "829b32cfaa74359c19c44a61276eaf4dcdb273c14ec196e0d95d5eafb6554a80",
+ "measure": {
+  "cell": [
+   128,
+   116
+  ],
+  "anchor": [
+   64,
+   100
+  ],
+  "bbox": [
+   40,
+   49,
+   87,
+   100
+  ],
+  "top_row": 49,
+  "bottom_row": 100,
+  "height": 52,
+  "sole_row_opaque_cols": [
+   40,
+   87
+  ],
+  "feet_centre_x": 64.0,
+  "body_box_cell": [
+   59,
+   56,
+   10,
+   44
+  ],
+  "body_box_coverage": 1.0,
+  "body_rows_with_pixels_in_box": 44,
+  "opaque_px": 2496,
+  "opaque_outside_box": 2056,
+  "x_extent": [
+   40,
+   87
+  ],
+  "margin_ok": true,
+  "reserved_within24_px": 0,
+  "reserved_within24_at": [],
+  "sat_red_px": 24,
+  "sat_red_at": [
+   [
+    67,
+    66
+   ],
+   [
+    67,
+    67
+   ],
+   [
+    57,
+    68
+   ],
+   [
+    66,
+    68
+   ],
+   [
+    66,
+    69
+   ],
+   [
+    65,
+    70
+   ],
+   [
+    55,
+    71
+   ],
+   [
+    56,
+    71
+   ],
+   [
+    57,
+    71
+   ],
+   [
+    64,
+    71
+   ],
+   [
+    57,
+    72
+   ],
+   [
+    58,
+    72
+   ],
+   [
+    66,
+    72
+   ],
+   [
+    56,
+    73
+   ],
+   [
+    58,
+    73
+   ],
+   [
+    65,
+    73
+   ],
+   [
+    66,
+    73
+   ],
+   [
+    56,
+    74
+   ],
+   [
+    57,
+    74
+   ],
+   [
+    58,
+    74
+   ]
+  ],
+  "colours": 576,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "islands": [
+   2496
+  ],
+  "mean_luma": 96.5
+ }
+}

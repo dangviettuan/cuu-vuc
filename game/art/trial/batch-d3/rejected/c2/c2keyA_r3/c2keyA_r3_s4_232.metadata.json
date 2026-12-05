@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 232,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 576,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 142.77,
+    "created_at": "2026-12-04T02:49:59.937167",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-d3idle0-nochar-top79-k3.png",
+    "image_paths": [
+        "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-d3idle0-nochar-top79-k3.png",
+        "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-rear-charred.png",
+        "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/in-master-antlers.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Keep the creature in the first image exactly as it is: same pose, same size, same position, same head, face, mane, body, legs, stone plates, fungi and colours. Keep its living front antler exactly as it is: twisting mossy brown wood with green leaf clusters and small white five-petal flowers.\nAdd ONE new antler, the FAR antler, in the empty space above the neck and back. It grows from the back of the skull, behind the living antler. Copy its drawing from the second image: a thick dead charcoal-black main beam that runs back over the shoulders toward the tail, with three or four tall bare tines rising straight up from the beam, each forking at its tip. Ash-grey highlights on its upper edges, thin glowing amber cracks along the beam. It is as large and as heavy as the living antler, and its tines reach as high as the living antler's tips. It does not cover the living antler or the face.\nFrom the beam hang two thread-thin faded rust-brown strings, each only as wide as a single crack line.\nThe whole creature, including every antler tip, fits inside the image below its top edge. Do not add any other antler, branch or tree; nothing grows from the back, rump or tail. Use the third image only for the antler's material and branching style.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow, no dark outlines.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

@@ -1,0 +1,40 @@
+lock acquired 2026-12-03T18:31:44Z waited_s=0
+date: 2026-12-03T18:31:44Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-base-p_idle0-k12.png inputs/in-rcdir-hero.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/prompt.txt --width 576 --height 624 --steps 4 --guidance 1.0 --seed 11 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s11.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:13<00:40, 13.65s/it] 50%|█████     | 2/4 [00:45<00:48, 24.34s/it] 75%|███████▌  | 3/4 [01:13<00:25, 25.98s/it]100%|██████████| 4/4 [01:35<00:00, 24.25s/it]100%|██████████| 4/4 [01:35<00:00, 23.75s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s11.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s11.png
+Peak MLX memory: 9.10 GB
+seed 11 rc=0 elapsed_s: 99
+lock released 2026-12-03T18:33:23Z
+lock acquired 2026-12-03T18:33:23Z waited_s=0
+date: 2026-12-03T18:33:23Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-base-p_idle0-k12.png inputs/in-rcdir-hero.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/prompt.txt --width 576 --height 624 --steps 4 --guidance 1.0 --seed 12 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s12.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:07<00:21,  7.33s/it] 50%|█████     | 2/4 [00:09<00:08,  4.49s/it] 75%|███████▌  | 3/4 [00:13<00:03,  3.95s/it]100%|██████████| 4/4 [00:15<00:00,  3.30s/it]100%|██████████| 4/4 [00:15<00:00,  3.86s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s12.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s12.png
+Peak MLX memory: 9.10 GB
+seed 12 rc=0 elapsed_s: 19
+lock released 2026-12-03T18:33:42Z
+lock acquired 2026-12-03T18:33:42Z waited_s=0
+date: 2026-12-03T18:33:42Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-base-p_idle0-k12.png inputs/in-rcdir-hero.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/prompt.txt --width 576 --height 624 --steps 4 --guidance 1.0 --seed 13 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s13.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:08<00:23,  7.97s/it] 50%|█████     | 2/4 [00:29<00:31, 15.84s/it] 75%|███████▌  | 3/4 [00:47<00:17, 17.09s/it]100%|██████████| 4/4 [01:07<00:00, 18.13s/it]100%|██████████| 4/4 [01:07<00:00, 16.91s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s13.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s13.png
+Peak MLX memory: 9.10 GB
+seed 13 rc=0 elapsed_s: 71
+lock released 2026-12-03T18:34:53Z
+lock acquired 2026-12-03T18:34:53Z waited_s=0
+date: 2026-12-03T18:34:53Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-base-p_idle0-k12.png inputs/in-rcdir-hero.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/prompt.txt --width 576 --height 624 --steps 4 --guidance 1.0 --seed 14 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s14.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:07<00:23,  7.80s/it] 50%|█████     | 2/4 [00:09<00:08,  4.41s/it] 75%|███████▌  | 3/4 [00:11<00:03,  3.17s/it]100%|██████████| 4/4 [00:13<00:00,  2.83s/it]100%|██████████| 4/4 [00:13<00:00,  3.46s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s14.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/hero-kiem/raw/r1/r1_s14.png
+Peak MLX memory: 9.10 GB
+seed 14 rc=0 elapsed_s: 18
+lock released 2026-12-03T18:35:11Z

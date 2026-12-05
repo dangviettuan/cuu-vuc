@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 415,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 528,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 152.06,
+    "created_at": "2026-12-04T04:16:07.612156",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-lowstomp95-top95-k3.png",
+    "image_paths": [
+        "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-lowstomp95-top95-k3.png",
+        "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png",
+        "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Keep exactly the same creature as in the first image: the same body build and size, the same thick barrel and legs, the same pale mane, wolfish deer face, bark-grain hide, moss blanket with small white flowers, shelf fungi, grey stone shoulder plate with the cream-gold spiral rune, stone haunch plate, tufted tail and colours. It faces left.\nMake it the instant of a heavy stamping impact that shakes the ground: the near front hoof slams down flat on the ground far ahead of the chest, the near front leg straight and braced, the pastern bent under the weight, a few clods of earth bursting up around that hoof. The shoulders and chest sink lower, the neck and head thrust down and forward, the haunch stays high and the hind legs push from behind.\nRedraw the two antlers as exact copies of the two antlers in the second and third images: the same shapes, the same number of tines, the same size and the same materials, turned and tilted together with the head as it is in the first image, so they stay attached to the top of the skull.\nThe NEAR antler, in front, is alive: twisting mossy brown wood covered in green leaf clusters with about seven small white five-petal flowers with gold centres. The FAR antler, behind it, is dead: one thick charcoal-black beam with ash-grey highlights on its upper edges and thin glowing amber cracks, with exactly four bare tines rising from the beam, and two thread-thin faded rust-brown strings hanging from the beam. Both antlers grow from the top of the skull; nothing grows from the neck, the back, the spine, the tail or the rump. Do not swap the sides. Exactly two antlers and two strings.\nExactly four legs and one tail. The whole creature, including every antler tip, must fit inside the image.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow, no dark outlines.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

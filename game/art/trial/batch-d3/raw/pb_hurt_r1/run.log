@@ -1,0 +1,18 @@
+lock_wait_s: 0
+date: 2026-12-03T20:50:43Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_hurt-top76-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_hurt_r1/prompt.txt --width 1200 --height 592 --steps 4 --seed 471 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_hurt_r1/pb_hurt_r1_s4_471.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_hurt_r1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:23<01:11, 23.77s/it] 50%|█████     | 2/4 [01:06<01:10, 35.17s/it] 75%|███████▌  | 3/4 [01:45<00:36, 36.64s/it]100%|██████████| 4/4 [02:18<00:00, 35.16s/it]100%|██████████| 4/4 [02:18<00:00, 34.55s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_hurt_r1/pb_hurt_r1_s4_471.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_hurt_r1/pb_hurt_r1_s4_471.png
+Peak MLX memory: 10.16 GB
+seed 471 rc 0 elapsed_s: 142
+lock_wait_s: 0
+date: 2026-12-03T20:53:05Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_hurt-top76-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_hurt_r1/prompt.txt --width 1200 --height 592 --steps 4 --seed 472 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_hurt_r1/pb_hurt_r1_s4_472.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_hurt_r1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:27<01:22, 27.53s/it] 50%|█████     | 2/4 [01:20<01:25, 42.56s/it] 75%|███████▌  | 3/4 [02:01<00:41, 41.87s/it]100%|██████████| 4/4 [02:43<00:00, 41.76s/it]100%|██████████| 4/4 [02:43<00:00, 40.81s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_hurt_r1/pb_hurt_r1_s4_472.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_hurt_r1/pb_hurt_r1_s4_472.png
+Peak MLX memory: 10.16 GB
+seed 472 rc 0 elapsed_s: 168

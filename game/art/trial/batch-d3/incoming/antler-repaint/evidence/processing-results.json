@@ -1,0 +1,202 @@
+{
+  "method": "mask-confined experimental compositing; no source regeneration; Rear V2 untouched",
+  "frames": {
+    "mg_low": {
+      "status": "processed_experimental",
+      "raw_sha256": "954f105af3a76890a1ee31b5bf889325c015a8990b94881aec4728722a565de9",
+      "mask_sha256": "321d00051bb65445ff81feb46e6a04358882b49fdd1a6bf1e53f6a1e08d93eb1",
+      "d2_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+      "raw_size": [
+        1526,
+        1030
+      ],
+      "raw_mode": "RGBA",
+      "registration": {
+        "method": "uniform nearest-neighbor resize to 400x270; integer translation minimizing binary alpha XOR outside verified mask; search dx/dy -24..24",
+        "dx": -1,
+        "dy": 1,
+        "outside_mask_alpha_xor": 1016,
+        "outside_mask_alpha_iou": 0.9412,
+        "next_best": {
+          "xor": 1028,
+          "dx": 0,
+          "dy": 1
+        },
+        "opaque_pixels_clipped_by_translation": 0
+      },
+      "mask_pixels": 12565,
+      "changed_pixels_inside_mask": 5784,
+      "changed_pixels_outside_mask": 0,
+      "candidate_sha256": "e8a36a4243d2e0385fb0276a0b64553b73112f8f566b1873f6a5435e81820623",
+      "composite_path": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_low.png",
+      "comparison": "game/art/trial/batch-d3/incoming/antler-repaint/evidence/mg_low.comparison.png",
+      "mask_diff": "game/art/trial/batch-d3/incoming/antler-repaint/evidence/mg_low.mask-diff.png",
+      "transparent_rgb_zero": true,
+      "binary_alpha": true,
+      "mechanical_validation": [],
+      "reserved_red_pixels": 0,
+      "bounds_xyxy": [
+        61,
+        102,
+        317,
+        269
+      ],
+      "mask_preservation_validation": []
+    },
+    "mg_bow": {
+      "status": "processed_experimental",
+      "raw_sha256": "88499e9c5215f7fa5e61bfeaa99d81d2d80bf52025b64270ab5df276f036ddc5",
+      "mask_sha256": "1961b34793a808fb86bc1eff88f27fb9b043c95ba0e512164a9d36b1a06e956a",
+      "d2_sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0",
+      "raw_size": [
+        1526,
+        1030
+      ],
+      "raw_mode": "RGBA",
+      "registration": {
+        "method": "uniform nearest-neighbor resize to 400x270; integer translation minimizing binary alpha XOR outside verified mask; search dx/dy -24..24",
+        "dx": 0,
+        "dy": 1,
+        "outside_mask_alpha_xor": 1151,
+        "outside_mask_alpha_iou": 0.9287,
+        "next_best": {
+          "xor": 1256,
+          "dx": 0,
+          "dy": 2
+        },
+        "opaque_pixels_clipped_by_translation": 0
+      },
+      "mask_pixels": 10334,
+      "changed_pixels_inside_mask": 4633,
+      "changed_pixels_outside_mask": 0,
+      "candidate_sha256": "0ec30e6ad552add298fadb5168d928a96a15134707f28a4aabafbe44f17c6af9",
+      "composite_path": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_bow.png",
+      "comparison": "game/art/trial/batch-d3/incoming/antler-repaint/evidence/mg_bow.comparison.png",
+      "mask_diff": "game/art/trial/batch-d3/incoming/antler-repaint/evidence/mg_bow.mask-diff.png",
+      "transparent_rgb_zero": true,
+      "binary_alpha": true,
+      "mechanical_validation": [],
+      "reserved_red_pixels": 0,
+      "bounds_xyxy": [
+        58,
+        112,
+        307,
+        269
+      ],
+      "mask_preservation_validation": []
+    },
+    "mg_stun": {
+      "status": "processed_experimental",
+      "raw_sha256": "ca240d2afa759beaec505b409b335982c9842efceda1d9496d95e404f8e83570",
+      "mask_sha256": "36392545ddb99fbf8b4fa4d55170231f6ddb16763a3e27095a999c16e93ac568",
+      "d2_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
+      "raw_size": [
+        1526,
+        1030
+      ],
+      "raw_mode": "RGBA",
+      "registration": {
+        "method": "uniform nearest-neighbor resize to 400x270; integer translation minimizing binary alpha XOR outside verified mask; search dx/dy -24..24",
+        "dx": 0,
+        "dy": 1,
+        "outside_mask_alpha_xor": 400,
+        "outside_mask_alpha_iou": 0.9733,
+        "next_best": {
+          "xor": 569,
+          "dx": -1,
+          "dy": 1
+        },
+        "opaque_pixels_clipped_by_translation": 0
+      },
+      "mask_pixels": 11812,
+      "changed_pixels_inside_mask": 5467,
+      "changed_pixels_outside_mask": 0,
+      "candidate_sha256": "d5eb4a27ffd533f4dce7213fb83a66085f905c451cafc75cca926c22610f4332",
+      "composite_path": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_stun.png",
+      "comparison": "game/art/trial/batch-d3/incoming/antler-repaint/evidence/mg_stun.comparison.png",
+      "mask_diff": "game/art/trial/batch-d3/incoming/antler-repaint/evidence/mg_stun.mask-diff.png",
+      "transparent_rgb_zero": true,
+      "binary_alpha": true,
+      "mechanical_validation": [],
+      "reserved_red_pixels": 0,
+      "bounds_xyxy": [
+        58,
+        119,
+        317,
+        269
+      ],
+      "mask_preservation_validation": []
+    },
+    "mg_down": {
+      "status": "processed_experimental",
+      "raw_sha256": "727d42b7539473a9397275d0270da101b9e4dd47a4af51a6d4e9d9c742568b52",
+      "mask_sha256": "e0642fb4c72bd95e6b742e168697ee0214a0255b5091a6e773f996f0b680ea2a",
+      "d2_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
+      "raw_size": [
+        1526,
+        1030
+      ],
+      "raw_mode": "RGBA",
+      "registration": {
+        "method": "uniform nearest-neighbor resize to 400x270; integer translation minimizing binary alpha XOR outside verified mask; search dx/dy -24..24",
+        "dx": 0,
+        "dy": 2,
+        "outside_mask_alpha_xor": 827,
+        "outside_mask_alpha_iou": 0.9355,
+        "next_best": {
+          "xor": 863,
+          "dx": 1,
+          "dy": 2
+        },
+        "opaque_pixels_clipped_by_translation": 0
+      },
+      "mask_pixels": 8859,
+      "changed_pixels_inside_mask": 4895,
+      "changed_pixels_outside_mask": 0,
+      "candidate_sha256": "819699adedbdd016290fb5c699db46054e0360afbfe0e16bec6bc3255962bd9a",
+      "composite_path": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_down.png",
+      "comparison": "game/art/trial/batch-d3/incoming/antler-repaint/evidence/mg_down.comparison.png",
+      "mask_diff": "game/art/trial/batch-d3/incoming/antler-repaint/evidence/mg_down.mask-diff.png",
+      "transparent_rgb_zero": true,
+      "binary_alpha": true,
+      "mechanical_validation": [],
+      "reserved_red_pixels": 0,
+      "bounds_xyxy": [
+        47,
+        177,
+        320,
+        269
+      ],
+      "mask_preservation_validation": []
+    }
+  },
+  "checks": {
+    "validator_command": "~/.venvs/cuuvuc-art/bin/python game/art/trial/batch-d3/tools/validate_c2.py --frames-dir game/art/trial/batch-d3/incoming/antler-repaint/experimental --baseline-dir game/art/trial/batch-d2/pack/frames --mask-dir /tmp/d3-mask-dir --provenance-dir game/art/trial/batch-d3/incoming/antler-repaint/experimental --report game/art/trial/batch-d3/incoming/antler-repaint/evidence/validation.json",
+    "mechanical_failures": [],
+    "validator_overall": "BLOCKED",
+    "suite_command": "~/.venvs/cuuvuc-art/bin/python -m unittest discover -s game/art/trial/batch-d3/tests -p test_validate_c2.py -v",
+    "suite_result": "PASS 9/9",
+    "validator_blockers": [
+      "mg_bow: confirm source origin/model/license/input provenance",
+      "mg_down: confirm source origin/model/license/input provenance",
+      "mg_low: confirm source origin/model/license/input provenance",
+      "mg_stun: confirm source origin/model/license/input provenance"
+    ],
+    "missing_full_set_keys": [
+      "mg_bleed",
+      "mg_charge",
+      "mg_hurt",
+      "mg_idle0",
+      "mg_idle1",
+      "mg_rear",
+      "mg_stomp",
+      "mg_sweep",
+      "mg_walk0",
+      "mg_walk1",
+      "mg_walk2",
+      "mg_walk3"
+    ],
+    "rear_v2_unchanged": true,
+    "atlas_or_promotion": "none"
+  }
+}

@@ -1,0 +1,1 @@
+bleed_a2|560|prompts/bleed2.prompt.txt|75 76 77 78|inputs/in-mg_bleed-top84-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png

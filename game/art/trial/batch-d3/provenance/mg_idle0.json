@@ -1,0 +1,188 @@
+{
+ "asset": "mocgiac",
+ "key": "mg_idle0",
+ "packet": "docs/06-art/production/packets/d3-mocgiac.md (D3-MG r1) @ SC-1",
+ "method": "D2 frame + generated antler-key layer inside the antler mask (antler key)",
+ "revision": 1,
+ "notes": "Antler key. Charred antler stays near D2 footprint; charred/living area proxy 0.38 (packet >=0.6: FAIL).",
+ "seeds_tried": [
+  "antlerkey s4 11-14 (attempt 1: crown at master scale, top rows 0-10)",
+  "antlerkey2 s4 21-24 (attempt 2: top rows 10-20)",
+  "antlerkey3 s4 31-34 (attempt 3, canvas top = cell row 79): 31 three strips + split charred beam; 32 charred trunk grows out of the back; 33 three antlers; 34 chosen",
+  "antlerkey3 s8 34 (steps-8 comparison: grew a charred tree from the rump; rejected)"
+ ],
+ "generation": {
+  "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), revision e7b7dc27",
+  "runner": "mflux 0.24.0 (mflux-generate-flux2-edit)",
+  "quantize": 8,
+  "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_idle0-top79-k3.png inputs/in-master-antlers.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey3/prompt.txt --width 1200 --height 576 --steps 4 --seed 31 32 33 34 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/antlerkey3/antlerkey3_s4_{seed}.png",
+  "conf_sidecar": [
+   "game/art/trial/batch-d3/raw/antlerkey3/antlerkey3_s4_34_seed_34.metadata.json",
+   "e0115b946ef8142d1e3d12708d1725dbd0549dfd8c32310523d2358d05c4d1d3"
+  ],
+  "inputs": [
+   {
+    "slot": 1,
+    "path": "game/art/trial/batch-d3/inputs/in-mg_idle0-top79-k3.png",
+    "sha256": "a726488140aa73b255c346b45761f1add65204739438defb5cc225dcc1acfbce",
+    "derived_by": "rows 79..269 NN x3 onto 1200x576 #FF00FF, top pad 3 (canvas row 3 = cell row 79)"
+   },
+   {
+    "slot": 2,
+    "path": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+    "sha256": "61fdeef3872653a1ff919b8ea71c6b1dff00a3c1335872901cd5c6e3d7f01343",
+    "derived_by": "alpha>127 over #FF00FF, crop 900x560 at (0,0) (SC-1 §1)"
+   }
+  ],
+  "prompt_file": "game/art/trial/batch-d3/raw/antlerkey3/prompt.txt",
+  "prompt_file_sha256": "1017d0d218de04a8f89de05f5cc111233a87cf088455c73de41d7c1d628da285",
+  "negative_prompt": null,
+  "seed": 34,
+  "steps": 4,
+  "guidance": 1.0,
+  "width": 1200,
+  "height": 576,
+  "lora": "none",
+  "generation_time_seconds": 187.01,
+  "created_at": "2026-12-03T20:49:44.468592",
+  "raw_output": "game/art/trial/batch-d3/raw/antlerkey3/antlerkey3_s4_34_seed_34.png",
+  "raw_output_sha256": "2fe058cff2a70c83514d7702cccb9a2e1e91950745627b160fcb5adb39d6ae1c"
+ },
+ "post": [
+  {
+   "step": "cutout",
+   "tool": "tools/d3lib.py cutout_kx",
+   "what": "chroma key of the #FF00FF family (min(R,B)-G>55, |R-B|<80, max>60; covers the darker vignette), edge despill by mean of clean 8-neighbours (3 passes)"
+  },
+  {
+   "step": "crop+downscale",
+   "tool": "tools/d3lib.py downscale_top",
+   "what": "drop top pad rows, nearest-neighbour /3 (centre sample of each 3x3 block); canvas top = cell row 79; binary alpha (>=128)"
+  },
+  {
+   "step": "islands",
+   "what": "detached opaque components < 4 px removed"
+  },
+  {
+   "step": "antler-mask composite",
+   "tool": "tools/compose.py",
+   "mask_polyline_pack": [
+    [
+     30,
+     140
+    ],
+    [
+     100,
+     132
+    ],
+    [
+     106,
+     127
+    ],
+    [
+     140,
+     125
+    ],
+    [
+     160,
+     132
+    ],
+    [
+     175,
+     140
+    ],
+    [
+     240,
+     142
+    ],
+    [
+     290,
+     150
+    ],
+    [
+     360,
+     150
+    ]
+   ],
+   "what": "pixels strictly above the polyline come from the generated/antler-key layer; all others are the D2 frame bytes"
+  }
+ ],
+ "manual_edits": [],
+ "visual_self_check": "2 antlers, sides correct; living: green leaf clusters, ~7 flowers; charred: black with ash edges and amber cracks, ~6 tips, 2 rust strips not covering it; charred antler stays near D2 footprint (small: proxy area 0.38x living). Antler key: 3 attempts used, best candidate taken.",
+ "d2_reference": {
+  "path": "game/art/trial/batch-d2/pack/frames/mg_idle0.png",
+  "sha256": "92f46d6d75abeb5427d2bb6164581b7817d1156c750cb3916bf1ca92e94eccd3"
+ },
+ "final": {
+  "path": "game/art/trial/batch-d3/frames/mg_idle0.png",
+  "sha256": "bc6ebd2423c63b22ebd130e6b7d38e15843b93785b76d284021adef485334bad",
+  "size": [
+   400,
+   270
+  ],
+  "colours": 19430,
+  "bbox_pack": [
+   79,
+   80,
+   315,
+   269
+  ]
+ },
+ "measurements": {
+  "top_row": 80,
+  "height": 190,
+  "bottom_row": 269,
+  "front_tex": 320,
+  "rear_tex": 84,
+  "centroid_tex": 187.0,
+  "opaque_px": 22437,
+  "contacts_269_tex": [
+   [
+    112,
+    117
+   ],
+   [
+    223,
+    240
+   ]
+  ],
+  "ember": 142,
+  "dark": 565,
+  "reserved_within24": 0,
+  "sat_red_px": 142,
+  "colours": 19430,
+  "row0_opaque": false,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "hooves_tex": [
+   [
+    99,
+    125,
+    269
+   ],
+   [
+    141,
+    169,
+    266
+   ],
+   [
+    214,
+    241,
+    269
+   ],
+   [
+    248,
+    277,
+    268
+   ]
+  ],
+  "iou_vs_idle0": 1.0,
+  "changed_px_vs_d2": 4600
+ },
+ "date": "2026-12-03",
+ "operator": "cuuvuc-asset-artist (Claude, W1-1)",
+ "rights": "generated locally from project-owned references; model Apache-2.0",
+ "review": "pending (independent critic); not self-approved"
+}
