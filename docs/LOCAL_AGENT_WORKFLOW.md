@@ -45,3 +45,6 @@ Official documentation:
 - https://learn.chatgpt.com/docs/agent-configuration/subagents
 - https://docs.ollama.com/gpu
 - https://docs.ollama.com/context-length
+
+## Quota-aware mode
+The hosted lead still consumes subscription quota for planning, tool results, reasoning and review. Use GPT-6 Luna (low/medium, standard speed) for routine dispatch; escalate to Sol for targeted reviews. Run one scoped milestone per session. Worker stdout is capped at 6,000 bytes by default (LOCAL_WORKER_REPORT_BYTES); full report and stderr trace are in the ignored isolated Codex home. The wrapper preserves the worker exit code and prints a short error tail on failure. Do not automatically read full transcripts, screenshots, or large diffs into hosted context. For offline work without the hosted lead, invoke the runner directly from a clean dedicated task branch, then review after reset.
