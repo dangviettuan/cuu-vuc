@@ -1,0 +1,279 @@
+{
+  "frames_dir": "/tmp/d3-c2-input-13bidr0c/frames",
+  "required_keys": [
+    "mg_idle0",
+    "mg_idle1",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3",
+    "mg_low",
+    "mg_sweep",
+    "mg_rear",
+    "mg_stomp",
+    "mg_charge",
+    "mg_bleed",
+    "mg_bow",
+    "mg_hurt",
+    "mg_stun",
+    "mg_down"
+  ],
+  "missing_keys": [
+    "mg_bow",
+    "mg_charge",
+    "mg_down",
+    "mg_low",
+    "mg_stomp",
+    "mg_stun"
+  ],
+  "unexpected_keys": [],
+  "frames": {
+    "mg_bleed": {
+      "path": "/tmp/d3-c2-input-13bidr0c/frames/mg_bleed.png",
+      "sha256": "2ce47890a9b70d98c165b56f79813bf1037b2d7675eb28dae91b14afd01e0594",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        78,
+        81,
+        314,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 113,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_hurt": {
+      "path": "/tmp/d3-c2-input-13bidr0c/frames/mg_hurt.png",
+      "sha256": "7592bb40b627870ad134fdcbe31a41b6f9a3f8ee00cbeb57ca0b503b0712ed64",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        91,
+        76,
+        298,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 57,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_idle0": {
+      "path": "/tmp/d3-c2-input-13bidr0c/frames/mg_idle0.png",
+      "sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        79,
+        81,
+        315,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 85,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_idle1": {
+      "path": "/tmp/d3-c2-input-13bidr0c/frames/mg_idle1.png",
+      "sha256": "b8f6aec25fedb6b1d927077468185356f34acdec84fa1b9301b6d17cf72e6693",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        79,
+        79,
+        315,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 85,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_rear": {
+      "path": "/tmp/d3-c2-input-13bidr0c/frames/mg_rear.png",
+      "sha256": "f089fee093d82ea68abd52c2700a643a8d1994a96cdba01a0cac3c43b1c00d94",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        129,
+        72,
+        286,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 0,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_sweep": {
+      "path": "/tmp/d3-c2-input-13bidr0c/frames/mg_sweep.png",
+      "sha256": "a1652ce71ff1789e07b2889ea4eb71823da285d55891c14ac18ed41221274a78",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        51,
+        112,
+        324,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 193,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_walk0": {
+      "path": "/tmp/d3-c2-input-13bidr0c/frames/mg_walk0.png",
+      "sha256": "220ee21740f6390c5582cc4f744a2e60c940fdc6891aa95881560bf9ba7a9e01",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        75,
+        87,
+        314,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 86,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_walk1": {
+      "path": "/tmp/d3-c2-input-13bidr0c/frames/mg_walk1.png",
+      "sha256": "a1348d01065fe52e630bbf8219267f97baf83b04af189fc6054f923acd608316",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        82,
+        86,
+        318,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 85,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_walk2": {
+      "path": "/tmp/d3-c2-input-13bidr0c/frames/mg_walk2.png",
+      "sha256": "fd0a8bb2d64689d64085b0ce86d6d21136961c652aa3c0705578a252543782ca",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        73,
+        87,
+        311,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 85,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_walk3": {
+      "path": "/tmp/d3-c2-input-13bidr0c/frames/mg_walk3.png",
+      "sha256": "b58f187de5d66092a655cccaf74095fbf5939b485ac91008892bdc3e9eb794e2",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        80,
+        86,
+        317,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 87,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    }
+  },
+  "mask_preservation": {},
+  "provenance": {
+    "mg_bleed": {
+      "status": "unknown",
+      "sidecar": null
+    },
+    "mg_hurt": {
+      "status": "unknown",
+      "sidecar": null
+    },
+    "mg_idle0": {
+      "status": "unknown",
+      "sidecar": null
+    },
+    "mg_idle1": {
+      "status": "unknown",
+      "sidecar": null
+    },
+    "mg_rear": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "/tmp/d3-c2-input-13bidr0c/provenance/mg_rear.provenance.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "f089fee093d82ea68abd52c2700a643a8d1994a96cdba01a0cac3c43b1c00d94",
+      "actual_sha256": "f089fee093d82ea68abd52c2700a643a8d1994a96cdba01a0cac3c43b1c00d94"
+    },
+    "mg_sweep": {
+      "status": "unknown",
+      "sidecar": null
+    },
+    "mg_walk0": {
+      "status": "unknown",
+      "sidecar": null
+    },
+    "mg_walk1": {
+      "status": "unknown",
+      "sidecar": null
+    },
+    "mg_walk2": {
+      "status": "unknown",
+      "sidecar": null
+    },
+    "mg_walk3": {
+      "status": "unknown",
+      "sidecar": null
+    }
+  },
+  "mechanical_failures": [],
+  "blockers": [
+    "mg_bleed: provenance sidecar absent/unknown",
+    "mg_hurt: provenance sidecar absent/unknown",
+    "mg_idle0: provenance sidecar absent/unknown",
+    "mg_idle1: provenance sidecar absent/unknown",
+    "mg_rear: confirm source origin/model/license/input provenance",
+    "mg_sweep: provenance sidecar absent/unknown",
+    "mg_walk0: provenance sidecar absent/unknown",
+    "mg_walk1: provenance sidecar absent/unknown",
+    "mg_walk2: provenance sidecar absent/unknown",
+    "mg_walk3: provenance sidecar absent/unknown"
+  ],
+  "visual_review_required": [
+    "silhouette/anatomy",
+    "antler topology and side assignment",
+    "pose readability",
+    "rear-to-stomp continuity"
+  ],
+  "overall": "BLOCKED"
+}

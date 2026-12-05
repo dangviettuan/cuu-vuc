@@ -9,10 +9,11 @@ Nothing in here draws or synthesises art. Operations are limited to:
 Run with ~/cuuvuc-imagegen/.venv/bin/python (PIL + numpy).
 """
 import hashlib, json, os
+from pathlib import Path
 import numpy as np
 from PIL import Image
 
-ROOT = '/Users/tuandang/Workspace/personal/cuu-vuc'
+ROOT = str(Path(__file__).resolve().parents[5])
 D3 = ROOT + '/game/art/trial/batch-d3'
 D2F = ROOT + '/game/art/trial/batch-d2/pack/frames'
 MASTER = ROOT + '/game/art/trial/batch-d/pack/source/mocgiac-master.png'

@@ -1,0 +1,101 @@
+{
+  "status": "generation_reference_inputs_prepared_no_new_art",
+  "frames": [
+    {
+      "key": "mg_stomp",
+      "work_type": "full_pose_repaint",
+      "reference_input": "game/art/trial/batch-d3/inputs/pb/in-mg_stomp-top95-k3.png",
+      "reference_sha256": "9af204aabbb19b412054bb02e6a19cfd4695a60e2c7b870a61d2ee224a4b1aa3",
+      "source_pose": "game/art/trial/batch-d2/pack/frames/mg_stomp.png",
+      "source_pose_sha256": "6807f2cd58495ee40df569e88b6d75a6270024a390b30271a433b820b53f4138",
+      "c2_antler_key_input": "game/art/trial/batch-d3/inputs/pb/in-key-k3.png",
+      "antler_key_input_sha256": "3bc3fce69cbfe3d730edeadbedfa38696f8ca0f3889cef404e23a3453861a027",
+      "approved_master_reference": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+      "mask_input": "not_applicable",
+      "artist_required": true,
+      "note": "Input is an existing top-cropped D2 pose canvas. No generated pose art."
+    },
+    {
+      "key": "mg_charge",
+      "work_type": "full_pose_repaint",
+      "reference_input": "game/art/trial/batch-d3/inputs/pb/in-mg_charge-top120-k3.png",
+      "reference_sha256": "9dd016e255759fae19cd8ba74366335001bbe26e098c45eb2501390e24c08454",
+      "source_pose": "game/art/trial/batch-d2/pack/frames/mg_charge.png",
+      "source_pose_sha256": "7d4e05c11dbf8aeae867b649ebe47de8350ead147ccb54fb00a12c195e794117",
+      "c2_antler_key_input": "game/art/trial/batch-d3/inputs/pb/in-key-k3.png",
+      "antler_key_input_sha256": "3bc3fce69cbfe3d730edeadbedfa38696f8ca0f3889cef404e23a3453861a027",
+      "approved_master_reference": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+      "mask_input": "not_applicable",
+      "artist_required": true,
+      "note": "Input is an existing top-cropped D2 pose canvas. No generated pose art."
+    },
+    {
+      "key": "mg_low",
+      "work_type": "keep_frame_antler_mask",
+      "reference_input": "game/art/trial/batch-d3/inputs/pb/in-mg_low-top100-k3.png",
+      "reference_sha256": "78054a7e1257e8a2355866f8090ef8c9a6a244d80079631eb681dd2e909bb2d2",
+      "source_pose": "game/art/trial/batch-d2/pack/frames/mg_low.png",
+      "source_pose_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+      "c2_antler_key_input": "game/art/trial/batch-d3/inputs/pb/in-key-k3.png",
+      "antler_key_input_sha256": "3bc3fce69cbfe3d730edeadbedfa38696f8ca0f3889cef404e23a3453861a027",
+      "approved_master_reference": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+      "mask_input": null,
+      "artist_required": true,
+      "note": "Input is an existing top-cropped D2 pose canvas. No generated pose art."
+    },
+    {
+      "key": "mg_bow",
+      "work_type": "keep_frame_antler_mask",
+      "reference_input": "game/art/trial/batch-d3/inputs/pb/in-mg_bow-top121-k3.png",
+      "reference_sha256": "8d0466e78bc3c1155399bc12bff2036b9e7ce29185eb4891b4611818894874de",
+      "source_pose": "game/art/trial/batch-d2/pack/frames/mg_bow.png",
+      "source_pose_sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0",
+      "c2_antler_key_input": "game/art/trial/batch-d3/inputs/pb/in-key-k3.png",
+      "antler_key_input_sha256": "3bc3fce69cbfe3d730edeadbedfa38696f8ca0f3889cef404e23a3453861a027",
+      "approved_master_reference": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+      "mask_input": null,
+      "artist_required": true,
+      "note": "Input is an existing top-cropped D2 pose canvas. No generated pose art."
+    },
+    {
+      "key": "mg_stun",
+      "work_type": "keep_frame_antler_mask",
+      "reference_input": "game/art/trial/batch-d3/inputs/pb/in-mg_stun-top126-k3.png",
+      "reference_sha256": "a3a35eabbb720e906a2179823250f1097a6cd1a1f55fe9aa094dc54910e16b00",
+      "source_pose": "game/art/trial/batch-d2/pack/frames/mg_stun.png",
+      "source_pose_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
+      "c2_antler_key_input": "game/art/trial/batch-d3/inputs/pb/in-key-k3.png",
+      "antler_key_input_sha256": "3bc3fce69cbfe3d730edeadbedfa38696f8ca0f3889cef404e23a3453861a027",
+      "approved_master_reference": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+      "mask_input": null,
+      "artist_required": true,
+      "note": "Input is an existing top-cropped D2 pose canvas. No generated pose art."
+    },
+    {
+      "key": "mg_down",
+      "work_type": "keep_frame_antler_mask",
+      "reference_input": "game/art/trial/batch-d3/inputs/pb/in-mg_down-top183-k3.png",
+      "reference_sha256": "df6935f627f20e8a5f8ee7b2a8b47fc101ab91da0146ea99c095741ee461ddda",
+      "source_pose": "game/art/trial/batch-d2/pack/frames/mg_down.png",
+      "source_pose_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
+      "c2_antler_key_input": "game/art/trial/batch-d3/inputs/pb/in-key-k3.png",
+      "antler_key_input_sha256": "3bc3fce69cbfe3d730edeadbedfa38696f8ca0f3889cef404e23a3453861a027",
+      "approved_master_reference": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+      "mask_input": null,
+      "artist_required": true,
+      "note": "Input is an existing top-cropped D2 pose canvas. No generated pose art."
+    }
+  ],
+  "keep_frame_masks": {
+    "required_for": [
+      "mg_low",
+      "mg_bow",
+      "mg_stun",
+      "mg_down"
+    ],
+    "present": false,
+    "available_similar_files": "sheets/masks/*.diff.png are review diff previews, not masks; do not use them for compositing",
+    "artist_action": "Create hand-authored binary alpha masks at 400x270 for each listed keep-frame key; preserve every pixel outside each mask."
+  },
+  "full_pose_artist_action": "Author full-frame mg_stomp and mg_charge. For mg_stomp, the approved D3 mg_rear continuity reference is still pending visual/provenance review; do not treat the experimental candidate as approved."
+}

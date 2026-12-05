@@ -1,129 +1,129 @@
 {
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/c2/key/mg_idle0.png",
+ "game/art/trial/batch-d3/inputs/pb/in-key-k3.png": {
+  "src": "game/art/trial/batch-d3/c2/key/mg_idle0.png",
   "src_sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480",
   "op": "to_canvas_top(79,576)",
   "sha256": "3bc3fce69cbfe3d730edeadbedfa38696f8ca0f3889cef404e23a3453861a027"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/c2/key/mg_idle0.png",
+ "game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png": {
+  "src": "game/art/trial/batch-d3/c2/key/mg_idle0.png",
   "op": "crop rows 76:150 cols 70:272, NN x4, over magenta",
   "sha256": "f2d3f6b40b0bfa88e63b24f35a5a57605d6b3e952231d0534aa7d1ab91ccb68a"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_low-top100-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_low.png",
+ "game/art/trial/batch-d3/inputs/pb/in-mg_low-top100-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_low.png",
   "src_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
   "op": "to_canvas_top(100,512)",
   "pad": 2,
   "sha256": "78054a7e1257e8a2355866f8090ef8c9a6a244d80079631eb681dd2e909bb2d2"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_stun-top126-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_stun.png",
+ "game/art/trial/batch-d3/inputs/pb/in-mg_stun-top126-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_stun.png",
   "src_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
   "op": "to_canvas_top(126,432)",
   "pad": 0,
   "sha256": "a3a35eabbb720e906a2179823250f1097a6cd1a1f55fe9aa094dc54910e16b00"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_sweep-top104-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_sweep.png",
+ "game/art/trial/batch-d3/inputs/pb/in-mg_sweep-top104-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_sweep.png",
   "src_sha256": "501529f37cf5d99b3307908668ba4a1e939bf41ac3786d96ddef6cfeee70f415",
   "op": "to_canvas_top(104,512)",
   "pad": 14,
   "sha256": "b2c5d778d6984d1963b74513536676b3047d886fe3e9abc9b97d65675dac196d"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_hurt-top76-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_hurt.png",
+ "game/art/trial/batch-d3/inputs/pb/in-mg_hurt-top76-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_hurt.png",
   "src_sha256": "5fbf92df86d0502064a6622bda776c391f40c101ff224501e15a08dfabb43fe4",
   "op": "to_canvas_top(76,592)",
   "pad": 10,
   "sha256": "70d899552179020c6270d5ab2214aa3b0308ec9fd75a383718627def725ccd1a"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_bow-top121-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_bow.png",
+ "game/art/trial/batch-d3/inputs/pb/in-mg_bow-top121-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_bow.png",
   "src_sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0",
   "op": "to_canvas_top(121,448)",
   "pad": 1,
   "sha256": "8d0466e78bc3c1155399bc12bff2036b9e7ce29185eb4891b4611818894874de"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_down-top183-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_down.png",
+ "game/art/trial/batch-d3/inputs/pb/in-mg_down-top183-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_down.png",
   "src_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
   "op": "to_canvas_top(183,272)",
   "pad": 11,
   "sha256": "df6935f627f20e8a5f8ee7b2a8b47fc101ab91da0146ea99c095741ee461ddda"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_rear-top72-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_rear.png",
+ "game/art/trial/batch-d3/inputs/pb/in-mg_rear-top72-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_rear.png",
   "src_sha256": "6bfd5e16f306f67725ee8eca26b13101799cb79121d70117e6238c5c80da8c5f",
   "op": "to_canvas_top(72,608)",
   "pad": 14,
   "sha256": "1a40eee9ba404f0525a29cf033850697de082acdb21dae90286743208712dcbb"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_stomp-top95-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_stomp.png",
+ "game/art/trial/batch-d3/inputs/pb/in-mg_stomp-top95-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_stomp.png",
   "src_sha256": "6807f2cd58495ee40df569e88b6d75a6270024a390b30271a433b820b53f4138",
   "op": "to_canvas_top(95,528)",
   "pad": 3,
   "sha256": "9af204aabbb19b412054bb02e6a19cfd4695a60e2c7b870a61d2ee224a4b1aa3"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_charge-top120-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_charge.png",
+ "game/art/trial/batch-d3/inputs/pb/in-mg_charge-top120-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_charge.png",
   "src_sha256": "7d4e05c11dbf8aeae867b649ebe47de8350ead147ccb54fb00a12c195e794117",
   "op": "to_canvas_top(120,464)",
   "pad": 14,
   "sha256": "9dd016e255759fae19cd8ba74366335001bbe26e098c45eb2501390e24c08454"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_bleed-top79-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_bleed.png",
+ "game/art/trial/batch-d3/inputs/pb/in-mg_bleed-top79-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_bleed.png",
   "src_sha256": "a3343cddc916ac52caa114cddd6470a7deee8380d60013b9888f809ccd44c372",
   "op": "to_canvas_top(79,576)",
   "pad": 3,
   "sha256": "c03db99659dedcc310a6ba51f36fab7f6fdb60404349fe4e0d45f8fc448dec6b"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-rear68-top68-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_rear.png",
+ "game/art/trial/batch-d3/inputs/pb/in-rear68-top68-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_rear.png",
   "src_sha256": "6bfd5e16f306f67725ee8eca26b13101799cb79121d70117e6238c5c80da8c5f",
   "op": "to_canvas_top(68,608)",
   "pad": 2,
   "sha256": "5213411ebf511cd1cb68a78d7f237fb04b12671b67d8c947c33ef7d8821a07f7"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-lowstomp95-top95-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_low.png",
+ "game/art/trial/batch-d3/inputs/pb/in-lowstomp95-top95-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_low.png",
   "src_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
   "op": "to_canvas_top(95,528)",
   "pad": 3,
   "sha256": "a39a996c0967289bd8002a014fbc3f644c2d09762575074ca7a50387bf06e8e4"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-lowcharge118-top118-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_low.png",
+ "game/art/trial/batch-d3/inputs/pb/in-lowcharge118-top118-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_low.png",
   "src_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
   "op": "to_canvas_top(118,464)",
   "pad": 8,
   "sha256": "8d6a9312067b3eba3db69be0e0d82d7495022369bfd242928c092322280c8d3d"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-stun100-top100-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_stun.png",
+ "game/art/trial/batch-d3/inputs/pb/in-stun100-top100-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_stun.png",
   "src_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
   "op": "to_canvas_top(100,512)",
   "pad": 2,
   "sha256": "6e1cbf616467b8d5d46143e47308918af01b929778e6352736997e95edb3987f"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-bow100-top100-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_bow.png",
+ "game/art/trial/batch-d3/inputs/pb/in-bow100-top100-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_bow.png",
   "src_sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0",
   "op": "to_canvas_top(100,512)",
   "pad": 2,
   "sha256": "d1409a766a1d65a6b5b275cad305bc001d9975e713bac6083d0200d305cc8f8b"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-down196-top196-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_down.png",
+ "game/art/trial/batch-d3/inputs/pb/in-down196-top196-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_down.png",
   "src_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
   "op": "to_canvas_top(196,224)",
   "pad": 2,
   "sha256": "7892009e4da816558092367d6c545ead7d46d5cd974645c57b8c5ad466ad262b"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-rear-noantler-top65-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d2/pack/frames/mg_rear.png",
+ "game/art/trial/batch-d3/inputs/pb/in-rear-noantler-top65-k3.png": {
+  "src": "game/art/trial/batch-d2/pack/frames/mg_rear.png",
   "src_sha256": "6bfd5e16f306f67725ee8eca26b13101799cb79121d70117e6238c5c80da8c5f",
   "op": "D2 rear with all pixels above polyline [(130, 110), (150, 100), (160, 92), (175, 86), (190, 88), (200, 96), (215, 108), (230, 116), (250, 118), (268, 119), (295, 123), (310, 126)] removed (old antlers + strips; input only), then to_canvas_top(65,624)",
   "removed_px": 3006,

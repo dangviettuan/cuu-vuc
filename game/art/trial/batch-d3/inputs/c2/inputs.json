@@ -1,30 +1,30 @@
 {
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-d3idle0-top79-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/frames/mg_idle0.png",
+ "game/art/trial/batch-d3/inputs/c2/in-d3idle0-top79-k3.png": {
+  "src": "game/art/trial/batch-d3/frames/mg_idle0.png",
   "src_sha256": "bc6ebd2423c63b22ebd130e6b7d38e15843b93785b76d284021adef485334bad",
   "op": "to_canvas_top(top=79,H=576)",
   "pad": 3,
   "sha256": "da8cfe2bb39e45b8f5f61ef937baa3ef7273af3b56c3b6f4e659d23af8b0313e"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-d3idle0-nochar-top79-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/frames/mg_idle0.png",
+ "game/art/trial/batch-d3/inputs/c2/in-d3idle0-nochar-top79-k3.png": {
+  "src": "game/art/trial/batch-d3/frames/mg_idle0.png",
   "op": "charred+ribbon colour classes inside MASKS[mg_idle0] & rows<132 & x>=160, grown 1px, plus all opaque mask px at x>=168 rows<134 and x>=200 rows<140, set transparent -> magenta; then to_canvas_top(79,576)",
   "removed_px": 1944,
   "sha256": "2fd1331f51fa3b39a237a26541e3f81533ee10c974dc09e5a0dd7c90d3dc42e2"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-rear-charred.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/source/mg_rear.cut3x.png",
+ "game/art/trial/batch-d3/inputs/c2/in-rear-charred.png": {
+  "src": "game/art/trial/batch-d3/source/mg_rear.cut3x.png",
   "src_sha256": "8acd4e2080213d175dfd019ce1b8002124dc2d431efb8ddf674da4fbf172f377",
   "op": "crop rows 10:230 cols 585:810, alpha>127 over magenta",
   "sha256": "d7ba262d2cd650067e51e0e5223e6c601b5b251794cef8035a85f9fdc6d1de60"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/L202.1x.png": {
+ "game/art/trial/batch-d3/inputs/c2/L202.1x.png": {
   "src": "raw/c2keyA_r1/c2keyA_r1_s4_202.png",
   "op": "c2_key.py (cutout, NN/3, translate (1,-1)) then c2_layer.py (behind r1 living antler)",
   "sha256": "6b1aaff8638212e278e9a86c0ca4b6342974dbbf3c5ad15b0b8834075bd39213"
  },
- "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-L202-top79-k3.png": {
-  "src": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/L202.1x.png",
+ "game/art/trial/batch-d3/inputs/c2/in-L202-top79-k3.png": {
+  "src": "game/art/trial/batch-d3/inputs/c2/L202.1x.png",
   "op": "to_canvas_top(79,576)",
   "sha256": "e4b5372cadd706208e112ba026c15eef15eae98cbbea993db05caef4fa980fd2"
  }

@@ -3,103 +3,103 @@
   "top": 100,
   "H": 512,
   "pad": 2,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_low-top100-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-mg_low-top100-k3.png"
  },
  "mg_stun": {
   "top": 126,
   "H": 432,
   "pad": 0,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_stun-top126-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-mg_stun-top126-k3.png"
  },
  "mg_sweep": {
   "top": 104,
   "H": 512,
   "pad": 14,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_sweep-top104-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-mg_sweep-top104-k3.png"
  },
  "mg_hurt": {
   "top": 76,
   "H": 592,
   "pad": 10,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_hurt-top76-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-mg_hurt-top76-k3.png"
  },
  "mg_bow": {
   "top": 121,
   "H": 448,
   "pad": 1,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_bow-top121-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-mg_bow-top121-k3.png"
  },
  "mg_down": {
   "top": 183,
   "H": 272,
   "pad": 11,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_down-top183-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-mg_down-top183-k3.png"
  },
  "mg_rear": {
   "top": 72,
   "H": 608,
   "pad": 14,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_rear-top72-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-mg_rear-top72-k3.png"
  },
  "mg_stomp": {
   "top": 95,
   "H": 528,
   "pad": 3,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_stomp-top95-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-mg_stomp-top95-k3.png"
  },
  "mg_charge": {
   "top": 120,
   "H": 464,
   "pad": 14,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_charge-top120-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-mg_charge-top120-k3.png"
  },
  "mg_bleed": {
   "top": 79,
   "H": 576,
   "pad": 3,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_bleed-top79-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-mg_bleed-top79-k3.png"
  },
  "rear68": {
   "top": 68,
   "H": 608,
   "pad": 2,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-rear68-top68-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-rear68-top68-k3.png"
  },
  "lowstomp95": {
   "top": 95,
   "H": 528,
   "pad": 3,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-lowstomp95-top95-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-lowstomp95-top95-k3.png"
  },
  "lowcharge118": {
   "top": 118,
   "H": 464,
   "pad": 8,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-lowcharge118-top118-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-lowcharge118-top118-k3.png"
  },
  "stun100": {
   "top": 100,
   "H": 512,
   "pad": 2,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-stun100-top100-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-stun100-top100-k3.png"
  },
  "bow100": {
   "top": 100,
   "H": 512,
   "pad": 2,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-bow100-top100-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-bow100-top100-k3.png"
  },
  "down196": {
   "top": 196,
   "H": 224,
   "pad": 2,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-down196-top196-k3.png"
+  "input": "game/art/trial/batch-d3/inputs/pb/in-down196-top196-k3.png"
  },
  "rear65na": {
   "top": 65,
   "H": 624,
   "pad": 9,
-  "input": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-rear-noantler-top65-k3.png",
+  "input": "game/art/trial/batch-d3/inputs/pb/in-rear-noantler-top65-k3.png",
   "poly": [
    [
     130,

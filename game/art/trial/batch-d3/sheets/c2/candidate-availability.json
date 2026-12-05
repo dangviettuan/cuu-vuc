@@ -1,0 +1,71 @@
+{
+  "status": "incomplete_cycle2_no_atlas_no_install",
+  "official_frames": [
+    {
+      "key": "mg_idle0",
+      "path": "game/art/trial/batch-d3/c2/frames/mg_idle0.png",
+      "sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480"
+    },
+    {
+      "key": "mg_idle1",
+      "path": "game/art/trial/batch-d3/c2/frames/mg_idle1.png",
+      "sha256": "b8f6aec25fedb6b1d927077468185356f34acdec84fa1b9301b6d17cf72e6693"
+    },
+    {
+      "key": "mg_walk0",
+      "path": "game/art/trial/batch-d3/c2/frames/mg_walk0.png",
+      "sha256": "220ee21740f6390c5582cc4f744a2e60c940fdc6891aa95881560bf9ba7a9e01"
+    },
+    {
+      "key": "mg_walk1",
+      "path": "game/art/trial/batch-d3/c2/frames/mg_walk1.png",
+      "sha256": "a1348d01065fe52e630bbf8219267f97baf83b04af189fc6054f923acd608316"
+    },
+    {
+      "key": "mg_walk2",
+      "path": "game/art/trial/batch-d3/c2/frames/mg_walk2.png",
+      "sha256": "fd0a8bb2d64689d64085b0ce86d6d21136961c652aa3c0705578a252543782ca"
+    },
+    {
+      "key": "mg_walk3",
+      "path": "game/art/trial/batch-d3/c2/frames/mg_walk3.png",
+      "sha256": "b58f187de5d66092a655cccaf74095fbf5939b485ac91008892bdc3e9eb794e2"
+    },
+    {
+      "key": "mg_sweep",
+      "path": "game/art/trial/batch-d3/c2/frames/mg_sweep.png",
+      "sha256": "a1652ce71ff1789e07b2889ea4eb71823da285d55891c14ac18ed41221274a78"
+    },
+    {
+      "key": "mg_bleed",
+      "path": "game/art/trial/batch-d3/c2/frames/mg_bleed.png",
+      "sha256": "2ce47890a9b70d98c165b56f79813bf1037b2d7675eb28dae91b14afd01e0594"
+    },
+    {
+      "key": "mg_hurt",
+      "path": "game/art/trial/batch-d3/c2/frames/mg_hurt.png",
+      "sha256": "7592bb40b627870ad134fdcbe31a41b6f9a3f8ee00cbeb57ca0b503b0712ed64"
+    }
+  ],
+  "experimental_candidate": {
+    "key": "mg_rear",
+    "path": "game/art/trial/batch-d3/c2/candidates/mg_rear_candidate.png",
+    "sha256": "f089fee093d82ea68abd52c2700a643a8d1994a96cdba01a0cac3c43b1c00d94",
+    "visual_gate": "pending",
+    "source_provenance": "original generator/model/seed unknown"
+  },
+  "missing_official_keys": [
+    "mg_low",
+    "mg_rear",
+    "mg_stomp",
+    "mg_charge",
+    "mg_bow",
+    "mg_stun",
+    "mg_down"
+  ],
+  "evidence": [
+    "game/art/trial/batch-d3/sheets/c2/available-frames-10.png",
+    "game/art/trial/batch-d3/sheets/c2/anim-walk-c2-existing.gif",
+    "game/art/trial/batch-d3/sheets/c2/mg-rear-candidate-comparison.png"
+  ]
+}
