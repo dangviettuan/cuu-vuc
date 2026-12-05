@@ -11,6 +11,7 @@
 - A local worker is a bounded implementation assistant, not a lead. If the task begins with LOCAL WORKER MODE, do the assigned work only; do not delegate, launch other agents, change providers, or broaden scope.
 - Prefer local worker for bounded TypeScript changes, regression reproductions, tests/playtest harness additions, data migration scripts, and small documentation corrections. Lead owns architecture, multi-system combat/save changes, narrative canon, art acceptance, and final review.
 - Run at most one local worker at a time on the 32 GB Intel Arc laptop. Never silently fall back to a cloud model for a local worker.
+- For Issue #12 art production, integration or review, use the project skill at `.agents/skills/cuu-vuc-art-pipeline/SKILL.md`; its Codex role and evidence gates supersede the Claude-specific orchestration assumptions while preserving approved art standards.
 
 ## Delegation
 Use a clean dedicated task branch or isolated Git worktree; never delegate into an uncommitted owner workspace. Check dependencies and baseline first. Follow docs/LOCAL_AGENT_WORKFLOW.md. In a local WSL CLI session use:

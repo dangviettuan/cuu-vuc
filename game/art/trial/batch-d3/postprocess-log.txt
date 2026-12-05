@@ -28,3 +28,12 @@ Rounds: r1 c2keyA_r1 201-203 + c2keyB_r1 211; r2 c2keyA_r2 221-224; r3 c2keyE_r3
 Chosen: c2keyA_r1 s202 -> c2_key.py (key, NN/3 top 79, translate (1,-1), mask composite on D2 idle0) -> c2_layer.py (behind r1 living antler) -> c2/key/mg_idle0.png.
 Alternates (fail shape, pass ratio): c2/alternates/mg_idle0.c2keyA_r1_s201.png, ...s203.png. All other seeds in rejected/c2/.
 frames/ and the public atlas are NOT changed (still round 1) until the key is approved.
+
+== Cycle 2, post-key approval (D-3a), 2026-12-04 ==
+Independent critic verdict: APPROVE WITH NOTES, seed 202; N1-N4 are binding (docs/06-art/review/batch-d3/critic-round1.md#cycle-2-key-gate).
+Saved the reviewed candidate as c2/key/mg_idle0.before-strips.png (sha256 6b1aaff8638212e278e9a86c0ca4b6342974dbbf3c5ad15b0b8834075bd39213).
+Narrowed the two free-hanging strips by removal only under D-3a: deleted 61 opaque pixels to transparency in x193..242, y118..142; added/recoloured/moved 0 pixels.
+Current c2/key/mg_idle0.png sha256: 7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480. This adjustment remains subject to phase-B full-set review.
+
+== Cycle 2, phase-B repository state at Codex takeover, 2026-12-05 ==
+c2/frames contains 9 of 16 contract keys: bleed, hurt, idle0, idle1, sweep and walk0..3. Missing: bow, charge, down, low, rear, stomp and stun. No cycle-2 public atlas exists; the public D3 atlas remains round 1. Existing processed frames must not be regenerated merely to fill the missing set.
