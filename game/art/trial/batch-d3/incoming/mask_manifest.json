@@ -1,0 +1,266 @@
+{
+  "canvas": [
+    400,
+    270
+  ],
+  "encoding": "RGBA, alpha 255 = editable, alpha 0 = preserve",
+  "source_commit": "81f6ca537515ac2e5dfe3637c68ecb6cb4bc267f",
+  "frames": {
+    "mg_low": {
+      "vertices_pack_xy": [
+        [
+          48,
+          99
+        ],
+        [
+          235,
+          99
+        ],
+        [
+          235,
+          147
+        ],
+        [
+          220,
+          150
+        ],
+        [
+          203,
+          147
+        ],
+        [
+          194,
+          147
+        ],
+        [
+          178,
+          151
+        ],
+        [
+          162,
+          162
+        ],
+        [
+          150,
+          170
+        ],
+        [
+          132,
+          168
+        ],
+        [
+          120,
+          171
+        ],
+        [
+          107,
+          174
+        ],
+        [
+          99,
+          180
+        ],
+        [
+          74,
+          180
+        ],
+        [
+          48,
+          180
+        ]
+      ],
+      "mask_sha256": "321d00051bb65445ff81feb46e6a04358882b49fdd1a6bf1e53f6a1e08d93eb1",
+      "source_pose_sha256": "096020d3effd79c5585be4968e0be1a80275ca782ee16cdafb07d8580f5e2d68",
+      "editable_pixels": 12565,
+      "status": "draft_hand_authored_polygon_requires_review"
+    },
+    "mg_bow": {
+      "vertices_pack_xy": [
+        [
+          46,
+          112
+        ],
+        [
+          189,
+          112
+        ],
+        [
+          189,
+          145
+        ],
+        [
+          177,
+          150
+        ],
+        [
+          167,
+          155
+        ],
+        [
+          151,
+          159
+        ],
+        [
+          141,
+          166
+        ],
+        [
+          127,
+          172
+        ],
+        [
+          116,
+          182
+        ],
+        [
+          106,
+          191
+        ],
+        [
+          98,
+          190
+        ],
+        [
+          91,
+          201
+        ],
+        [
+          82,
+          216
+        ],
+        [
+          46,
+          216
+        ]
+      ],
+      "mask_sha256": "1961b34793a808fb86bc1eff88f27fb9b043c95ba0e512164a9d36b1a06e956a",
+      "source_pose_sha256": "1dfccb9f671f3e2761ca4647c869f4dda13e09065383c87c128cd673453bd5d0",
+      "editable_pixels": 10334,
+      "status": "draft_hand_authored_polygon_requires_review"
+    },
+    "mg_stun": {
+      "vertices_pack_xy": [
+        [
+          48,
+          115
+        ],
+        [
+          227,
+          115
+        ],
+        [
+          227,
+          169
+        ],
+        [
+          208,
+          174
+        ],
+        [
+          185,
+          175
+        ],
+        [
+          164,
+          174
+        ],
+        [
+          149,
+          180
+        ],
+        [
+          135,
+          179
+        ],
+        [
+          119,
+          183
+        ],
+        [
+          105,
+          184
+        ],
+        [
+          96,
+          188
+        ],
+        [
+          72,
+          190
+        ],
+        [
+          48,
+          181
+        ]
+      ],
+      "mask_sha256": "36392545ddb99fbf8b4fa4d55170231f6ddb16763a3e27095a999c16e93ac568",
+      "source_pose_sha256": "10e00d2d722856880cbc976575431344ff845d0fe559ca8f43b9ceda18197c34",
+      "editable_pixels": 11812,
+      "status": "draft_hand_authored_polygon_requires_review"
+    },
+    "mg_down": {
+      "vertices_pack_xy": [
+        [
+          36,
+          177
+        ],
+        [
+          183,
+          177
+        ],
+        [
+          183,
+          198
+        ],
+        [
+          173,
+          207
+        ],
+        [
+          161,
+          218
+        ],
+        [
+          149,
+          226
+        ],
+        [
+          135,
+          231
+        ],
+        [
+          122,
+          235
+        ],
+        [
+          111,
+          240
+        ],
+        [
+          95,
+          246
+        ],
+        [
+          85,
+          249
+        ],
+        [
+          72,
+          249
+        ],
+        [
+          67,
+          251
+        ],
+        [
+          36,
+          251
+        ]
+      ],
+      "mask_sha256": "e0642fb4c72bd95e6b742e168697ee0214a0255b5091a6e773f996f0b680ea2a",
+      "source_pose_sha256": "5998b7418bdff666c200cd485f687c557d8a549ce42487c6493e1523add849ef",
+      "editable_pixels": 8859,
+      "status": "draft_hand_authored_polygon_requires_review"
+    }
+  }
+}

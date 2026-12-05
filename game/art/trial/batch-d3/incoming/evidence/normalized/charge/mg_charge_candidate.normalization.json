@@ -1,0 +1,119 @@
+{
+  "status": "experimental_candidate_not_approved_or_promoted",
+  "asset": "mocgiac",
+  "key": "mg_charge",
+  "packet": "docs/06-art/production/packets/d3-mocgiac.md \u00a74 D3-MG r1",
+  "source": {
+    "path": "game/art/trial/batch-d3/incoming/inputs/mg_charge_candidate.png",
+    "sha256": "b50db78b649826ea2d6a740eb6dd282b445688d442b0064b74bda801cff86169",
+    "origin": "ChatGPT hosted image generation, 2026-12-05",
+    "model_revision": null,
+    "seed": null,
+    "refs": [
+      "D2 mg_charge",
+      "D3 C2 mg_idle0"
+    ]
+  },
+  "normalization": {
+    "processor": "D3 helper workflow using tools/d3lib.py despill, remove_islands, measure, save_rgba; Pillow crop/LANCZOS scale/whole-pixel placement",
+    "processor_sha256": "eaa18bf307d36dab3be5dd9a16f9127e1dcdb003ce1b19f17eca54ada1b6a3b9",
+    "runtime": {
+      "python": "3.12.3",
+      "numpy": "2.5.5",
+      "pillow": "13.0.0"
+    },
+    "alpha_crop_threshold": 128,
+    "crop_bbox_xyxy": [
+      354,
+      404,
+      1140,
+      944
+    ],
+    "resized_size_wh": [
+      218,
+      150
+    ],
+    "uniform_scale": 0.2777777777777778,
+    "resampling": "Pillow LANCZOS",
+    "removed_island_pixels": 295,
+    "whole_pixel_translation_pack_xy": [
+      107,
+      120
+    ],
+    "translation_reason": "search integer x translations for packet centroid/front/rear/contact constraints; nearest body-centroid texture x=182 among feasible positions",
+    "binary_alpha": true,
+    "palette_cleanup": {
+      "method": "existing D3 external rear helper adjacent-clean-opaque mean for saturated-red pixels",
+      "pixels_replaced": 5,
+      "remaining_saturated_red": 0
+    }
+  },
+  "output": {
+    "path": "game/art/trial/batch-d3/incoming/evidence/normalized/charge/mg_charge_candidate.normalized.png",
+    "sha256": "41895df87c01661e313c1d6040922b20a6349c4eb599789016420be5afd53a7b",
+    "size": [
+      400,
+      270
+    ]
+  },
+  "measurements": {
+    "top_row": 120,
+    "height": 150,
+    "bottom_row": 269,
+    "front_tex": 292,
+    "rear_tex": 75,
+    "centroid_tex": 181.8,
+    "opaque_px": 15103,
+    "contacts_269_tex": [
+      [
+        212,
+        225
+      ],
+      [
+        227,
+        232
+      ]
+    ],
+    "ember": 233,
+    "dark": 252,
+    "reserved_within24": 0,
+    "sat_red_px": 0,
+    "colours": 12666,
+    "row0_opaque": false,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "hooves_tex": [
+      [
+        139,
+        149,
+        245
+      ],
+      [
+        192,
+        239,
+        269
+      ]
+    ],
+    "iou_vs_idle0": 0.484
+  },
+  "packet_checks": {
+    "size_400x270": true,
+    "binary_alpha": true,
+    "transparent_rgb_zero": true,
+    "front_le296": true,
+    "centroid_176_195": true,
+    "rear_ge60": true,
+    "exactly_one_hoof_contact": true,
+    "top_ge120": true,
+    "ground_baseline269": true,
+    "no_reserved_red_within24": true,
+    "no_saturated_red": true,
+    "lead_antler_or_muzzle_inside_charge_box_rows200_269": true,
+    "front_in_charge_box_rows200_269": 272,
+    "lead_front_inside_charge_box": true
+  },
+  "geometry_pass": true,
+  "review": "mechanical checks only; visual acceptance pending"
+}

@@ -1,0 +1,135 @@
+{
+  "status": "experimental_candidate_not_approved_or_promoted",
+  "asset": "mocgiac",
+  "key": "mg_rear",
+  "cycle": 2,
+  "source": {
+    "path": "game/art/trial/batch-d3/incoming/inputs/mg_rear_candidate_v2.png",
+    "sha256": "27447085923c9f677d76e5756f7160410b30350e9b70f7881198b0ab7255f061",
+    "origin": "ChatGPT hosted image generation, 2026-12-05",
+    "model_revision": null,
+    "seed": null
+  },
+  "normalization": {
+    "processor": "game/art/trial/batch-d3/tools/process_external_rear_candidate.py",
+    "processor_sha256": "6440ec5d649e6d1f5449eedac4733172d5fcedfeb2d10c3414330897941fab56",
+    "runtime": {
+      "python": "3.12.3",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5"
+    },
+    "helpers": "tools/d3lib.py: despill, remove_islands, measure, mirror, save_rgba",
+    "crop_bbox_alpha_ge128": [
+      489,
+      269,
+      1100,
+      1026
+    ],
+    "uniform_scale_to_height_px": 198,
+    "resized_size": [
+      160,
+      198
+    ],
+    "resampling": "Pillow LANCZOS",
+    "translation_pack_xy": [
+      128,
+      72
+    ],
+    "translation_reason": "y aligns the last opaque row to 269; x places both hind-hoof spans fully in the packet hind-hoof region (texture x<200), separating them from the forehoof region.",
+    "alpha": "threshold >=128, binary 0/255; RGB zeroed below alpha",
+    "edge_cleanup": {
+      "method": "adjacent clean opaque RGB mean replacing saturated-red silhouette-edge pixels; no geometry edits",
+      "pixels_replaced_pre_resize": 0,
+      "pixels_replaced_final_canvas": 0,
+      "remaining_red_edge_pixels": 0
+    },
+    "palette_cleanup": {
+      "method": "adjacent clean opaque RGB mean for saturated-red pixels forbidden by D3 palette gate",
+      "pixels_replaced": 1,
+      "remaining_saturated_red": 0
+    },
+    "islands_removed_px": 0
+  },
+  "references": {
+    "d2_rear": {
+      "path": "game/art/trial/batch-d2/pack/frames/mg_rear.png",
+      "sha256": "6bfd5e16f306f67725ee8eca26b13101799cb79121d70117e6238c5c80da8c5f"
+    },
+    "c2_approved_key": {
+      "path": "game/art/trial/batch-d3/c2/key/mg_idle0.png",
+      "sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480"
+    }
+  },
+  "candidate": {
+    "path": "game/art/trial/batch-d3/incoming/evidence/normalized/rear_v2/mg_rear_candidate_v2.normalized.png",
+    "sha256": "c3575b4369a4ffbcb180e413cb243fd7e65abbbf8db52372cec3b7b9d8f579f8",
+    "size": [
+      400,
+      270
+    ]
+  },
+  "comparison": "game/art/trial/batch-d3/incoming/evidence/rear-v2-normalization-comparison.png",
+  "measurements": {
+    "top_row": 72,
+    "height": 198,
+    "bottom_row": 269,
+    "front_tex": 271,
+    "rear_tex": 112,
+    "centroid_tex": 173.4,
+    "opaque_px": 14891,
+    "contacts_269_tex": [
+      [
+        132,
+        152
+      ],
+      [
+        177,
+        197
+      ]
+    ],
+    "ember": 111,
+    "dark": 945,
+    "reserved_within24": 0,
+    "sat_red_px": 0,
+    "colours": 12422,
+    "row0_opaque": false,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "hooves_tex": [
+      [
+        126,
+        153,
+        269
+      ],
+      [
+        162,
+        197,
+        269
+      ]
+    ],
+    "iou_vs_idle0": 0.359,
+    "forehooves_lowest_row_tex_x200_320": 215,
+    "rendered_bottom_row": 269
+  },
+  "checks": {
+    "size_400x270": true,
+    "binary_alpha": true,
+    "transparent_rgb_zero": true,
+    "crown_clearance_top_row_ge72": true,
+    "crown_within_canvas": true,
+    "forehooves_lowest_row_le229": true,
+    "hind_hooves_planted_near269_far_ge266": true,
+    "ground_baseline_row269": true,
+    "sprite_within_bounds": true,
+    "body_centroid_170_195": true,
+    "front_le300": true,
+    "silhouette_iou_vs_c2_key_le045": true,
+    "edge_red_contamination_removed": true,
+    "no_reserved_red_within24": true,
+    "no_saturated_red": true
+  },
+  "overall_pass": true,
+  "validation_note": "Mechanical checks only; does not confer visual approval."
+}
