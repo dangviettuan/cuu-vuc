@@ -1,0 +1,20 @@
+lock acquired 2026-12-03T19:21:53Z waited_s=581
+date: 2026-12-03T19:21:53Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-928-strip24.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/prompt.txt --width 928 --height 816 --steps 4 --guidance 1.0 --seed 101 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/r4_s101.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:12<00:36, 12.16s/it] 50%|█████     | 2/4 [00:55<01:01, 30.75s/it] 75%|███████▌  | 3/4 [01:30<00:32, 32.37s/it]100%|██████████| 4/4 [02:03<00:00, 32.92s/it]100%|██████████| 4/4 [02:03<00:00, 31.00s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/r4_s101.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/r4_s101.png
+Peak MLX memory: 9.74 GB
+seed 101 rc=0 elapsed_s: 129
+lock released 2026-12-03T19:24:02Z
+lock acquired 2026-12-03T19:24:02Z waited_s=0
+date: 2026-12-03T19:24:02Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/canvas-928-strip24.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/prompt.txt --width 928 --height 816 --steps 4 --guidance 1.0 --seed 202 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/r4_s202.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:11<00:33, 11.11s/it] 50%|█████     | 2/4 [00:42<00:45, 22.83s/it]NOTE 2026-12-03T19:24:47Z: loop stopped by operator (TERM) after seed 202; seed 303 not run. Reason: s101 ignored the 24-col E1 strip entirely (overpainted it) - narrow-context approach rejected. INCIDENT: the operator's 'pkill -TERM -f "gen.sh r4"' also matched hero-kiem's waiting job (pid 11310, gen.sh r4 576x624 seeds 41 42) which had not yet acquired the lock; it exited and wrote hero-kiem/raw/r4/FAILED. Reported to lead; hero-kiem files not touched.
+ 75%|███████▌  | 3/4 [01:13<00:26, 26.74s/it]100%|██████████| 4/4 [01:58<00:00, 33.99s/it]100%|██████████| 4/4 [01:58<00:00, 29.67s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/r4_s202.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/e1-approach/raw/r4/r4_s202.png
+Peak MLX memory: 9.74 GB
+lock released 2026-12-03T19:26:05Z

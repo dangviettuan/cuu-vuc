@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 84,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 512,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 186.75,
+    "created_at": "2026-12-04T00:05:35.749128",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-mg_stomp-top100-k3.png",
+    "image_paths": [
+        "inputs/in-mg_stomp-top100-k3.png",
+        "inputs/in-master.png",
+        "inputs/in-d3rear-k3.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Change the pose of the creature: it brings its weight crashing down in a heavy stomp, the moment after the rearing pose in the third image. Keep its size, keep it facing left, keep its hind hooves on the same ground row and in the same place as in the third image.\nIt must be exactly the same creature as in the second and third images: same wolfish deer head, amber eyes, pale grey-cream mane, bark-grain hide, old-moss blanket with small white flowers, tan shelf fungi, grey stone shoulder plate with the glowing cream-gold spiral rune, smaller stone haunch plate, grey stone cloven hooves, tufted tail. Do not add, remove, resize or restyle any part.\nExactly two antlers, drawn exactly like the antlers in the third image. The NEAR antler is alive: twisting mossy wood with green leaves and small white five-petal flowers. The FAR antler is dead: bare charcoal-black branching wood with thin amber cracks and exactly two narrow faded rust-brown cloth strips. Do not swap the sides. Nothing grows from the back, the tail or the rump.\nChange the pose: the moment of impact. The near front leg is driven straight down and planted far forward, ahead of the chest, its hoof flat on the ground and the pastern compressed. The far front hoof lands just behind it. The shoulders and chest are dropped low, lower than the haunch; the neck and head are thrust down and forward, the antlers lowered in front. The hind legs are extended behind, pushing, hooves planted. The back slopes down from the high haunch to the low shoulders. Exactly four legs and one tail.\nThe whole creature must fit inside the image.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

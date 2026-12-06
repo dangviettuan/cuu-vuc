@@ -1,0 +1,153 @@
+{
+  "status": "isolated review only",
+  "keys": [
+    "mg_idle0",
+    "mg_idle1",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3",
+    "mg_low",
+    "mg_sweep",
+    "mg_rear",
+    "mg_stomp",
+    "mg_charge",
+    "mg_bleed",
+    "mg_bow",
+    "mg_hurt",
+    "mg_stun",
+    "mg_down"
+  ],
+  "mask_refinements": {
+    "mg_low": {
+      "source_sha256": "954f105af3a76890a1ee31b5bf889325c015a8990b94881aec4728722a565de9",
+      "old_mask_sha256": "321d00051bb65445ff81feb46e6a04358882b49fdd1a6bf1e53f6a1e08d93eb1",
+      "refined_mask_sha256": "06d00729ff627ab8fa0311b4cefb62d254405eef42aa4d7b05b22fea4dfc8eff",
+      "old_mask_pixels": 12565,
+      "extension_pixels_added": 151,
+      "new_mask_pixels": 12716,
+      "registration_dxdy": [
+        -1,
+        1
+      ],
+      "outside_original_mask_changed_pixels": 151,
+      "outside_original_mask_opaque_d2_pixels_changed": 0,
+      "binary_alpha": [
+        0,
+        255
+      ]
+    },
+    "mg_bow": {
+      "source_sha256": "88499e9c5215f7fa5e61bfeaa99d81d2d80bf52025b64270ab5df276f036ddc5",
+      "old_mask_sha256": "1961b34793a808fb86bc1eff88f27fb9b043c95ba0e512164a9d36b1a06e956a",
+      "refined_mask_sha256": "c6795e7062368d2ac453a084c9bd7b344babad796b9b091810ca1556a66bf703",
+      "old_mask_pixels": 10334,
+      "extension_pixels_added": 91,
+      "new_mask_pixels": 10425,
+      "registration_dxdy": [
+        0,
+        1
+      ],
+      "outside_original_mask_changed_pixels": 91,
+      "outside_original_mask_opaque_d2_pixels_changed": 0,
+      "binary_alpha": [
+        0,
+        255
+      ]
+    },
+    "mg_down": {
+      "source_sha256": "727d42b7539473a9397275d0270da101b9e4dd47a4af51a6d4e9d9c742568b52",
+      "old_mask_sha256": "e0642fb4c72bd95e6b742e168697ee0214a0255b5091a6e773f996f0b680ea2a",
+      "refined_mask_sha256": "356f5110018603b6505e72d8df49549a16894be8a201a8cff1d11f6d996f530a",
+      "old_mask_pixels": 8859,
+      "extension_pixels_added": 105,
+      "new_mask_pixels": 8964,
+      "registration_dxdy": [
+        0,
+        2
+      ],
+      "outside_original_mask_changed_pixels": 105,
+      "outside_original_mask_opaque_d2_pixels_changed": 0,
+      "binary_alpha": [
+        0,
+        255
+      ]
+    }
+  },
+  "stomp_normalization": {
+    "source_sha256": "25ecc8d1366f4af16257ce31a642e044126625adb05c890cef78a1771fceaa84",
+    "source_bbox_xyxy": [
+      204,
+      377,
+      1211,
+      983
+    ],
+    "source_size": [
+      1526,
+      1030
+    ],
+    "target_height_px": 175,
+    "target_reason": "D3 packet head-down stomp top row >=95; uniform fit only",
+    "uniform_resized_size": [
+      291,
+      175
+    ],
+    "resampler": "Pillow LANCZOS",
+    "translation_pack_xy": [
+      99,
+      95
+    ],
+    "candidate_sha256": "fdff5209b29c7c76d4b37646cb1ae3695d0ae52e9051fc94d29865f08790e46b",
+    "islands_removed_px": 0,
+    "saturated_red_repaired_px": 0,
+    "remaining_saturated_red_px": 0,
+    "bounds_xyxy": [
+      99,
+      95,
+      389,
+      269
+    ]
+  },
+  "review_sources": {
+    "mg_idle0": "existing C2 frame",
+    "mg_idle1": "existing C2 frame",
+    "mg_walk0": "existing C2 frame",
+    "mg_walk1": "existing C2 frame",
+    "mg_walk2": "existing C2 frame",
+    "mg_walk3": "existing C2 frame",
+    "mg_low": "refined mask composite",
+    "mg_sweep": "existing C2 frame",
+    "mg_rear": "latest incoming candidate",
+    "mg_stomp": "existing D3 frame",
+    "mg_charge": "latest incoming candidate",
+    "mg_bleed": "existing C2 frame",
+    "mg_bow": "refined mask composite",
+    "mg_hurt": "existing C2 frame",
+    "mg_stun": "refined mask composite",
+    "mg_down": "refined mask composite"
+  },
+  "candidate_references": {
+    "mg_stomp": [
+      "D2 stomp",
+      "normalized Rear V2",
+      "C2 idle key"
+    ],
+    "origin": "ChatGPT hosted image generation",
+    "model_revision": null,
+    "seed": null,
+    "licence_status": "unknown"
+  },
+  "outputs": [
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/contact-16.png",
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/low-charge-idle.gif",
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/low-charge-idle.png",
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/mg_bow.mask-refinement.png",
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/mg_down.mask-refinement.png",
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/mg_low.mask-refinement.png",
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/rear-stomp-idle.gif",
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/rear-stomp-idle.png",
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/stomp-normalization.png",
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/stun-down.gif",
+    "game/art/trial/batch-d3/incoming/evidence/cycle2-review/previews/stun-down.png"
+  ]
+}

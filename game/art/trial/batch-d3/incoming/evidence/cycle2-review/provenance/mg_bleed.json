@@ -1,0 +1,12 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_bleed",
+  "image_sha256": "2ce47890a9b70d98c165b56f79813bf1037b2d7675eb28dae91b14afd01e0594",
+  "source": {
+    "path": "game/art/trial/batch-d3/c2/frames/mg_bleed.png",
+    "sha256": "2ce47890a9b70d98c165b56f79813bf1037b2d7675eb28dae91b14afd01e0594",
+    "origin": "existing project trial frame or previously processed candidate"
+  },
+  "not_promoted": true
+}

@@ -1,0 +1,27 @@
+lock_wait_s: 962
+date: 2026-12-03T21:47:41Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-lowstomp95-top95-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/prompt.txt --width 1200 --height 528 --steps 4 --seed 417 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/pb_stomp_r3_s4_417.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:14<00:43, 14.61s/it] 50%|█████     | 2/4 [00:59<01:05, 32.66s/it] 75%|███████▌  | 3/4 [01:46<00:39, 39.15s/it]100%|██████████| 4/4 [02:30<00:00, 41.06s/it]100%|██████████| 4/4 [02:30<00:00, 37.69s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/pb_stomp_r3_s4_417.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/pb_stomp_r3_s4_417.png
+Peak MLX memory: 10.02 GB
+seed 417 rc 0 elapsed_s: 154
+lock_wait_s: 0
+date: 2026-12-03T21:50:15Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-lowstomp95-top95-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/prompt.txt --width 1200 --height 528 --steps 4 --seed 418 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/pb_stomp_r3_s4_418.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:20<01:01, 20.62s/it] 50%|█████     | 2/4 [01:10<01:15, 37.56s/it] 75%|███████▌  | 3/4 [01:51<00:39, 39.23s/it]100%|██████████| 4/4 [02:30<00:00, 39.39s/it]100%|██████████| 4/4 [02:30<00:00, 37.73s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/pb_stomp_r3_s4_418.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/pb_stomp_r3_s4_418.png
+Peak MLX memory: 10.02 GB
+seed 418 rc 0 elapsed_s: 155
+lock_wait_s: 0
+date: 2026-12-03T21:52:50Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-lowstomp95-top95-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/prompt.txt --width 1200 --height 528 --steps 4 --seed 419 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/pb_stomp_r3_s4_419.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:16<00:50, 16.72s/it] 50%|█████     | 2/4 [00:55<00:59, 29.78s/it] 75%|███████▌  | 3/4 [01:34<00:33, 33.84s/it]100%|██████████| 4/4 [02:09<00:00, 34.55s/it]100%|██████████| 4/4 [02:09<00:00, 32.49s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/pb_stomp_r3_s4_419.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_stomp_r3/pb_stomp_r3_s4_419.png
+Peak MLX memory: 10.02 GB
+seed 419 rc 0 elapsed_s: 134

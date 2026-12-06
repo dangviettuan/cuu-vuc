@@ -1,0 +1,18 @@
+{
+ "mg_idle0": "D2 frame + generated antler edit, masked composite (candidate)",
+ "mg_idle1": "D2 frame + generated antler-key layer, rigid translation (candidate)",
+ "mg_walk0": "D2 frame + generated antler-key layer, rigid translation (candidate)",
+ "mg_walk1": "D2 frame + generated antler-key layer, rigid translation (candidate)",
+ "mg_walk2": "D2 frame + generated antler-key layer, rigid translation (candidate)",
+ "mg_walk3": "D2 frame + generated antler-key layer, rigid translation (candidate)",
+ "mg_low": "D2 frame + generated antler edit, masked composite (candidate)",
+ "mg_rear": "generated repaint, FLUX.2 klein 4B (candidate)",
+ "mg_hurt": "D2 frame + generated antler edit, masked composite (candidate)",
+ "mg_bleed": "generated repaint, FLUX.2 klein 4B (candidate)",
+ "mg_bow": "D2 frame + generated antler edit, masked composite (candidate)",
+ "mg_sweep": "D2 frame + generated antler edit, masked composite (candidate)",
+ "mg_stun": "D2 frame + generated antler edit, masked composite (candidate)",
+ "mg_down": "D2 frame + generated antler edit, masked composite (candidate)",
+ "mg_stomp": "generated repaint, FLUX.2 klein 4B (candidate) - FAILED producer self-check",
+ "mg_charge": "generated repaint, FLUX.2 klein 4B (candidate) - FAILED producer self-check"
+}

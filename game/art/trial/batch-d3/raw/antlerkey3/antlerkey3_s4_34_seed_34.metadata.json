@@ -1,0 +1,31 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 34,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 576,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 187.01,
+    "created_at": "2026-12-03T20:49:44.468592",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-mg_idle0-top79-k3.png",
+    "image_paths": [
+        "inputs/in-mg_idle0-top79-k3.png",
+        "inputs/in-master-antlers.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Keep the creature in the first image exactly as it is: same pose, same size, same position, same head, body, legs, mane, plates, fungi and colours. Change ONLY the two antlers, and keep them the SAME SIZE and in the SAME PLACE as the antlers in the first image: small, low and wide, no taller and no longer than they are now. The whole creature, including every antler tip, must fit inside the image, below its top edge.\nUse the second image only for the antlers' materials and branching style.\nThe NEAR antler, in front, rises up and forward over the face: alive, twisting mossy brown wood with green leaf clusters and five or more small white five-petal flowers with gold centres.\nThe FAR antler, behind, sweeps back over the shoulders toward the tail and forks upward into five bare branching tines: dead, charcoal-black wood with ash-grey highlights on its upper edges and thin glowing amber cracks. It is thick and clearly visible, about as large as the living antler, not a thin twig. Two narrow faded rust-brown cloth strips hang from its lower beam; they are thin and do not cover the antler.\nDo not swap the sides. Do not add or remove antlers.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

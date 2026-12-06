@@ -1,0 +1,63 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_stomp",
+  "image_sha256": "fdff5209b29c7c76d4b37646cb1ae3695d0ae52e9051fc94d29865f08790e46b",
+  "source": {
+    "path": "game/art/trial/batch-d3/incoming/inputs/mg_stomp_candidate.png",
+    "sha256": "25ecc8d1366f4af16257ce31a642e044126625adb05c890cef78a1771fceaa84",
+    "origin": "ChatGPT hosted image generation",
+    "model_revision": null,
+    "seed": null,
+    "licence_status": "unknown",
+    "references": {
+      "d2_stomp": {
+        "path": "game/art/trial/batch-d2/pack/frames/mg_stomp.png",
+        "sha256": "6807f2cd58495ee40df569e88b6d75a6270024a390b30271a433b820b53f4138"
+      },
+      "normalized_rear_v2": {
+        "path": "game/art/trial/batch-d3/incoming/evidence/normalized/rear_v2/mg_rear_candidate_v2.normalized.png",
+        "sha256": "c3575b4369a4ffbcb180e413cb243fd7e65abbbf8db52372cec3b7b9d8f579f8"
+      },
+      "c2_idle_key": {
+        "path": "game/art/trial/batch-d3/c2/key/mg_idle0.png",
+        "sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480"
+      }
+    },
+    "normalization": {
+      "source_sha256": "25ecc8d1366f4af16257ce31a642e044126625adb05c890cef78a1771fceaa84",
+      "source_bbox_xyxy": [
+        204,
+        377,
+        1211,
+        983
+      ],
+      "source_size": [
+        1526,
+        1030
+      ],
+      "target_height_px": 175,
+      "target_reason": "D3 packet head-down stomp top row >=95; uniform fit only",
+      "uniform_resized_size": [
+        291,
+        175
+      ],
+      "resampler": "Pillow LANCZOS",
+      "translation_pack_xy": [
+        99,
+        95
+      ],
+      "candidate_sha256": "fdff5209b29c7c76d4b37646cb1ae3695d0ae52e9051fc94d29865f08790e46b",
+      "islands_removed_px": 0,
+      "saturated_red_repaired_px": 0,
+      "remaining_saturated_red_px": 0,
+      "bounds_xyxy": [
+        99,
+        95,
+        389,
+        269
+      ]
+    }
+  },
+  "not_promoted": true
+}

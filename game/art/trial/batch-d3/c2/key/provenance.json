@@ -1,0 +1,74 @@
+{
+ "key": "mg_idle0",
+ "cycle": 2,
+ "phase": "A",
+ "status": "APPROVED WITH NOTES as phase-A topology key; D-3a strip removal applied before phase-B propagation; full cycle-2 set not reviewed",
+ "model": "FLUX.2 [klein] 4B (Apache-2.0, rev e7b7dc27) via mflux 0.24.0, quantize 8",
+ "steps": 4,
+ "guidance": 1.0,
+ "seed": 202,
+ "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-d3idle0-nochar-top79-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-rear-charred.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/in-master-antlers.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r1/prompt.txt --width 1200 --height 576 --steps 4 --seed 202 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r1/c2keyA_r1_s4_202.png",
+ "prompt_file": "raw/c2keyA_r1/prompt.txt (= prompts/c2-keyA.prompt.txt)",
+ "inputs": {
+  "slot1": "inputs/c2/in-d3idle0-nochar-top79-k3.png",
+  "slot2": "inputs/c2/in-rear-charred.png",
+  "slot3": "inputs/in-master-antlers.png"
+ },
+ "input_log": "inputs/c2/inputs.json",
+ "raw": "raw/c2keyA_r1/c2keyA_r1_s4_202.png",
+ "raw_sha256": "badc968a34533a922c3a28b9d9a7eb202b5b495217e0053b733be6c40927ebdf",
+ "postprocess": [
+  "tools/c2_key.py: chroma key, NN /3 from top-cropped canvas (top 79, pad 3), island removal <4px, whole-pixel translate (1,-1) by body registration vs D2 idle0 outside the mask, composite inside MASKS[mg_idle0] onto D2 idle0",
+  "tools/c2_layer.py: base = round-1 key minus its old charred antler/strips (removal only); generated antler-class pixels (charred/amber/ribbon, or where base is empty) taken in mask & x>=126; round-1 living antler + head (base, x<176, non-charred) kept in front because the charred antler is the far antler; island removal <4px (0 removed)",
+  "no palette map, no pixel drawn or moved other than the whole-frame registration translate",
+  "after independent key approval, D-3a removal narrowed the two free-hanging strips: mg_idle0.before-strips.png is the reviewed candidate; exactly 61 opaque pixels in x193..242, y118..142 were deleted to transparency; no pixels were added, recoloured or moved"
+ ],
+ "output": "c2/key/mg_idle0.png",
+ "output_sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480",
+ "approved_candidate_before_strip_removal": {
+  "path": "c2/key/mg_idle0.before-strips.png",
+  "sha256": "6b1aaff8638212e278e9a86c0ca4b6342974dbbf3c5ad15b0b8834075bd39213",
+  "review": "docs/06-art/review/batch-d3/critic-round1.md#cycle-2-key-gate",
+  "verdict": "APPROVE WITH NOTES; N1-N4 binding"
+ },
+ "measurements": {
+  "basis": "approved candidate before the logged D-3a strip removal; topology measurements remain applicable, ribbon counts do not describe the current output",
+  "top_row": 81,
+  "centroid_tex": 187.0,
+  "front_tex": 320,
+  "classes": {
+   "charred": 1257,
+   "living": 2731,
+   "ribbon": 225,
+   "ember_cracks": 25
+  },
+  "charred_living_ratio": 0.46,
+  "ribbon": {
+   "px": 225,
+   "max": 6,
+   "median": 4.0,
+   "rows_wider_than_3": 38,
+   "rows": 63
+  },
+  "outside_mask_changed_vs_D2": 0,
+  "reserved_within24": 0
+ },
+ "post_approval_adjustment": {
+  "decision": "D-3a",
+  "operation": "removal only to transparency",
+  "changed_pixels": 61,
+  "removed_pixels": 61,
+  "added_pixels": 0,
+  "recoloured_pixels": 0,
+  "changed_bbox_xyxy": [193, 118, 242, 142],
+  "requires_review": "current output remains subject to the phase-B full-set visual review"
+ },
+ "rounds": {
+  "r1": "c2keyA_r1 seeds 201,202,203 (prompt A, slot1 = r1 key with old charred antler removed) + c2keyB_r1 seed 211 (prompt B, slot1 = r1 key as is)",
+  "r2": "c2keyA_r2 seeds 221-224 (prompt A2: \"as thick as a foreleg\", thread-thin strings)",
+  "r3": "c2keyE_r3 seeds 241,242 (edit: enlarge the s202 antler) + c2keyA_r3 seeds 231,232 (prompt A3)"
+ },
+ "images_generated": 12,
+ "model_seconds": 1726,
+ "date": "2026-12-03T19:51:28Z"
+}

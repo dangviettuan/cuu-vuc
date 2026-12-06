@@ -1,0 +1,12 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_charge",
+  "image_sha256": "41895df87c01661e313c1d6040922b20a6349c4eb599789016420be5afd53a7b",
+  "source": {
+    "path": "game/art/trial/batch-d3/incoming/evidence/normalized/charge/mg_charge_candidate.normalized.png",
+    "sha256": "41895df87c01661e313c1d6040922b20a6349c4eb599789016420be5afd53a7b",
+    "origin": "ChatGPT hosted image generation; model revision/seed unavailable"
+  },
+  "not_promoted": true
+}

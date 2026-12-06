@@ -1,0 +1,189 @@
+{
+ "asset": "mocgiac",
+ "key": "mg_hurt",
+ "packet": "docs/06-art/production/packets/d3-mocgiac.md (D3-MG r1) @ SC-1",
+ "method": "D2 frame + generated antler edit inside the antler mask",
+ "revision": 1,
+ "notes": "",
+ "seeds_tried": [
+  "41 living antler turned red",
+  "42 living antler bare brown",
+  "43 living antler bare brown",
+  "44 chosen"
+ ],
+ "generation": {
+  "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), revision e7b7dc27",
+  "runner": "mflux 0.24.0 (mflux-generate-flux2-edit)",
+  "quantize": 8,
+  "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_hurt-top78-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_hurt/prompt.txt --width 1200 --height 576 --steps 4 --seed 41 42 43 44 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_hurt/keep_hurt_s4_{seed}.png",
+  "conf_sidecar": [
+   "game/art/trial/batch-d3/raw/keep_hurt/keep_hurt_s4_44_seed_44.metadata.json",
+   "34642fb2efc769c2e5cee2fcdeefef5b1fa7dcef5c44c11ae9079c21fc7d8d6e"
+  ],
+  "inputs": [
+   {
+    "slot": 1,
+    "path": "game/art/trial/batch-d3/inputs/in-mg_hurt-top78-k3.png",
+    "sha256": "f306ca70feec8e77bef40a5552d59195011b1e82eff10e8f2d52dd83a4afa273",
+    "derived_by": "rows 78..269 NN x3 onto 1200x576 #FF00FF, top pad 0"
+   },
+   {
+    "slot": 2,
+    "path": "game/art/trial/batch-d3/inputs/in-master-antlers.png",
+    "sha256": "61fdeef3872653a1ff919b8ea71c6b1dff00a3c1335872901cd5c6e3d7f01343",
+    "derived_by": "alpha>127 over #FF00FF, crop 900x560 at (0,0) (SC-1 §1)"
+   },
+   {
+    "slot": 3,
+    "path": "game/art/trial/batch-d3/inputs/in-antlerkey-k3.png",
+    "sha256": "bf2ae714f7c73885f0fc0cdec97e7700f89b1c7704ba3843a5fbc3819195c7e2",
+    "derived_by": "antler key composite NN x3 on 1200x816 #FF00FF pad 6"
+   }
+  ],
+  "prompt_file": "game/art/trial/batch-d3/raw/keep_hurt/prompt.txt",
+  "prompt_file_sha256": "0c469a73dc2b92512aa9c63c9f7137dd7ca627f7c4158c0f9b11ceeaf29bc589",
+  "negative_prompt": null,
+  "seed": 44,
+  "steps": 4,
+  "guidance": 1.0,
+  "width": 1200,
+  "height": 576,
+  "lora": "none",
+  "generation_time_seconds": 212.21,
+  "created_at": "2026-12-03T23:04:54.176526",
+  "raw_output": "game/art/trial/batch-d3/raw/keep_hurt/keep_hurt_s4_44_seed_44.png",
+  "raw_output_sha256": "855e60c35a8e58d5ae769786570fc9fd69a1a4ff471bcdd732ca27a08d540b1f"
+ },
+ "post": [
+  {
+   "step": "cutout",
+   "tool": "tools/d3lib.py cutout_kx",
+   "what": "chroma key of the #FF00FF family (min(R,B)-G>55, |R-B|<80, max>60; covers the darker vignette), edge despill by mean of clean 8-neighbours (3 passes)"
+  },
+  {
+   "step": "crop+downscale",
+   "tool": "tools/d3lib.py downscale_top",
+   "what": "drop top pad rows, nearest-neighbour /3 (centre sample of each 3x3 block); canvas top = cell row 78; binary alpha (>=128)"
+  },
+  {
+   "step": "islands",
+   "what": "detached opaque components < 4 px removed"
+  },
+  {
+   "step": "antler-mask composite",
+   "tool": "tools/compose.py",
+   "mask_polyline_pack": [
+    [
+     80,
+     114
+    ],
+    [
+     112,
+     112
+    ],
+    [
+     120,
+     110
+    ],
+    [
+     145,
+     108
+    ],
+    [
+     160,
+     118
+    ],
+    [
+     175,
+     128
+    ],
+    [
+     190,
+     138
+    ],
+    [
+     230,
+     147
+    ],
+    [
+     275,
+     147
+    ]
+   ],
+   "what": "pixels strictly above the polyline come from the generated/antler-key layer; all others are the D2 frame bytes"
+  }
+ ],
+ "manual_edits": [],
+ "visual_self_check": "2 strips; living antler green with ~6 flowers; charred black, small (proxy 0.43x); a few tips touch the canvas top (row 78)",
+ "d2_reference": {
+  "path": "game/art/trial/batch-d2/pack/frames/mg_hurt.png",
+  "sha256": "5fbf92df86d0502064a6622bda776c391f40c101ff224501e15a08dfabb43fe4"
+ },
+ "final": {
+  "path": "game/art/trial/batch-d3/frames/mg_hurt.png",
+  "sha256": "a680e888a8033c6115ea86a7c460379ea197f3a0e7311dac0a85429dc0d1df9d",
+  "size": [
+   400,
+   270
+  ],
+  "colours": 17265,
+  "bbox_pack": [
+   90,
+   78,
+   298,
+   269
+  ]
+ },
+ "measurements": {
+  "top_row": 78,
+  "height": 192,
+  "bottom_row": 269,
+  "front_tex": 309,
+  "rear_tex": 101,
+  "centroid_tex": 197.8,
+  "opaque_px": 20026,
+  "contacts_269_tex": [
+   [
+    136,
+    149
+   ],
+   [
+    236,
+    249
+   ]
+  ],
+  "ember": 172,
+  "dark": 399,
+  "reserved_within24": 0,
+  "sat_red_px": 159,
+  "colours": 17265,
+  "row0_opaque": false,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "hooves_tex": [
+   [
+    115,
+    196,
+    269
+   ],
+   [
+    223,
+    254,
+    269
+   ],
+   [
+    280,
+    308,
+    266
+   ]
+  ],
+  "iou_vs_idle0": 0.54,
+  "changed_px_vs_d2": 3599
+ },
+ "date": "2026-12-03",
+ "operator": "cuuvuc-asset-artist (Claude, W1-1)",
+ "rights": "generated locally from project-owned references; model Apache-2.0",
+ "review": "pending (independent critic); not self-approved"
+}

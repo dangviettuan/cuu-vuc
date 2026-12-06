@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 102,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 528,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 186.52,
+    "created_at": "2026-12-04T01:17:35.743295",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-d3rear-top95-k3.png",
+    "image_paths": [
+        "inputs/in-d3rear-top95-k3.png",
+        "inputs/in-master.png",
+        "inputs/in-antlerkey-k3.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Keep the creature's hind legs, hind hooves, haunch, tail and body exactly as they are in the first image, in the same place. Change only the front of the body: bring both front legs down hard so the front hooves slam onto the ground ahead of the chest. The near front leg is straight and planted far forward, its hoof flat on the ground and the pastern compressed under the weight; the far front hoof lands just behind it. The shoulders and chest drop down low, the neck and head are thrust down and forward, the antlers lowered in front of the chest. The haunch stays higher than the shoulders. Keep it facing left, same size.\nIt must be exactly the same creature as in the second image: wolfish deer head, amber eyes, pale grey-cream mane, bark-grain hide, old-moss blanket with small white flowers, tan shelf fungi, grey stone shoulder plate with the glowing cream-gold spiral rune, smaller stone haunch plate, grey stone cloven hooves, tufted tail.\nExactly two antlers, drawn like the antlers in the third image: the NEAR antler alive, mossy wood with green leaves and small white five-petal flowers; the FAR antler dead, bare charcoal-black wood with thin amber cracks and exactly two narrow faded rust-brown cloth strips. Exactly four legs and one tail. The whole creature fits inside the image.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

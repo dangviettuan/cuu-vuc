@@ -1,0 +1,12 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_bow",
+  "image_sha256": "9f57fbff69b03ddec6c7751478976087ee7d3be7d57ed8fb58c8a207b5fcd1dd",
+  "source": {
+    "path": "game/art/trial/batch-d3/incoming/antler-repaint/inputs/mg_bow_antler_candidate.png",
+    "sha256": "88499e9c5215f7fa5e61bfeaa99d81d2d80bf52025b64270ab5df276f036ddc5",
+    "origin": "ChatGPT hosted image generation; model revision/seed unavailable"
+  },
+  "not_promoted": true
+}

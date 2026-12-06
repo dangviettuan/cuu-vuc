@@ -28,7 +28,7 @@ import { Fighter, Shot } from "../foe";
 import { FOES } from "../data/foes";
 import type { DiepClip } from "../clips";
 import { text } from "../ui/text";
-import { Plate, addArenaPlate, syncPlateFilter } from "../core/arenaPlate";
+import { Plate, addArenaPlate, overPlate, syncPlateFilter } from "../core/arenaPlate";
 import type { UIScene } from "./UI";
 
 /** Arena walls sit *inside* the camera bounds so the hero's drawn sprite (wider than its 10 px body) is never cut off at the edge. */
@@ -293,8 +293,8 @@ export class StageScene extends Phaser.Scene {
     const sh = def.shrines[0];
     this.shrine = null; this.shrineAnim = null; this.shrineLit = false;
     if (sh) {
-      // a building the hero stands in front of (depth below the hero, above the backdrop props)
-      this.shrine = this.add.image(sh.x, def.groundY + 2, "shrine_off").setOrigin(0.5, 1).setDepth(1);
+      // a building the hero stands in front of (depth below the hero, above the backdrop props; over an approach plate)
+      this.shrine = this.add.image(sh.x, def.groundY + 2, "shrine_off").setOrigin(0.5, 1).setDepth(overPlate(this.plate, 1));
       this.shrineAnim = new Animator(this.shrine);
       if (sh.sign) this.sign(sh.x - 92, sh.sign); // far enough left that its panel clears the shrine's key prompt
       this.interactables.push({ x: sh.x, range: 30, y: def.groundY - 66, act: () => this.rest(), quiet: () => this.shrineLit });

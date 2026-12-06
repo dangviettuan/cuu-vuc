@@ -101,6 +101,13 @@ export function generatedDiepFrames(): Map<string, HTMLCanvasElement> {
   return m;
 }
 
+/** Every key the generator draws for her: what a complete character set must cover. */
+export function diepFrameKeys(): string[] {
+  const keys: string[] = [];
+  diepPoses((key) => keys.push(key));
+  return keys;
+}
+
 function diepPoses(add: (key: string, p: DiepPose) => void): void {
   [0, 1].forEach((i) => add(`d_idle${i}`, { bob: i, spear: { angle: -84 } }));
   for (let i = 0; i < 4; i++) { // running, the spear carried low and level

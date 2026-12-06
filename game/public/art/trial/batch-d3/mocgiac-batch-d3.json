@@ -1,0 +1,336 @@
+{
+ "frames": {
+  "mg_idle0": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_idle1": {
+   "frame": {
+    "x": 400,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_walk0": {
+   "frame": {
+    "x": 800,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_walk1": {
+   "frame": {
+    "x": 1200,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_walk2": {
+   "frame": {
+    "x": 0,
+    "y": 270,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_walk3": {
+   "frame": {
+    "x": 400,
+    "y": 270,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_low": {
+   "frame": {
+    "x": 800,
+    "y": 270,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_sweep": {
+   "frame": {
+    "x": 1200,
+    "y": 270,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_rear": {
+   "frame": {
+    "x": 0,
+    "y": 540,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_stomp": {
+   "frame": {
+    "x": 400,
+    "y": 540,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_charge": {
+   "frame": {
+    "x": 800,
+    "y": 540,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_bleed": {
+   "frame": {
+    "x": 1200,
+    "y": 540,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_bow": {
+   "frame": {
+    "x": 0,
+    "y": 810,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_hurt": {
+   "frame": {
+    "x": 400,
+    "y": 810,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_stun": {
+   "frame": {
+    "x": 800,
+    "y": 810,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  },
+  "mg_down": {
+   "frame": {
+    "x": 1200,
+    "y": 810,
+    "w": 400,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 270
+   }
+  }
+ },
+ "meta": {
+  "app": "cuu-vuc batch-d3 tools/pack.py",
+  "image": "mocgiac-batch-d3.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1600,
+   "h": 1080
+  },
+  "scale": "1",
+  "sha256": "cb6ecfd3dfef7849dd9b155b307ac409087986adfbaac4b87c3fe4f920613e99",
+  "note": "left-facing pack; mirror once at load"
+ }
+}

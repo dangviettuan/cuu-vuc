@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 409,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 624,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 137.34,
+    "created_at": "2026-12-04T04:38:22.734634",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-rear-noantler-top65-k3.png",
+    "image_paths": [
+        "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-rear-noantler-top65-k3.png",
+        "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png",
+        "/Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Keep the creature in the first image exactly as it is: same pose, same size, same position, same head, face, body, legs, mane, stone plates, fungi and colours. The creature rears up on its hind legs; keep that rearing pose exactly. Its antlers are missing.\nAdd the two antlers to the bare head: draw exact copies of the two antlers in the second and third images: the same shapes, the same number of tines, the same size and the same materials, turned and tilted together with the head as it is in the first image, so they stay attached to the top of the skull.\nThe NEAR antler, in front, is alive: twisting mossy brown wood covered in green leaf clusters with about seven small white five-petal flowers with gold centres. The FAR antler, behind it, is dead: one thick charcoal-black beam with ash-grey highlights on its upper edges and thin glowing amber cracks, with exactly four bare tines rising from the beam, and two thread-thin faded rust-brown strings hanging from the beam. Both antlers grow from the top of the skull; nothing grows from the neck, the back, the spine, the tail or the rump. Do not swap the sides. Exactly two antlers and two strings. The head is raised high, so the whole antler crown sweeps back toward the tail, low over the neck and shoulders: the living antler arches up and back over the head, and the dead antler beam runs back above the neck with its four tines pointing up and back.\nThe whole creature, including every antler tip, must fit inside the image.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow, no dark outlines.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

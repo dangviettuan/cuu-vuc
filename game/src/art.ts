@@ -5,7 +5,7 @@
  * Replace with authored pixel art frame-by-frame later (ADR-0008).
  */
 import Phaser from "phaser";
-import { trialFrame } from "./core/artTrial";
+import { addPlaced, trialFrame } from "./core/artTrial";
 
 type Color = string;
 export const RED = "#c8323c"; // reserved: red thread only (Art Bible §3)
@@ -720,14 +720,30 @@ const generatedHero = new Set<string>();
 /** The hero's frames, drawn with the current weapon. Keys that already exist (authored art) are left alone. */
 function registerHero(scene: Phaser.Scene): void {
   // an art-trial candidate (?art=trial) stands in for the generated frame while he carries the weapon it was drawn with
-  heroPoses((key, px) => { if (!scene.textures.exists(key)) { scene.textures.addCanvas(key, trialFrame(key, WEAPON) ?? px().toCanvas()); generatedHero.add(key); } });
+  heroPoses((key, px) => {
+    if (scene.textures.exists(key)) return;
+    const t = trialFrame(key, WEAPON);
+    if (t) addPlaced(scene, key, t); else scene.textures.addCanvas(key, px().toCanvas());
+    generatedHero.add(key);
+  });
 }
 
-/** His generated frames for the current weapon as canvases, whatever is registered (the art-trial review). */
-export function generatedHeroFrames(): Map<string, HTMLCanvasElement> {
-  const m = new Map<string, HTMLCanvasElement>();
-  heroPoses((key, px) => m.set(key, px().toCanvas()));
+/**
+ * His generated frames as canvases, whatever is registered (the art-trial review; character-set checks). Drawn with
+ * the current weapon, or with `weapon` (then the current one is restored before returning).
+ */
+export function generatedHeroFrames(weapon: Weapon = WEAPON): Map<string, HTMLCanvasElement> {
+  const m = new Map<string, HTMLCanvasElement>(), was = WEAPON;
+  setWeapon(weapon);
+  try { heroPoses((key, px) => m.set(key, px().toCanvas())); } finally { setWeapon(was); }
   return m;
+}
+
+/** Every key the generator draws for him (the same for every weapon): what a complete character set must cover. */
+export function heroFrameKeys(): string[] {
+  const keys: string[] = [];
+  heroPoses((key) => keys.push(key));
+  return keys;
 }
 
 /** Every hero frame: `add(key, draw)`, drawn only if the caller needs it. */

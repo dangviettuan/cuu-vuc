@@ -1,0 +1,356 @@
+{
+ "pre": "work4/r5_s53_mode.pre.png",
+ "pre_sha256": "07d109ecddddc6a3a26e50d419ca0d8b0566decabdd98b4e6b6fb33108be4576",
+ "clusters": "maps/r5_s53_mode.clusters.json",
+ "assignment": {
+  "_thread_box": [
+   61,
+   75,
+   64,
+   78
+  ],
+  "0": [
+   [
+    "hair",
+    "base",
+    [
+     66,
+     56,
+     66,
+     56
+    ]
+   ],
+   [
+    "line",
+    "outline",
+    null
+   ]
+  ],
+  "1": [
+   [
+    "line",
+    "outline",
+    null
+   ]
+  ],
+  "2": [
+   [
+    "hair",
+    "base",
+    [
+     0,
+     0,
+     127,
+     61
+    ]
+   ],
+   [
+    "trousers",
+    "dark",
+    null
+   ]
+  ],
+  "3": [
+   [
+    "hair",
+    "base",
+    [
+     0,
+     0,
+     127,
+     61
+    ]
+   ],
+   [
+    "trousers",
+    "base",
+    null
+   ]
+  ],
+  "4": [
+   [
+    "boots",
+    "base",
+    [
+     0,
+     94,
+     127,
+     115
+    ]
+   ],
+   [
+    "satchel",
+    "dark",
+    [
+     50,
+     68,
+     58,
+     78
+    ]
+   ],
+   [
+    "belt",
+    "dark",
+    [
+     50,
+     79,
+     61,
+     93
+    ]
+   ],
+   [
+    "belt",
+    "base",
+    null
+   ]
+  ],
+  "5": [
+   [
+    "trousers",
+    "base",
+    null
+   ]
+  ],
+  "6": [
+   [
+    "boots",
+    "base",
+    [
+     0,
+     94,
+     127,
+     115
+    ]
+   ],
+   [
+    "satchel",
+    "dark",
+    [
+     50,
+     68,
+     58,
+     78
+    ]
+   ],
+   [
+    "belt",
+    "base",
+    [
+     50,
+     79,
+     61,
+     93
+    ]
+   ],
+   [
+    "strap",
+    "base",
+    null
+   ]
+  ],
+  "7": [
+   [
+    "boots",
+    "light",
+    [
+     0,
+     94,
+     127,
+     115
+    ]
+   ],
+   [
+    "satchel",
+    "base",
+    [
+     50,
+     68,
+     58,
+     78
+    ]
+   ],
+   [
+    "belt",
+    "light",
+    [
+     50,
+     79,
+     61,
+     93
+    ]
+   ],
+   [
+    "strap",
+    "base",
+    null
+   ]
+  ],
+  "8": [
+   [
+    "coat",
+    "dark",
+    null
+   ]
+  ],
+  "9": [
+   [
+    "thread",
+    "base",
+    [
+     61,
+     75,
+     64,
+     78
+    ]
+   ],
+   [
+    "skin",
+    "dark",
+    null
+   ]
+  ],
+  "10": [
+   [
+    "coat",
+    "base",
+    null
+   ]
+  ],
+  "11": [
+   [
+    "steel",
+    "base",
+    null
+   ]
+  ],
+  "12": [
+   [
+    "coat",
+    "base",
+    null
+   ]
+  ],
+  "13": [
+   [
+    "skin",
+    "dark",
+    [
+     0,
+     0,
+     127,
+     61
+    ]
+   ],
+   [
+    "skin",
+    "dark",
+    [
+     59,
+     73,
+     65,
+     80
+    ]
+   ],
+   [
+    "tunic",
+    "base",
+    null
+   ]
+  ],
+  "14": [
+   [
+    "wraps",
+    "base",
+    [
+     0,
+     89,
+     127,
+     115
+    ]
+   ],
+   [
+    "tunic",
+    "light",
+    null
+   ]
+  ],
+  "15": [
+   [
+    "skin",
+    "base",
+    null
+   ]
+  ]
+ },
+ "edge_to_outline": 46,
+ "top_rim_light_kept": 0,
+ "palette": {
+  "hair": {
+   "light": "#5e574c",
+   "base": "#1f1a19",
+   "dark": "#1a1615",
+   "outline": "#1a1615"
+  },
+  "skin": {
+   "light": "#e0b692",
+   "base": "#d9a27c",
+   "dark": "#946e54",
+   "outline": "#624938"
+  },
+  "coat": {
+   "light": "#7d886b",
+   "base": "#4b5f45",
+   "dark": "#33412f",
+   "outline": "#222b1f"
+  },
+  "tunic": {
+   "light": "#a98f6b",
+   "base": "#8a6a45",
+   "dark": "#5e482f",
+   "outline": "#3e301f"
+  },
+  "belt": {
+   "light": "#7c6954",
+   "base": "#4a3424",
+   "dark": "#322318",
+   "outline": "#211710"
+  },
+  "strap": {
+   "light": "#8a7156",
+   "base": "#5e3f27",
+   "dark": "#402b1b",
+   "outline": "#2a1c12"
+  },
+  "satchel": {
+   "light": "#9e805f",
+   "base": "#7a5534",
+   "dark": "#533a23",
+   "outline": "#372617"
+  },
+  "trousers": {
+   "light": "#756e5e",
+   "base": "#3f3a33",
+   "dark": "#2b2723",
+   "outline": "#1c1a17"
+  },
+  "wraps": {
+   "light": "#bfb18f",
+   "base": "#a99a78",
+   "dark": "#736952",
+   "outline": "#4c4536"
+  },
+  "boots": {
+   "light": "#716251",
+   "base": "#3a2a20",
+   "dark": "#271d16",
+   "outline": "#1c140f"
+  },
+  "steel": {
+   "light": "#cacdc4",
+   "base": "#b9c2c4",
+   "dark": "#7e8485",
+   "outline": "#535758"
+  }
+ },
+ "out_sha256": "b587ae1f82a349ff3af3ccb2fdee3978b08266410313351e04eaf62c42aa82d1"
+}

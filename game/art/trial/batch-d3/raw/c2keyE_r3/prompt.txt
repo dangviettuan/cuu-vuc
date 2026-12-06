@@ -1,0 +1,6 @@
+Edit the first image. Keep the creature in the first image exactly as it is: same pose, same size, same position, same head, face, mane, body, legs, stone plates, fungi and colours, and keep the living front antler with its green leaves and white flowers exactly as it is.
+Change ONLY the black far antler behind it: make it bigger and heavier while keeping its shape, its position and its angle. Its main beam becomes a little thicker, and its four tines grow taller, rising straight up, each forking at its tip, like the antler in the second image. Keep its ash-grey top highlights and thin glowing amber cracks. It stays behind the living antler and above the back, and does not touch the back.
+Make the two hanging rust-brown cloth strips much narrower: two thread-thin strings, each only as wide as a single crack line.
+The whole creature, including every antler tip, fits inside the image below its top edge. Do not add any other antler, branch or tree. Use the third image only for the antler's material and branching style.
+Detailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow, no dark outlines.
+Plain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.

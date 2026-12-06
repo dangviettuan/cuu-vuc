@@ -1,0 +1,12 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_sweep",
+  "image_sha256": "a1652ce71ff1789e07b2889ea4eb71823da285d55891c14ac18ed41221274a78",
+  "source": {
+    "path": "game/art/trial/batch-d3/c2/frames/mg_sweep.png",
+    "sha256": "a1652ce71ff1789e07b2889ea4eb71823da285d55891c14ac18ed41221274a78",
+    "origin": "existing project trial frame or previously processed candidate"
+  },
+  "not_promoted": true
+}

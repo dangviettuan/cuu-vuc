@@ -1,0 +1,6 @@
+Edit the first image. Keep the creature in the first image exactly as it is: same pose, same size, same position, same head, body, legs, mane, plates, fungi and colours. Change ONLY the two antlers.
+Redraw the two antlers exactly like the antlers in the third image: the same shape, the same branching, the same size and the same materials, only turned and tilted together with the head as it is in the first image. Use the second image only for materials.
+The NEAR antler, in front, is alive: twisting mossy brown wood with green leaf clusters and five or more small white five-petal flowers with gold centres. The FAR antler, behind, is dead: bare charcoal-black wood with ash-grey highlights on its upper edges and thin glowing amber cracks, with two narrow faded rust-brown cloth strips hanging from it. Exactly two antlers and two cloth strips. Do not swap the sides. Nothing grows from the back, the tail or the rump.
+The creature lies collapsed on the ground; both antlers lie flat along the ground and the back, low, not raised. The whole creature, including every antler tip, must fit inside the image.
+Detailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.
+Plain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.

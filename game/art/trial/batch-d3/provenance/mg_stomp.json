@@ -1,0 +1,150 @@
+{
+ "asset": "mocgiac",
+ "key": "mg_stomp",
+ "packet": "docs/06-art/production/packets/d3-mocgiac.md (D3-MG r1) @ SC-1",
+ "method": "full repaint (generated), no translation needed",
+ "revision": 1,
+ "notes": "FAILED key after 3 attempts: reads as a forward stride, not an impact; forward forehoof 8 px off the ground; no shoulder compression; centroid 188.6 (<195)",
+ "seeds_tried": [
+  "stomp_a1 (base D2 stomp, slot 3 = D3 rear): 81-84 antlers both black/bare or weak living antler, bodies too long (front 339-359), hinds at tex 70-107 not under the rear",
+  "stomp_a2 (base D3 rear boxed to pack x>=64): 85-88 stretched trot, centroid 153-164, no impact",
+  "stomp_a3 (base D3 rear, top 95, minimal-edit wording): 101 chosen; 102 head up, no contact; 103 standing; 104 three strips"
+ ],
+ "generation": {
+  "model": "black-forest-labs/FLUX.2-klein-4B (Apache-2.0), revision e7b7dc27",
+  "runner": "mflux 0.24.0 (mflux-generate-flux2-edit)",
+  "quantize": 8,
+  "command": "/Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-d3rear-top95-k3.png inputs/in-master.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/prompt.txt --width 1200 --height 528 --steps 4 --seed 101 102 103 104 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_{seed}.png",
+  "conf_sidecar": [
+   "game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_101_seed_101.metadata.json",
+   "259bd8c7e8e7d299224c0a4e185e75f147fe698c2c34f0c8eb8259b3f49feb84"
+  ],
+  "inputs": [
+   {
+    "slot": 1,
+    "path": "game/art/trial/batch-d3/inputs/in-d3rear-top95-k3.png",
+    "sha256": "0685f26d17306eb748dbc4fa33bf51cb0aa1039beb8b3057e7e09278e55f2bd2",
+    "derived_by": "rows 95..269 NN x3 onto 1200x528 #FF00FF, top pad 3"
+   },
+   {
+    "slot": 2,
+    "path": "game/art/trial/batch-d3/inputs/in-master.png",
+    "sha256": "631119c1b021386208e6339ba95ca6eed0327987020dc4fe74443de6007551de",
+    "derived_by": "alpha>127 over #FF00FF"
+   },
+   {
+    "slot": 3,
+    "path": "game/art/trial/batch-d3/inputs/in-antlerkey-k3.png",
+    "sha256": "bf2ae714f7c73885f0fc0cdec97e7700f89b1c7704ba3843a5fbc3819195c7e2",
+    "derived_by": "antler key composite NN x3 on 1200x816 #FF00FF pad 6"
+   }
+  ],
+  "prompt_file": "game/art/trial/batch-d3/raw/stomp_a3/prompt.txt",
+  "prompt_file_sha256": "f330141920d9ff24de27acc9f52f0527898ebc53fdb544deecaf88dc31b9d49d",
+  "negative_prompt": null,
+  "seed": 101,
+  "steps": 4,
+  "guidance": 1.0,
+  "width": 1200,
+  "height": 528,
+  "lora": "none",
+  "generation_time_seconds": 171.75,
+  "created_at": "2026-12-04T01:14:29.013389",
+  "raw_output": "game/art/trial/batch-d3/raw/stomp_a3/stomp_a3_s4_101_seed_101.png",
+  "raw_output_sha256": "0b441e03e5d719c8d574846cf0c18fe5890e2d87d0bdc0a213cdaa455d16aa1b"
+ },
+ "post": [
+  {
+   "step": "cutout",
+   "tool": "tools/d3lib.py cutout_kx",
+   "what": "chroma key of the #FF00FF family (min(R,B)-G>55, |R-B|<80, max>60; covers the darker vignette), edge despill by mean of clean 8-neighbours (3 passes)"
+  },
+  {
+   "step": "crop+downscale",
+   "tool": "tools/d3lib.py downscale_top",
+   "what": "drop top pad rows, nearest-neighbour /3 (centre sample of each 3x3 block); canvas top = cell row 95; binary alpha (>=128)"
+  },
+  {
+   "step": "islands",
+   "what": "detached opaque components < 4 px removed"
+  },
+  {
+   "step": "translate",
+   "what": "whole-pixel translation [0, 0]"
+  }
+ ],
+ "manual_edits": [],
+ "visual_self_check": "identity holds (2 strips, living antler green with ~7 flowers, charred black with amber cracks); pose: near foreleg reaching forward, head mid-height; no compression; leaner than D2; style crisper than keep-frames",
+ "d2_reference": {
+  "path": "game/art/trial/batch-d2/pack/frames/mg_stomp.png",
+  "sha256": "6807f2cd58495ee40df569e88b6d75a6270024a390b30271a433b820b53f4138"
+ },
+ "final": {
+  "path": "game/art/trial/batch-d3/frames/mg_stomp.png",
+  "sha256": "8e15ffccb4cb872d009e91eba4cf280aa91441aff798dfdc167a3665d876b264",
+  "size": [
+   400,
+   270
+  ],
+  "colours": 17019,
+  "bbox_pack": [
+   67,
+   96,
+   315,
+   269
+  ]
+ },
+ "measurements": {
+  "top_row": 96,
+  "height": 174,
+  "bottom_row": 269,
+  "front_tex": 332,
+  "rear_tex": 84,
+  "centroid_tex": 188.6,
+  "opaque_px": 18279,
+  "contacts_269_tex": [
+   [
+    114,
+    125
+   ]
+  ],
+  "ember": 353,
+  "dark": 1235,
+  "reserved_within24": 0,
+  "sat_red_px": 147,
+  "colours": 17019,
+  "row0_opaque": false,
+  "alpha_values": [
+   0,
+   255
+  ],
+  "hooves_tex": [
+   [
+    102,
+    125,
+    269
+   ],
+   [
+    160,
+    187,
+    260
+   ],
+   [
+    218,
+    246,
+    266
+   ],
+   [
+    263,
+    290,
+    261
+   ]
+  ],
+  "iou_vs_idle0": 0.588,
+  "changed_px_vs_d2": 24099
+ },
+ "date": "2026-12-03",
+ "operator": "cuuvuc-asset-artist (Claude, W1-1)",
+ "rights": "generated locally from project-owned references; model Apache-2.0",
+ "review": "pending (independent critic); not self-approved"
+}

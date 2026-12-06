@@ -1,0 +1,31 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 12,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 624,
+    "width": 576,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 17.0,
+    "created_at": "2026-12-04T01:33:42.178555",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-base-p_idle0-k12.png",
+    "image_paths": [
+        "inputs/in-base-p_idle0-k12.png",
+        "inputs/in-rcdir-hero.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Redraw the young man in the first image as a finished, detailed pixel-art game sprite, keeping exactly his size, his position on the canvas, his side-view facing to the right and his feet on the same ground row. Keep his head top at the top of the canvas and his boots at the same height.\nHe is a lean, ordinary young man: short dark hair (#1f1a19) loosely tied back into a short tail behind the head, a few stray strands at the front, an open face with slightly tired eyes, skin #d9a27c. He wears a knee-length grey-green open field coat (#4b5f45) over a tan tunic (#8a6a45) with a dark brown belt (#4a3424), dark trousers (#3f3a33), pale cloth leg wraps (#a99a78) on the shins and dark brown boots (#3a2a20). A diagonal brown leather strap (#5e3f27) runs from the near shoulder to the far hip and carries a small brown satchel (#7a5534) at the back hip. A thin red thread loop is tied on his near (left) wrist; it is the only red on him. A straight one-handed sword is sheathed at his hip: the short grip points forward and up just in front of his near hand, and the dark scabbard trails back and down behind his legs to about knee level.\nPose: relaxed ready idle stance, standing upright and calm, both feet planted under the body, the near arm hanging relaxed with the hand near the sword grip, breathing.\nUse the second image only for the rendering quality and the painterly pixel-art shading. Do not copy its costume or pose: no red head ribbon, no red sash, no baggy trousers, no armour, no other red.\nDetailed hand-painted pixel art, side view, lit only from directly above: lit top planes on the hair, shoulders and upper coat, darker coat shadow on the undersides and inside the hem, a thin warm-pale rim on the top edges. Crisp dark coloured outline, never pure black.\nPlain flat solid magenta background (#FF00FF) everywhere outside the figure. No ground, no cast shadow, no floor line, no text, no border.",
+    "negative_prompt": null
+}

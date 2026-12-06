@@ -1,0 +1,977 @@
+{
+ "schema": "cuuvuc.art-contract/v1",
+ "character": "diep",
+ "keyPrefix": "d_",
+ "derivedFrom": {
+  "gitCommit": "5461191bc5ea93132fd1e799bfc8f571bdaf9000",
+  "branch": "art/claude-production-pipeline",
+  "note": "game/ source identical to e061704 (5461191 touched docs only)",
+  "files": [
+   "game/src/artDiep.ts (diep, diepPoses, registerDiepTextures)",
+   "game/src/clips.ts (diepClips)",
+   "game/src/ally.ts",
+   "game/src/data/ally.ts (DIEP)",
+   "game/src/data/foes.ts (SPAR_DIEP)",
+   "game/src/foe.ts (Fighter)",
+   "game/src/enemies.ts (Enemy)",
+   "game/src/outline.ts",
+   "game/src/scenes/Boot.ts"
+  ],
+  "runtime": {
+   "build": "cd game && npm run build && npx vite preview --port 4190 --strictPort",
+   "url": "http://localhost:4190/?quick=1&stage=ch1-boss-mocGiac&zoom=1&kit=<kit>",
+   "renderer": "WEBGL",
+   "phaser": "4.2.1"
+  },
+  "generatedOn": "2026-12-03"
+ },
+ "cell": [
+  96,
+  80
+ ],
+ "anchor": {
+  "feetRow": 76,
+  "centreX": 48,
+  "meaning": "lowest sole row y=76; body columns 43..52 centred on x=48. Generated frames add a 1 px coloured outline (to y=77).",
+  "worldMapping": "ally: sprite.y = groundY + 4 (measured 308), row 76 on world groundY",
+  "measured": {
+   "idle0OpaqueBBox": [
+    41,
+    7,
+    63,
+    77
+   ],
+   "standingFigureRows": "hair top y=28 .. sole y=76 = 49 px (51 incl. outline rows 27 and 77)",
+   "spear": "~56 px shaft+head (L=56 in artDiep.ts); upright idle spear reaches y=7"
+  }
+ },
+ "placement": {
+  "ally": {
+   "origin": [
+    0.5,
+    1
+   ],
+   "displayOrigin": [
+    48,
+    80
+   ],
+   "depth": 9.6,
+   "body": {
+    "size": [
+     10,
+     46
+    ],
+    "offset": [
+     43,
+     30
+    ],
+    "cellRect": [
+     43,
+     30,
+     53,
+     76
+    ],
+    "code": "ally.ts: this.b.setSize(10, 46).setOffset(43, 30)"
+   },
+   "runtimeSample": {
+    "tex": "d_idle1",
+    "x": 30,
+    "y": 308,
+    "originX": 0.5,
+    "originY": 1,
+    "displayOriginX": 48,
+    "displayOriginY": 80,
+    "flipX": false,
+    "depth": 9.6,
+    "body": {
+     "x": 25,
+     "y": 258,
+     "w": 10,
+     "h": 46,
+     "offsetX": 43,
+     "offsetY": 30,
+     "bottom": 304
+    }
+   }
+  },
+  "sparFoe": {
+   "origin": [
+    0.5,
+    1
+   ],
+   "depth": 8,
+   "body": {
+    "size": [
+     10,
+     46
+    ],
+    "offset": [
+     43,
+     30
+    ]
+   },
+   "note": "Fighter (I-2 training): same body; spawned at sprite.y = groundY, physics settles the body onto the ground"
+  }
+ },
+ "facing": {
+  "drawn": "right",
+  "runtime": "setFlipX(facing < 0) (ally and Fighter)",
+  "bodySymmetric": true
+ },
+ "outlineTextures": {
+  "keys": "<key>_ol for every d_* key (18)",
+  "builtBy": "scenes/Boot.ts buildOutlines(this, 'd_', [10, 14, 12, 220])",
+  "rgba": [
+   10,
+   14,
+   12,
+   220
+  ],
+  "display": "NONE at present: no code draws a d_*_ol texture (only the hero's outline image exists, Stage.syncOutline). Built at boot, unused.",
+  "authoring": "derived automatically; do not author _ol keys"
+ },
+ "clips": {
+  "idle": {
+   "name": "idle",
+   "loop": true,
+   "priority": 0,
+   "totalMs": 840,
+   "frames": [
+    {
+     "key": "d_idle0",
+     "ms": 420
+    },
+    {
+     "key": "d_idle1",
+     "ms": 420
+    }
+   ]
+  },
+  "run": {
+   "name": "run",
+   "loop": true,
+   "priority": 0,
+   "totalMs": 380,
+   "frames": [
+    {
+     "key": "d_run0",
+     "ms": 95,
+     "event": "step"
+    },
+    {
+     "key": "d_run1",
+     "ms": 95
+    },
+    {
+     "key": "d_run2",
+     "ms": 95,
+     "event": "step"
+    },
+    {
+     "key": "d_run3",
+     "ms": 95
+    }
+   ]
+  },
+  "walk": {
+   "name": "walk",
+   "loop": true,
+   "priority": 0,
+   "totalMs": 600,
+   "frames": [
+    {
+     "key": "d_walk0",
+     "ms": 150,
+     "event": "step"
+    },
+    {
+     "key": "d_walk1",
+     "ms": 150
+    },
+    {
+     "key": "d_walk2",
+     "ms": 150,
+     "event": "step"
+    },
+    {
+     "key": "d_walk3",
+     "ms": 150
+    }
+   ]
+  },
+  "guard": {
+   "name": "guard",
+   "loop": true,
+   "priority": 0,
+   "totalMs": 99999,
+   "frames": [
+    {
+     "key": "d_guard",
+     "ms": 99999
+    }
+   ]
+  },
+  "thrust": {
+   "name": "thrust",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 800,
+   "frames": [
+    {
+     "key": "d_thrustW",
+     "ms": 300,
+     "tag": "windup"
+    },
+    {
+     "key": "d_thrustA",
+     "ms": 120,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "d_thrustR",
+     "ms": 228,
+     "tag": "recovery"
+    },
+    {
+     "key": "d_guard",
+     "ms": 152,
+     "tag": "recovery"
+    }
+   ]
+  },
+  "sweep": {
+   "name": "sweep",
+   "loop": false,
+   "priority": 2,
+   "totalMs": 960,
+   "frames": [
+    {
+     "key": "d_sweepW",
+     "ms": 380,
+     "tag": "windup"
+    },
+    {
+     "key": "d_sweepA",
+     "ms": 160,
+     "tag": "active",
+     "event": "swing"
+    },
+    {
+     "key": "d_thrustR",
+     "ms": 210,
+     "tag": "recovery"
+    },
+    {
+     "key": "d_guard",
+     "ms": 210,
+     "tag": "recovery"
+    }
+   ]
+  },
+  "hurt": {
+   "name": "hurt",
+   "loop": false,
+   "priority": 3,
+   "totalMs": 260,
+   "frames": [
+    {
+     "key": "d_hurt",
+     "ms": 260
+    }
+   ]
+  },
+  "down": {
+   "name": "down",
+   "loop": false,
+   "priority": 4,
+   "totalMs": 100159,
+   "frames": [
+    {
+     "key": "d_hurt",
+     "ms": 160
+    },
+    {
+     "key": "d_down",
+     "ms": 99999
+    }
+   ]
+  }
+ },
+ "sparFoeClips": {
+  "idle": {
+   "loop": true,
+   "frames": [
+    {
+     "key": "d_idle0",
+     "ms": 320
+    },
+    {
+     "key": "d_idle1",
+     "ms": 320
+    }
+   ]
+  },
+  "walk": {
+   "loop": true,
+   "frames": [
+    {
+     "key": "d_walk0",
+     "ms": 130,
+     "event": "step"
+    },
+    {
+     "key": "d_walk1",
+     "ms": 130
+    },
+    {
+     "key": "d_walk2",
+     "ms": 130
+    },
+    {
+     "key": "d_walk3",
+     "ms": 130
+    }
+   ]
+  },
+  "hurt": {
+   "frames": [
+    {
+     "key": "d_hurt",
+     "ms": 140
+    }
+   ]
+  },
+  "stun": {
+   "frames": [
+    {
+     "key": "d_hurt",
+     "ms": "held"
+    }
+   ]
+  },
+  "down": {
+   "frames": [
+    {
+     "key": "d_hurt",
+     "ms": 140
+    },
+    {
+     "key": "d_down",
+     "ms": 99999,
+     "event": "thud"
+    }
+   ]
+  },
+  "moves": [
+   {
+    "id": "thrust",
+    "tellMs": 720,
+    "activeMs": 160,
+    "recoveryMs": 700,
+    "frames": {
+     "tell": "d_thrustW",
+     "active": "d_thrustA",
+     "recovery": "d_thrustR"
+    },
+    "box": [
+     -2,
+     46,
+     12,
+     30
+    ],
+    "parryable": true,
+    "damage": 2,
+    "cue": "tellBlade",
+    "hitRectCellFacingRight": [
+     51,
+     38,
+     46,
+     30
+    ]
+   },
+   {
+    "id": "sweep",
+    "tellMs": 760,
+    "activeMs": 180,
+    "recoveryMs": 760,
+    "frames": {
+     "tell": "d_sweepW",
+     "active": "d_sweepA",
+     "recovery": "d_thrustR"
+    },
+    "box": [
+     -2,
+     38,
+     0,
+     40
+    ],
+    "parryable": false,
+    "damage": 2,
+    "cue": "tellSwipe",
+    "hitRectCellFacingRight": [
+     51,
+     40,
+     38,
+     40
+    ]
+   }
+  ],
+  "boxNote": "Fighter.hits: rect y = sprite.y - yFeet - h; sprite.y is the CELL BOTTOM (row 80), 4 px below the feet row 76, so these boxes sit 4 px lower relative to her feet than the numbers read"
+ },
+ "keys": {
+  "d_idle0": {
+   "allyClips": [
+    {
+     "clip": "idle",
+     "index": 0,
+     "ms": 420
+    }
+   ],
+   "sparFoe": [
+    {
+     "clip": "idle",
+     "index": 0,
+     "ms": 320
+    }
+   ],
+   "generated": {
+    "sha256": "353d0201005b85da46a1a7ee425dd75314d9068792766c55f32224b498b5bd90",
+    "bbox": [
+     41,
+     7,
+     63,
+     77
+    ],
+    "opaquePx": 764
+   },
+   "kitInvariant": true
+  },
+  "d_idle1": {
+   "allyClips": [
+    {
+     "clip": "idle",
+     "index": 1,
+     "ms": 420
+    }
+   ],
+   "sparFoe": [
+    {
+     "clip": "idle",
+     "index": 1,
+     "ms": 320
+    }
+   ],
+   "generated": {
+    "sha256": "d55059844ceeb1e91ace49bc6735c7301e985e35f88ba99fec38c3e90fb30c3b",
+    "bbox": [
+     41,
+     8,
+     63,
+     77
+    ],
+    "opaquePx": 754
+   },
+   "kitInvariant": true
+  },
+  "d_run0": {
+   "allyClips": [
+    {
+     "clip": "run",
+     "index": 0,
+     "ms": 95,
+     "event": "step"
+    }
+   ],
+   "sparFoe": [],
+   "generated": {
+    "sha256": "ac707fca7fdbcb7660cf9934d5c9c827e0d118143da9f388b073a56d4d3bb0e6",
+    "bbox": [
+     31,
+     27,
+     89,
+     77
+    ],
+    "opaquePx": 763
+   },
+   "kitInvariant": true
+  },
+  "d_run1": {
+   "allyClips": [
+    {
+     "clip": "run",
+     "index": 1,
+     "ms": 95
+    }
+   ],
+   "sparFoe": [],
+   "generated": {
+    "sha256": "5bba78668ef28fa0371a6d364b36127288bf58805d7c92b2caef1e50434741f0",
+    "bbox": [
+     31,
+     27,
+     89,
+     77
+    ],
+    "opaquePx": 694
+   },
+   "kitInvariant": true
+  },
+  "d_run2": {
+   "allyClips": [
+    {
+     "clip": "run",
+     "index": 2,
+     "ms": 95,
+     "event": "step"
+    }
+   ],
+   "sparFoe": [],
+   "generated": {
+    "sha256": "f6df46301c8df37f92589328e9034d8506c1100e574cba66c4952b923ceade8b",
+    "bbox": [
+     31,
+     27,
+     89,
+     77
+    ],
+    "opaquePx": 752
+   },
+   "kitInvariant": true
+  },
+  "d_run3": {
+   "allyClips": [
+    {
+     "clip": "run",
+     "index": 3,
+     "ms": 95
+    }
+   ],
+   "sparFoe": [],
+   "generated": {
+    "sha256": "194b288d3f680e6cee832702db89fa8cbfc1b63b89693bdb833d1e11e380478d",
+    "bbox": [
+     31,
+     27,
+     89,
+     77
+    ],
+    "opaquePx": 692
+   },
+   "kitInvariant": true
+  },
+  "d_walk0": {
+   "allyClips": [
+    {
+     "clip": "walk",
+     "index": 0,
+     "ms": 150,
+     "event": "step"
+    }
+   ],
+   "sparFoe": [
+    {
+     "clip": "walk",
+     "index": 0,
+     "ms": 130,
+     "event": "step"
+    }
+   ],
+   "generated": {
+    "sha256": "1cde79ac7d4f89e52130cae24a479b5833e005f3f9bd7a13a6a8c40f3797ac27",
+    "bbox": [
+     41,
+     7,
+     63,
+     77
+    ],
+    "opaquePx": 770
+   },
+   "kitInvariant": true
+  },
+  "d_walk1": {
+   "allyClips": [
+    {
+     "clip": "walk",
+     "index": 1,
+     "ms": 150
+    }
+   ],
+   "sparFoe": [
+    {
+     "clip": "walk",
+     "index": 1,
+     "ms": 130
+    }
+   ],
+   "generated": {
+    "sha256": "bd902a5f71d15830fe26397eb36a726003176fc8899d6444e6fc01566a79d3cb",
+    "bbox": [
+     41,
+     7,
+     63,
+     77
+    ],
+    "opaquePx": 711
+   },
+   "kitInvariant": true
+  },
+  "d_walk2": {
+   "allyClips": [
+    {
+     "clip": "walk",
+     "index": 2,
+     "ms": 150,
+     "event": "step"
+    }
+   ],
+   "sparFoe": [
+    {
+     "clip": "walk",
+     "index": 2,
+     "ms": 130
+    }
+   ],
+   "generated": {
+    "sha256": "d48f5613412894010c48ec80d65ceb59ea3a7ab2253a06d0ef38cb3ddcdb5fe9",
+    "bbox": [
+     41,
+     7,
+     63,
+     77
+    ],
+    "opaquePx": 764
+   },
+   "kitInvariant": true
+  },
+  "d_walk3": {
+   "allyClips": [
+    {
+     "clip": "walk",
+     "index": 3,
+     "ms": 150
+    }
+   ],
+   "sparFoe": [
+    {
+     "clip": "walk",
+     "index": 3,
+     "ms": 130
+    }
+   ],
+   "generated": {
+    "sha256": "e18e326ad6c3333a23f2eaf0e7c31f772d0cc1f503bfa42a0908ff886fa5731a",
+    "bbox": [
+     41,
+     7,
+     63,
+     77
+    ],
+    "opaquePx": 710
+   },
+   "kitInvariant": true
+  },
+  "d_guard": {
+   "allyClips": [
+    {
+     "clip": "guard",
+     "index": 0,
+     "ms": 99999
+    },
+    {
+     "clip": "thrust",
+     "index": 3,
+     "ms": 152,
+     "tag": "recovery"
+    },
+    {
+     "clip": "sweep",
+     "index": 3,
+     "ms": 210,
+     "tag": "recovery"
+    }
+   ],
+   "sparFoe": [],
+   "generated": {
+    "sha256": "ffc46dd6737cc77d37421dfd99000a24cdf0226ad560712656b65e05082c3e44",
+    "bbox": [
+     29,
+     27,
+     85,
+     77
+    ],
+    "opaquePx": 730
+   },
+   "kitInvariant": true
+  },
+  "d_thrustW": {
+   "allyClips": [
+    {
+     "clip": "thrust",
+     "index": 0,
+     "ms": 300,
+     "tag": "windup"
+    }
+   ],
+   "sparFoe": [
+    {
+     "move": "thrust",
+     "phase": "tell",
+     "ms": 720
+    }
+   ],
+   "generated": {
+    "sha256": "453c0499d44473ce944f050edbb06b7e9927fd6867c7bc6fa0d0a18d60a002eb",
+    "bbox": [
+     16,
+     28,
+     75,
+     77
+    ],
+    "opaquePx": 726
+   },
+   "kitInvariant": true
+  },
+  "d_thrustA": {
+   "allyClips": [
+    {
+     "clip": "thrust",
+     "index": 1,
+     "ms": 120,
+     "tag": "active",
+     "event": "swing"
+    }
+   ],
+   "sparFoe": [
+    {
+     "move": "thrust",
+     "phase": "active",
+     "ms": 160
+    }
+   ],
+   "generated": {
+    "sha256": "d2d98ceae908aad65c09e366aa72eb4321b6ae1a1a302e202ce5af849f91ddec",
+    "bbox": [
+     38,
+     29,
+     95,
+     77
+    ],
+    "opaquePx": 756
+   },
+   "kitInvariant": true
+  },
+  "d_thrustR": {
+   "allyClips": [
+    {
+     "clip": "thrust",
+     "index": 2,
+     "ms": 228,
+     "tag": "recovery"
+    },
+    {
+     "clip": "sweep",
+     "index": 2,
+     "ms": 210,
+     "tag": "recovery"
+    }
+   ],
+   "sparFoe": [
+    {
+     "move": "thrust",
+     "phase": "recovery",
+     "ms": 700
+    },
+    {
+     "move": "sweep",
+     "phase": "recovery",
+     "ms": 760
+    }
+   ],
+   "generated": {
+    "sha256": "2c2c8c643491841d9f12cbb0ebf2ce67508880bb0b0b19e2b7afda90ce03185e",
+    "bbox": [
+     29,
+     27,
+     88,
+     77
+    ],
+    "opaquePx": 760
+   },
+   "kitInvariant": true
+  },
+  "d_sweepW": {
+   "allyClips": [
+    {
+     "clip": "sweep",
+     "index": 0,
+     "ms": 380,
+     "tag": "windup"
+    }
+   ],
+   "sparFoe": [
+    {
+     "move": "sweep",
+     "phase": "tell",
+     "ms": 760
+    }
+   ],
+   "generated": {
+    "sha256": "c496f38c785407f0ab0a967dc64d361fad8a5dd8d85a3282cb508761f8869aea",
+    "bbox": [
+     40,
+     17,
+     67,
+     77
+    ],
+    "opaquePx": 732
+   },
+   "kitInvariant": true
+  },
+  "d_sweepA": {
+   "allyClips": [
+    {
+     "clip": "sweep",
+     "index": 1,
+     "ms": 160,
+     "tag": "active",
+     "event": "swing"
+    }
+   ],
+   "sparFoe": [
+    {
+     "move": "sweep",
+     "phase": "active",
+     "ms": 180
+    }
+   ],
+   "generated": {
+    "sha256": "b97e542caef0c38790d6310434355864bfda269ba4f270d295efb7ff5ba836b3",
+    "bbox": [
+     36,
+     15,
+     92,
+     77
+    ],
+    "opaquePx": 769
+   },
+   "kitInvariant": true
+  },
+  "d_hurt": {
+   "allyClips": [
+    {
+     "clip": "hurt",
+     "index": 0,
+     "ms": 260
+    },
+    {
+     "clip": "down",
+     "index": 0,
+     "ms": 160
+    }
+   ],
+   "sparFoe": [
+    {
+     "clip": "hurt",
+     "ms": 140
+    },
+    {
+     "clip": "stun",
+     "ms": "held 800 (parried 900)"
+    },
+    {
+     "clip": "down",
+     "index": 0,
+     "ms": 140
+    }
+   ],
+   "generated": {
+    "sha256": "b2074a5562815ad5843151c6b2470650d8fc64898fbf305f1f35df51749fa0dc",
+    "bbox": [
+     37,
+     16,
+     76,
+     77
+    ],
+    "opaquePx": 654
+   },
+   "kitInvariant": true
+  },
+  "d_down": {
+   "allyClips": [
+    {
+     "clip": "down",
+     "index": 1,
+     "ms": 99999
+    }
+   ],
+   "sparFoe": [
+    {
+     "clip": "down",
+     "index": 1,
+     "ms": 99999,
+     "event": "thud"
+    }
+   ],
+   "generated": {
+    "sha256": "abb4dac0b9b8f6db682c3817e6dd3f52553ec794eab545385bd7acffc7746f65",
+    "bbox": [
+     38,
+     29,
+     64,
+     79
+    ],
+    "opaquePx": 599
+   },
+   "kitInvariant": true
+  }
+ },
+ "attackGeometry": {
+  "source": "ally.ts currentHit(): only in thrust/sweep while anim.tag === 'active'; x = body.right facing right / body.x - reach facing left; y = body.y + 12; h = body.h - 14 = 32",
+  "thrust": {
+   "windup": 300,
+   "active": 120,
+   "recovery": 380,
+   "damage": 7,
+   "reach": 46,
+   "poise": 6,
+   "activeFrames": [
+    "d_thrustA"
+   ],
+   "hitRectCellFacingRight": [
+    53,
+    42,
+    46,
+    32
+   ]
+  },
+  "sweep": {
+   "windup": 380,
+   "active": 160,
+   "recovery": 420,
+   "damage": 6,
+   "reach": 38,
+   "poise": 10,
+   "activeFrames": [
+    "d_sweepA"
+   ],
+   "hitRectCellFacingRight": [
+    53,
+    42,
+    38,
+    32
+   ]
+  }
+ },
+ "generatedClipping": [
+  "d_down",
+  "d_thrustA"
+ ],
+ "counts": {
+  "keys": 18,
+  "outlineKeys": 18,
+  "allyClips": 8,
+  "keysInNoAllyClip": [],
+  "kitInvariant": true
+ }
+}

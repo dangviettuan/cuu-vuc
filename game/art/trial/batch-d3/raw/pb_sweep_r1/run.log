@@ -1,0 +1,18 @@
+lock_wait_s: 0
+date: 2026-12-03T20:45:55Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_sweep-top104-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_sweep_r1/prompt.txt --width 1200 --height 512 --steps 4 --seed 461 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_sweep_r1/pb_sweep_r1_s4_461.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_sweep_r1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:15<00:46, 15.62s/it] 50%|█████     | 2/4 [00:53<00:56, 28.46s/it] 75%|███████▌  | 3/4 [01:37<00:35, 35.84s/it]100%|██████████| 4/4 [02:22<00:00, 39.31s/it]100%|██████████| 4/4 [02:22<00:00, 35.58s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_sweep_r1/pb_sweep_r1_s4_461.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_sweep_r1/pb_sweep_r1_s4_461.png
+Peak MLX memory: 9.99 GB
+seed 461 rc 0 elapsed_s: 146
+lock_wait_s: 0
+date: 2026-12-03T20:48:21Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-mg_sweep-top104-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/pb/in-key-crown-k4.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_sweep_r1/prompt.txt --width 1200 --height 512 --steps 4 --seed 462 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_sweep_r1/pb_sweep_r1_s4_462.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_sweep_r1/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:15<00:46, 15.40s/it] 50%|█████     | 2/4 [00:57<01:02, 31.05s/it] 75%|███████▌  | 3/4 [01:39<00:35, 35.90s/it]100%|██████████| 4/4 [02:17<00:00, 36.98s/it]100%|██████████| 4/4 [02:17<00:00, 34.43s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_sweep_r1/pb_sweep_r1_s4_462.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/pb_sweep_r1/pb_sweep_r1_s4_462.png
+Peak MLX memory: 9.99 GB
+seed 462 rc 0 elapsed_s: 142

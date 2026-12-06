@@ -39,3 +39,13 @@ export function isArtTrialScene(): boolean {
  * legacy data, so reviewing candidate art cannot change a real save.
  */
 export function isArtTrial(): boolean { return artTrialSet() !== null; }
+/**
+ * The E1 approach plate (`&approach=e1a`, W1-4b; src/core/artTrial.ts `approachOn()`): the one whitelisted value. It
+ * counts only together with `?art=reset-c&arena=e1`; any other value, or the flag without both, is no approach trial.
+ */
+const APPROACH_FLAG = ["e1a"] as const;
+export type ApproachFlag = (typeof APPROACH_FLAG)[number];
+export function approachFlag(): ApproachFlag | null {
+  const a = params().get("approach");
+  return a !== null && (APPROACH_FLAG as readonly string[]).includes(a) ? (a as ApproachFlag) : null;
+}

@@ -1,0 +1,726 @@
+{
+ "definition": {
+  "bandmean": "mean over R,G,B of |mean(approach col 899, 8 rows) - mean(E1 col 0, same 8 rows)|",
+  "pixelwise": "mean over 8 rows and R,G,B of |approach col 899 - E1 col 0|",
+  "reference_e1_col1_vs_col0": "the same metrics for E1 column 1 vs E1 column 0 (what a seamless neighbour scores)"
+ },
+ "acceptance": "packet section 2: mean of band diffs <= 16, no band > 32",
+ "bandmean": {
+  "mean": 9.56,
+  "max": 30.54,
+  "bands_over_16": 17,
+  "bands_over_32": 0
+ },
+ "pixelwise": {
+  "mean": 12.86,
+  "max": 37.04,
+  "bands_over_16": 30,
+  "bands_over_32": 4
+ },
+ "reference_e1_col1": {
+  "bandmean_mean": 4.05,
+  "bandmean_max": 22.46,
+  "pixelwise_mean": 6.73,
+  "pixelwise_max": 35.12
+ },
+ "bands": [
+  {
+   "rows": "0-7",
+   "bandmean": 25.29,
+   "pixelwise": 29.71
+  },
+  {
+   "rows": "8-15",
+   "bandmean": 2.92,
+   "pixelwise": 3.0
+  },
+  {
+   "rows": "16-23",
+   "bandmean": 6.88,
+   "pixelwise": 7.62
+  },
+  {
+   "rows": "24-31",
+   "bandmean": 5.42,
+   "pixelwise": 5.58
+  },
+  {
+   "rows": "32-39",
+   "bandmean": 5.33,
+   "pixelwise": 5.5
+  },
+  {
+   "rows": "40-47",
+   "bandmean": 5.46,
+   "pixelwise": 5.62
+  },
+  {
+   "rows": "48-55",
+   "bandmean": 5.29,
+   "pixelwise": 5.29
+  },
+  {
+   "rows": "56-63",
+   "bandmean": 3.67,
+   "pixelwise": 4.33
+  },
+  {
+   "rows": "64-71",
+   "bandmean": 3.33,
+   "pixelwise": 3.5
+  },
+  {
+   "rows": "72-79",
+   "bandmean": 11.08,
+   "pixelwise": 16.33
+  },
+  {
+   "rows": "80-87",
+   "bandmean": 13.62,
+   "pixelwise": 14.71
+  },
+  {
+   "rows": "88-95",
+   "bandmean": 8.88,
+   "pixelwise": 16.38
+  },
+  {
+   "rows": "96-103",
+   "bandmean": 3.92,
+   "pixelwise": 13.58
+  },
+  {
+   "rows": "104-111",
+   "bandmean": 14.42,
+   "pixelwise": 14.42
+  },
+  {
+   "rows": "112-119",
+   "bandmean": 13.46,
+   "pixelwise": 15.54
+  },
+  {
+   "rows": "120-127",
+   "bandmean": 6.33,
+   "pixelwise": 6.58
+  },
+  {
+   "rows": "128-135",
+   "bandmean": 7.92,
+   "pixelwise": 13.5
+  },
+  {
+   "rows": "136-143",
+   "bandmean": 26.17,
+   "pixelwise": 27.25
+  },
+  {
+   "rows": "144-151",
+   "bandmean": 2.5,
+   "pixelwise": 10.5
+  },
+  {
+   "rows": "152-159",
+   "bandmean": 1.88,
+   "pixelwise": 4.88
+  },
+  {
+   "rows": "160-167",
+   "bandmean": 3.46,
+   "pixelwise": 8.46
+  },
+  {
+   "rows": "168-175",
+   "bandmean": 9.42,
+   "pixelwise": 9.42
+  },
+  {
+   "rows": "176-183",
+   "bandmean": 5.83,
+   "pixelwise": 12.58
+  },
+  {
+   "rows": "184-191",
+   "bandmean": 21.21,
+   "pixelwise": 22.12
+  },
+  {
+   "rows": "192-199",
+   "bandmean": 18.0,
+   "pixelwise": 19.25
+  },
+  {
+   "rows": "200-207",
+   "bandmean": 20.88,
+   "pixelwise": 20.88
+  },
+  {
+   "rows": "208-215",
+   "bandmean": 15.08,
+   "pixelwise": 17.08
+  },
+  {
+   "rows": "216-223",
+   "bandmean": 18.38,
+   "pixelwise": 19.54
+  },
+  {
+   "rows": "224-231",
+   "bandmean": 4.71,
+   "pixelwise": 9.79
+  },
+  {
+   "rows": "232-239",
+   "bandmean": 30.54,
+   "pixelwise": 37.04
+  },
+  {
+   "rows": "240-247",
+   "bandmean": 6.12,
+   "pixelwise": 14.71
+  },
+  {
+   "rows": "248-255",
+   "bandmean": 26.54,
+   "pixelwise": 26.96
+  },
+  {
+   "rows": "256-263",
+   "bandmean": 11.25,
+   "pixelwise": 23.25
+  },
+  {
+   "rows": "264-271",
+   "bandmean": 18.88,
+   "pixelwise": 23.29
+  },
+  {
+   "rows": "272-279",
+   "bandmean": 7.58,
+   "pixelwise": 8.25
+  },
+  {
+   "rows": "280-287",
+   "bandmean": 3.92,
+   "pixelwise": 4.5
+  },
+  {
+   "rows": "288-295",
+   "bandmean": 3.88,
+   "pixelwise": 4.04
+  },
+  {
+   "rows": "296-303",
+   "bandmean": 1.33,
+   "pixelwise": 2.5
+  },
+  {
+   "rows": "304-311",
+   "bandmean": 3.25,
+   "pixelwise": 5.08
+  },
+  {
+   "rows": "312-319",
+   "bandmean": 5.29,
+   "pixelwise": 6.38
+  },
+  {
+   "rows": "320-327",
+   "bandmean": 5.33,
+   "pixelwise": 6.25
+  },
+  {
+   "rows": "328-335",
+   "bandmean": 26.58,
+   "pixelwise": 32.33
+  },
+  {
+   "rows": "336-343",
+   "bandmean": 11.42,
+   "pixelwise": 11.75
+  },
+  {
+   "rows": "344-351",
+   "bandmean": 4.88,
+   "pixelwise": 6.71
+  },
+  {
+   "rows": "352-359",
+   "bandmean": 3.75,
+   "pixelwise": 4.92
+  },
+  {
+   "rows": "360-367",
+   "bandmean": 14.75,
+   "pixelwise": 16.25
+  },
+  {
+   "rows": "368-375",
+   "bandmean": 13.21,
+   "pixelwise": 13.29
+  },
+  {
+   "rows": "376-383",
+   "bandmean": 3.75,
+   "pixelwise": 6.75
+  },
+  {
+   "rows": "384-391",
+   "bandmean": 8.21,
+   "pixelwise": 8.54
+  },
+  {
+   "rows": "392-399",
+   "bandmean": 3.79,
+   "pixelwise": 4.04
+  },
+  {
+   "rows": "400-407",
+   "bandmean": 4.67,
+   "pixelwise": 5.67
+  },
+  {
+   "rows": "408-415",
+   "bandmean": 9.08,
+   "pixelwise": 10.58
+  },
+  {
+   "rows": "416-423",
+   "bandmean": 2.67,
+   "pixelwise": 4.75
+  },
+  {
+   "rows": "424-431",
+   "bandmean": 1.96,
+   "pixelwise": 2.62
+  },
+  {
+   "rows": "432-439",
+   "bandmean": 2.21,
+   "pixelwise": 4.96
+  },
+  {
+   "rows": "440-447",
+   "bandmean": 2.5,
+   "pixelwise": 10.08
+  },
+  {
+   "rows": "448-455",
+   "bandmean": 4.25,
+   "pixelwise": 17.83
+  },
+  {
+   "rows": "456-463",
+   "bandmean": 15.92,
+   "pixelwise": 20.25
+  },
+  {
+   "rows": "464-471",
+   "bandmean": 11.92,
+   "pixelwise": 13.75
+  },
+  {
+   "rows": "472-479",
+   "bandmean": 8.67,
+   "pixelwise": 11.58
+  },
+  {
+   "rows": "480-487",
+   "bandmean": 9.46,
+   "pixelwise": 11.21
+  },
+  {
+   "rows": "488-495",
+   "bandmean": 9.08,
+   "pixelwise": 9.25
+  },
+  {
+   "rows": "496-503",
+   "bandmean": 9.33,
+   "pixelwise": 17.83
+  },
+  {
+   "rows": "504-511",
+   "bandmean": 6.67,
+   "pixelwise": 7.92
+  },
+  {
+   "rows": "512-519",
+   "bandmean": 30.29,
+   "pixelwise": 31.38
+  },
+  {
+   "rows": "520-527",
+   "bandmean": 27.58,
+   "pixelwise": 32.58
+  },
+  {
+   "rows": "528-535",
+   "bandmean": 12.33,
+   "pixelwise": 12.33
+  },
+  {
+   "rows": "536-543",
+   "bandmean": 11.58,
+   "pixelwise": 20.67
+  },
+  {
+   "rows": "544-551",
+   "bandmean": 12.54,
+   "pixelwise": 31.38
+  },
+  {
+   "rows": "552-559",
+   "bandmean": 24.0,
+   "pixelwise": 24.83
+  },
+  {
+   "rows": "560-567",
+   "bandmean": 10.5,
+   "pixelwise": 13.42
+  },
+  {
+   "rows": "568-575",
+   "bandmean": 9.79,
+   "pixelwise": 12.38
+  },
+  {
+   "rows": "576-583",
+   "bandmean": 6.17,
+   "pixelwise": 10.67
+  },
+  {
+   "rows": "584-591",
+   "bandmean": 7.71,
+   "pixelwise": 9.12
+  },
+  {
+   "rows": "592-599",
+   "bandmean": 18.58,
+   "pixelwise": 25.17
+  },
+  {
+   "rows": "600-607",
+   "bandmean": 25.46,
+   "pixelwise": 36.12
+  },
+  {
+   "rows": "608-615",
+   "bandmean": 3.79,
+   "pixelwise": 7.88
+  },
+  {
+   "rows": "616-623",
+   "bandmean": 15.29,
+   "pixelwise": 17.29
+  },
+  {
+   "rows": "624-631",
+   "bandmean": 5.0,
+   "pixelwise": 25.75
+  },
+  {
+   "rows": "632-639",
+   "bandmean": 6.88,
+   "pixelwise": 10.04
+  },
+  {
+   "rows": "640-647",
+   "bandmean": 21.75,
+   "pixelwise": 22.42
+  },
+  {
+   "rows": "648-655",
+   "bandmean": 18.42,
+   "pixelwise": 18.42
+  },
+  {
+   "rows": "656-663",
+   "bandmean": 8.0,
+   "pixelwise": 11.5
+  },
+  {
+   "rows": "664-671",
+   "bandmean": 4.54,
+   "pixelwise": 5.54
+  },
+  {
+   "rows": "672-679",
+   "bandmean": 4.83,
+   "pixelwise": 16.33
+  },
+  {
+   "rows": "680-687",
+   "bandmean": 11.67,
+   "pixelwise": 13.58
+  },
+  {
+   "rows": "688-695",
+   "bandmean": 6.75,
+   "pixelwise": 6.92
+  },
+  {
+   "rows": "696-703",
+   "bandmean": 13.83,
+   "pixelwise": 13.83
+  },
+  {
+   "rows": "704-711",
+   "bandmean": 1.71,
+   "pixelwise": 9.38
+  },
+  {
+   "rows": "712-719",
+   "bandmean": 6.12,
+   "pixelwise": 9.54
+  },
+  {
+   "rows": "720-727",
+   "bandmean": 5.33,
+   "pixelwise": 7.58
+  },
+  {
+   "rows": "728-735",
+   "bandmean": 4.92,
+   "pixelwise": 4.92
+  },
+  {
+   "rows": "736-743",
+   "bandmean": 2.62,
+   "pixelwise": 4.54
+  },
+  {
+   "rows": "744-751",
+   "bandmean": 3.46,
+   "pixelwise": 7.04
+  },
+  {
+   "rows": "752-759",
+   "bandmean": 2.96,
+   "pixelwise": 12.46
+  },
+  {
+   "rows": "760-767",
+   "bandmean": 3.79,
+   "pixelwise": 9.88
+  },
+  {
+   "rows": "768-775",
+   "bandmean": 3.08,
+   "pixelwise": 6.5
+  },
+  {
+   "rows": "776-783",
+   "bandmean": 0.33,
+   "pixelwise": 6.25
+  },
+  {
+   "rows": "784-791",
+   "bandmean": 5.79,
+   "pixelwise": 5.88
+  },
+  {
+   "rows": "792-799",
+   "bandmean": 2.17,
+   "pixelwise": 3.83
+  },
+  {
+   "rows": "800-807",
+   "bandmean": 3.08,
+   "pixelwise": 3.08
+  }
+ ],
+ "columns_860_899_vs_e1_col0": {
+  "860": {
+   "mean": 29.7,
+   "max": 89.33
+  },
+  "861": {
+   "mean": 31.05,
+   "max": 87.79
+  },
+  "862": {
+   "mean": 29.33,
+   "max": 84.67
+  },
+  "863": {
+   "mean": 27.47,
+   "max": 85.46
+  },
+  "864": {
+   "mean": 28.03,
+   "max": 83.96
+  },
+  "865": {
+   "mean": 27.99,
+   "max": 90.42
+  },
+  "866": {
+   "mean": 27.47,
+   "max": 101.46
+  },
+  "867": {
+   "mean": 27.66,
+   "max": 109.88
+  },
+  "868": {
+   "mean": 27.96,
+   "max": 110.96
+  },
+  "869": {
+   "mean": 29.4,
+   "max": 111.0
+  },
+  "870": {
+   "mean": 28.44,
+   "max": 136.75
+  },
+  "871": {
+   "mean": 27.01,
+   "max": 134.5
+  },
+  "872": {
+   "mean": 26.0,
+   "max": 127.12
+  },
+  "873": {
+   "mean": 26.12,
+   "max": 122.0
+  },
+  "874": {
+   "mean": 26.11,
+   "max": 117.79
+  },
+  "875": {
+   "mean": 24.24,
+   "max": 106.96
+  },
+  "876": {
+   "mean": 24.11,
+   "max": 102.21
+  },
+  "877": {
+   "mean": 24.27,
+   "max": 98.58
+  },
+  "878": {
+   "mean": 23.35,
+   "max": 77.83
+  },
+  "879": {
+   "mean": 22.01,
+   "max": 71.92
+  },
+  "880": {
+   "mean": 23.11,
+   "max": 71.29
+  },
+  "881": {
+   "mean": 23.71,
+   "max": 98.5
+  },
+  "882": {
+   "mean": 23.68,
+   "max": 107.46
+  },
+  "883": {
+   "mean": 24.72,
+   "max": 123.25
+  },
+  "884": {
+   "mean": 24.58,
+   "max": 133.25
+  },
+  "885": {
+   "mean": 23.12,
+   "max": 120.58
+  },
+  "886": {
+   "mean": 21.53,
+   "max": 86.17
+  },
+  "887": {
+   "mean": 21.05,
+   "max": 84.88
+  },
+  "888": {
+   "mean": 19.87,
+   "max": 83.17
+  },
+  "889": {
+   "mean": 19.03,
+   "max": 108.67
+  },
+  "890": {
+   "mean": 19.37,
+   "max": 107.29
+  },
+  "891": {
+   "mean": 19.36,
+   "max": 80.33
+  },
+  "892": {
+   "mean": 20.07,
+   "max": 97.75
+  },
+  "893": {
+   "mean": 20.81,
+   "max": 107.75
+  },
+  "894": {
+   "mean": 20.11,
+   "max": 121.29
+  },
+  "895": {
+   "mean": 18.15,
+   "max": 106.21
+  },
+  "896": {
+   "mean": 16.81,
+   "max": 84.42
+  },
+  "897": {
+   "mean": 15.0,
+   "max": 85.58
+  },
+  "898": {
+   "mean": 12.87,
+   "max": 58.17
+  },
+  "899": {
+   "mean": 9.56,
+   "max": 30.54
+  }
+ },
+ "lane_top": {
+  "detector": "row of max luminance step (8 rows below minus 8 above), 15-col smoothing, search 600-690",
+  "approach_cols_0_899": {
+   "median": 654,
+   "p10": 639,
+   "p90": 676,
+   "per_60col_median": [
+    667,
+    662,
+    684,
+    654,
+    665,
+    674,
+    654,
+    665,
+    646,
+    651,
+    651,
+    653,
+    653,
+    654,
+    654
+   ]
+  },
+  "e1_cols_0_299": {
+   "median": 639,
+   "p10": 604,
+   "p90": 644
+  },
+  "approach_cols_870_899_median": 657
+ }
+}

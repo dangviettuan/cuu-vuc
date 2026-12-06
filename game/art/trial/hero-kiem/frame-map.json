@@ -1,0 +1,27 @@
+{
+ "asset": "hero",
+ "kit": "kiem",
+ "weapon": "sword",
+ "status": "master candidate (cycle 2); not a set, not loadable (no trial.json)",
+ "cell": [
+  128,
+  116
+ ],
+ "anchor": [
+  64,
+  100
+ ],
+ "cell_decision": "D-2: wider cell, same foot anchor. 128 wide (anchor centred, flipX-symmetric; fits staff front 93 -> 121 and sword heavy 85 -> 113); 116 tall (28 rows headroom above the generated cell for overhead poses, 15 rows below the sole for the air-slash band to old row 83 -> 111 + 1 px margin). Body 10x44 at (59,56).",
+ "frames": {
+  "sword/p_idle0": {
+   "file": "frames/p_idle0.png",
+   "sha256": "27d3a787fc428b13bc151df0672ebd08d8aab3889d12997f22c04bc8e83768cb",
+   "thread": [
+    62,
+    76,
+    2,
+    2
+   ]
+  }
+ }
+}

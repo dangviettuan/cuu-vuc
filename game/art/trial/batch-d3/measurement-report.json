@@ -1,0 +1,2028 @@
+{
+ "mg_idle0": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 190,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "charred/living area (colour-class proxy, head-up frame)",
+    "value": 0.38,
+    "target": ">=0.6",
+    "pass": false
+   },
+   {
+    "check": "top row",
+    "value": 80,
+    "target": ">=79",
+    "pass": true
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 1125,
+   "living": 2986,
+   "ribbon": 251,
+   "ember_cracks": 33
+  },
+  "measurements": {
+   "top_row": 80,
+   "height": 190,
+   "bottom_row": 269,
+   "front_tex": 320,
+   "rear_tex": 84,
+   "centroid_tex": 187.0,
+   "opaque_px": 22437,
+   "contacts_269_tex": [
+    [
+     112,
+     117
+    ],
+    [
+     223,
+     240
+    ]
+   ],
+   "ember": 142,
+   "dark": 565,
+   "reserved_within24": 0,
+   "sat_red_px": 142,
+   "colours": 19430,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     99,
+     125,
+     269
+    ],
+    [
+     141,
+     169,
+     266
+    ],
+    [
+     214,
+     241,
+     269
+    ],
+    [
+     248,
+     277,
+     268
+    ]
+   ],
+   "iou_vs_idle0": 1.0
+  },
+  "visual_self_check": "2 antlers, sides correct; living: green leaf clusters, ~7 flowers; charred: black with ash edges and amber cracks, ~6 tips, 2 rust strips not covering it; charred antler stays near D2 footprint (small: proxy area 0.38x living). Antler key: 3 attempts used, best candidate taken.",
+  "failed": [
+   "charred/living area (colour-class proxy, head-up frame)"
+  ]
+ },
+ "mg_idle1": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 192,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "charred/living area (colour-class proxy, head-up frame)",
+    "value": 0.38,
+    "target": ">=0.6",
+    "pass": false
+   },
+   {
+    "check": "antler-window IoU idle0/idle1",
+    "value": 0.976,
+    "target": ">=0.85",
+    "pass": true
+   },
+   {
+    "check": "top row",
+    "value": 78,
+    "target": ">=79",
+    "pass": false
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 1125,
+   "living": 2986,
+   "ribbon": 251,
+   "ember_cracks": 33
+  },
+  "measurements": {
+   "top_row": 78,
+   "height": 192,
+   "bottom_row": 269,
+   "front_tex": 320,
+   "rear_tex": 84,
+   "centroid_tex": 186.9,
+   "opaque_px": 22574,
+   "contacts_269_tex": [
+    [
+     222,
+     239
+    ]
+   ],
+   "ember": 116,
+   "dark": 551,
+   "reserved_within24": 0,
+   "sat_red_px": 142,
+   "colours": 19361,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     100,
+     126,
+     268
+    ],
+    [
+     142,
+     170,
+     266
+    ],
+    [
+     214,
+     240,
+     269
+    ],
+    [
+     248,
+     275,
+     267
+    ]
+   ],
+   "iou_vs_idle0": 0.913
+  },
+  "visual_self_check": "same antler drawing as idle0 (rigid); seam-free; top 78 is 1 px above the >=79 limit (head registered 2 px higher in D2)",
+  "failed": [
+   "charred/living area (colour-class proxy, head-up frame)",
+   "top row"
+  ]
+ },
+ "mg_walk0": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 184,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "charred/living area (colour-class proxy, head-up frame)",
+    "value": 0.38,
+    "target": ">=0.6",
+    "pass": false
+   },
+   {
+    "check": "antler-window IoU mg_walk0/mg_walk1 (packet metric, no x alignment)",
+    "value": 0.588,
+    "target": ">=0.75",
+    "pass": false
+   },
+   {
+    "check": "top row >= D2",
+    "value": 86,
+    "target": ">=81",
+    "pass": true
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 1125,
+   "living": 2986,
+   "ribbon": 251,
+   "ember_cracks": 33
+  },
+  "measurements": {
+   "top_row": 86,
+   "height": 184,
+   "bottom_row": 269,
+   "front_tex": 324,
+   "rear_tex": 85,
+   "centroid_tex": 191.0,
+   "opaque_px": 21870,
+   "contacts_269_tex": [
+    [
+     216,
+     229
+    ]
+   ],
+   "ember": 114,
+   "dark": 563,
+   "reserved_within24": 0,
+   "sat_red_px": 143,
+   "colours": 18777,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     92,
+     116,
+     267
+    ],
+    [
+     147,
+     180,
+     266
+    ],
+    [
+     208,
+     234,
+     269
+    ],
+    [
+     273,
+     311,
+     263
+    ]
+   ],
+   "iou_vs_idle0": 0.684
+  },
+  "visual_self_check": "same antler drawing as idle0, moved with the head (dx -4, dy +6)",
+  "failed": [
+   "charred/living area (colour-class proxy, head-up frame)",
+   "antler-window IoU mg_walk0/mg_walk1 (packet metric, no x alignment)"
+  ]
+ },
+ "mg_walk1": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 185,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "charred/living area (colour-class proxy, head-up frame)",
+    "value": 0.38,
+    "target": ">=0.6",
+    "pass": false
+   },
+   {
+    "check": "antler-window IoU mg_walk1/mg_walk2 (packet metric, no x alignment)",
+    "value": 0.551,
+    "target": ">=0.75",
+    "pass": false
+   },
+   {
+    "check": "top row >= D2",
+    "value": 85,
+    "target": ">=85",
+    "pass": true
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 1125,
+   "living": 2986,
+   "ribbon": 251,
+   "ember_cracks": 33
+  },
+  "measurements": {
+   "top_row": 85,
+   "height": 185,
+   "bottom_row": 269,
+   "front_tex": 317,
+   "rear_tex": 81,
+   "centroid_tex": 184.2,
+   "opaque_px": 20317,
+   "contacts_269_tex": [
+    [
+     216,
+     224
+    ]
+   ],
+   "ember": 122,
+   "dark": 566,
+   "reserved_within24": 0,
+   "sat_red_px": 142,
+   "colours": 17984,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     120,
+     150,
+     268
+    ],
+    [
+     204,
+     251,
+     269
+    ]
+   ],
+   "iou_vs_idle0": 0.641
+  },
+  "visual_self_check": "same antler drawing (dx +3, dy +5)",
+  "failed": [
+   "charred/living area (colour-class proxy, head-up frame)",
+   "antler-window IoU mg_walk1/mg_walk2 (packet metric, no x alignment)"
+  ]
+ },
+ "mg_walk2": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 184,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "charred/living area (colour-class proxy, head-up frame)",
+    "value": 0.38,
+    "target": ">=0.6",
+    "pass": false
+   },
+   {
+    "check": "antler-window IoU mg_walk2/mg_walk3 (packet metric, no x alignment)",
+    "value": 0.591,
+    "target": ">=0.75",
+    "pass": false
+   },
+   {
+    "check": "top row >= D2",
+    "value": 86,
+    "target": ">=87",
+    "pass": false
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 1125,
+   "living": 2986,
+   "ribbon": 251,
+   "ember_cracks": 33
+  },
+  "measurements": {
+   "top_row": 86,
+   "height": 184,
+   "bottom_row": 269,
+   "front_tex": 326,
+   "rear_tex": 88,
+   "centroid_tex": 190.7,
+   "opaque_px": 21885,
+   "contacts_269_tex": [
+    [
+     97,
+     113
+    ],
+    [
+     205,
+     224
+    ],
+    [
+     298,
+     305
+    ]
+   ],
+   "ember": 110,
+   "dark": 551,
+   "reserved_within24": 0,
+   "sat_red_px": 142,
+   "colours": 18746,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     91,
+     115,
+     269
+    ],
+    [
+     143,
+     175,
+     267
+    ],
+    [
+     200,
+     225,
+     269
+    ],
+    [
+     275,
+     305,
+     269
+    ]
+   ],
+   "iou_vs_idle0": 0.657
+  },
+  "visual_self_check": "same antler drawing (dx -6, dy +6)",
+  "failed": [
+   "charred/living area (colour-class proxy, head-up frame)",
+   "antler-window IoU mg_walk2/mg_walk3 (packet metric, no x alignment)",
+   "top row >= D2"
+  ]
+ },
+ "mg_walk3": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 185,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "charred/living area (colour-class proxy, head-up frame)",
+    "value": 0.38,
+    "target": ">=0.6",
+    "pass": false
+   },
+   {
+    "check": "antler-window IoU mg_walk3/mg_walk0 (packet metric, no x alignment)",
+    "value": 0.655,
+    "target": ">=0.75",
+    "pass": false
+   },
+   {
+    "check": "top row >= D2",
+    "value": 85,
+    "target": ">=89",
+    "pass": false
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 1125,
+   "living": 2986,
+   "ribbon": 251,
+   "ember_cracks": 33
+  },
+  "measurements": {
+   "top_row": 85,
+   "height": 185,
+   "bottom_row": 269,
+   "front_tex": 319,
+   "rear_tex": 82,
+   "centroid_tex": 182.2,
+   "opaque_px": 20869,
+   "contacts_269_tex": [
+    [
+     113,
+     126
+    ],
+    [
+     228,
+     240
+    ]
+   ],
+   "ember": 92,
+   "dark": 568,
+   "reserved_within24": 0,
+   "sat_red_px": 144,
+   "colours": 18205,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     100,
+     137,
+     269
+    ],
+    [
+     215,
+     252,
+     269
+    ]
+   ],
+   "iou_vs_idle0": 0.72
+  },
+  "visual_self_check": "same antler drawing (dx +1, dy +5)",
+  "failed": [
+   "charred/living area (colour-class proxy, head-up frame)",
+   "antler-window IoU mg_walk3/mg_walk0 (packet metric, no x alignment)",
+   "top row >= D2"
+  ]
+ },
+ "mg_low": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 170,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "top row",
+    "value": 100,
+    "target": ">=99",
+    "pass": true
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 1451,
+   "living": 2231,
+   "ribbon": 261,
+   "ember_cracks": 26
+  },
+  "measurements": {
+   "top_row": 100,
+   "height": 170,
+   "bottom_row": 269,
+   "front_tex": 337,
+   "rear_tex": 82,
+   "centroid_tex": 189.9,
+   "opaque_px": 20841,
+   "contacts_269_tex": [
+    [
+     215,
+     228
+    ]
+   ],
+   "ember": 122,
+   "dark": 729,
+   "reserved_within24": 0,
+   "sat_red_px": 192,
+   "colours": 18091,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     84,
+     108,
+     268
+    ],
+    [
+     136,
+     168,
+     266
+    ],
+    [
+     201,
+     233,
+     269
+    ],
+    [
+     264,
+     298,
+     266
+    ]
+   ],
+   "iou_vs_idle0": 0.556
+  },
+  "visual_self_check": "2 strips, black charred antler, ~6 flowers; living antler less leafy than D2; crown tips touch the canvas top (row 100): slight flat cut on 1-2 tips",
+  "failed": []
+ },
+ "mg_sweep": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 149,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "front (texture)",
+    "value": 347,
+    "target": "<=346 (D2 347)",
+    "pass": false
+   },
+   {
+    "check": "leading-edge column within rows 226-269",
+    "value": 225,
+    "target": ">=226",
+    "pass": false
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 1214,
+   "living": 4163,
+   "ribbon": 241,
+   "ember_cracks": 37
+  },
+  "measurements": {
+   "top_row": 121,
+   "height": 149,
+   "bottom_row": 269,
+   "front_tex": 347,
+   "rear_tex": 75,
+   "centroid_tex": 205.6,
+   "opaque_px": 22056,
+   "contacts_269_tex": [
+    [
+     101,
+     114
+    ],
+    [
+     201,
+     213
+    ]
+   ],
+   "ember": 131,
+   "dark": 851,
+   "reserved_within24": 0,
+   "sat_red_px": 176,
+   "colours": 19262,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     88,
+     119,
+     269
+    ],
+    [
+     127,
+     170,
+     264
+    ],
+    [
+     175,
+     297,
+     269
+    ],
+    [
+     326,
+     344,
+     250
+    ]
+   ],
+   "iou_vs_idle0": 0.448
+  },
+  "visual_self_check": "2 strips, black charred antler with amber cracks, tines unclipped; living antler leads down by the muzzle with flowers",
+  "failed": [
+   "front (texture)",
+   "leading-edge column within rows 226-269"
+  ]
+ },
+ "mg_rear": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 196,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "top row (hard >=65, target >=72)",
+    "value": 74,
+    "target": ">=72",
+    "pass": true
+   },
+   {
+    "check": "forehooves lowest row (tex x 200-320)",
+    "value": 222,
+    "target": "<=229",
+    "pass": true
+   },
+   {
+    "check": "hind hooves (tex x0,x1,low)",
+    "value": [
+     [
+      126,
+      148,
+      269
+     ],
+     [
+      160,
+      194,
+      265
+     ]
+    ],
+    "target": "both planted; near 269, far >=266",
+    "pass": false
+   },
+   {
+    "check": "body centroid (tex)",
+    "value": 177.9,
+    "target": "170-195",
+    "pass": true
+   },
+   {
+    "check": "front (tex)",
+    "value": 276,
+    "target": "<=300",
+    "pass": true
+   },
+   {
+    "check": "silhouette IoU vs idle0",
+    "value": 0.382,
+    "target": "<=0.45",
+    "pass": true
+   }
+  ],
+  "measurements": {
+   "top_row": 74,
+   "height": 196,
+   "bottom_row": 269,
+   "front_tex": 276,
+   "rear_tex": 103,
+   "centroid_tex": 177.9,
+   "opaque_px": 12717,
+   "contacts_269_tex": [
+    [
+     133,
+     148
+    ]
+   ],
+   "ember": 129,
+   "dark": 1385,
+   "reserved_within24": 0,
+   "sat_red_px": 107,
+   "colours": 12169,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     126,
+     148,
+     269
+    ],
+    [
+     160,
+     194,
+     265
+    ]
+   ],
+   "iou_vs_idle0": 0.382
+  },
+  "visual_self_check": "repaint: forelegs folded and lifted, hinds planted, head upright (not tilted back as the brief asks); charred antler large and black with amber cracks, 2 strips; body leaner and crisper than D2 (style mismatch with the keep-frames); a few tips touch the canvas top (row 73)",
+  "failed": [
+   "hind hooves (tex x0,x1,low)"
+  ]
+ },
+ "mg_stomp": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 174,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "near forehoof planted, span centre (tex)",
+    "value": [],
+    "target": "270-300 on row 269",
+    "pass": false
+   },
+   {
+    "check": "hind hooves vs D3 rear (+-4)",
+    "value": {
+     "stomp": [
+      [
+       102,
+       125,
+       269
+      ],
+      [
+       160,
+       187,
+       260
+      ]
+     ],
+     "rear": [
+      [
+       126,
+       148,
+       269
+      ],
+      [
+       160,
+       194,
+       265
+      ]
+     ]
+    },
+    "target": "same columns +-4, planted",
+    "pass": false
+   },
+   {
+    "check": "top row",
+    "value": 96,
+    "target": ">=95",
+    "pass": true
+   },
+   {
+    "check": "body centroid (tex)",
+    "value": 188.6,
+    "target": "195-210",
+    "pass": false
+   },
+   {
+    "check": "front (tex)",
+    "value": 332,
+    "target": "<=335",
+    "pass": true
+   },
+   {
+    "check": "silhouette IoU vs mg_idle0",
+    "value": 0.588,
+    "target": "<=0.55",
+    "pass": false
+   },
+   {
+    "check": "silhouette IoU vs mg_walk0",
+    "value": 0.592,
+    "target": "<=0.55",
+    "pass": false
+   },
+   {
+    "check": "silhouette IoU vs mg_walk1",
+    "value": 0.548,
+    "target": "<=0.55",
+    "pass": true
+   },
+   {
+    "check": "silhouette IoU vs mg_walk2",
+    "value": 0.573,
+    "target": "<=0.55",
+    "pass": false
+   },
+   {
+    "check": "silhouette IoU vs mg_walk3",
+    "value": 0.613,
+    "target": "<=0.55",
+    "pass": false
+   }
+  ],
+  "measurements": {
+   "top_row": 96,
+   "height": 174,
+   "bottom_row": 269,
+   "front_tex": 332,
+   "rear_tex": 84,
+   "centroid_tex": 188.6,
+   "opaque_px": 18279,
+   "contacts_269_tex": [
+    [
+     114,
+     125
+    ]
+   ],
+   "ember": 353,
+   "dark": 1235,
+   "reserved_within24": 0,
+   "sat_red_px": 147,
+   "colours": 17019,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     102,
+     125,
+     269
+    ],
+    [
+     160,
+     187,
+     260
+    ],
+    [
+     218,
+     246,
+     266
+    ],
+    [
+     263,
+     290,
+     261
+    ]
+   ],
+   "iou_vs_idle0": 0.588
+  },
+  "visual_self_check": "identity holds (2 strips, living antler green with ~7 flowers, charred black with amber cracks); pose: near foreleg reaching forward, head mid-height; no compression; leaner than D2; style crisper than keep-frames",
+  "failed": [
+   "near forehoof planted, span centre (tex)",
+   "hind hooves vs D3 rear (+-4)",
+   "body centroid (tex)",
+   "silhouette IoU vs mg_idle0",
+   "silhouette IoU vs mg_walk0",
+   "silhouette IoU vs mg_walk2",
+   "silhouette IoU vs mg_walk3"
+  ]
+ },
+ "mg_charge": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 139,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "front (tex)",
+    "value": 333,
+    "target": "<=296",
+    "pass": false
+   },
+   {
+    "check": "body centroid (tex)",
+    "value": 199.8,
+    "target": "176-195",
+    "pass": false
+   },
+   {
+    "check": "rear-most pixel (tex)",
+    "value": 73,
+    "target": ">=60",
+    "pass": true
+   },
+   {
+    "check": "hooves on row 269",
+    "value": [
+     [
+      201,
+      227,
+      269
+     ]
+    ],
+    "target": "exactly one (a forehoof)",
+    "pass": true
+   },
+   {
+    "check": "top row",
+    "value": 131,
+    "target": ">=120",
+    "pass": true
+   }
+  ],
+  "measurements": {
+   "top_row": 131,
+   "height": 139,
+   "bottom_row": 269,
+   "front_tex": 333,
+   "rear_tex": 73,
+   "centroid_tex": 199.8,
+   "opaque_px": 16138,
+   "contacts_269_tex": [
+    [
+     218,
+     222
+    ]
+   ],
+   "ember": 279,
+   "dark": 1188,
+   "reserved_within24": 0,
+   "sat_red_px": 92,
+   "colours": 14802,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     73,
+     92,
+     261
+    ],
+    [
+     116,
+     134,
+     260
+    ],
+    [
+     201,
+     227,
+     269
+    ],
+    [
+     233,
+     289,
+     266
+    ]
+   ],
+   "iou_vs_idle0": 0.387
+  },
+  "visual_self_check": "FAILED: head-low lunge, not a gathered gallop; body too long; living antler brown with flowers; only one strip clearly visible; style mismatch with keep-frames",
+  "failed": [
+   "front (tex)",
+   "body centroid (tex)"
+  ]
+ },
+ "mg_bleed": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 186,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "M-ember delta vs D3 idle0 (diagnostic)",
+    "value": 801,
+    "target": ">=900",
+    "pass": false
+   },
+   {
+    "check": "M-dark delta vs D3 idle0 (diagnostic)",
+    "value": 4018,
+    "target": ">=600",
+    "pass": true
+   },
+   {
+    "check": "silhouette IoU vs idle0",
+    "value": 0.592,
+    "target": "<=0.70",
+    "pass": true
+   },
+   {
+    "check": "top row",
+    "value": 84,
+    "target": ">=79",
+    "pass": true
+   },
+   {
+    "check": "body centroid (tex)",
+    "value": 194.0,
+    "target": "180-195",
+    "pass": true
+   }
+  ],
+  "measurements": {
+   "top_row": 84,
+   "height": 186,
+   "bottom_row": 269,
+   "front_tex": 343,
+   "rear_tex": 81,
+   "centroid_tex": 194.0,
+   "opaque_px": 23154,
+   "contacts_269_tex": [
+    [
+     217,
+     234
+    ]
+   ],
+   "ember": 943,
+   "dark": 4583,
+   "reserved_within24": 0,
+   "sat_red_px": 364,
+   "colours": 20249,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     91,
+     115,
+     266
+    ],
+    [
+     150,
+     178,
+     264
+    ],
+    [
+     208,
+     234,
+     269
+    ],
+    [
+     244,
+     272,
+     267
+    ]
+   ],
+   "iou_vs_idle0": 0.592
+  },
+  "visual_self_check": "repaint: open black-sap cracks lit amber-orange across neck, shoulder, flank, legs; >=6 attached sap drips; mouth open; rune visible; brown hide and moss kept; back not visibly hunched; 20% of glow pixels are below 18 deg hue (red-orange); 2 strips; style crisper than keep-frames",
+  "failed": [
+   "M-ember delta vs D3 idle0 (diagnostic)"
+  ]
+ },
+ "mg_bow": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 149,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 985,
+   "living": 3195,
+   "ribbon": 171,
+   "ember_cracks": 38
+  },
+  "measurements": {
+   "top_row": 121,
+   "height": 149,
+   "bottom_row": 269,
+   "front_tex": 340,
+   "rear_tex": 92,
+   "centroid_tex": 206.5,
+   "opaque_px": 19076,
+   "contacts_269_tex": [
+    [
+     209,
+     225
+    ]
+   ],
+   "ember": 108,
+   "dark": 828,
+   "reserved_within24": 0,
+   "sat_red_px": 175,
+   "colours": 16729,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     104,
+     129,
+     268
+    ],
+    [
+     141,
+     170,
+     266
+    ],
+    [
+     199,
+     227,
+     269
+    ],
+    [
+     236,
+     263,
+     267
+    ]
+   ],
+   "iou_vs_idle0": 0.536
+  },
+  "visual_self_check": "2 strips; living antler arches forward and down as a canopy with ~7 flowers, more brown wood than leaf; charred beam lies over the shoulders",
+  "failed": []
+ },
+ "mg_hurt": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 192,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "charred/living area (colour-class proxy, head-up frame)",
+    "value": 0.43,
+    "target": ">=0.6",
+    "pass": false
+   },
+   {
+    "check": "top row",
+    "value": 78,
+    "target": ">=76",
+    "pass": true
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 844,
+   "living": 1949,
+   "ribbon": 262,
+   "ember_cracks": 22
+  },
+  "measurements": {
+   "top_row": 78,
+   "height": 192,
+   "bottom_row": 269,
+   "front_tex": 309,
+   "rear_tex": 101,
+   "centroid_tex": 197.8,
+   "opaque_px": 20026,
+   "contacts_269_tex": [
+    [
+     136,
+     149
+    ],
+    [
+     236,
+     249
+    ]
+   ],
+   "ember": 172,
+   "dark": 399,
+   "reserved_within24": 0,
+   "sat_red_px": 159,
+   "colours": 17265,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     115,
+     196,
+     269
+    ],
+    [
+     223,
+     254,
+     269
+    ],
+    [
+     280,
+     308,
+     266
+    ]
+   ],
+   "iou_vs_idle0": 0.54
+  },
+  "visual_self_check": "2 strips; living antler green with ~6 flowers; charred black, small (proxy 0.43x); a few tips touch the canvas top (row 78)",
+  "failed": [
+   "charred/living area (colour-class proxy, head-up frame)"
+  ]
+ },
+ "mg_stun": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 144,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 1071,
+   "living": 2481,
+   "ribbon": 233,
+   "ember_cracks": 35
+  },
+  "measurements": {
+   "top_row": 126,
+   "height": 144,
+   "bottom_row": 269,
+   "front_tex": 339,
+   "rear_tex": 82,
+   "centroid_tex": 200.6,
+   "opaque_px": 19057,
+   "contacts_269_tex": [
+    [
+     228,
+     237
+    ]
+   ],
+   "ember": 83,
+   "dark": 591,
+   "reserved_within24": 0,
+   "sat_red_px": 185,
+   "colours": 16806,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     82,
+     168,
+     267
+    ],
+    [
+     183,
+     307,
+     269
+    ]
+   ],
+   "iou_vs_idle0": 0.418
+  },
+  "visual_self_check": "2 strips; living antler ~5 flowers; charred black",
+  "failed": []
+ },
+ "mg_down": {
+  "checks": [
+   {
+    "check": "size 400x270",
+    "value": [
+     400,
+     270
+    ],
+    "target": "400x270",
+    "pass": true
+   },
+   {
+    "check": "binary alpha",
+    "value": [
+     0,
+     255
+    ],
+    "target": "{0,255}",
+    "pass": true
+   },
+   {
+    "check": "feet on row 269",
+    "value": 269,
+    "target": 269,
+    "pass": true
+   },
+   {
+    "check": "no opaque pixel on row 0",
+    "value": false,
+    "target": false,
+    "pass": true
+   },
+   {
+    "check": "within 24 of #C8323C",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   },
+   {
+    "check": "height <= 205 (rear may reach 205)",
+    "value": 87,
+    "target": "<=205",
+    "pass": true
+   },
+   {
+    "check": "keep-frame: pixels changed outside the antler mask",
+    "value": 0,
+    "target": 0,
+    "pass": true
+   }
+  ],
+  "antler_classes_in_mask": {
+   "charred": 1295,
+   "living": 2816,
+   "ribbon": 127,
+   "ember_cracks": 42
+  },
+  "measurements": {
+   "top_row": 183,
+   "height": 87,
+   "bottom_row": 269,
+   "front_tex": 350,
+   "rear_tex": 79,
+   "centroid_tex": 212.2,
+   "opaque_px": 15788,
+   "contacts_269_tex": [
+    [
+     266,
+     270
+    ],
+    [
+     275,
+     276
+    ],
+    [
+     279,
+     279
+    ]
+   ],
+   "ember": 106,
+   "dark": 652,
+   "reserved_within24": 0,
+   "sat_red_px": 105,
+   "colours": 14341,
+   "row0_opaque": false,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "hooves_tex": [
+    [
+     79,
+     331,
+     269
+    ],
+    [
+     341,
+     350,
+     247
+    ]
+   ],
+   "iou_vs_idle0": 0.208
+  },
+  "visual_self_check": "both antlers low on the body; living antler keeps flowers and leaves; charred black, 2 strips",
+  "failed": []
+ }
+}

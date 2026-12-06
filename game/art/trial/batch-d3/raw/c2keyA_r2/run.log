@@ -1,0 +1,36 @@
+lock_wait_s: 286
+date: 2026-12-03T19:28:47Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-d3idle0-nochar-top79-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-rear-charred.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/in-master-antlers.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/prompt.txt --width 1200 --height 576 --steps 4 --seed 221 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_221.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:15<00:47, 15.70s/it] 50%|█████     | 2/4 [00:54<00:58, 29.25s/it] 75%|███████▌  | 3/4 [01:32<00:33, 33.20s/it]100%|██████████| 4/4 [02:06<00:00, 33.69s/it]100%|██████████| 4/4 [02:06<00:00, 31.69s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_221.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_221.png
+Peak MLX memory: 10.19 GB
+seed 221 rc 0 elapsed_s: 131
+lock_wait_s: 0
+date: 2026-12-03T19:30:58Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-d3idle0-nochar-top79-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-rear-charred.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/in-master-antlers.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/prompt.txt --width 1200 --height 576 --steps 4 --seed 222 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_222.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:18<00:54, 18.21s/it] 50%|█████     | 2/4 [01:01<01:05, 32.74s/it] 75%|███████▌  | 3/4 [01:51<00:40, 40.99s/it]100%|██████████| 4/4 [02:26<00:00, 38.58s/it]100%|██████████| 4/4 [02:26<00:00, 36.71s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_222.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_222.png
+Peak MLX memory: 10.19 GB
+seed 222 rc 0 elapsed_s: 150
+lock_wait_s: 0
+date: 2026-12-03T19:33:28Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-d3idle0-nochar-top79-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-rear-charred.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/in-master-antlers.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/prompt.txt --width 1200 --height 576 --steps 4 --seed 223 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_223.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:15<00:46, 15.36s/it] 50%|█████     | 2/4 [00:42<00:44, 22.07s/it] 75%|███████▌  | 3/4 [01:13<00:26, 26.28s/it]100%|██████████| 4/4 [01:45<00:00, 28.71s/it]100%|██████████| 4/4 [01:45<00:00, 26.47s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_223.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_223.png
+Peak MLX memory: 10.19 GB
+seed 223 rc 0 elapsed_s: 110
+lock_wait_s: 0
+date: 2026-12-03T19:35:18Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-d3idle0-nochar-top79-k3.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/c2/in-rear-charred.png /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/inputs/in-master-antlers.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/prompt.txt --width 1200 --height 576 --steps 4 --seed 224 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_224.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:25<01:14, 24.98s/it] 50%|█████     | 2/4 [01:16<01:20, 40.36s/it] 75%|███████▌  | 3/4 [01:57<00:40, 40.87s/it]100%|██████████| 4/4 [02:38<00:00, 40.75s/it]100%|██████████| 4/4 [02:38<00:00, 39.54s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_224.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/c2keyA_r2/c2keyA_r2_s4_224.png
+Peak MLX memory: 10.19 GB
+seed 224 rc 0 elapsed_s: 162

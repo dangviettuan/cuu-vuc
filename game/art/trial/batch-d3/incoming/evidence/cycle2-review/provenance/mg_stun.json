@@ -1,0 +1,12 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_stun",
+  "image_sha256": "d5eb4a27ffd533f4dce7213fb83a66085f905c451cafc75cca926c22610f4332",
+  "source": {
+    "path": "game/art/trial/batch-d3/incoming/antler-repaint/experimental/mg_stun.png",
+    "sha256": "d5eb4a27ffd533f4dce7213fb83a66085f905c451cafc75cca926c22610f4332",
+    "origin": "existing project trial frame or previously processed candidate"
+  },
+  "not_promoted": true
+}

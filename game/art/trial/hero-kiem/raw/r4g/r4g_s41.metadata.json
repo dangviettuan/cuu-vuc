@@ -1,0 +1,31 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 41,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 624,
+    "width": 576,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 17.97,
+    "created_at": "2026-12-04T02:50:55.486392",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-r1s13-grey.png",
+    "image_paths": [
+        "inputs/in-r1s13-grey.png",
+        "inputs/in-rcdir-hero.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Keep the same young man in the same pose, at exactly the same size and position on the canvas, side view facing right, head top at the top of the canvas and boots on the same ground row. Redraw him as finished, detailed hand-painted pixel art.\nChange the coat colour: his knee-length open field coat is a MUTED GREY-GREEN (#4b5f45), a soft desaturated sage green, not grey and not vivid green, worn open over a tan tunic (#8a6a45).\nHe is a lean, ordinary young man: dark hair (#1f1a19) loosely tied back into a short tail behind the head, a few stray strands at the front, an open face with slightly tired eyes, skin #d9a27c.\nMake each of these clearly visible and bold enough to read when the sprite is shrunk small:\n- the sword hilt with a small brass crossguard just in front of his near hand, the short grip pointing forward and up; the dark brown scabbard trails back and down behind his legs to about knee level;\n- a broad brown leather strap (#5e3f27) running diagonally across his chest from the near shoulder down to the small brown satchel (#7a5534) at his back hip;\n- a dark brown belt (#4a3424) around the waist;\n- the near arm inside the coat sleeve, the elbow slightly bent, a cuff at the wrist;\n- a thin red thread (#c8323c) tied around the near wrist just above the hand; it is the only red on him;\n- dark trousers (#3f3a33), pale cloth leg wraps (#a99a78) on both shins, and both dark brown boots (#3a2a20), slightly staggered;\n- a thin warm pale rim light on the top of the hair and the shoulders.\nUse the second image only for the shading quality. Do not copy its costume or pose: no red head ribbon, no red sash, no baggy trousers, no armour, no other red.\nLit only from directly above: lit top planes on the hair, shoulders and upper coat, a darker grey-green coat shadow on the undersides and inside the hem.\nPlain flat solid magenta background (#FF00FF) everywhere outside the figure. No ground, no cast shadow, no floor line, no text, no border.",
+    "negative_prompt": null
+}

@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 51,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 592,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 227.64,
+    "created_at": "2026-12-03T22:13:43.372528",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "inputs/in-mg_rear-top73-k3.png",
+    "image_paths": [
+        "inputs/in-mg_rear-top73-k3.png",
+        "inputs/in-master.png",
+        "inputs/in-antlerkey-k3.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Change the pose of the creature in the first image: it rears up on its hind legs. Keep its size, keep it facing left, keep its hind hooves on the same ground row and in the same place.\nIt must be exactly the same creature as in the second image: same wolfish deer head, amber eyes, pale grey-cream mane, bark-grain hide, old-moss blanket with small white flowers, tan shelf fungi, grey stone shoulder plate with the glowing cream-gold spiral rune, smaller stone haunch plate, grey stone cloven hooves, tufted tail. Do not add, remove, resize or restyle any part.\nExactly two antlers, drawn like the third image. The NEAR antler is alive: twisting mossy wood with green leaves and small white five-petal flowers. The FAR antler is dead: bare charcoal-black branching wood with thin amber cracks and two narrow faded rust-brown cloth strips. Do not swap the sides. Do not add or remove antlers.\nChange the pose: rearing. Both front legs are folded and lifted high off the ground, knees bent, front hooves tucked up in front of the chest. The spine is steep, the chest high, all the weight is on the two hind legs, which are bent and planted firmly on the ground. The neck arches back and the head is tilted back toward the tail, so the antlers lean back over the shoulders and do not rise much higher than the lifted front hooves. Exactly four legs and one tail.\nDetailed hand-painted pixel art in the style of the first image, side view, lit only from directly above, soft top highlights, no cast shadow.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

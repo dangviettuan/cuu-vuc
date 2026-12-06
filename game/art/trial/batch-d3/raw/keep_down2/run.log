@@ -1,0 +1,16 @@
+date: 2026-12-03T17:38:44Z
+cmd: /Users/tuandang/cuuvuc-imagegen/.venv/bin/mflux-generate-flux2-edit --model flux2-klein-4b --quantize 8 --image-paths inputs/in-mg_down-top183-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png --prompt-file /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/prompt.txt --width 1200 --height 272 --steps 4 --seed 45 46 47 --make-conf --output /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/keep_down2_s4_{seed}.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:24<01:12, 24.20s/it] 50%|█████     | 2/4 [01:11<01:15, 37.82s/it] 75%|███████▌  | 3/4 [01:40<00:33, 33.85s/it]100%|██████████| 4/4 [02:06<00:00, 30.52s/it]100%|██████████| 4/4 [02:06<00:00, 31.52s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/keep_down2_s4_45_seed_45.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/keep_down2_s4_45_seed_45.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:38<01:54, 38.28s/it] 50%|█████     | 2/4 [01:21<01:22, 41.01s/it] 75%|███████▌  | 3/4 [02:00<00:40, 40.40s/it]100%|██████████| 4/4 [02:32<00:00, 36.88s/it]100%|██████████| 4/4 [02:32<00:00, 38.09s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/keep_down2_s4_46_seed_46.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/keep_down2_s4_46_seed_46.png
+INFO: Using prompt from file: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/prompt.txt
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:32<01:36, 32.18s/it] 50%|█████     | 2/4 [01:10<01:11, 35.74s/it] 75%|███████▌  | 3/4 [01:40<00:33, 33.03s/it]100%|██████████| 4/4 [02:06<00:00, 30.17s/it]100%|██████████| 4/4 [02:06<00:00, 31.50s/it]
+INFO: Image saved successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/keep_down2_s4_47_seed_47.png
+INFO: Metadata embedded successfully at: /Users/tuandang/Workspace/personal/cuu-vuc/game/art/trial/batch-d3/raw/keep_down2/keep_down2_s4_47_seed_47.png
+Peak MLX memory: 13.38 GB
+elapsed_s: 410

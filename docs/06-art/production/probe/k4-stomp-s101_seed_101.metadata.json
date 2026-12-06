@@ -1,0 +1,32 @@
+{
+    "mflux_version": "0.24.0",
+    "model": "black-forest-labs/FLUX.2-klein-4B",
+    "model_path": null,
+    "base_model": null,
+    "seed": 101,
+    "steps": 4,
+    "guidance": 1.0,
+    "height": 816,
+    "width": 1200,
+    "precision": "mlx.core.bfloat16",
+    "quantize": 8,
+    "generation_time_seconds": 197.52,
+    "created_at": "2026-12-03T20:05:23.674674",
+    "lora_paths": null,
+    "lora_scales": null,
+    "image_path": "in-mg_stomp-k3.png",
+    "image_paths": [
+        "in-mg_stomp-k3.png",
+        "in-master.png",
+        "in-mg_rear-k3.png"
+    ],
+    "image_strength": null,
+    "controlnet_image_path": null,
+    "controlnet_strength": null,
+    "masked_image_path": null,
+    "depth_image_path": null,
+    "redux_image_paths": null,
+    "redux_image_strengths": null,
+    "prompt": "Edit the first image. Redraw the creature in the first image in the pose described below, keeping its size, its position on the canvas and its hooves on the same ground row.\nIt must be exactly the same design as the second image: same anatomy, proportions, materials, colours and every accessory. Do not add, remove, resize or restyle any part.\nExactly two antlers. The NEAR antler, closest to the viewer and rising forward over the face, is alive: twisting mossy wood with green leaves and small white five-petal flowers. The FAR antler, rising up and back toward the tail, is dead: bare, charcoal-black wood with thin glowing amber cracks, and two narrow faded rust-coloured cloth strips hanging from its lower beam. Do not swap the sides. Do not add or remove tines, flowers or strips.\nPose: a heavy stomp at the moment of impact, facing left. The near front hoof is driven down and planted well ahead of the chest, its pastern compressed by the weight. The far front hoof lands just behind it. The shoulders and withers are dropped low, compressed by the impact; the neck and head are driven down and forward. The hind legs stay planted where they were in the third image, extended and pushing, so the haunch is higher than the shoulders and the weight visibly moves forward onto the front hooves.\nDetailed hand-painted pixel art in the style of the second image, side view, lit only from directly above, soft top highlights, no side light, no cast shadow.\nPlain flat solid magenta background (#FF00FF) everywhere outside the creature. No ground, no grass, no text, no border.",
+    "negative_prompt": null
+}

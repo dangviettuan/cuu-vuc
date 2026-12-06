@@ -1,0 +1,1 @@
+keep_sweep2|512|prompts/keepframe.prompt.txt|45 46 47|inputs/in-mg_sweep-top104-k3.png inputs/in-master-antlers.png inputs/in-antlerkey-k3.png
