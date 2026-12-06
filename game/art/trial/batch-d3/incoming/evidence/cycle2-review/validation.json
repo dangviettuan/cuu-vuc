@@ -1,0 +1,470 @@
+{
+  "frames_dir": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames",
+  "required_keys": [
+    "mg_idle0",
+    "mg_idle1",
+    "mg_walk0",
+    "mg_walk1",
+    "mg_walk2",
+    "mg_walk3",
+    "mg_low",
+    "mg_sweep",
+    "mg_rear",
+    "mg_stomp",
+    "mg_charge",
+    "mg_bleed",
+    "mg_bow",
+    "mg_hurt",
+    "mg_stun",
+    "mg_down"
+  ],
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "frames": {
+    "mg_bleed": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_bleed.png",
+      "sha256": "2ce47890a9b70d98c165b56f79813bf1037b2d7675eb28dae91b14afd01e0594",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        78,
+        81,
+        314,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 113,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_bow": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_bow.png",
+      "sha256": "9f57fbff69b03ddec6c7751478976087ee7d3be7d57ed8fb58c8a207b5fcd1dd",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        58,
+        104,
+        307,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 3,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_charge": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_charge.png",
+      "sha256": "41895df87c01661e313c1d6040922b20a6349c4eb599789016420be5afd53a7b",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        107,
+        120,
+        324,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 0,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_down": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_down.png",
+      "sha256": "5fffa1ba895136e5a257cf430c3a6fbbc79f49b5513b1825a88da8f22003c2e8",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        47,
+        169,
+        320,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 0,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_hurt": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_hurt.png",
+      "sha256": "7592bb40b627870ad134fdcbe31a41b6f9a3f8ee00cbeb57ca0b503b0712ed64",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        91,
+        76,
+        298,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 57,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_idle0": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_idle0.png",
+      "sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        79,
+        81,
+        315,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 85,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_idle1": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_idle1.png",
+      "sha256": "b8f6aec25fedb6b1d927077468185356f34acdec84fa1b9301b6d17cf72e6693",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        79,
+        79,
+        315,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 85,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_low": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_low.png",
+      "sha256": "e4cde066517368d3b6b74ad3bc989be72e8632013e79455fb2c925918660c2f9",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        61,
+        102,
+        317,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 1,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_rear": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_rear.png",
+      "sha256": "c3575b4369a4ffbcb180e413cb243fd7e65abbbf8db52372cec3b7b9d8f579f8",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        128,
+        72,
+        287,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 0,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_stomp": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_stomp.png",
+      "sha256": "fdff5209b29c7c76d4b37646cb1ae3695d0ae52e9051fc94d29865f08790e46b",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        99,
+        95,
+        389,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 0,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_stun": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_stun.png",
+      "sha256": "d5eb4a27ffd533f4dce7213fb83a66085f905c451cafc75cca926c22610f4332",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        58,
+        119,
+        317,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 0,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_sweep": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_sweep.png",
+      "sha256": "a1652ce71ff1789e07b2889ea4eb71823da285d55891c14ac18ed41221274a78",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        51,
+        112,
+        324,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 193,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_walk0": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_walk0.png",
+      "sha256": "220ee21740f6390c5582cc4f744a2e60c940fdc6891aa95881560bf9ba7a9e01",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        75,
+        87,
+        314,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 86,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_walk1": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_walk1.png",
+      "sha256": "a1348d01065fe52e630bbf8219267f97baf83b04af189fc6054f923acd608316",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        82,
+        86,
+        318,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 85,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_walk2": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_walk2.png",
+      "sha256": "fd0a8bb2d64689d64085b0ce86d6d21136961c652aa3c0705578a252543782ca",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        73,
+        87,
+        311,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 85,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    },
+    "mg_walk3": {
+      "path": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/frames/mg_walk3.png",
+      "sha256": "b58f187de5d66092a655cccaf74095fbf5939b485ac91008892bdc3e9eb794e2",
+      "size": [
+        400,
+        270
+      ],
+      "bounds_xyxy": [
+        80,
+        86,
+        317,
+        269
+      ],
+      "reserved_red_pixels": 0,
+      "saturated_red_pixels": 87,
+      "saturated_red_note": "diagnostic only; hue classification can include dark bark/soil colors",
+      "failures": []
+    }
+  },
+  "mask_preservation": {},
+  "provenance": {
+    "mg_bleed": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_bleed.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "2ce47890a9b70d98c165b56f79813bf1037b2d7675eb28dae91b14afd01e0594",
+      "actual_sha256": "2ce47890a9b70d98c165b56f79813bf1037b2d7675eb28dae91b14afd01e0594"
+    },
+    "mg_bow": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_bow.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "9f57fbff69b03ddec6c7751478976087ee7d3be7d57ed8fb58c8a207b5fcd1dd",
+      "actual_sha256": "9f57fbff69b03ddec6c7751478976087ee7d3be7d57ed8fb58c8a207b5fcd1dd"
+    },
+    "mg_charge": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_charge.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "41895df87c01661e313c1d6040922b20a6349c4eb599789016420be5afd53a7b",
+      "actual_sha256": "41895df87c01661e313c1d6040922b20a6349c4eb599789016420be5afd53a7b"
+    },
+    "mg_down": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_down.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "5fffa1ba895136e5a257cf430c3a6fbbc79f49b5513b1825a88da8f22003c2e8",
+      "actual_sha256": "5fffa1ba895136e5a257cf430c3a6fbbc79f49b5513b1825a88da8f22003c2e8"
+    },
+    "mg_hurt": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_hurt.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "7592bb40b627870ad134fdcbe31a41b6f9a3f8ee00cbeb57ca0b503b0712ed64",
+      "actual_sha256": "7592bb40b627870ad134fdcbe31a41b6f9a3f8ee00cbeb57ca0b503b0712ed64"
+    },
+    "mg_idle0": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_idle0.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480",
+      "actual_sha256": "7a2fcadd4da760cefe90d97f50578a1641f740b53eb910dcfc37b1696be0a480"
+    },
+    "mg_idle1": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_idle1.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "b8f6aec25fedb6b1d927077468185356f34acdec84fa1b9301b6d17cf72e6693",
+      "actual_sha256": "b8f6aec25fedb6b1d927077468185356f34acdec84fa1b9301b6d17cf72e6693"
+    },
+    "mg_low": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_low.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "e4cde066517368d3b6b74ad3bc989be72e8632013e79455fb2c925918660c2f9",
+      "actual_sha256": "e4cde066517368d3b6b74ad3bc989be72e8632013e79455fb2c925918660c2f9"
+    },
+    "mg_rear": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_rear.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "c3575b4369a4ffbcb180e413cb243fd7e65abbbf8db52372cec3b7b9d8f579f8",
+      "actual_sha256": "c3575b4369a4ffbcb180e413cb243fd7e65abbbf8db52372cec3b7b9d8f579f8"
+    },
+    "mg_stomp": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_stomp.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "fdff5209b29c7c76d4b37646cb1ae3695d0ae52e9051fc94d29865f08790e46b",
+      "actual_sha256": "fdff5209b29c7c76d4b37646cb1ae3695d0ae52e9051fc94d29865f08790e46b"
+    },
+    "mg_stun": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_stun.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "d5eb4a27ffd533f4dce7213fb83a66085f905c451cafc75cca926c22610f4332",
+      "actual_sha256": "d5eb4a27ffd533f4dce7213fb83a66085f905c451cafc75cca926c22610f4332"
+    },
+    "mg_sweep": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_sweep.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "a1652ce71ff1789e07b2889ea4eb71823da285d55891c14ac18ed41221274a78",
+      "actual_sha256": "a1652ce71ff1789e07b2889ea4eb71823da285d55891c14ac18ed41221274a78"
+    },
+    "mg_walk0": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_walk0.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "220ee21740f6390c5582cc4f744a2e60c940fdc6891aa95881560bf9ba7a9e01",
+      "actual_sha256": "220ee21740f6390c5582cc4f744a2e60c940fdc6891aa95881560bf9ba7a9e01"
+    },
+    "mg_walk1": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_walk1.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "a1348d01065fe52e630bbf8219267f97baf83b04af189fc6054f923acd608316",
+      "actual_sha256": "a1348d01065fe52e630bbf8219267f97baf83b04af189fc6054f923acd608316"
+    },
+    "mg_walk2": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_walk2.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "fd0a8bb2d64689d64085b0ce86d6d21136961c652aa3c0705578a252543782ca",
+      "actual_sha256": "fd0a8bb2d64689d64085b0ce86d6d21136961c652aa3c0705578a252543782ca"
+    },
+    "mg_walk3": {
+      "status": "content_hash_verified_source_review_pending",
+      "sidecar": "game/art/trial/batch-d3/incoming/evidence/cycle2-review/provenance/mg_walk3.json",
+      "content_hash_status": "verified",
+      "source_provenance_status": "human_review_required",
+      "declared_sha256": "b58f187de5d66092a655cccaf74095fbf5939b485ac91008892bdc3e9eb794e2",
+      "actual_sha256": "b58f187de5d66092a655cccaf74095fbf5939b485ac91008892bdc3e9eb794e2"
+    }
+  },
+  "mechanical_failures": [],
+  "blockers": [
+    "mg_bleed: confirm source origin/model/license/input provenance",
+    "mg_bow: confirm source origin/model/license/input provenance",
+    "mg_charge: confirm source origin/model/license/input provenance",
+    "mg_down: confirm source origin/model/license/input provenance",
+    "mg_hurt: confirm source origin/model/license/input provenance",
+    "mg_idle0: confirm source origin/model/license/input provenance",
+    "mg_idle1: confirm source origin/model/license/input provenance",
+    "mg_low: confirm source origin/model/license/input provenance",
+    "mg_rear: confirm source origin/model/license/input provenance",
+    "mg_stomp: confirm source origin/model/license/input provenance",
+    "mg_stun: confirm source origin/model/license/input provenance",
+    "mg_sweep: confirm source origin/model/license/input provenance",
+    "mg_walk0: confirm source origin/model/license/input provenance",
+    "mg_walk1: confirm source origin/model/license/input provenance",
+    "mg_walk2: confirm source origin/model/license/input provenance",
+    "mg_walk3: confirm source origin/model/license/input provenance"
+  ],
+  "visual_review_required": [
+    "silhouette/anatomy",
+    "antler topology and side assignment",
+    "pose readability",
+    "rear-to-stomp continuity"
+  ],
+  "overall": "BLOCKED"
+}

@@ -30,5 +30,23 @@
       "D3 C2 experimental mg_rear_candidate",
       "D3 C2 mg_idle0"
     ]
+  },
+  "mg_stomp_candidate.png": {
+    "sha256": "25ecc8d1366f4af16257ce31a642e044126625adb05c890cef78a1771fceaa84",
+    "size": [
+      1526,
+      1030
+    ],
+    "mode": "RGBA",
+    "origin": "ChatGPT hosted image generation, 2026-12-06",
+    "model_revision": null,
+    "seed": null,
+    "license_status": "unknown",
+    "status": "experimental, not technically or visually approved",
+    "refs": [
+      "D2 stomp",
+      "normalized Rear V2",
+      "C2 idle key"
+    ]
   }
 }

@@ -1,0 +1,12 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_hurt",
+  "image_sha256": "7592bb40b627870ad134fdcbe31a41b6f9a3f8ee00cbeb57ca0b503b0712ed64",
+  "source": {
+    "path": "game/art/trial/batch-d3/c2/frames/mg_hurt.png",
+    "sha256": "7592bb40b627870ad134fdcbe31a41b6f9a3f8ee00cbeb57ca0b503b0712ed64",
+    "origin": "existing project trial frame or previously processed candidate"
+  },
+  "not_promoted": true
+}

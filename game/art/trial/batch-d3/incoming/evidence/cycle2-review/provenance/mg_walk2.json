@@ -1,0 +1,12 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_walk2",
+  "image_sha256": "fd0a8bb2d64689d64085b0ce86d6d21136961c652aa3c0705578a252543782ca",
+  "source": {
+    "path": "game/art/trial/batch-d3/c2/frames/mg_walk2.png",
+    "sha256": "fd0a8bb2d64689d64085b0ce86d6d21136961c652aa3c0705578a252543782ca",
+    "origin": "existing project trial frame or previously processed candidate"
+  },
+  "not_promoted": true
+}

@@ -1,0 +1,12 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_rear",
+  "image_sha256": "c3575b4369a4ffbcb180e413cb243fd7e65abbbf8db52372cec3b7b9d8f579f8",
+  "source": {
+    "path": "game/art/trial/batch-d3/incoming/evidence/normalized/rear_v2/mg_rear_candidate_v2.normalized.png",
+    "sha256": "c3575b4369a4ffbcb180e413cb243fd7e65abbbf8db52372cec3b7b9d8f579f8",
+    "origin": "ChatGPT hosted image generation; model revision/seed unavailable"
+  },
+  "not_promoted": true
+}

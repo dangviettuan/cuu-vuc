@@ -1,0 +1,12 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_low",
+  "image_sha256": "e4cde066517368d3b6b74ad3bc989be72e8632013e79455fb2c925918660c2f9",
+  "source": {
+    "path": "game/art/trial/batch-d3/incoming/antler-repaint/inputs/mg_low_antler_candidate.png",
+    "sha256": "954f105af3a76890a1ee31b5bf889325c015a8990b94881aec4728722a565de9",
+    "origin": "ChatGPT hosted image generation; model revision/seed unavailable"
+  },
+  "not_promoted": true
+}

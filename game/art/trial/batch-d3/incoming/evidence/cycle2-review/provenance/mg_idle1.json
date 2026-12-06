@@ -1,0 +1,12 @@
+{
+  "status": "isolated_review_candidate",
+  "asset": "mocgiac",
+  "key": "mg_idle1",
+  "image_sha256": "b8f6aec25fedb6b1d927077468185356f34acdec84fa1b9301b6d17cf72e6693",
+  "source": {
+    "path": "game/art/trial/batch-d3/c2/frames/mg_idle1.png",
+    "sha256": "b8f6aec25fedb6b1d927077468185356f34acdec84fa1b9301b6d17cf72e6693",
+    "origin": "existing project trial frame or previously processed candidate"
+  },
+  "not_promoted": true
+}
